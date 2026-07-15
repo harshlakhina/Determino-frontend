@@ -1,0 +1,64 @@
+import { createBrowserRouter, Navigate } from "react-router-dom";
+
+import { Login } from "@/modules/auth";
+import { DashBoard } from "@/modules/dashboard/page";
+import MainLayout from "@/layouts/mainLayout";
+import ProtectedRoute from "./protectedRoute";
+import AuthLayout from "@/layouts/authLayout";
+import PublicRoutes from "./publicRoute";
+import { LandingPage } from "@/modules/landing";
+import { ROUTES } from "@/common/constants/routes";
+import { Features } from "@/modules/features";
+import { About } from "@/modules/about";
+
+const router = createBrowserRouter([
+  {
+    element: <PublicRoutes />,
+    children: [
+      {
+        element: <AuthLayout />,
+        children: [
+          {
+            path: ROUTES.landing,
+            element: <LandingPage />,
+          },
+          {
+            path: ROUTES.features,
+            element: <Features />,
+          },
+
+          {
+            path: ROUTES.about,
+            element: <About />,
+          },
+          {
+            path: ROUTES.login,
+            element: <Login />,
+          },
+        ],
+      },
+    ],
+  },
+
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        element: <MainLayout />,
+        children: [
+          {
+            path: ROUTES.dashboard,
+            element: <DashBoard />,
+          },
+        ],
+      },
+    ],
+  },
+
+  {
+    path: "*",
+    element: <Navigate to="/login" replace />,
+  },
+]);
+
+export default router;
