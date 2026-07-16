@@ -1,4 +1,242 @@
+import colors from "../theme/colors";
+
 export const STRINGS = {
-  name: "Determino",
-  landingPage: {},
+  app: {
+    name: "Determino",
+  },
+
+  landingPage: {
+    hero: {
+      badge: "Grow with the right community",
+      title: "Determination",
+      highlight1: "Grows",
+      highlight2: "Together.",
+      imageAlt: "Community of determined aspirants",
+      description:
+        "Join a community where every determined aspirant finds guidance, accountability, and the motivation to succeed. Because great things are achieved together.",
+      primaryButton: "Start Your Journey",
+      secondaryButton: "Explore Community",
+    },
+
+    feature: {
+      data: [
+        {
+          id: 1,
+          title: "Communities",
+          description:
+            "Connect with aspirants preparing for the same exam as you.",
+          icon: "mdi:account-group",
+          iconBg: colors.teal[50],
+          iconColor: colors.teal[600],
+        },
+        {
+          id: 2,
+          title: "Study Circles",
+          description:
+            "Join or create study groups to learn, discuss and grow together.",
+          icon: "mdi:book-open-page-variant",
+          iconBg: colors.accent[50],
+          iconColor: colors.accent[500],
+        },
+        {
+          id: 3,
+          title: "Mentorship",
+          description:
+            "Learn from successful candidates and get personal guidance.",
+          icon: "mdi:account-tie",
+          iconBg: colors.orange[50],
+          iconColor: colors.orange[600],
+        },
+        {
+          id: 4,
+          title: "Daily Challenges",
+          description:
+            "Build consistency with daily goals and track your progress.",
+          icon: "mdi:clipboard-check",
+          iconBg: colors.cyan[50],
+          iconColor: colors.cyan[600],
+        },
+        {
+          id: 5,
+          title: "Discussions",
+          description:
+            "Ask doubts, share notes and get answers from the community.",
+          icon: "mdi:message-processing",
+          iconBg: colors.accent[50],
+          iconColor: colors.accent[500],
+        },
+        {
+          id: 6,
+          title: "Track Progress",
+          description:
+            "Track your preparation with insightful analytics and stats.",
+          icon: "mdi:chart-bar",
+          iconBg: colors.success[50],
+          iconColor: colors.success[600],
+        },
+      ],
+    },
+
+    community: {
+      badge: "Why Join Determino?",
+      title: "You're not alone",
+      highlight: "in this journey.",
+      description:
+        "Surround yourself with the right people, resources, and motivation to stay focused and achieve your goals.",
+      imageAlt: "Community of determined aspirants",
+
+      features: [
+        "Real conversations with real aspirants",
+        "Topic-wise discussions & doubt solving",
+        "Share resources and strategies",
+        "Motivate and get motivated",
+      ],
+    },
+
+    callToAction: {
+      title: "Your dream exam is waiting.",
+      description:
+        "Join Determino today and take the first step towards your success!",
+      buttonText: "Get Started Free",
+      buttonLink: "/signup",
+    },
+  },
+
+  navbar: {
+    home: "Home",
+    features: "Features",
+    community: "Community",
+    about: "About",
+    contact: "Contact",
+    login: "Login",
+    signIn: "Sign In",
+    logoAlt: "Determino logo",
+    openMenuAriaLabel: "Open navigation menu",
+  },
+
+  footer: {
+    tagline: "Prep. Connect. Succeed.",
+
+    description:
+      "A community platform for aspirants to connect, learn and achieve together.",
+
+    ariaLabel: "Footer navigation",
+
+    sections: [
+      {
+        id: "platform",
+        title: "Platform",
+        links: [
+          {
+            id: "communities",
+            label: "Communities",
+            href: "/communities",
+          },
+          {
+            id: "study-circles",
+            label: "Study Circles",
+            href: "/study-circles",
+          },
+          {
+            id: "mentors",
+            label: "Mentors",
+            href: "/mentors",
+          },
+          {
+            id: "challenges",
+            label: "Challenges",
+            href: "/challenges",
+          },
+        ],
+      },
+      {
+        id: "resources",
+        title: "Resources",
+        links: [
+          {
+            id: "study-tips",
+            label: "Study Tips",
+            href: "/study-tips",
+          },
+          {
+            id: "guides",
+            label: "Guides",
+            href: "/guides",
+          },
+          {
+            id: "exam-calendar",
+            label: "Exam Calendar",
+            href: "/exam-calendar",
+          },
+          {
+            id: "blog",
+            label: "Blog",
+            href: "/blog",
+          },
+        ],
+      },
+      {
+        id: "company",
+        title: "Company",
+        links: [
+          {
+            id: "about",
+            label: "About Us",
+            href: "/about",
+          },
+          {
+            id: "contact",
+            label: "Contact Us",
+            href: "/contact",
+          },
+          {
+            id: "privacy",
+            label: "Privacy Policy",
+            href: "/privacy-policy",
+          },
+          {
+            id: "terms",
+            label: "Terms of Service",
+            href: "/terms-of-service",
+          },
+        ],
+      },
+    ],
+
+    socialLinks: [
+      {
+        id: "instagram",
+        label: "Instagram",
+        href: "https://instagram.com",
+        icon: "mdi:instagram",
+      },
+      {
+        id: "youtube",
+        label: "YouTube",
+        href: "https://youtube.com",
+        icon: "mdi:youtube",
+      },
+      {
+        id: "telegram",
+        label: "Telegram",
+        href: "https://telegram.org",
+        icon: "mdi:telegram",
+      },
+      {
+        id: "twitter",
+        label: "Twitter",
+        href: "https://twitter.com",
+        icon: "mdi:twitter",
+      },
+    ],
+
+    copyright: "All rights reserved.",
+  },
+
+  common: {
+    save: "Save",
+    cancel: "Cancel",
+    next: "Next",
+    previous: "Previous",
+  },
 };
