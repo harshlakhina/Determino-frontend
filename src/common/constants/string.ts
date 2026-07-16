@@ -180,6 +180,58 @@ export const STRINGS = {
         loginLink: "Log in",
       },
     },
+    login: {
+      hero: {
+        badge: "Welcome back!",
+        titleLine1: "Welcome back!",
+        titleLine2: "Let's continue",
+        titleHighlight: "your learning journey.",
+        description:
+          "Log in to connect with your community, track your progress, and achieve your goals together.",
+        imageAlt: "Learning workspace illustration",
+        features: [
+          {
+            id: "secure",
+            title: "Safe & Secure",
+            description: "Your privacy and data are always protected.",
+            icon: "shield",
+          },
+          {
+            id: "motivated",
+            title: "Stay Motivated",
+            description: "Track progress and stay consistent.",
+            icon: "lightning",
+          },
+          {
+            id: "goals",
+            title: "Achieve Goals",
+            description: "Access resources and reach your goals.",
+            icon: "trophy",
+          },
+        ],
+      },
+      form: {
+        title: "Welcome back",
+        description:
+          "Log in to your account and continue your journey with Determino.",
+        fields: {
+          email: {
+            label: "Email",
+            placeholder: "Enter your email",
+          },
+          password: {
+            label: "Password",
+            placeholder: "Enter your password",
+          },
+        },
+        forgotPassword: "Forgot password?",
+        submitButton: "Log In",
+        dividerText: "or continue with",
+        googleButton: "Continue with Google",
+        dontHaveAccount: "Don't have an account?",
+        signUpLink: "Sign up",
+      },
+    },
   },
 
   footer: {

@@ -1,12 +1,40 @@
-import { errorToast, successToast } from "@/common/utils/toast";
+import { FormProvider, useForm } from "react-hook-form";
+import type { LoginFormValues } from "../types";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { loginSchema } from "../schema";
+import LoginHeroSection from "../components/loginHeroSection";
+import LoginFormFields from "../components/loginFormFields";
+import { STRINGS } from "@/common/constants/string";
+
+const loginContent = STRINGS.auth.login;
 
 function Login() {
+  const formMethods = useForm<LoginFormValues>({
+    resolver: yupResolver(loginSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  const { handleSubmit } = formMethods;
+
+  const handleLogin = (formValues: LoginFormValues) => {
+    console.log(formValues);
+  };
   return (
-    <>
-      <h1>Login</h1>
-      <button onClick={() => successToast("Success")}>Toast Success</button>
-      <button onClick={() => errorToast("Error")}>Toast Error</button>
-    </>
+    <FormProvider {...formMethods}>
+      <main className="min-h-dvh bg-[#f8f7ff] lg:flex lg:items-center lg:justify-center lg:px-6 lg:py-10">
+        <section className="mx-auto w-full max-w-6xl overflow-hidden bg-white lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:rounded-[32px] lg:border lg:border-primary-100 lg:shadow-[0_25px_80px_rgba(55,35,120,0.12)]">
+          <LoginHeroSection content={loginContent.hero} />
+
+          <LoginFormFields
+            content={loginContent.form}
+            onSubmit={handleSubmit(handleLogin)}
+          />
+        </section>
+      </main>
+    </FormProvider>
   );
 }
 
