@@ -9,6 +9,11 @@ export type SignUpFormValues = {
   terms: boolean;
 };
 
+export type LoginFormValues={
+  email:string,
+  password:string
+}
+
 type SignUpHeroContent = {
   titleLine1: string;
   titleLine2: string;
@@ -100,4 +105,49 @@ export type TermsAgreementFieldProps = {
   termsOfServiceText: string;
   connector: string;
   privacyPolicyText: string;
+};
+
+type LoginHeroContent = {
+  badge: string;
+  titleLine1: string;
+  titleLine2: string;
+  titleHighlight: string;
+  description: string;
+  imageAlt: string;
+  features: Array<{
+    id: string;
+    icon: string;
+    title: string;
+    description: string;
+  }>;
+};
+
+export type LoginHeroSectionProps = {
+  content: LoginHeroContent;
+};
+
+type LoginFormContent = {
+  title: string;
+  description: string;
+  fields: {
+    email: {
+      label: string;
+      placeholder: string;
+    };
+    password: {
+      label: string;
+      placeholder: string;
+    };
+  };
+  forgotPassword: string;
+  submitButton: string;
+  dividerText: string;
+  googleButton: string;
+  dontHaveAccount: string;
+  signUpLink: string;
+};
+
+export type LoginFormFieldsProps = {
+  content: LoginFormContent;
+  onSubmit: FormEventHandler<HTMLFormElement>;
 };
