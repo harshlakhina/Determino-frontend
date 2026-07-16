@@ -26,7 +26,6 @@ function SignUpFormFields({ fields }: SignUpFormFieldsProps) {
         name="email"
         label={fields.email.label}
         placeholder={fields.email.placeholder}
-        type="email"
         autoComplete="email"
         required
       />

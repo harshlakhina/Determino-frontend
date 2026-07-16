@@ -11,3 +11,8 @@ export interface DrawerProps {
   position?: DrawerPosition;
   widthClassName?: string;
 }
+
+export type PasswordToggleButtonProps = {
+  visible: boolean;
+  onToggle: () => void;
+};

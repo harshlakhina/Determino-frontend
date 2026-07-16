@@ -11,4 +11,6 @@ export const ICONS = {
   trophy: "mdi:trophy-award",
   user: "mdi:user",
   google: "logos:google-icon",
+  eyeOff:"mdi:eye-off-outline",
+  eyeOpen:"mdi:eye-outline"
 };

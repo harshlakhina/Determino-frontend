@@ -1,5 +1,11 @@
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
+import {
+  type InputHTMLAttributes,
+  type TextareaHTMLAttributes,
+  useState,
+} from "react";
 import { Controller, useFormContext } from "react-hook-form";
+
+import PasswordToggleButton from "@/common/components/passwordToggleButton";
 
 type RHFTextFieldProps = {
   name: string;
@@ -14,21 +20,26 @@ export default function RHFTextField({
   multiline = false,
   required,
   className = "",
+  type = "text",
   ...props
 }: RHFTextFieldProps) {
   const { control } = useFormContext();
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  const isPasswordField = type === "password";
+
+  const inputType = isPasswordField && showPassword ? "text" : type;
 
   return (
     <Controller
       name={name}
       control={control}
-      rules={{
-        required: required ? `${label || "This field"} is required` : false,
-      }}
       render={({ field, fieldState: { error } }) => {
         const fieldClassName = `
           w-full rounded-lg border px-3 py-2 outline-none transition-all
           ${multiline ? "min-h-[100px] resize-y" : ""}
+          ${isPasswordField ? "pr-11" : ""}
           ${
             error
               ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200"
@@ -60,13 +71,23 @@ export default function RHFTextField({
                 className={fieldClassName}
               />
             ) : (
-              <input
-                {...props}
-                {...field}
-                id={name}
-                value={field.value ?? ""}
-                className={fieldClassName}
-              />
+              <div className="relative">
+                <input
+                  {...props}
+                  {...field}
+                  id={name}
+                  type={inputType}
+                  value={field.value ?? ""}
+                  className={fieldClassName}
+                />
+
+                {isPasswordField && (
+                  <PasswordToggleButton
+                    visible={showPassword}
+                    onToggle={() => setShowPassword((previous) => !previous)}
+                  />
+                )}
+              </div>
             )}
 
             {error && (

@@ -40,14 +40,11 @@ function SignUpFormSection({ content, onSubmit }: SignUpFormSectionProps) {
 
         <button
           type="submit"
-          className="group mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-700 to-primary-500 px-5 text-sm font-semibold text-white shadow-lg shadow-primary-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-500/25 active:translate-y-0 sm:h-[52px] sm:text-base"
+          className="group mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-700 to-primary-500 px-5 text-sm font-semibold text-white shadow-lg shadow-primary-500/20   active:translate-y-0 sm:h-[52px] sm:text-base"
         >
           {content.submitButton}
 
-          <Icon
-            icon={ICONS.rightArrow}
-            className="h-5 w-5 transition-transform group-hover:translate-x-1"
-          />
+          <Icon icon={ICONS.rightArrow} className="h-5 w-5 " />
         </button>
 
         <div className="my-5 flex items-center gap-3">

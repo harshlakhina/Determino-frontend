@@ -19,9 +19,6 @@ export default function RHFCheckbox({
     <Controller
       name={name}
       control={control}
-      rules={{
-        required: required ? "This field is required" : false,
-      }}
       render={({ field, fieldState: { error } }) => (
         <div>
           <div className="flex items-center gap-2">

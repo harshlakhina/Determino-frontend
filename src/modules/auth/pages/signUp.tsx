@@ -3,11 +3,14 @@ import { FormProvider, useForm } from "react-hook-form";
 import type { SignUpFormValues } from "../types";
 import SignUpHeroSection from "../components/signUpHeroSection";
 import SignUpFormSection from "../components/signUpFormSection";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { signUpSchema } from "../schema";
 
 const signUpContent = STRINGS.auth.signUp;
 
 function SignUpPage() {
   const formMethods = useForm<SignUpFormValues>({
+    resolver: yupResolver(signUpSchema),
     defaultValues: {
       fullName: "",
       lastName: "",
