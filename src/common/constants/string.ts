@@ -114,6 +114,74 @@ export const STRINGS = {
     openMenuAriaLabel: "Open navigation menu",
   },
 
+  auth: {
+    signUp: {
+      hero: {
+        titleLine1: "Learn together.",
+        titleLine2: "Grow together.",
+        titleHighlight: "Achieve together.",
+        description:
+          "Join a community of aspirants, share knowledge, and achieve your goals together.",
+        imageAlt: "Community learning illustration",
+        features: [
+          {
+            id: "secure",
+            title: "Safe & Secure",
+            description: "Your privacy and data are always protected.",
+            icon: "shield",
+          },
+          {
+            id: "motivated",
+            title: "Stay Motivated",
+            description: "Get inspired and stay on track.",
+            icon: "lightning",
+          },
+          {
+            id: "goals",
+            title: "Achieve Your Goals",
+            description: "Access resources and support.",
+            icon: "trophy",
+          },
+        ],
+      },
+      form: {
+        title: "Create your account",
+        description: "Start your journey with Determino",
+        fields: {
+          firstName: {
+            label: "First Name",
+            placeholder: "Enter first name",
+          },
+          lastName: {
+            label: "Last Name",
+            placeholder: "Enter last name",
+          },
+          email: {
+            label: "Email",
+            placeholder: "Enter your email",
+          },
+          password: {
+            label: "Password",
+            placeholder: "Create password",
+          },
+          confirmPassword: {
+            label: "Confirm Password",
+            placeholder: "Confirm password",
+          },
+        },
+        termsPrefix: "I agree to the",
+        termsOfService: "Terms of Service",
+        termsConnector: "and",
+        privacyPolicy: "Privacy Policy",
+        submitButton: "Create Account",
+        dividerText: "or continue with",
+        googleButton: "Continue with Google",
+        alreadyHaveAccount: "Already have an account?",
+        loginLink: "Log in",
+      },
+    },
+  },
+
   footer: {
     tagline: "Prep. Connect. Succeed.",
 

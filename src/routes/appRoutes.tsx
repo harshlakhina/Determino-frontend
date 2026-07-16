@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
-import { Login } from "@/modules/auth";
+import { Login, SignUp } from "@/modules/auth";
 import { DashBoard } from "@/modules/dashboard/page";
 import MainLayout from "@/layouts/mainLayout";
 import ProtectedRoute from "./protectedRoute";
@@ -34,6 +34,10 @@ const router = createBrowserRouter([
           {
             path: ROUTES.login,
             element: <Login />,
+          },
+          {
+            path: ROUTES.signUp,
+            element: <SignUp />,
           },
         ],
       },

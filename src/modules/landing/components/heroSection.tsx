@@ -1,9 +1,12 @@
 import { ICONS } from "@/common/constants/icons";
 import { IMAGES } from "@/common/constants/images";
+import { ROUTES } from "@/common/constants/routes";
 import { STRINGS } from "@/common/constants/string";
 import { Icon } from "@iconify/react";
+import { useNavigate } from "react-router-dom";
 
 function HeroSection() {
+  const navigate = useNavigate();
   return (
     <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 lg:flex-row lg:gap-16">
       {/* Content */}
@@ -34,6 +37,7 @@ function HeroSection() {
           <button
             type="button"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-500 px-5 py-3 text-sm font-semibold text-common-white transition hover:bg-primary-600 sm:w-auto"
+            onClick={() => navigate(ROUTES.signUp)}
           >
             <span> {STRINGS.landingPage.hero.primaryButton}</span>
             <Icon icon={ICONS.rightArrow} className="h-5 w-5" />
