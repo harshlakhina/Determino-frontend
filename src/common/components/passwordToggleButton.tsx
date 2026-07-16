@@ -1,0 +1,19 @@
+import { Icon } from "@iconify/react";
+import type { PasswordToggleButtonProps } from "./types";
+import { ICONS } from "../constants/icons";
+
+export default function PasswordToggleButton({
+  visible,
+  onToggle,
+}: PasswordToggleButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={visible ? "Hide password" : "Show password"}
+      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-700"
+    >
+      <Icon icon={visible ? ICONS.eyeOff : ICONS.eyeOpen} className="h-5 w-5" />
+    </button>
+  );
+}
