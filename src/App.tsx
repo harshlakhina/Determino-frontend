@@ -3,6 +3,7 @@ import routes from "./routes/appRoutes";
 import { Toaster } from "react-hot-toast";
 import { Provider } from "react-redux";
 import { store } from "./store/store";
+import colors from "./common/theme/colors";
 
 function App() {
   return (
@@ -13,12 +14,12 @@ function App() {
           position="top-right"
           toastOptions={{
             style: {
-              background: "rgba(255,255,255,0.75)",
+              background: colors.glass.toastBackground,
               backdropFilter: "blur(12px)",
-              color: "#111827",
-              border: "1px solid rgba(255,255,255,0.3)",
+              color: colors.text.primary,
+              border: `1px solid ${colors.glass.toastBorder}`,
               borderRadius: "16px",
-              boxShadow: "0 12px 30px rgba(0,0,0,0.1)",
+              boxShadow: colors.shadow.toast,
             },
           }}
         />
