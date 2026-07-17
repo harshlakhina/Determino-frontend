@@ -75,7 +75,6 @@ export type SignUpFinalFormValues = {
   password: string;
 };
 
-
 type SignUpHeroContent = {
   titleLine1: string;
   titleLine2: string;
@@ -128,13 +127,13 @@ type SignUpFormContent = {
   googleButton: string;
   alreadyHaveAccount: string;
   loginLink: string;
-  loadingButton:string
+  loadingButton: string;
 };
 
 export type SignUpFormSectionProps = {
   content: SignUpFormContent;
   onSubmit: FormEventHandler<HTMLFormElement>;
-  loading:boolean
+  loading: boolean;
 };
 
 type SignUpFieldContent = {
