@@ -1,5 +1,6 @@
-import { all } from "redux-saga/effects";
+import { authSaga } from "@/modules/auth/loginSaga";
+import { all, fork } from "redux-saga/effects";
 
 export default function* rootSaga() {
-  yield all([]);
+  yield all([fork(authSaga)]);
 }

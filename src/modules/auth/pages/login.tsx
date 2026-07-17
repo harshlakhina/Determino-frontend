@@ -5,10 +5,14 @@ import { loginSchema } from "../schema";
 import LoginHeroSection from "../components/loginHeroSection";
 import LoginFormFields from "../components/loginFormFields";
 import { STRINGS } from "@/common/constants/string";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { loginRequest } from "../loginSlice";
 
 const loginContent = STRINGS.auth.login;
 
 function Login() {
+  const dispatch = useAppDispatch();
+  const { loading } = useAppSelector((state) => state.login);
   const formMethods = useForm<LoginFormValues>({
     resolver: yupResolver(loginSchema),
     defaultValues: {
@@ -20,7 +24,7 @@ function Login() {
   const { handleSubmit } = formMethods;
 
   const handleLogin = (formValues: LoginFormValues) => {
-    console.log(formValues);
+    dispatch(loginRequest(formValues));
   };
   return (
     <FormProvider {...formMethods}>
@@ -31,6 +35,7 @@ function Login() {
           <LoginFormFields
             content={loginContent.form}
             onSubmit={handleSubmit(handleLogin)}
+            loading={loading}
           />
         </section>
       </main>

@@ -1,38 +1,38 @@
 import * as yup from "yup";
+import { STRINGS } from "@/common/constants/string";
+
+const validation = STRINGS.auth.validation;
 
 export const signUpSchema = yup
   .object({
-    fullName: yup
+    firstName: yup
       .string()
       .trim()
-      .required("Full name is required")
-      .min(3, "Full name must be at least 3 characters"),
+      .required(validation.firstNameRequired)
+      .min(3, validation.firstNameMin),
 
-    lastName: yup.string().trim().required("Last name is required"),
+    lastName: yup.string().trim().required(validation.lastNameRequired),
 
     email: yup
       .string()
       .trim()
-      .required("Email is required")
-      .email("Please enter a valid email address"),
+      .required(validation.emailRequired)
+      .email(validation.emailInvalid),
 
     password: yup
       .string()
-      .required("Password is required")
-      .min(8, "Password must be at least 8 characters")
-      .matches(/[A-Z]/, "Password must contain one uppercase letter")
-      .matches(/[a-z]/, "Password must contain one lowercase letter")
-      .matches(/[0-9]/, "Password must contain one number"),
+      .required(validation.passwordRequired)
+      .min(8, validation.passwordMin)
+      .matches(/[A-Z]/, validation.passwordUppercase)
+      .matches(/[a-z]/, validation.passwordLowercase)
+      .matches(/[0-9]/, validation.passwordNumber),
 
     confirmPassword: yup
       .string()
-      .required("Please confirm your password")
-      .oneOf([yup.ref("password")], "Passwords do not match"),
+      .required(validation.confirmPasswordRequired)
+      .oneOf([yup.ref("password")], validation.passwordsMismatch),
 
-    terms: yup
-      .boolean()
-      .oneOf([true], "Please accept the terms and conditions")
-      .required(),
+    terms: yup.boolean().oneOf([true], validation.termsRequired).required(),
   })
   .required();
 
@@ -41,9 +41,9 @@ export const loginSchema = yup
     email: yup
       .string()
       .trim()
-      .required("Email is required")
-      .email("Please enter a valid email address"),
+      .required(validation.emailRequired)
+      .email(validation.emailInvalid),
 
-    password: yup.string().required("Password is required"),
+    password: yup.string().required(validation.passwordRequired),
   })
   .required();

@@ -13,4 +13,5 @@ export const ICONS = {
   google: "logos:google-icon",
   eyeOff: "mdi:eye-off-outline",
   eyeOpen: "mdi:eye-outline",
+  loading: "mdi:loading",
 };

@@ -5,14 +5,18 @@ import SignUpHeroSection from "../components/signUpHeroSection";
 import SignUpFormSection from "../components/signUpFormSection";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signUpSchema } from "../schema";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { signUpRequest } from "../signUpSlice";
 
 const signUpContent = STRINGS.auth.signUp;
 
 function SignUpPage() {
+  const dispatch = useAppDispatch();
+  const { loading } = useAppSelector((state) => state.signUp);
   const formMethods = useForm<SignUpFormValues>({
     resolver: yupResolver(signUpSchema),
     defaultValues: {
-      fullName: "",
+      firstName: "",
       lastName: "",
       email: "",
       password: "",
@@ -25,6 +29,14 @@ function SignUpPage() {
 
   const handleSignUp = (formValues: SignUpFormValues) => {
     console.log(formValues);
+    const { firstName, lastName, password, email } = formValues;
+    const finalPayload = {
+      firstName,
+      lastName,
+      password,
+      email,
+    };
+    dispatch(signUpRequest(finalPayload));
   };
 
   return (
@@ -36,6 +48,7 @@ function SignUpPage() {
           <SignUpFormSection
             content={signUpContent.form}
             onSubmit={handleSubmit(handleSignUp)}
+            loading={loading}
           />
         </section>
       </main>

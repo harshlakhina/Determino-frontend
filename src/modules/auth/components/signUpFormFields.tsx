@@ -6,7 +6,7 @@ function SignUpFormFields({ fields }: SignUpFormFieldsProps) {
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <RHFTextField
-          name="fullName"
+          name="firstName"
           label={fields.firstName.label}
           placeholder={fields.firstName.placeholder}
           autoComplete="given-name"
