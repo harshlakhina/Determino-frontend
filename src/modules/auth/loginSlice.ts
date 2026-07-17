@@ -1,0 +1,31 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { LoginData, LoginFormValues, LoginState } from "./types";
+
+const initialState: LoginState = {
+  user: null,
+  loading: false,
+  error: null,
+};
+
+const LoginSlice = createSlice({
+  name: "Login",
+  initialState,
+  reducers: {
+    loginRequest: (state, _action: PayloadAction<LoginFormValues>) => {
+      state.loading = true;
+      state.error = null;
+    },
+    loginSuccess: (state, action: PayloadAction<LoginData>) => {
+      state.loading = false;
+      state.error = null;
+      state.user = action.payload;
+    },
+    loginFailure: (state, action: PayloadAction<string>) => {
+      state.loading = false;
+      state.error = action.payload;
+    },
+  },
+});
+
+export const { loginRequest, loginSuccess, loginFailure } = LoginSlice.actions;
+export default LoginSlice.reducer;

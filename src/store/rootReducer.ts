@@ -1,6 +1,9 @@
 import { combineReducers } from "@reduxjs/toolkit";
+import LoginReducer from "@/modules/auth/loginSlice";
 
-const rootReducer = combineReducers({});
+const rootReducer = combineReducers({
+  login: LoginReducer,
+});
 
 export default rootReducer;
 
