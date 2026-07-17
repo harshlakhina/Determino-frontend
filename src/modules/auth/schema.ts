@@ -5,11 +5,11 @@ const validation = STRINGS.auth.validation;
 
 export const signUpSchema = yup
   .object({
-    fullName: yup
+    firstName: yup
       .string()
       .trim()
-      .required(validation.fullNameRequired)
-      .min(3, validation.fullNameMin),
+      .required(validation.firstNameRequired)
+      .min(3, validation.firstNameMin),
 
     lastName: yup.string().trim().required(validation.lastNameRequired),
 
@@ -32,10 +32,7 @@ export const signUpSchema = yup
       .required(validation.confirmPasswordRequired)
       .oneOf([yup.ref("password")], validation.passwordsMismatch),
 
-    terms: yup
-      .boolean()
-      .oneOf([true], validation.termsRequired)
-      .required(),
+    terms: yup.boolean().oneOf([true], validation.termsRequired).required(),
   })
   .required();
 

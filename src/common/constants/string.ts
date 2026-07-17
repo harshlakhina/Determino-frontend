@@ -178,6 +178,11 @@ export const STRINGS = {
         googleButton: "Continue with Google",
         alreadyHaveAccount: "Already have an account?",
         loginLink: "Log in",
+        loadingButton: "Creating Account...",
+      },
+      toast: {
+        fallbackError: "Something went wrong",
+        success: "SignUp Successful",
       },
     },
     login: {
@@ -238,8 +243,8 @@ export const STRINGS = {
       },
     },
     validation: {
-      fullNameRequired: "Full name is required",
-      fullNameMin: "Full name must be at least 3 characters",
+      firstNameRequired: "First name is required",
+      firstNameMin: "First name must be at least 3 characters",
       lastNameRequired: "Last name is required",
       emailRequired: "Email is required",
       emailInvalid: "Please enter a valid email address",

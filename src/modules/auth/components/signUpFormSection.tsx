@@ -6,7 +6,11 @@ import SignUpFormFields from "./signUpFormFields";
 import TermsAgreementField from "./termsAgreementField";
 import type { SignUpFormSectionProps } from "../types";
 
-function SignUpFormSection({ content, onSubmit }: SignUpFormSectionProps) {
+function SignUpFormSection({
+  content,
+  onSubmit,
+  loading,
+}: SignUpFormSectionProps) {
   return (
     <div className="relative flex min-h-dvh items-start justify-center px-5 pb-10 pt-8 sm:px-8 lg:min-h-0 lg:items-center lg:px-10 lg:py-12 xl:px-14">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-64 overflow-hidden lg:hidden">
@@ -40,11 +44,21 @@ function SignUpFormSection({ content, onSubmit }: SignUpFormSectionProps) {
 
         <button
           type="submit"
-          className="group mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-700 to-primary-500 px-5 text-sm font-semibold text-white shadow-lg shadow-primary-500/20   active:translate-y-0 sm:h-[52px] sm:text-base"
+          disabled={loading}
+          className="group mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-700 to-primary-500 px-5 text-sm font-semibold text-white shadow-lg shadow-primary-500/20 transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-70 sm:h-[52px] sm:text-base"
         >
-          {content.submitButton}
+          {loading ? (
+            <>
+              <Icon icon={ICONS.loading} className="h-5 w-5 animate-spin" />
+              <span>{content.loadingButton}</span>
+            </>
+          ) : (
+            <>
+              {content.submitButton}
 
-          <Icon icon={ICONS.rightArrow} className="h-5 w-5 " />
+              <Icon icon={ICONS.rightArrow} className="h-5 w-5 " />
+            </>
+          )}
         </button>
 
         <div className="my-5 flex items-center gap-3">

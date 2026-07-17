@@ -12,6 +12,8 @@ import type {
 } from "./types";
 import { STRINGS } from "@/common/constants/string";
 import { AUTH_ENDPOINTS } from "./endpoints";
+import { signUpRequest } from "./signUpSlice";
+import { handleSignUp } from "./signUpSaga";
 
 const loginToast = STRINGS.auth.login.toast;
 
@@ -41,4 +43,5 @@ function* handleLogin(action: PayloadAction<LoginFormValues>) {
 
 export function* authSaga() {
   yield takeLatest(loginRequest.type, handleLogin);
+  yield takeLatest(signUpRequest.type, handleSignUp);
 }
