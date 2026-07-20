@@ -14,4 +14,8 @@ export const ICONS = {
   eyeOff: "mdi:eye-off-outline",
   eyeOpen: "mdi:eye-outline",
   loading: "mdi:loading",
+  goals: "mage:goals",
+  checkCircle: "solar:check-circle-bold",
+  wavingHand: "fluent-emoji:waving-hand",
+  kidStar: "material-symbols:kid-star",
 };

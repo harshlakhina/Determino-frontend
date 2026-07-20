@@ -1,9 +1,12 @@
 import { ROUTES } from "@/common/constants/routes";
+import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
+import AllQuestions from "../components/allQuestion";
+import OnBoardingHeader from "../components/onBoardingHeader";
+import OnBoardingSteps from "../components/onBoardingSteps";
 import { onBoardingRequest } from "../onBoardingSlice";
-import { onboardingQuestions } from "../data";
 
 function OnBoarding() {
   const dispatch = useAppDispatch();
@@ -18,15 +21,11 @@ function OnBoarding() {
   const isOnboardingCompleted = profile?.isOnboardingCompleted;
   const currentOnboardingStep = profile?.currentOnboardingStep;
 
-  const currentQuestion = onboardingQuestions.find(
-    (question) => question.step === currentOnboardingStep,
-  );
-
   if (loading) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#f8f7ff]">
-        <p className="text-sm font-medium text-slate-500">
-          Loading onboarding...
+      <main className="flex min-h-dvh items-center justify-center bg-background-secondary">
+        <p className="text-sm font-medium text-text-secondary">
+          {STRINGS.onBoarding.loading}
         </p>
       </main>
     );
@@ -34,20 +33,20 @@ function OnBoarding() {
 
   if (error) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#f8f7ff] px-5">
-        <section className="w-full max-w-xl rounded-2xl bg-white p-8 text-center shadow-[0_25px_80px_rgba(55,35,120,0.12)]">
-          <h1 className="text-xl font-bold text-red-600">
-            Unable to load onboarding
+      <main className="flex min-h-dvh items-center justify-center bg-background-secondary px-5">
+        <section className="w-full max-w-xl rounded-2xl bg-background-card p-8 text-center shadow-lg shadow-primary-600/10">
+          <h1 className="text-xl font-bold text-error-600">
+            {STRINGS.onBoarding.errorTitle}
           </h1>
 
-          <p className="mt-3 text-sm text-slate-500">{error}</p>
+          <p className="mt-3 text-sm text-text-secondary">{error}</p>
 
           <button
             type="button"
             onClick={() => dispatch(onBoardingRequest())}
-            className="mt-6 rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-700"
+            className="mt-6 rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-common-white transition hover:bg-primary-700"
           >
-            Try again
+            {STRINGS.onBoarding.retryButton}
           </button>
         </section>
       </main>
@@ -56,9 +55,9 @@ function OnBoarding() {
 
   if (!user) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#f8f7ff]">
-        <p className="text-sm font-medium text-slate-500">
-          Loading onboarding...
+      <main className="flex min-h-dvh items-center justify-center bg-background-secondary">
+        <p className="text-sm font-medium text-text-secondary">
+          {STRINGS.onBoarding.loading}
         </p>
       </main>
     );
@@ -68,17 +67,17 @@ function OnBoarding() {
     return <Navigate to={ROUTES.dashboard} replace />;
   }
 
-  if (!currentQuestion) {
+  if (!currentOnboardingStep) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#f8f7ff] px-5">
-        <section className="w-full max-w-xl rounded-2xl bg-white p-8 text-center shadow-[0_25px_80px_rgba(55,35,120,0.12)]">
-          <h1 className="text-xl font-bold text-slate-950">
-            Question not found
+      <main className="flex min-h-dvh items-center justify-center bg-background-secondary px-5">
+        <section className="w-full max-w-xl rounded-2xl bg-background-card p-8 text-center shadow-lg shadow-primary-600/10">
+          <h1 className="text-xl font-bold text-text-primary">
+            {STRINGS.onBoarding.questionNotFoundTitle}
           </h1>
 
-          <p className="mt-3 text-sm text-slate-500">
-            No onboarding question exists for step{" "}
-            {currentOnboardingStep ?? "unknown"}.
+          <p className="mt-3 text-sm text-text-secondary">
+            {STRINGS.onBoarding.questionNotFoundDescription}{" "}
+            {currentOnboardingStep ?? STRINGS.onBoarding.unknownStep}.
           </p>
         </section>
       </main>
@@ -86,32 +85,14 @@ function OnBoarding() {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#f8f7ff] px-5 py-10">
-      <section className="w-full max-w-xl rounded-2xl bg-white p-8 shadow-[0_25px_80px_rgba(55,35,120,0.12)]">
-        <div className="text-center">
-          <p className="text-sm font-semibold text-violet-600">
-            Step {currentOnboardingStep} of {onboardingQuestions.length}
-          </p>
+    <main className="h-dvh">
+      {/* <section className="flex h-full flex-col overflow-hidden rounded-[24px] border border-border-light bg-background-card shadow-lg shadow-primary-600/10"> */}
+      <OnBoardingHeader />
 
-          <h1 className="mt-3 text-2xl font-bold text-slate-950">
-            {currentQuestion.title}
-          </h1>
+      <OnBoardingSteps currentStep={currentOnboardingStep} />
 
-          {/* {currentQuestion.description && (
-            <p className="mt-3 text-sm leading-6 text-slate-500">
-              {currentQuestion.description}
-            </p>
-          )} */}
-        </div>
-
-        <div className="mt-8">
-          {/* Render your React Hook Form input here */}
-
-          <p className="text-sm text-slate-500">
-            Field name: {currentQuestion.fieldName}
-          </p>
-        </div>
-      </section>
+      <AllQuestions currentOnboardingStep={currentOnboardingStep} />
+      {/* </section> */}
     </main>
   );
 }

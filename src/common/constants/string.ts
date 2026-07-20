@@ -259,6 +259,43 @@ export const STRINGS = {
     },
   },
 
+  onBoarding: {
+    loading: "Loading onboarding...",
+    errorTitle: "Unable to load onboarding",
+    retryButton: "Try again",
+    questionNotFoundTitle: "Question not found",
+    questionNotFoundDescription: "No onboarding question exists for step",
+    unknownStep: "unknown",
+
+    header: {
+      logoAlt: "Determino logo",
+      taglineLine1: "Let's build your",
+      taglineLine2: "best version together.",
+    },
+
+    steps: {
+      ariaLabel: "Onboarding progress",
+      data: [
+        { number: 1, label: "Welcome" },
+        { number: 2, label: "Role" },
+        { number: 3, label: "Exam" },
+        { number: 4, label: "Year" },
+        { number: 5, label: "Goals" },
+      ],
+    },
+
+    welcome: {
+      titlePrefix: "Welcome to",
+      descriptionLine1: "Let's personalize your experience.",
+      descriptionLine2: "This will only take a minute.",
+      continueButton: "Continue",
+    },
+
+    questions: {
+      fallback: "No question available.",
+    },
+  },
+
   footer: {
     tagline: "Prep. Connect. Succeed.",
 

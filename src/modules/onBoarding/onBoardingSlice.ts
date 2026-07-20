@@ -5,6 +5,8 @@ const initialState: OnBoardingState = {
   user: null,
   loading: false,
   error: null,
+  submitStepsLoading: false,
+  submitStepsError: null,
 };
 const OnBoardingSlice = createSlice({
   name: "OnBoarding",
@@ -13,6 +15,13 @@ const OnBoardingSlice = createSlice({
     onBoardingRequest: (state) => {
       state.loading = true;
       state.error = null;
+    },
+    submitOnBoardingSteps: (
+      state,
+      _action: PayloadAction<{ screen?: string; role?: string }>,
+    ) => {
+      state.submitStepsLoading = true;
+      state.submitStepsError = null;
     },
     onBoardingSuccess: (state, action: PayloadAction<OnBoardingData>) => {
       state.loading = false;
@@ -26,6 +35,10 @@ const OnBoardingSlice = createSlice({
   },
 });
 
-export const { onBoardingRequest, onBoardingSuccess, onBoardingFailure } =
-  OnBoardingSlice.actions;
+export const {
+  onBoardingRequest,
+  onBoardingSuccess,
+  onBoardingFailure,
+  submitOnBoardingSteps,
+} = OnBoardingSlice.actions;
 export default OnBoardingSlice.reducer;
