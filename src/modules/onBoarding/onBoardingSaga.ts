@@ -4,16 +4,26 @@ import type { RootState } from "@/store/rootReducer";
 import type { AxiosResponse } from "axios";
 import { ENDPOINT } from "./endpoint";
 import {
+  allExamFailure,
+  allExamSuccess,
+  getAllExamRequest,
+  getPopularExamRequest,
   onBoardingFailure,
   onBoardingRequest,
   onBoardingSuccess,
+  popularExamFailure,
+  popularExamSuccess,
   submitOnBoardingSteps,
 } from "./onBoardingSlice";
 import type {
+  AllExamApiResponse,
   OnBoardingApiErrorResponse,
   OnBoardingApiResponse,
+  OnBoardingStepPayload,
+  PopularExamApiResponse,
 } from "./types";
 import axios from "axios";
+import type { PayloadAction } from "@reduxjs/toolkit";
 
 const selectAccessToken = (state: RootState) =>
   state.login.user?.accessToken || state.signUp.user?.accessToken;
@@ -45,7 +55,7 @@ function* handleOnBoarding() {
   }
 }
 
-function* handleOnBoardingSteps(action: any) {
+function* handleOnBoardingSteps(action: PayloadAction<OnBoardingStepPayload>) {
   try {
     const token: string = yield select(selectAccessToken);
 
@@ -73,7 +83,61 @@ function* handleOnBoardingSteps(action: any) {
   }
 }
 
+function* handlePopularExam() {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response: AxiosResponse<PopularExamApiResponse> = yield call(
+      api.get,
+      ENDPOINT.getPopularExam,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    const exams = response.data.data;
+
+    yield put(popularExamSuccess(exams));
+  } catch (error: unknown) {
+    const message = axios.isAxiosError<OnBoardingApiErrorResponse>(error)
+      ? error.response?.data?.message
+      : "Something Went Wrong";
+
+    yield put(popularExamFailure(message || "Something Went Wrong"));
+  }
+}
+
+function* handleAllExam() {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response: AxiosResponse<AllExamApiResponse> = yield call(
+      api.get,
+      ENDPOINT.getAllExam,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    const exams = response.data.data;
+
+    yield put(allExamSuccess(exams));
+  } catch (error: unknown) {
+    const message = axios.isAxiosError<OnBoardingApiErrorResponse>(error)
+      ? error.response?.data?.message
+      : "Something Went Wrong";
+
+    yield put(allExamFailure(message || "Something Went Wrong"));
+  }
+}
+
 export function* onBoardingSaga() {
   yield takeLatest(onBoardingRequest.type, handleOnBoarding);
   yield takeLatest(submitOnBoardingSteps.type, handleOnBoardingSteps);
+  yield takeLatest(getPopularExamRequest.type, handlePopularExam);
+  yield takeLatest(getAllExamRequest.type, handleAllExam);
 }

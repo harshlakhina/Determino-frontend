@@ -1,5 +1,10 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { OnBoardingData, OnBoardingState } from "./types";
+import type {
+  ExamOption,
+  OnBoardingData,
+  OnBoardingState,
+  OnBoardingStepPayload,
+} from "./types";
 
 const initialState: OnBoardingState = {
   user: null,
@@ -7,6 +12,14 @@ const initialState: OnBoardingState = {
   error: null,
   submitStepsLoading: false,
   submitStepsError: null,
+
+  popularExamLoading: false,
+  popularExamSuccess: null,
+  popularExamError: null,
+
+  allExamLoading: false,
+  allExamSuccess: null,
+  allExamError: null,
 };
 const OnBoardingSlice = createSlice({
   name: "OnBoarding",
@@ -16,10 +29,7 @@ const OnBoardingSlice = createSlice({
       state.loading = true;
       state.error = null;
     },
-    submitOnBoardingSteps: (
-      state,
-      _action: PayloadAction<{ screen?: string; role?: string }>,
-    ) => {
+    submitOnBoardingSteps: (state, _action: PayloadAction<OnBoardingStepPayload>) => {
       state.submitStepsLoading = true;
       state.submitStepsError = null;
     },
@@ -32,6 +42,32 @@ const OnBoardingSlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     },
+
+    getPopularExamRequest: (state) => {
+      state.popularExamLoading = true;
+      state.popularExamError = null;
+    },
+    popularExamSuccess: (state, action: PayloadAction<ExamOption[]>) => {
+      state.popularExamLoading = false;
+      state.popularExamSuccess = action.payload;
+    },
+    popularExamFailure: (state, action: PayloadAction<string>) => {
+      state.popularExamLoading = false;
+      state.popularExamError = action.payload;
+    },
+
+    getAllExamRequest: (state) => {
+      state.allExamLoading = true;
+      state.allExamError = null;
+    },
+    allExamSuccess: (state, action: PayloadAction<ExamOption[]>) => {
+      state.allExamLoading = false;
+      state.allExamSuccess = action.payload;
+    },
+    allExamFailure: (state, action: PayloadAction<string>) => {
+      state.allExamLoading = false;
+      state.allExamError = action.payload;
+    },
   },
 });
 
@@ -40,5 +76,11 @@ export const {
   onBoardingSuccess,
   onBoardingFailure,
   submitOnBoardingSteps,
+  getPopularExamRequest,
+  popularExamSuccess,
+  popularExamFailure,
+  getAllExamRequest,
+  allExamSuccess,
+  allExamFailure,
 } = OnBoardingSlice.actions;
 export default OnBoardingSlice.reducer;

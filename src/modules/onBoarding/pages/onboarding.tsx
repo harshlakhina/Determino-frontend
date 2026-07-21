@@ -7,6 +7,7 @@ import AllQuestions from "../components/allQuestion";
 import OnBoardingHeader from "../components/onBoardingHeader";
 import OnBoardingSteps from "../components/onBoardingSteps";
 import { onBoardingRequest } from "../onBoardingSlice";
+import Loader from "@/common/components/loader";
 
 function OnBoarding() {
   const dispatch = useAppDispatch();
@@ -22,13 +23,7 @@ function OnBoarding() {
   const currentOnboardingStep = profile?.currentOnboardingStep;
 
   if (loading) {
-    return (
-      <main className="flex min-h-dvh items-center justify-center bg-background-secondary">
-        <p className="text-sm font-medium text-text-secondary">
-          {STRINGS.onBoarding.loading}
-        </p>
-      </main>
-    );
+    return <Loader/>
   }
 
   if (error) {

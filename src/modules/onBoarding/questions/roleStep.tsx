@@ -138,11 +138,13 @@ function RoleStep() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedStatus(option.value)}
+                style={{ WebkitTapHighlightColor: "transparent" }}
                 className={[
-                  "group relative flex min-h-[168px] flex-col items-center justify-center",
+                  "group relative flex min-h-[168px] select-none appearance-none flex-col items-center justify-center",
                   "rounded-xl border bg-white px-5 py-5 text-center",
                   "transition-all duration-200",
                   "focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-100",
+                  "active:border-primary-600 active:bg-primary-50/40 active:ring-1 active:ring-primary-600",
                   isSelected
                     ? "border-primary-600 shadow-[0_6px_18px_rgba(92,55,255,0.12)]"
                     : "border-slate-200 shadow-sm hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md",
