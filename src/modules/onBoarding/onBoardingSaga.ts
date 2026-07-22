@@ -1,6 +1,6 @@
 import api from "@/services/api";
 import { call, put, select, takeLatest } from "redux-saga/effects";
-import type { RootState } from "@/store/rootReducer";
+import type { RootState } from "@/store/store";
 import type { AxiosResponse } from "axios";
 import { ENDPOINT } from "./endpoint";
 import {
