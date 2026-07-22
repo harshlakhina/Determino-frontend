@@ -234,6 +234,7 @@ function ExamStep() {
           {/* Continue button */}
           <div className="mx-auto mt-6 flex max-w-[340px] justify-center">
             <LoadingButton
+              fullWidth={false}
               disabled={!selectedExamId}
               loading={submitStepsLoading}
               loadingText={examText.continueButton}

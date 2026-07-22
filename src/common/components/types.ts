@@ -28,5 +28,6 @@ export type LoadingButtonProps = {
   disabled?: boolean;
   className?: string;
   variant?: LoadingButtonVariant;
+  fullWidth?: boolean;
   onClick?: () => void;
 };

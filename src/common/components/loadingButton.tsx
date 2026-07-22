@@ -20,6 +20,7 @@ function LoadingButton({
   disabled = false,
   className = "",
   variant = "primary",
+  fullWidth = true,
   onClick,
 }: LoadingButtonProps) {
   const isDisabled = disabled || loading;
@@ -30,8 +31,9 @@ function LoadingButton({
       disabled={isDisabled}
       onClick={onClick}
       className={[
-        "group flex h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-all duration-200",
+        "group flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-all duration-200",
         "disabled:cursor-not-allowed disabled:opacity-70 sm:h-[52px] sm:text-base",
+        fullWidth ? "w-full" : "w-auto",
         variantClassNames[variant],
         className,
       ].join(" ")}

@@ -183,6 +183,7 @@ function RoleStep() {
 
         <div className="mx-auto mt-7 flex max-w-[370px] justify-center sm:mt-8">
           <LoadingButton
+            fullWidth={false}
             onClick={handleContinue}
             loading={submitStepsLoading}
             className="h-11 w-auto min-w-[150px] rounded-lg px-6 sm:h-11 sm:text-sm"

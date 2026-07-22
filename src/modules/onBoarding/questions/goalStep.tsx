@@ -64,6 +64,7 @@ function GoalStep() {
           </p>
 
           <LoadingButton
+            fullWidth={false}
             className="mx-auto mt-4 h-11 w-auto min-w-[130px] rounded-lg px-5 sm:h-11 sm:text-sm"
             onClick={() => dispatch(getAllGoalsRequest())}
           >
@@ -139,6 +140,7 @@ function GoalStep() {
 
         <div className="mt-8">
           <LoadingButton
+            fullWidth={false}
             onClick={handleSubmit}
             disabled={goals.length === 0}
             loading={submitStepsLoading}
