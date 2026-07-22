@@ -1,41 +1,30 @@
 import { useState } from "react";
 import { Icon } from "@iconify/react";
 
-import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import LoadingButton from "@/common/components/loadingButton";
+import { ICONS } from "@/common/constants/icons";
+import { STRINGS } from "@/common/constants/string";
+import colors from "@/common/theme/colors";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { submitOnBoardingSteps } from "../onBoardingSlice";
 
 type UserStatus = "ASPIRANT" | "CLEARED_CANDIDATE";
 
-interface StatusOption {
+type StatusOption = {
   value: UserStatus;
   title: string;
   description: string;
   icon: string;
-  iconClassName: string;
-}
+};
 
-const STATUS_OPTIONS: StatusOption[] = [
-  {
-    value: "ASPIRANT",
-    title: "I’m Already Preparing",
-    description: "Actively preparing for exams",
-    icon: "solar:book-2-bold-duotone",
-    iconClassName: "text-primary-600",
-  },
-  {
-    value: "CLEARED_CANDIDATE",
-    title: "I’ve Cleared My Exam",
-    description: "Cleared and looking ahead",
-    icon: "solar:cup-star-bold-duotone",
-    iconClassName: "text-primary-600",
-  },
-];
+const roleText = STRINGS.onBoarding.role;
+const statusOptions = roleText.options as StatusOption[];
 
 function RoleStep() {
   const dispatch = useAppDispatch();
+  const { submitStepsLoading } = useAppSelector((state) => state.onBoarding);
 
-  const [selectedStatus, setSelectedStatus] =
-    useState<UserStatus>("ASPIRANT");
+  const [selectedStatus, setSelectedStatus] = useState<UserStatus>("ASPIRANT");
 
   const handleContinue = () => {
     dispatch(
@@ -46,14 +35,12 @@ function RoleStep() {
   };
 
   return (
-    <main className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white px-5 py-5 text-center sm:px-8">
-      {/* Decorative dotted corner */}
+    <main className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-background-card px-5 py-5 text-center sm:px-8">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-0 h-32 w-40 opacity-45"
         style={{
-          backgroundImage:
-            "radial-gradient(circle, rgb(139 124 255) 1.2px, transparent 1.2px)",
+          backgroundImage: `radial-gradient(circle, ${colors.primary[400]} 1.2px, transparent 1.2px)`,
           backgroundSize: "16px 16px",
           maskImage: "linear-gradient(to top right, black 0%, transparent 75%)",
           WebkitMaskImage:
@@ -61,13 +48,11 @@ function RoleStep() {
         }}
       />
 
-      {/* Decorative dotted corner */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 right-0 h-32 w-40 opacity-45"
         style={{
-          backgroundImage:
-            "radial-gradient(circle, rgb(139 124 255) 1.2px, transparent 1.2px)",
+          backgroundImage: `radial-gradient(circle, ${colors.primary[400]} 1.2px, transparent 1.2px)`,
           backgroundSize: "16px 16px",
           maskImage: "linear-gradient(to top left, black 0%, transparent 75%)",
           WebkitMaskImage:
@@ -76,7 +61,6 @@ function RoleStep() {
       />
 
       <div className="relative z-10 w-full max-w-[760px]">
-        {/* Top illustration */}
         <div className="relative mx-auto mb-4 flex h-[90px] w-[180px] items-center justify-center sm:mb-5">
           <div className="absolute h-20 w-20 rounded-full bg-primary-100/80" />
 
@@ -99,37 +83,35 @@ function RoleStep() {
 
           <Icon
             icon="solar:stars-bold-duotone"
-            className="absolute left-1 top-11 text-sm text-emerald-200"
+            className="absolute left-1 top-11 text-sm text-success-100"
           />
 
           <Icon
             icon="solar:stars-bold-duotone"
-            className="absolute right-1 top-12 text-sm text-emerald-200"
+            className="absolute right-1 top-12 text-sm text-success-100"
           />
 
           <Icon
             icon="solar:stars-bold-duotone"
-            className="absolute bottom-1 left-8 text-xs text-sky-100"
+            className="absolute bottom-1 left-8 text-xs text-primary-100"
           />
 
           <Icon
             icon="solar:stars-bold-duotone"
-            className="absolute bottom-0 right-8 text-xs text-sky-100"
+            className="absolute bottom-0 right-8 text-xs text-primary-100"
           />
         </div>
 
-        {/* Heading */}
-        <h2 className="text-[clamp(25px,4vw,36px)] font-extrabold leading-tight tracking-[-0.02em] text-text-primary">
-          Which best describes you?
+        <h2 className="text-[clamp(25px,4vw,36px)] font-extrabold leading-tight text-text-primary">
+          {roleText.title}
         </h2>
 
         <p className="mt-2 text-[clamp(14px,1.7vw,16px)] font-medium text-text-secondary">
-          This helps us personalize your experience.
+          {roleText.description}
         </p>
 
-        {/* Options */}
         <div className="mx-auto mt-7 grid max-w-[610px] grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
-          {STATUS_OPTIONS.map((option) => {
+          {statusOptions.map((option) => {
             const isSelected = selectedStatus === option.value;
 
             return (
@@ -141,17 +123,17 @@ function RoleStep() {
                 style={{ WebkitTapHighlightColor: "transparent" }}
                 className={[
                   "group relative flex min-h-[168px] select-none appearance-none flex-col items-center justify-center",
-                  "rounded-xl border bg-white px-5 py-5 text-center",
+                  "rounded-xl border bg-background-card px-5 py-5 text-center",
                   "transition-all duration-200",
                   "focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-100",
                   "active:border-primary-600 active:bg-primary-50/40 active:ring-1 active:ring-primary-600",
                   isSelected
                     ? "border-primary-600 shadow-[0_6px_18px_rgba(92,55,255,0.12)]"
-                    : "border-slate-200 shadow-sm hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md",
+                    : "border-border-default shadow-sm hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md",
                 ].join(" ")}
               >
                 {isSelected && (
-                  <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-white shadow-sm">
+                  <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-common-white shadow-sm">
                     <Icon
                       icon="solar:check-circle-bold"
                       className="text-[16px]"
@@ -162,13 +144,13 @@ function RoleStep() {
                 <div className="relative mb-3 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-gradient-to-br from-primary-50 to-primary-100">
                   <Icon
                     icon={option.icon}
-                    className={`text-[42px] ${option.iconClassName}`}
+                    className="text-[42px] text-primary-600"
                   />
 
                   {option.value === "ASPIRANT" && (
                     <Icon
                       icon="solar:leaf-bold-duotone"
-                      className="absolute -bottom-1 -right-1 rotate-12 text-[27px] text-emerald-500"
+                      className="absolute -bottom-1 -right-1 rotate-12 text-[27px] text-success-500"
                     />
                   )}
 
@@ -176,12 +158,12 @@ function RoleStep() {
                     <>
                       <Icon
                         icon="solar:star-bold"
-                        className="absolute -right-3 top-0 text-[14px] text-amber-400"
+                        className="absolute -right-3 top-0 text-[14px] text-warning-500"
                       />
 
                       <Icon
                         icon="solar:star-bold"
-                        className="absolute -right-4 top-5 text-[10px] text-amber-400"
+                        className="absolute -right-4 top-5 text-[10px] text-warning-500"
                       />
                     </>
                   )}
@@ -199,28 +181,20 @@ function RoleStep() {
           })}
         </div>
 
-        {/* Continue button */}
         <div className="mx-auto mt-7 flex max-w-[370px] justify-center sm:mt-8">
-          <button
-            type="button"
+          <LoadingButton
             onClick={handleContinue}
-            className={[
-              "group flex h-11 min-w-[150px] items-center justify-center gap-2.5",
-              "rounded-lg bg-gradient-to-r from-gradient-button-start to-gradient-button-end",
-              "px-6 text-sm font-bold text-white",
-              "shadow-lg shadow-primary-200 transition-all duration-200",
-              "hover:-translate-y-0.5 hover:shadow-xl",
-              "focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200",
-              "active:translate-y-0",
-            ].join(" ")}
+            loading={submitStepsLoading}
+            className="h-11 w-auto min-w-[150px] rounded-lg px-6 sm:h-11 sm:text-sm"
+            rightIcon={
+              <Icon
+                icon={ICONS.rightArrow}
+                className="text-xl transition-transform duration-200 group-hover:translate-x-1"
+              />
+            }
           >
-            <span>Continue</span>
-
-            <Icon
-              icon="solar:arrow-right-linear"
-              className="text-xl transition-transform duration-200 group-hover:translate-x-1"
-            />
-          </button>
+            {roleText.continueButton}
+          </LoadingButton>
         </div>
       </div>
     </main>

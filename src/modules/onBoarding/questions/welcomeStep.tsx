@@ -1,14 +1,16 @@
+import LoadingButton from "@/common/components/loadingButton";
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
-import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { Icon } from "@iconify/react";
 import { submitOnBoardingSteps } from "../onBoardingSlice";
 
 function WelcomeStep() {
   const dispatch = useAppDispatch();
+  const { submitStepsLoading } = useAppSelector((state) => state.onBoarding);
 
-  const handlewelcome = () => {
-    dispatch(submitOnBoardingSteps({ screen: "WELCOME" }));
+  const handleWelcome = () => {
+    dispatch(submitOnBoardingSteps({ screen: STRINGS.onBoarding.welcome.screen }));
   };
   return (
     <main className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-5 py-3 text-center sm:px-8 sm:py-5">
@@ -67,18 +69,20 @@ function WelcomeStep() {
           {STRINGS.onBoarding.welcome.descriptionLine2}
         </p>
 
-        <button
-          type="button"
-          className="group mx-auto mt-5 flex h-12 w-full max-w-xs items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-gradient-button-start to-gradient-button-end px-6 text-base font-bold text-common-white shadow-lg shadow-primary-200 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-primary-200 active:translate-y-0 sm:mt-7 sm:h-14 sm:text-lg"
-          onClick={handlewelcome}
+        <LoadingButton
+          className="mx-auto mt-5 max-w-xs sm:mt-7 sm:h-14 sm:text-lg"
+          loading={submitStepsLoading}
+          loadingText={STRINGS.onBoarding.welcome.loadingButton}
+          onClick={handleWelcome}
+          rightIcon={
+            <Icon
+              icon={ICONS.rightArrow}
+              className="text-2xl transition-transform duration-200 group-hover:translate-x-1"
+            />
+          }
         >
-          <span>{STRINGS.onBoarding.welcome.continueButton}</span>
-
-          <Icon
-            icon={ICONS.rightArrow}
-            className="text-2xl transition-transform duration-200 group-hover:translate-x-1"
-          />
-        </button>
+          {STRINGS.onBoarding.welcome.continueButton}
+        </LoadingButton>
       </div>
     </main>
   );

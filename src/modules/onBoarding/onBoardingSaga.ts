@@ -7,6 +7,7 @@ import {
   allExamFailure,
   allExamSuccess,
   allGoals,
+  allGoalsError,
   getAllExamRequest,
   getAllGoalsRequest,
   getPopularExamRequest,
@@ -19,13 +20,17 @@ import {
 } from "./onBoardingSlice";
 import type {
   AllExamApiResponse,
-  OnBoardingApiErrorResponse,
+  AllGoalsApiResponse,
   OnBoardingApiResponse,
   OnBoardingStepPayload,
   PopularExamApiResponse,
 } from "./types";
-import axios from "axios";
 import type { PayloadAction } from "@reduxjs/toolkit";
+import { getApiErrorMessage } from "@/common/utils/apiError";
+import { errorToast } from "@/common/utils/toast";
+import { STRINGS } from "@/common/constants/string";
+
+const onBoardingText = STRINGS.onBoarding;
 
 const selectAccessToken = (state: RootState) =>
   state.login.user?.accessToken || state.signUp.user?.accessToken;
@@ -48,12 +53,9 @@ function* handleOnBoarding() {
 
     yield put(onBoardingSuccess(onBoardingData));
   } catch (error: unknown) {
-    const message = axios.isAxiosError<OnBoardingApiErrorResponse>(error)
-      ? error.response?.data?.message
-      : "Something Went Wrong";
-
-    const errorMessage = message || "Something Went Wrong";
+    const errorMessage = getApiErrorMessage(error, onBoardingText.fallbackError);
     yield put(onBoardingFailure(errorMessage));
+    errorToast(errorMessage);
   }
 }
 
@@ -76,12 +78,9 @@ function* handleOnBoardingSteps(action: PayloadAction<OnBoardingStepPayload>) {
 
     yield put(onBoardingSuccess(onBoardingData));
   } catch (error: unknown) {
-    const message = axios.isAxiosError<OnBoardingApiErrorResponse>(error)
-      ? error.response?.data?.message
-      : "Something Went Wrong";
-
-    const errorMessage = message || "Something Went Wrong";
+    const errorMessage = getApiErrorMessage(error, onBoardingText.fallbackError);
     yield put(onBoardingFailure(errorMessage));
+    errorToast(errorMessage);
   }
 }
 
@@ -103,11 +102,10 @@ function* handlePopularExam() {
 
     yield put(popularExamSuccess(exams));
   } catch (error: unknown) {
-    const message = axios.isAxiosError<OnBoardingApiErrorResponse>(error)
-      ? error.response?.data?.message
-      : "Something Went Wrong";
+    const errorMessage = getApiErrorMessage(error, onBoardingText.fallbackError);
 
-    yield put(popularExamFailure(message || "Something Went Wrong"));
+    yield put(popularExamFailure(errorMessage));
+    errorToast(errorMessage);
   }
 }
 
@@ -129,31 +127,34 @@ function* handleAllExam() {
 
     yield put(allExamSuccess(exams));
   } catch (error: unknown) {
-    const message = axios.isAxiosError<OnBoardingApiErrorResponse>(error)
-      ? error.response?.data?.message
-      : "Something Went Wrong";
+    const errorMessage = getApiErrorMessage(error, onBoardingText.fallbackError);
 
-    yield put(allExamFailure(message || "Something Went Wrong"));
+    yield put(allExamFailure(errorMessage));
+    errorToast(errorMessage);
   }
 }
 
-function* handleAllGoal(): Generator {
+function* handleAllGoal() {
   try {
     const token: string = yield select(selectAccessToken);
 
-    const response = yield call(api.get, ENDPOINT.getAllGoals, {
-      headers: {
-        Authorization: `Bearer ${token}`,
+    const response: AxiosResponse<AllGoalsApiResponse> = yield call(
+      api.get,
+      ENDPOINT.getAllGoals,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       },
-    });
+    );
 
     const goals = response.data.data;
     yield put(allGoals(goals));
   } catch (error: unknown) {
-    const message = axios.isAxiosError<OnBoardingApiErrorResponse>(error)
-      ? error.response?.data?.message
-      : "Something Went Wrong";
-    console.log("messge", message);
+    const errorMessage = getApiErrorMessage(error, onBoardingText.fallbackError);
+
+    yield put(allGoalsError(errorMessage));
+    errorToast(errorMessage);
   }
 }
 

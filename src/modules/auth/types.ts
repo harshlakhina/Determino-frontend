@@ -1,4 +1,5 @@
 import type { FormEventHandler } from "react";
+import type { ApiResponse } from "@/common/types/api";
 
 export type LoginFormValues = {
   email: string;
@@ -24,13 +25,7 @@ export type LoginState = {
   error: string | null;
 };
 
-export type LoginApiResponse = {
-  data: LoginData;
-};
-
-export type LoginApiErrorResponse = {
-  message?: string;
-};
+export type LoginApiResponse = ApiResponse<LoginData>;
 
 export type SignUpData = {
   accessToken: string;
@@ -51,13 +46,7 @@ export type SignUpState = {
   error: string | null;
 };
 
-export type SignUpApiResponse = {
-  data: SignUpData;
-};
-
-export type SignUpApiErrorResponse = {
-  message?: string;
-};
+export type SignUpApiResponse = ApiResponse<SignUpData>;
 
 export type SignUpFormValues = {
   firstName: string;

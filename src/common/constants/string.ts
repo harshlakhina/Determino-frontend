@@ -261,11 +261,13 @@ export const STRINGS = {
 
   onBoarding: {
     loading: "Loading onboarding...",
+    fallbackError: "Something went wrong",
     errorTitle: "Unable to load onboarding",
     retryButton: "Try again",
     questionNotFoundTitle: "Question not found",
     questionNotFoundDescription: "No onboarding question exists for step",
     unknownStep: "unknown",
+    stepSuccess: "Onboarding step saved",
 
     header: {
       logoAlt: "Determino logo",
@@ -284,14 +286,66 @@ export const STRINGS = {
     },
 
     welcome: {
+      screen: "WELCOME",
       titlePrefix: "Welcome to",
       descriptionLine1: "Let's personalize your experience.",
       descriptionLine2: "This will only take a minute.",
       continueButton: "Continue",
+      loadingButton: "Saving...",
+    },
+
+    role: {
+      title: "Which best describes you?",
+      description: "This helps us personalize your experience.",
+      continueButton: "Continue",
+      options: [
+        {
+          value: "ASPIRANT",
+          title: "I'm Already Preparing",
+          description: "Actively preparing for exams",
+          icon: "solar:book-2-bold-duotone",
+        },
+        {
+          value: "CLEARED_CANDIDATE",
+          title: "I've Cleared My Exam",
+          description: "Cleared and looking ahead",
+          icon: "solar:cup-star-bold-duotone",
+        },
+      ],
     },
 
     questions: {
       fallback: "No question available.",
+    },
+
+    exam: {
+      aspirantQuestion: "Which exam are you preparing for?",
+      mentorQuestion: "Which exam have you qualified?",
+      description: "Select the exam you are focused on.",
+      otherExam: "Other Exams",
+      emptyPopularExams: "No popular exams available right now.",
+      continueButton: "Continue",
+      drawer: {
+        ariaLabel: "All exams",
+        title: "Choose Your Exam",
+        description: "Search all exams and pick the closest match.",
+        closeAriaLabel: "Close drawer",
+        searchLabel: "Search for an exam",
+        searchPlaceholder: "Search exams...",
+        clearSearchAriaLabel: "Clear search",
+        errorTitle: "Unable to load exams",
+        retryButton: "Try Again",
+        emptyTitle: "No exam found",
+        emptyDescription: "Try another keyword or continue with Other.",
+        clearSearchButton: "Clear search",
+      },
+    },
+
+    goal: {
+      emptyTitle: "No goals available right now.",
+      errorTitle: "Unable to load goals",
+      continueButton: "Continue",
+      loadingButton: "Saving...",
     },
   },
 

@@ -1,3 +1,5 @@
+import type { ApiErrorResponse, ApiResponse } from "@/common/types/api";
+
 export type OnBoardingData = {
   email: string;
   id: string;
@@ -55,18 +57,12 @@ export type OnBoardingStepPayload = {
   goalIds?: string[];
 };
 
-export type OnBoardingApiResponse = {
-  data: OnBoardingData;
-};
+export type OnBoardingApiResponse = ApiResponse<OnBoardingData>;
 
-export type PopularExamApiResponse = {
-  data: ExamOption[];
-};
+export type PopularExamApiResponse = ApiResponse<ExamOption[]>;
 
-export type AllExamApiResponse = {
-  data: ExamOption[];
-};
+export type AllExamApiResponse = ApiResponse<ExamOption[]>;
 
-export type OnBoardingApiErrorResponse = {
-  message?: string;
-};
+export type AllGoalsApiResponse = ApiResponse<Goal[]>;
+
+export type OnBoardingApiErrorResponse = ApiErrorResponse;

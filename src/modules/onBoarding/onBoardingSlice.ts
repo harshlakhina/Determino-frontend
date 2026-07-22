@@ -36,18 +36,23 @@ const OnBoardingSlice = createSlice({
     },
     submitOnBoardingSteps: (
       state,
-      _action: PayloadAction<OnBoardingStepPayload>,
+      action: PayloadAction<OnBoardingStepPayload>,
     ) => {
+      void action.payload;
       state.submitStepsLoading = true;
       state.submitStepsError = null;
     },
     onBoardingSuccess: (state, action: PayloadAction<OnBoardingData>) => {
       state.loading = false;
+      state.submitStepsLoading = false;
+      state.submitStepsError = null;
       state.error = null;
       state.user = action.payload;
     },
     onBoardingFailure: (state, action: PayloadAction<string>) => {
       state.loading = false;
+      state.submitStepsLoading = false;
+      state.submitStepsError = action.payload;
       state.error = action.payload;
     },
 
@@ -85,7 +90,7 @@ const OnBoardingSlice = createSlice({
       state.allGoalsSuccess = action.payload;
       state.allGoalsLoading = false;
     },
-    allGoalsError: (state, action) => {
+    allGoalsError: (state, action: PayloadAction<string>) => {
       state.allGoalsLoading = false;
       state.allGoalsError = action.payload;
     },

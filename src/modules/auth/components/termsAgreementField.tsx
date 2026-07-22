@@ -14,7 +14,7 @@ function TermsAgreementField({
         name="terms"
         required
         label={
-          <span className="text-xs leading-5 text-slate-600 sm:text-sm">
+          <span className="text-xs leading-5 text-text-secondary sm:text-sm">
             {prefix}{" "}
             <Link
               to="#"

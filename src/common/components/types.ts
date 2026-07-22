@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 type DrawerPosition = "left" | "right";
+type LoadingButtonVariant = "primary" | "secondary";
 
 export interface DrawerProps {
   isOpen: boolean;
@@ -15,4 +16,17 @@ export interface DrawerProps {
 export type PasswordToggleButtonProps = {
   visible: boolean;
   onToggle: () => void;
+};
+
+export type LoadingButtonProps = {
+  children: ReactNode;
+  loading?: boolean;
+  loadingText?: string;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  className?: string;
+  variant?: LoadingButtonVariant;
+  onClick?: () => void;
 };

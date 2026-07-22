@@ -3,5 +3,5 @@ export const ENDPOINT = {
   updateProfile: "profile",
   getPopularExam: "exams/popular",
   getAllExam: "exams",
-  getAllGoals:"/goal"
+  getAllGoals:"goal"
 };

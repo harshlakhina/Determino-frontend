@@ -28,8 +28,8 @@ function Login() {
   };
   return (
     <FormProvider {...formMethods}>
-      <main className="min-h-dvh bg-[#f8f7ff] lg:flex lg:items-center lg:justify-center lg:px-6 lg:py-10">
-        <section className="mx-auto w-full max-w-6xl overflow-hidden bg-white lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:rounded-[32px] lg:border lg:border-primary-100 lg:shadow-[0_25px_80px_rgba(55,35,120,0.12)]">
+      <main className="min-h-dvh bg-background-secondary lg:flex lg:items-center lg:justify-center lg:px-6 lg:py-10">
+        <section className="mx-auto w-full max-w-6xl overflow-hidden bg-background-card lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:rounded-[32px] lg:border lg:border-primary-100 lg:shadow-lg lg:shadow-primary-600/10">
           <LoginHeroSection content={loginContent.hero} />
 
           <LoginFormFields
