@@ -34,16 +34,18 @@ export default function RHFCheckbox({
 
             <label
               htmlFor={name}
-              className="cursor-pointer text-sm text-gray-600"
+              className="cursor-pointer text-sm text-text-secondary"
             >
               {label}
 
-              {required && <span className="ml-1 text-red-500">*</span>}
+              {required && <span className="ml-1 text-error-500">*</span>}
             </label>
           </div>
 
           {error && (
-            <p className="mt-1 text-sm text-red-500">{String(error.message)}</p>
+            <p className="mt-1 text-sm text-error-500">
+              {String(error.message)}
+            </p>
           )}
         </div>
       )}

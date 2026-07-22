@@ -11,7 +11,7 @@ export default function PasswordToggleButton({
       type="button"
       onClick={onToggle}
       aria-label={visible ? "Hide password" : "Show password"}
-      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-700"
+      className="absolute right-3 top-1/2 -translate-y-1/2 text-text-tertiary transition hover:text-text-primary"
     >
       <Icon icon={visible ? ICONS.eyeOff : ICONS.eyeOpen} className="h-5 w-5" />
     </button>

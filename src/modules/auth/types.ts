@@ -1,4 +1,5 @@
 import type { FormEventHandler } from "react";
+import type { ApiResponse } from "@/common/types/api";
 
 export type LoginFormValues = {
   email: string;
@@ -24,13 +25,7 @@ export type LoginState = {
   error: string | null;
 };
 
-export type LoginApiResponse = {
-  data: LoginData;
-};
-
-export type LoginApiErrorResponse = {
-  message?: string;
-};
+export type LoginApiResponse = ApiResponse<LoginData>;
 
 export type SignUpData = {
   accessToken: string;
@@ -51,13 +46,7 @@ export type SignUpState = {
   error: string | null;
 };
 
-export type SignUpApiResponse = {
-  data: SignUpData;
-};
-
-export type SignUpApiErrorResponse = {
-  message?: string;
-};
+export type SignUpApiResponse = ApiResponse<SignUpData>;
 
 export type SignUpFormValues = {
   firstName: string;
@@ -74,7 +63,6 @@ export type SignUpFinalFormValues = {
   email: string;
   password: string;
 };
-
 
 type SignUpHeroContent = {
   titleLine1: string;
@@ -128,13 +116,13 @@ type SignUpFormContent = {
   googleButton: string;
   alreadyHaveAccount: string;
   loginLink: string;
-  loadingButton:string
+  loadingButton: string;
 };
 
 export type SignUpFormSectionProps = {
   content: SignUpFormContent;
   onSubmit: FormEventHandler<HTMLFormElement>;
-  loading:boolean
+  loading: boolean;
 };
 
 type SignUpFieldContent = {

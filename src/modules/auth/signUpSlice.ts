@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { SignUpData, SignUpFinalFormValues, SignUpFormValues, SignUpState } from "./types";
+import type { SignUpData, SignUpFinalFormValues, SignUpState } from "./types";
 
 const initialState: SignUpState = {
   user: null,
@@ -10,7 +10,8 @@ const SignUpSlice = createSlice({
   name: "SignUp",
   initialState,
   reducers: {
-    signUpRequest: (state, _action: PayloadAction<SignUpFinalFormValues>) => {
+    signUpRequest: (state, action: PayloadAction<SignUpFinalFormValues>) => {
+      void action.payload;
       state.loading = true;
       state.error = null;
     },

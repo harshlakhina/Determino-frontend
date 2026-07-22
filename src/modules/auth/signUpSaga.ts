@@ -1,6 +1,5 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type {
-  SignUpApiErrorResponse,
   SignUpApiResponse,
   SignUpFormValues,
 } from "./types";
@@ -11,7 +10,7 @@ import { call, put } from "redux-saga/effects";
 import { signUpFailure, signUpSuccess } from "./signUpSlice";
 import { errorToast, successToast } from "@/common/utils/toast";
 import { STRINGS } from "@/common/constants/string";
-import axios from "axios";
+import { getApiErrorMessage } from "@/common/utils/apiError";
 
 const signUpToast = STRINGS.auth.signUp.toast;
 export function* handleSignUp(action: PayloadAction<SignUpFormValues>) {
@@ -27,11 +26,7 @@ export function* handleSignUp(action: PayloadAction<SignUpFormValues>) {
     yield put(signUpSuccess(signUpData));
     successToast(signUpToast.success);
   } catch (error: unknown) {
-    const message = axios.isAxiosError<SignUpApiErrorResponse>(error)
-      ? error.response?.data?.message
-      : signUpToast.fallbackError;
-
-    const errorMessage = message || signUpToast.fallbackError;
+    const errorMessage = getApiErrorMessage(error, signUpToast.fallbackError);
 
     yield put(signUpFailure(errorMessage));
     errorToast(errorMessage);

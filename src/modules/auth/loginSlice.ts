@@ -11,7 +11,8 @@ const LoginSlice = createSlice({
   name: "Login",
   initialState,
   reducers: {
-    loginRequest: (state, _action: PayloadAction<LoginFormValues>) => {
+    loginRequest: (state, action: PayloadAction<LoginFormValues>) => {
+      void action.payload;
       state.loading = true;
       state.error = null;
     },

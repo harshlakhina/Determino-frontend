@@ -10,6 +10,7 @@ import { LandingPage } from "@/modules/landing";
 import { ROUTES } from "@/common/constants/routes";
 import { Features } from "@/modules/features";
 import { About } from "@/modules/about";
+import { Onboarding } from "@/modules/onBoarding";
 
 const router = createBrowserRouter([
   {
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
   {
     element: <ProtectedRoute />,
     children: [
+      {
+        path: ROUTES.onboarding,
+        element: <Onboarding />,
+      },
       {
         element: <MainLayout />,
         children: [

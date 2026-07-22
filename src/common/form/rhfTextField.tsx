@@ -42,8 +42,8 @@ export default function RHFTextField({
           ${isPasswordField ? "pr-11" : ""}
           ${
             error
-              ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-200"
-              : "border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200"
+              ? "border-error-500 focus:border-error-500 focus:ring-2 focus:ring-error-100"
+              : "border-border-default focus:border-primary-500 focus:ring-2 focus:ring-primary-200"
           }
           ${className}
         `;
@@ -53,11 +53,11 @@ export default function RHFTextField({
             {label && (
               <label
                 htmlFor={name}
-                className="mb-1 block text-sm font-medium text-gray-700"
+                className="mb-1 block text-sm font-medium text-text-primary"
               >
                 {label}
 
-                {required && <span className="ml-1 text-red-500">*</span>}
+                {required && <span className="ml-1 text-error-500">*</span>}
               </label>
             )}
 
@@ -91,7 +91,7 @@ export default function RHFTextField({
             )}
 
             {error && (
-              <p className="mt-1 text-sm text-red-500">
+              <p className="mt-1 text-sm text-error-500">
                 {String(error.message)}
               </p>
             )}
