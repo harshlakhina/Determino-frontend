@@ -25,6 +25,7 @@ function ExamStep() {
     allExamSuccess,
     popularExamSuccess,
     popularExamLoading,
+    user,
   } = useAppSelector((state) => state.onBoarding);
 
   useEffect(() => {
@@ -38,9 +39,7 @@ function ExamStep() {
     (exam) => exam.id === selectedExamId,
   );
 
-
   const isOtherExamSelected = Boolean(selectedExamId) && !isPopularExamSelected;
-
 
   const selectedOtherExam = isOtherExamSelected
     ? allExams.find((exam) => exam.id === selectedExamId)
@@ -72,6 +71,7 @@ function ExamStep() {
     return <Loader />;
   }
 
+  const question = user?.profile?.role;
   return (
     <>
       <main className="relative flex min-h-0 flex-1 items-center justify-center overflow-x-hidden overflow-y-auto bg-white px-4 py-5 text-center sm:px-8 sm:py-7">
@@ -97,9 +97,15 @@ function ExamStep() {
             />
           </div>
 
-          <h2 className="text-[clamp(24px,3.4vw,34px)] font-extrabold leading-tight text-text-primary">
-            Which exam are you preparing for?
-          </h2>
+          {question == "ASPIRANT" ? (
+            <h2 className="text-[clamp(24px,3.4vw,34px)] font-extrabold leading-tight text-text-primary">
+              Which exam are you preparing for?
+            </h2>
+          ) : (
+            <h2 className="text-[clamp(24px,3.4vw,34px)] font-extrabold leading-tight text-text-primary">
+              Which exam have you qualified?
+            </h2>
+          )}
 
           <p className="mx-auto mt-1.5 max-w-[440px] text-[clamp(13px,1.5vw,15px)] font-medium leading-6 text-text-secondary">
             Select the exam you are focused on.
@@ -108,7 +114,6 @@ function ExamStep() {
           {/* Popular exam cards */}
           <div className="mx-auto mt-5 grid w-full max-w-[640px] grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3">
             {popularExams.map((exam) => {
-          
               const isSelected = selectedExamId === exam.id;
 
               return (

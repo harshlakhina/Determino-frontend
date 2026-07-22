@@ -279,8 +279,7 @@ export const STRINGS = {
         { number: 1, label: "Welcome" },
         { number: 2, label: "Role" },
         { number: 3, label: "Exam" },
-        { number: 4, label: "Year" },
-        { number: 5, label: "Goals" },
+        { number: 4, label: "Goals" },
       ],
     },
 

@@ -2,6 +2,7 @@ import { STRINGS } from "@/common/constants/string";
 import WelcomeStep from "../questions/welcomeStep";
 import RoleStep from "../questions/roleStep";
 import ExamStep from "../questions/examStep";
+import GoalStep from "../questions/goalStep";
 
 type AllQuestionsProps = {
   currentOnboardingStep: number;
@@ -15,6 +16,8 @@ function AllQuestions({ currentOnboardingStep }: AllQuestionsProps) {
       return <RoleStep />;
     case 3:
       return <ExamStep />;
+    case 4:
+      return <GoalStep />;
 
     default:
       return (

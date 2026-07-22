@@ -10,6 +10,14 @@ export type OnBoardingData = {
   };
 };
 
+export interface Goal {
+  id: string;
+  name: string;
+  icon: string;
+  iconColor: string;
+  isActive: boolean;
+}
+
 export type OnBoardingState = {
   user: OnBoardingData | null;
   loading: boolean;
@@ -25,6 +33,10 @@ export type OnBoardingState = {
   allExamLoading: boolean;
   allExamSuccess: ExamOption[] | null;
   allExamError: string | null;
+
+  allGoalsLoading: boolean;
+  allGoalsSuccess: Goal[] | null;
+  allGoalsError: string | null;
 };
 
 export type ExamOption = {
@@ -40,6 +52,7 @@ export type OnBoardingStepPayload = {
   screen?: string;
   role?: string;
   examId?: string | null;
+  goalIds?: string[];
 };
 
 export type OnBoardingApiResponse = {
@@ -47,7 +60,7 @@ export type OnBoardingApiResponse = {
 };
 
 export type PopularExamApiResponse = {
-    data: ExamOption[];
+  data: ExamOption[];
 };
 
 export type AllExamApiResponse = {

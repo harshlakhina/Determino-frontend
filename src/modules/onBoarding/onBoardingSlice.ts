@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   ExamOption,
+  Goal,
   OnBoardingData,
   OnBoardingState,
   OnBoardingStepPayload,
@@ -20,6 +21,10 @@ const initialState: OnBoardingState = {
   allExamLoading: false,
   allExamSuccess: null,
   allExamError: null,
+
+  allGoalsLoading: false,
+  allGoalsSuccess: null,
+  allGoalsError: null,
 };
 const OnBoardingSlice = createSlice({
   name: "OnBoarding",
@@ -29,7 +34,10 @@ const OnBoardingSlice = createSlice({
       state.loading = true;
       state.error = null;
     },
-    submitOnBoardingSteps: (state, _action: PayloadAction<OnBoardingStepPayload>) => {
+    submitOnBoardingSteps: (
+      state,
+      _action: PayloadAction<OnBoardingStepPayload>,
+    ) => {
       state.submitStepsLoading = true;
       state.submitStepsError = null;
     },
@@ -68,6 +76,19 @@ const OnBoardingSlice = createSlice({
       state.allExamLoading = false;
       state.allExamError = action.payload;
     },
+
+    getAllGoalsRequest: (state) => {
+      state.allGoalsLoading = true;
+      state.allGoalsError = null;
+    },
+    allGoals: (state, action: PayloadAction<Goal[]>) => {
+      state.allGoalsSuccess = action.payload;
+      state.allGoalsLoading = false;
+    },
+    allGoalsError: (state, action) => {
+      state.allGoalsLoading = false;
+      state.allGoalsError = action.payload;
+    },
   },
 });
 
@@ -82,5 +103,8 @@ export const {
   getAllExamRequest,
   allExamSuccess,
   allExamFailure,
+  getAllGoalsRequest,
+  allGoals,
+  allGoalsError,
 } = OnBoardingSlice.actions;
 export default OnBoardingSlice.reducer;

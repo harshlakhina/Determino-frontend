@@ -6,7 +6,9 @@ import { ENDPOINT } from "./endpoint";
 import {
   allExamFailure,
   allExamSuccess,
+  allGoals,
   getAllExamRequest,
+  getAllGoalsRequest,
   getPopularExamRequest,
   onBoardingFailure,
   onBoardingRequest,
@@ -135,9 +137,30 @@ function* handleAllExam() {
   }
 }
 
+function* handleAllGoal(): Generator {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response = yield call(api.get, ENDPOINT.getAllGoals, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const goals = response.data.data;
+    yield put(allGoals(goals));
+  } catch (error: unknown) {
+    const message = axios.isAxiosError<OnBoardingApiErrorResponse>(error)
+      ? error.response?.data?.message
+      : "Something Went Wrong";
+    console.log("messge", message);
+  }
+}
+
 export function* onBoardingSaga() {
   yield takeLatest(onBoardingRequest.type, handleOnBoarding);
   yield takeLatest(submitOnBoardingSteps.type, handleOnBoardingSteps);
   yield takeLatest(getPopularExamRequest.type, handlePopularExam);
   yield takeLatest(getAllExamRequest.type, handleAllExam);
+  yield takeLatest(getAllGoalsRequest.type, handleAllGoal);
 }
