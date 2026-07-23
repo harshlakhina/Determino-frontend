@@ -36,7 +36,7 @@ function HeroSection() {
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
           <button
             type="button"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-500 px-5 py-3 text-sm font-semibold text-common-white transition hover:bg-primary-600 sm:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-3 text-sm font-semibold text-common-white transition hover:bg-primary-700 sm:w-auto"
             onClick={() => navigate(ROUTES.signUp)}
           >
             <span> {STRINGS.landingPage.hero.primaryButton}</span>

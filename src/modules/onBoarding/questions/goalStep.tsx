@@ -52,7 +52,7 @@ function GoalStep() {
       <main className="flex min-h-0 flex-1 items-center justify-center bg-background-card px-5 text-center">
         <section className="w-full max-w-md rounded-xl border border-border-default bg-background-card p-6 shadow-lg shadow-primary-600/10">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-error-50 text-error-500">
-            <Icon icon="solar:refresh-circle-bold-duotone" className="text-3xl" />
+            <Icon icon={ICONS.solar} className="text-3xl" />
           </div>
 
           <h2 className="mt-3 text-base font-extrabold text-text-primary">
@@ -80,6 +80,12 @@ function GoalStep() {
   return (
     <main className="relative flex min-h-0 flex-1 items-center justify-center overflow-x-hidden overflow-y-auto bg-background-card px-4 py-5 text-center sm:px-8 sm:py-7">
       <section className="relative z-10 w-full max-w-[700px]">
+        <h2 className="text-[clamp(24px,3.4vw,34px)] font-extrabold leading-tight text-text-primary">
+          {goalText.title}
+        </h2>
+        <p className="mx-auto mt-1.5 max-w-[440px] text-[clamp(13px,1.5vw,15px)] font-medium leading-6 text-text-secondary">
+          {goalText.description}
+        </p>
         <div className="mx-auto mt-5 grid w-full max-w-[640px] grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3">
           {goals.map((goal) => {
             const isSelected = selectedGoalIds.includes(goal.id);

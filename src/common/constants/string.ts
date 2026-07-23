@@ -342,6 +342,8 @@ export const STRINGS = {
     },
 
     goal: {
+      title: "What are your goals?",
+      description: "Select what matters most to you.",
       emptyTitle: "No goals available right now.",
       errorTitle: "Unable to load goals",
       continueButton: "Continue",

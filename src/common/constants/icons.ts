@@ -18,4 +18,5 @@ export const ICONS = {
   checkCircle: "solar:check-circle-bold",
   wavingHand: "fluent-emoji:waving-hand",
   kidStar: "material-symbols:kid-star",
+  solar: "solar:refresh-circle-bold-duotone",
 };
