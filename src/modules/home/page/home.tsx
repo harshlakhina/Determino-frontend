@@ -2,7 +2,7 @@ import { ROUTES } from "@/common/constants/routes";
 import { useAppSelector } from "@/common/hooks/reduxHooks";
 import { Navigate } from "react-router-dom";
 
-function DashBoard() {
+function Home() {
   const { user } = useAppSelector((state) => state.onBoarding);
 
   const isOnboardingCompleted = user?.profile?.isOnboardingCompleted ?? false;
@@ -11,7 +11,7 @@ function DashBoard() {
     return <Navigate to={ROUTES.onboarding} replace />;
   }
 
-  return <h1>DashBoard</h1>;
+  return <h1>Home</h1>;
 }
 
-export default DashBoard;
+export default Home;

@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import { Login, SignUp } from "@/modules/auth";
-import { DashBoard } from "@/modules/dashboard/page";
+import { Home } from "@/modules/home/page";
 import MainLayout from "@/layouts/mainLayout";
 import ProtectedRoute from "./protectedRoute";
 import AuthLayout from "@/layouts/authLayout";
@@ -56,8 +56,8 @@ const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
           {
-            path: ROUTES.dashboard,
-            element: <DashBoard />,
+            path: ROUTES.home,
+            element: <Home />,
           },
         ],
       },

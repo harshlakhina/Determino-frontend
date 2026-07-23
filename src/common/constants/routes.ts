@@ -4,7 +4,7 @@ export const ROUTES = {
   signUp: "/signUp",
   onboarding: "/onboarding",
   forgotPassword: "/forgot-password",
-  dashboard: "/dashboard",
+  home: "/home",
   features: "/features",
   about: "/about",
 };
