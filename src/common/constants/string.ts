@@ -470,6 +470,54 @@ export const STRINGS = {
     copyright: "All rights reserved.",
   },
 
+  home: {
+    focus: {
+      toast: {
+        fallbackError: "Something went wrong",
+        startSuccess: "Focus session started",
+      },
+      banner: {
+        title: "Ready to focus?",
+        description: "Block distractions and build your future.",
+        quote: "Discipline today, freedom tomorrow.",
+        startButton: "Start Focus Session",
+      },
+      setup: {
+        title: "Choose Duration",
+        description: "Select the duration that works best for your focus session.",
+        customTitle: "Custom Focus Session",
+        customDescription: "Create a session that fits your schedule perfectly.",
+        suggestedTitle: "Suggested Durations",
+        sessionDurationLabel: "Session Duration:",
+        hours: "Hours",
+        minutes: "Minutes",
+        quoteText:
+          "\"The key is not to prioritize what's on your schedule, but to schedule your priorities.\"",
+        quoteAuthor: "— Stephen Covey",
+        startButton: "Start Focus Session",
+        startLoadingButton: "Starting Session...",
+        focusing: "FOCUSING",
+      },
+      session: {
+        title: "focus",
+        pauseButton: "Pause",
+        resumeButton: "Resume",
+        finishButton: "Finish Session",
+        ofLabel: "of",
+      },
+    },
+    header: {
+      notificationsAriaLabel: "Notifications",
+    },
+    greeting: {
+      morning: "Good Morning",
+      afternoon: "Good Afternoon",
+      evening: "Good Evening",
+      night: "Good Night",
+      subtitle: "Let's make today a step closer to your goal.",
+    },
+  },
+
   common: {
     save: "Save",
     cancel: "Cancel",

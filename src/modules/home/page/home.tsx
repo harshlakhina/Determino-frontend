@@ -1,6 +1,9 @@
+import { Navigate } from "react-router-dom";
 import { ROUTES } from "@/common/constants/routes";
 import { useAppSelector } from "@/common/hooks/reduxHooks";
-import { Navigate } from "react-router-dom";
+import HomeHeader from "../components/homeHeader";
+import GreetingSection from "../components/greetingSection";
+import FocusBanner from "../components/focusBanner";
 
 function Home() {
   const { user } = useAppSelector((state) => state.onBoarding);
@@ -11,7 +14,13 @@ function Home() {
     return <Navigate to={ROUTES.onboarding} replace />;
   }
 
-  return <h1>Home</h1>;
+  return (
+    <main className="p-2 px-4">
+      <HomeHeader />
+      <GreetingSection />
+      <FocusBanner />
+    </main>
+  );
 }
 
 export default Home;

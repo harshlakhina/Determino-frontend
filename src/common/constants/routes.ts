@@ -5,6 +5,11 @@ export const ROUTES = {
   onboarding: "/onboarding",
   forgotPassword: "/forgot-password",
   home: "/home",
+  focusSetup: "/home/focus",
+  focusSession: "/home/focus/session",
   features: "/features",
   about: "/about",
+  connect: "/connect",
+  progress: "/progress",
+  profile: "/profile",
 };

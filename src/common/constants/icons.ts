@@ -19,4 +19,6 @@ export const ICONS = {
   wavingHand: "fluent-emoji:waving-hand",
   kidStar: "material-symbols:kid-star",
   solar: "solar:refresh-circle-bold-duotone",
+  notification: "mingcute:notification-line",
+  play: "mdi-light:play",
 };
