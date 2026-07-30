@@ -15,7 +15,10 @@ import { errorToast, successToast } from "@/common/utils/toast";
 import { getApiErrorMessage } from "@/common/utils/apiError";
 import { STRINGS } from "@/common/constants/string";
 import { HOME_ENDPOINTS } from "./endpoints";
-import type { FocusSessionApiResponse, StartFocusSessionPayload } from "./types";
+import type {
+  FocusSessionApiResponse,
+  StartFocusSessionPayload,
+} from "./types";
 import type { RootState } from "@/store/store";
 
 const focusToast = STRINGS.home.focus.toast;
@@ -64,7 +67,10 @@ function* handleStartFocusSession(
     yield put(startFocusSessionSuccess(response.data.data));
     successToast(focusToast.startSuccess);
   } catch (error: unknown) {
-    const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
+    const errorMessage = getApiErrorMessage(
+      focusToast.fallbackError,
+      focusToast.fallbackError,
+    );
 
     yield put(startFocusSessionFailure(errorMessage));
     errorToast(errorMessage);

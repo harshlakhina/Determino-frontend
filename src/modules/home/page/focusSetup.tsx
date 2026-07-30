@@ -43,9 +43,8 @@ const durations = [
 function FocusSetup() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { loading, data, focusSessionLoading } = useAppSelector(
-    (state) => state.focus,
-  );
+  const { loading, data, focusSessionLoading, focusSessionSuccess } =
+    useAppSelector((state) => state.focus);
   const [selected, setSelected] = useState(25);
   const [customHours, setCustomHours] = useState(1);
   const [customMinutes, setCustomMinutes] = useState(30);
@@ -94,6 +93,12 @@ function FocusSetup() {
       navigate(ROUTES.focusSession);
     }
   }, [loading, data, navigate]);
+
+  useEffect(() => {
+    if (focusSessionSuccess) {
+      navigate(ROUTES.focusSession, { replace: true });
+    }
+  }, [focusSessionSuccess, navigate]);
 
   if (loading) {
     return <Loader />;
@@ -153,7 +158,9 @@ function FocusSetup() {
                       {item.title}
                     </h3>
 
-                    <p className="text-xs text-text-secondary">{item.subtitle}</p>
+                    <p className="text-xs text-text-secondary">
+                      {item.subtitle}
+                    </p>
                   </div>
                 </div>
 

@@ -5,6 +5,7 @@ export type FocusSessionData = {
   plannedDurationMinutes: number;
   startedAt: string;
   status: string;
+  totalPausedSeconds: number;
 };
 
 export type FocusState = {

@@ -1,58 +1,52 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
-import { useLocation } from "react-router-dom";
 import CurrentTime from "@/common/components/currentTime";
+import Loader from "@/common/components/loader";
 import { STRINGS } from "@/common/constants/string";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { checkCurrentSessionRequest } from "../slice";
+import {
+  getRemainingSeconds,
+  formatTime,
+  calculateProgressMath,
+} from "../utils";
 
 const sessionStrings = STRINGS.home.focus.session;
 
 function FocusSession() {
-  const location = useLocation();
+  const [, forceRender] = useState(0);
+  const dispatch = useAppDispatch();
 
-  const initialDurationMinutes = location.state?.duration || 45;
-  const initialTotalSeconds = initialDurationMinutes * 60;
+  const { data, loading, focusSessionLoading } = useAppSelector(
+    (state) => state.focus,
+  );
 
-  const [totalSeconds] = useState(initialTotalSeconds);
-  const [secondsLeft, setSecondsLeft] = useState(initialTotalSeconds);
-  const [isRunning, setIsRunning] = useState(true);
+  const secondsLeft = data ? getRemainingSeconds(data) : 0;
+
+  const totalSeconds = data ? data.plannedDurationMinutes * 60 : 0;
+
+  const isRunning = data?.status === "RUNNING";
 
   useEffect(() => {
     if (!isRunning) return;
 
     const timer = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return prev - 1;
-      });
+      forceRender((value) => value + 1);
     }, 1000);
 
     return () => clearInterval(timer);
   }, [isRunning]);
 
-  // Format MM:SS
-  const formatTime = (totalSec: number) => {
-    const mins = Math.floor(totalSec / 60);
-    const secs = totalSec % 60;
+  const { radius, circumference, strokeDashoffset, knobX, knobY } =
+    calculateProgressMath(secondsLeft, totalSeconds);
 
-    return `${mins.toString().padStart(2, "0")}:${secs
-      .toString()
-      .padStart(2, "0")}`;
-  };
+  useEffect(() => {
+    dispatch(checkCurrentSessionRequest());
+  }, [dispatch]);
 
-  // Circle Math
-  const radius = 150;
-  const circumference = 2 * Math.PI * radius;
-  const progress = totalSeconds > 0 ? secondsLeft / totalSeconds : 0;
-  const strokeDashoffset = circumference * (1 - progress);
-
-  // Knob Position
-  const angleInDegrees = -90 + progress * 360;
-  const angleInRadians = (angleInDegrees * Math.PI) / 180;
-  const knobX = 180 + radius * Math.cos(angleInRadians);
-  const knobY = 180 + radius * Math.sin(angleInRadians);
+  if (loading || focusSessionLoading) {
+    return <Loader />;
+  }
 
   return (
     <div className="relative flex min-h-screen select-none flex-col justify-between bg-[#090713] p-4 font-sans text-white">
@@ -150,21 +144,19 @@ function FocusSession() {
         <div className="mt-10 flex gap-5">
           <button
             type="button"
-            onClick={() => setIsRunning((prev) => !prev)}
+            // onClick={() => setIsRunning((prev) => !prev)}
             className="rounded-full border border-white/10 bg-white/5 px-8 py-3"
           >
             <div className="flex items-center gap-2">
               <Icon icon={isRunning ? "solar:pause-bold" : "solar:play-bold"} />
-              {isRunning ? sessionStrings.pauseButton : sessionStrings.resumeButton}
+              {isRunning
+                ? sessionStrings.pauseButton
+                : sessionStrings.resumeButton}
             </div>
           </button>
 
           <button
             type="button"
-            onClick={() => {
-              setIsRunning(false);
-              setSecondsLeft(0);
-            }}
             className="flex items-center justify-center rounded-full bg-purple-600 px-8 py-3"
           >
             <Icon icon="mdi:stop" className="h-6 w-6" />
