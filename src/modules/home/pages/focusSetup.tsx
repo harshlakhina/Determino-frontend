@@ -1,62 +1,32 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { IMAGES } from "@/common/constants/images";
 import { ICONS } from "@/common/constants/icons";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "@/common/constants/routes";
 import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
-import { checkCurrentSessionRequest, startFocusSessionRequest } from "../slice";
-import Loader from "@/common/components/loader";
+import { startFocusSessionRequest } from "../slice";
 import LoadingButton from "@/common/components/loadingButton";
+import { durations } from "../data";
 
 const setupStrings = STRINGS.home.focus.setup;
 
-const durations = [
-  {
-    id: 25,
-    title: "25 Minutes",
-    subtitle: "Pomodoro",
-  },
-  {
-    id: 45,
-    title: "45 Minutes",
-    subtitle: "Deep Focus",
-  },
-  {
-    id: 60,
-    title: "60 Minutes",
-    subtitle: "Long Session",
-  },
-  {
-    id: 90,
-    title: "90 Minutes",
-    subtitle: "Power Focus",
-  },
-  {
-    id: 0,
-    title: "Custom",
-    subtitle: "Set your own time",
-  },
-];
-
 function FocusSetup() {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const { loading, data, focusSessionLoading, focusSessionSuccess } =
-    useAppSelector((state) => state.focus);
+
+  const { startLoading } = useAppSelector((state) => state.focus);
+
   const [selected, setSelected] = useState(25);
+
   const [customHours, setCustomHours] = useState(1);
+
   const [customMinutes, setCustomMinutes] = useState(30);
 
   const totalCustomMinutes = customHours * 60 + customMinutes;
-  const customDurationLabel = `${customHours}h ${customMinutes
-    .toString()
-    .padStart(2, "0")}m`;
 
   const updateCustomTime = (type: "hours" | "minutes", step: number) => {
     if (type === "hours") {
       setCustomHours((current) => Math.min(12, Math.max(0, current + step)));
+
       return;
     }
 
@@ -64,17 +34,18 @@ function FocusSetup() {
       const nextMinutes = current + step;
 
       if (nextMinutes > 59) {
-        setCustomHours((currentHours) => Math.min(12, currentHours + 1));
+        setCustomHours((hours) => Math.min(12, hours + 1));
+
         return 0;
       }
 
       if (nextMinutes < 0) {
-        setCustomHours((currentHours) => {
-          if (currentHours === 0) {
+        setCustomHours((hours) => {
+          if (hours === 0) {
             return 0;
           }
 
-          return currentHours - 1;
+          return hours - 1;
         });
 
         return customHours === 0 ? 0 : 59;
@@ -84,25 +55,9 @@ function FocusSetup() {
     });
   };
 
-  useEffect(() => {
-    dispatch(checkCurrentSessionRequest());
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (!loading && data) {
-      navigate(ROUTES.focusSession);
-    }
-  }, [loading, data, navigate]);
-
-  useEffect(() => {
-    if (focusSessionSuccess) {
-      navigate(ROUTES.focusSession, { replace: true });
-    }
-  }, [focusSessionSuccess, navigate]);
-
-  if (loading) {
-    return <Loader />;
-  }
+  const customDurationLabel = `${customHours}h ${customMinutes
+    .toString()
+    .padStart(2, "0")}m`;
 
   function handleFocusSessionBtn() {
     dispatch(
@@ -120,6 +75,7 @@ function FocusSetup() {
         }`}
       >
         {/* Left Side */}
+
         <section
           className={`w-full ${selected === 0 ? "lg:w-1/3" : "lg:w-1/2"}`}
         >
@@ -137,15 +93,14 @@ function FocusSetup() {
                 key={item.id}
                 type="button"
                 onClick={() => setSelected(item.id)}
-                className={`flex w-full items-center justify-between rounded-xl border px-4 py-4 transition-all duration-200 sm:px-5
-                ${
+                className={`flex w-full items-center justify-between rounded-xl border px-4 py-4 transition-all sm:px-5 ${
                   selected === item.id
                     ? "border-primary-600 bg-primary-50 shadow-sm"
-                    : "border-border-light bg-background-card hover:border-primary-200 hover:bg-background-secondary"
+                    : "border-border-light bg-background-card hover:border-primary-200"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-50">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-50">
                     <Icon
                       icon="solar:clock-circle-linear"
                       width={18}
@@ -164,10 +119,8 @@ function FocusSetup() {
                   </div>
                 </div>
 
-                {/* Radio */}
                 <div
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition
-                  ${
+                  className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
                     selected === item.id
                       ? "border-primary-600"
                       : "border-border-strong"
@@ -182,6 +135,8 @@ function FocusSetup() {
           </div>
         </section>
 
+        {/* Custom Time */}
+
         {selected === 0 && (
           <section className="w-full lg:w-1/3">
             <div className="rounded-2xl border border-border-light bg-background-card p-5 shadow-sm sm:p-6">
@@ -195,26 +150,28 @@ function FocusSetup() {
 
               <div className="mt-6 rounded-xl border border-border-light p-5 text-center">
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+                  {/* Hours */}
                   <div>
                     <p className="text-xs font-semibold text-text-primary">
                       {setupStrings.hours}
                     </p>
+
                     <button
                       type="button"
                       onClick={() => updateCustomTime("hours", 1)}
                       className="mx-auto mt-4 flex h-8 w-8 items-center justify-center rounded-full text-primary-600 hover:bg-primary-50"
-                      aria-label="Increase hours"
                     >
                       <Icon icon="solar:alt-arrow-up-linear" width={22} />
                     </button>
+
                     <p className="mt-3 text-5xl font-bold text-primary-700">
                       {customHours.toString().padStart(2, "0")}
                     </p>
+
                     <button
                       type="button"
                       onClick={() => updateCustomTime("hours", -1)}
                       className="mx-auto mt-3 flex h-8 w-8 items-center justify-center rounded-full text-primary-600 hover:bg-primary-50"
-                      aria-label="Decrease hours"
                     >
                       <Icon icon="solar:alt-arrow-down-linear" width={22} />
                     </button>
@@ -222,26 +179,28 @@ function FocusSetup() {
 
                   <p className="pt-6 text-5xl font-bold text-primary-700">:</p>
 
+                  {/* Minutes */}
                   <div>
                     <p className="text-xs font-semibold text-text-primary">
                       {setupStrings.minutes}
                     </p>
+
                     <button
                       type="button"
                       onClick={() => updateCustomTime("minutes", 5)}
                       className="mx-auto mt-4 flex h-8 w-8 items-center justify-center rounded-full text-primary-600 hover:bg-primary-50"
-                      aria-label="Increase minutes"
                     >
                       <Icon icon="solar:alt-arrow-up-linear" width={22} />
                     </button>
+
                     <p className="mt-3 text-5xl font-bold text-primary-700">
                       {customMinutes.toString().padStart(2, "0")}
                     </p>
+
                     <button
                       type="button"
                       onClick={() => updateCustomTime("minutes", -5)}
                       className="mx-auto mt-3 flex h-8 w-8 items-center justify-center rounded-full text-primary-600 hover:bg-primary-50"
-                      aria-label="Decrease minutes"
                     >
                       <Icon icon="solar:alt-arrow-down-linear" width={22} />
                     </button>
@@ -250,7 +209,9 @@ function FocusSetup() {
 
                 <div className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-primary-50 px-4 py-2 text-xs font-medium text-text-secondary">
                   <Icon icon="solar:clock-circle-linear" width={14} />
-                  {setupStrings.sessionDurationLabel}{" "}
+
+                  {setupStrings.sessionDurationLabel}
+
                   <span className="font-semibold text-primary-700">
                     {customDurationLabel}
                   </span>
@@ -291,6 +252,7 @@ function FocusSetup() {
         )}
 
         {/* Right Side */}
+
         <section
           className={`flex w-full items-center justify-center ${
             selected === 0 ? "lg:w-1/3" : "lg:w-1/2"
@@ -322,11 +284,12 @@ function FocusSetup() {
         </section>
       </div>
 
-      {/* Continue Button */}
+      {/* Button */}
+
       <div className="mx-auto mt-8 max-w-7xl">
         <LoadingButton
           onClick={handleFocusSessionBtn}
-          loading={focusSessionLoading}
+          loading={startLoading}
           loadingText={setupStrings.startLoadingButton}
           leftIcon={
             <Icon icon={ICONS.play} className="text-[24px] text-white" />

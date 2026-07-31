@@ -10,6 +10,15 @@ import {
   startFocusSessionRequest,
   startFocusSessionSuccess,
   startFocusSessionFailure,
+  pauseSessionRequest,
+  pauseSessionSuccess,
+  pauseSessionFailure,
+  resumeSessionRequest,
+  resumeSessionSuccess,
+  finishSessionSuccess,
+  finishSessionRequest,
+  resumeSessionFailure,
+  finishSessionFailure,
 } from "./slice";
 import { errorToast, successToast } from "@/common/utils/toast";
 import { getApiErrorMessage } from "@/common/utils/apiError";
@@ -77,7 +86,80 @@ function* handleStartFocusSession(
   }
 }
 
+function* handlePauseSession() {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response: AxiosResponse<FocusSessionApiResponse> = yield call(
+      api.patch,
+      HOME_ENDPOINTS.pauseSession,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    yield put(pauseSessionSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
+
+    yield put(pauseSessionFailure(errorMessage));
+  }
+}
+
+function* handleResumeSession() {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response: AxiosResponse<FocusSessionApiResponse> = yield call(
+      api.patch,
+      HOME_ENDPOINTS.resumeSession,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    yield put(resumeSessionSuccess(response.data.data));
+  } catch (error) {
+    yield put(
+      resumeSessionFailure(getApiErrorMessage(error, focusToast.fallbackError)),
+    );
+  }
+}
+
+function* handleFinishSession() {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    yield call(
+      api.patch,
+      HOME_ENDPOINTS.finishSession,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    yield put(finishSessionSuccess());
+  } catch (error) {
+      const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
+
+    yield put(finishSessionFailure(errorMessage));
+
+  }
+}
+
 export function* focusSaga() {
   yield takeLatest(checkCurrentSessionRequest.type, handleCheckCurrentSession);
   yield takeLatest(startFocusSessionRequest.type, handleStartFocusSession);
+  yield takeLatest(pauseSessionRequest.type, handlePauseSession);
+  yield takeLatest(resumeSessionRequest.type, handleResumeSession);
+  yield takeLatest(finishSessionRequest.type, handleFinishSession);
 }

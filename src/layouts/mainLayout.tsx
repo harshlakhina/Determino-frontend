@@ -5,7 +5,7 @@ import { ROUTES } from "@/common/constants/routes";
 function MainLayout() {
   const { pathname } = useLocation();
 
-  const hideBottomNavRoutes = [ROUTES.focusSession];
+  const hideBottomNavRoutes = [ROUTES.focusSetup];
 
   const hideBottomNav = hideBottomNavRoutes.includes(pathname);
 

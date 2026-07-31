@@ -6,50 +6,105 @@ import type {
 } from "./types";
 
 const initialState: FocusState = {
-  data: null,
+  session: null,
+
   loading: false,
+
+  startLoading: false,
+  pauseLoading: false,
+  resumeLoading: false,
+  finishLoading: false,
+
   error: null,
-  focusSessionLoading: false,
-  focusSessionSuccess: null,
-  focusSessionError: null,
 };
 
 const focusSlice = createSlice({
   name: "focus",
   initialState,
+
   reducers: {
     checkCurrentSessionRequest: (state) => {
       state.loading = true;
       state.error = null;
     },
+
     checkCurrentSessionSuccess: (
       state,
-      action: PayloadAction<FocusSessionData>,
+      action: PayloadAction<FocusSessionData | null>,
     ) => {
-      state.data = action.payload;
       state.loading = false;
+      state.session = action.payload;
     },
+
     checkCurrentSessionFailure: (state, action: PayloadAction<string>) => {
       state.loading = false;
       state.error = action.payload;
     },
+
     startFocusSessionRequest: (
       state,
       _action: PayloadAction<StartFocusSessionPayload>,
     ) => {
-      state.focusSessionLoading = true;
-      state.focusSessionError = null;
+      state.startLoading = true;
+      state.error = null;
     },
+
     startFocusSessionSuccess: (
       state,
       action: PayloadAction<FocusSessionData>,
     ) => {
-      state.focusSessionLoading = false;
-      state.focusSessionSuccess = action.payload;
+      state.startLoading = false;
+      state.session = action.payload;
     },
+
     startFocusSessionFailure: (state, action: PayloadAction<string>) => {
-      state.focusSessionLoading = false;
-      state.focusSessionError = action.payload;
+      state.startLoading = false;
+      state.error = action.payload;
+    },
+
+    pauseSessionRequest: (state) => {
+      state.pauseLoading = true;
+      state.error = null;
+    },
+
+    pauseSessionSuccess: (state, action: PayloadAction<FocusSessionData>) => {
+      state.pauseLoading = false;
+      state.session = action.payload;
+    },
+
+    pauseSessionFailure: (state, action: PayloadAction<string>) => {
+      state.pauseLoading = false;
+      state.error = action.payload;
+    },
+
+    resumeSessionRequest: (state) => {
+      state.resumeLoading = true;
+      state.error = null;
+    },
+
+    resumeSessionSuccess: (state, action: PayloadAction<FocusSessionData>) => {
+      state.resumeLoading = false;
+      state.session = action.payload;
+    },
+
+    resumeSessionFailure: (state, action: PayloadAction<string>) => {
+      state.resumeLoading = false;
+      state.error = action.payload;
+    },
+
+    finishSessionRequest: (state) => {
+      state.finishLoading = true;
+      state.error = null;
+    },
+
+    finishSessionSuccess: (state) => {
+      state.finishLoading = false;
+      state.session = null;
+    },
+
+    finishSessionFailure: (state, action: PayloadAction<string>) => {
+      state.finishLoading = false;
+      state.error = action.payload;
     },
   },
 });
@@ -58,8 +113,22 @@ export const {
   checkCurrentSessionRequest,
   checkCurrentSessionSuccess,
   checkCurrentSessionFailure,
+
   startFocusSessionRequest,
-  startFocusSessionFailure,
   startFocusSessionSuccess,
+  startFocusSessionFailure,
+
+  pauseSessionRequest,
+  pauseSessionSuccess,
+  pauseSessionFailure,
+
+  resumeSessionRequest,
+  resumeSessionSuccess,
+  resumeSessionFailure,
+
+  finishSessionRequest,
+  finishSessionSuccess,
+  finishSessionFailure,
 } = focusSlice.actions;
+
 export default focusSlice.reducer;

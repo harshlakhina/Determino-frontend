@@ -1,13 +1,31 @@
 import type { FocusSessionData } from "./types";
 
 export function getRemainingSeconds(session: FocusSessionData) {
-  const total = session.plannedDurationMinutes * 60;
+  const totalSeconds = session.plannedDurationMinutes * 60;
 
-  const elapsed = Math.floor(
-    (Date.now() - new Date(session.startedAt).getTime()) / 1000,
-  );
+  const startedTime = new Date(session.startedAt).getTime();
 
-  return Math.max(total - elapsed + session.totalPausedSeconds, 0);
+  let elapsedSeconds = 0;
+
+  if (session.status === "RUNNING") {
+    const diff = Math.max(Date.now() - startedTime, 0);
+    elapsedSeconds = Math.floor(diff / 1000);
+  }
+
+  if (session.status === "PAUSED") {
+    const pausedTime = session.pausedAt
+      ? new Date(session.pausedAt).getTime()
+      : Date.now();
+
+    const diff = Math.max(pausedTime - startedTime, 0);
+    elapsedSeconds = Math.floor(diff / 1000);
+  }
+
+  const totalPausedSeconds = session.totalPausedSeconds ?? 0;
+
+  const remainingSeconds = totalSeconds - elapsedSeconds + totalPausedSeconds;
+
+  return Math.max(remainingSeconds, 0);
 }
 
 export const formatTime = (totalSeconds: number) => {
@@ -32,13 +50,17 @@ export const calculateProgressMath = (
   radius: number = 150,
 ) => {
   const circumference = 2 * Math.PI * radius;
+
   const progress = totalSeconds > 0 ? secondsLeft / totalSeconds : 0;
+
   const strokeDashoffset = circumference * (1 - progress);
 
-  // Knob Position
   const angleInDegrees = -90 + progress * 360;
+
   const angleInRadians = (angleInDegrees * Math.PI) / 180;
+
   const knobX = 180 + radius * Math.cos(angleInRadians);
+
   const knobY = 180 + radius * Math.sin(angleInRadians);
 
   return {

@@ -4,17 +4,22 @@ export type FocusSessionData = {
   id: string;
   plannedDurationMinutes: number;
   startedAt: string;
-  status: string;
+  pausedAt: string | null;
+  status: "RUNNING" | "PAUSED" | "FINISHED";
   totalPausedSeconds: number;
 };
 
 export type FocusState = {
-  data: FocusSessionData | null;
+  session: FocusSessionData | null;
+
   loading: boolean;
+
+  startLoading: boolean;
+  pauseLoading: boolean;
+  resumeLoading: boolean;
+  finishLoading: boolean;
+
   error: string | null;
-  focusSessionLoading: boolean;
-  focusSessionSuccess: FocusSessionData | null;
-  focusSessionError: string | null;
 };
 
 export type StartFocusSessionPayload = {

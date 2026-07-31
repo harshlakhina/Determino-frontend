@@ -148,7 +148,7 @@ function GoalStep() {
           <LoadingButton
             fullWidth={false}
             onClick={handleSubmit}
-            disabled={goals.length === 0}
+            disabled={selectedGoalIds.length === 0}
             loading={submitStepsLoading}
             loadingText={goalText.loadingButton}
             className="mx-auto h-11 w-auto min-w-[145px] rounded-lg px-6 sm:h-11 sm:text-sm"

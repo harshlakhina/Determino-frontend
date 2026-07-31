@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
+
 import CurrentTime from "@/common/components/currentTime";
-import Loader from "@/common/components/loader";
 import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
-import { checkCurrentSessionRequest } from "../slice";
+
+import {
+  pauseSessionRequest,
+  resumeSessionRequest,
+  finishSessionRequest,
+} from "../slice";
+
 import {
   getRemainingSeconds,
   formatTime,
@@ -15,37 +21,43 @@ const sessionStrings = STRINGS.home.focus.session;
 
 function FocusSession() {
   const [, forceRender] = useState(0);
+
   const dispatch = useAppDispatch();
 
-  const { data, loading, focusSessionLoading } = useAppSelector(
-    (state) => state.focus,
-  );
+  const { session, pauseLoading, resumeLoading, finishLoading } =
+    useAppSelector((state) => state.focus);
 
-  const secondsLeft = data ? getRemainingSeconds(data) : 0;
+  const buttonLoading = pauseLoading || resumeLoading || finishLoading;
 
-  const totalSeconds = data ? data.plannedDurationMinutes * 60 : 0;
+  const secondsLeft = session ? getRemainingSeconds(session) : 0;
 
-  const isRunning = data?.status === "RUNNING";
+  const totalSeconds = session ? session.plannedDurationMinutes * 60 : 0;
+
+  const isRunning = session?.status === "RUNNING";
 
   useEffect(() => {
-    if (!isRunning) return;
+    if (!isRunning || secondsLeft <= 0) return;
 
     const timer = setInterval(() => {
       forceRender((value) => value + 1);
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isRunning]);
+  }, [isRunning, secondsLeft]);
 
   const { radius, circumference, strokeDashoffset, knobX, knobY } =
     calculateProgressMath(secondsLeft, totalSeconds);
 
-  useEffect(() => {
-    dispatch(checkCurrentSessionRequest());
-  }, [dispatch]);
+ function handleSessionAction() {
+  if (isRunning) {
+    dispatch(pauseSessionRequest());
+  } else {
+    dispatch(resumeSessionRequest());
+  }
+}
 
-  if (loading || focusSessionLoading) {
-    return <Loader />;
+  function handleFinishSession() {
+    dispatch(finishSessionRequest());
   }
 
   return (
@@ -54,6 +66,7 @@ function FocusSession() {
       <header className="relative z-20 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <Icon icon="jam:leaf" className="h-6 w-6 text-primary-400" />
+
           <span className="text-lg tracking-tight">{sessionStrings.title}</span>
         </div>
 
@@ -76,16 +89,18 @@ function FocusSession() {
                 y2="100%"
               >
                 <stop offset="0%" stopColor="#c084fc" />
+
                 <stop offset="100%" stopColor="#7c3aed" />
               </linearGradient>
 
               <filter id="glow">
                 <feGaussianBlur stdDeviation="6" result="blur" />
+
                 <feComposite in="SourceGraphic" in2="blur" operator="over" />
               </filter>
             </defs>
 
-            {/* Track */}
+            {/* Background Circle */}
             <circle
               cx="180"
               cy="180"
@@ -122,7 +137,7 @@ function FocusSession() {
             />
           </svg>
 
-          {/* Center */}
+          {/* Center Timer */}
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <Icon
               icon="solar:leaf-bold-duotone"
@@ -133,33 +148,45 @@ function FocusSession() {
               {STRINGS.home.focus.setup.focusing}
             </span>
 
-            <h1 className="font-mono text-7xl">{formatTime(secondsLeft)}</h1>
+            <h1 className="font-mono text-5xl sm:text-6xl md:text-7xl">
+              {formatTime(secondsLeft)}
+            </h1>
 
-            <p className="text-text-tertiary">
+            <p className="mt-1 text-sm text-text-tertiary sm:text-base">
               {sessionStrings.ofLabel} {formatTime(totalSeconds)}
             </p>
           </div>
         </div>
 
-        <div className="mt-10 flex gap-5">
+        {/* Buttons */}
+        <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:gap-5">
+          {/* Pause / Resume */}
+
           <button
             type="button"
-            // onClick={() => setIsRunning((prev) => !prev)}
-            className="rounded-full border border-white/10 bg-white/5 px-8 py-3"
+            // disabled={buttonLoading}
+            onClick={handleSessionAction}
+            className="w-full rounded-full border border-white/10 bg-white/5 px-8 py-3 sm:w-auto"
           >
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center gap-2">
               <Icon icon={isRunning ? "solar:pause-bold" : "solar:play-bold"} />
+
               {isRunning
                 ? sessionStrings.pauseButton
                 : sessionStrings.resumeButton}
             </div>
           </button>
 
+          {/* Finish */}
+
           <button
             type="button"
-            className="flex items-center justify-center rounded-full bg-purple-600 px-8 py-3"
+            disabled={buttonLoading}
+            onClick={handleFinishSession}
+            className="flex w-full items-center justify-center rounded-full bg-purple-600 px-8 py-3 sm:w-auto"
           >
             <Icon icon="mdi:stop" className="h-6 w-6" />
+
             {sessionStrings.finishButton}
           </button>
         </div>
