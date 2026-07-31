@@ -10,9 +10,8 @@ import { ROUTES } from "@/common/constants/routes";
 import { Features } from "@/modules/features";
 import { About } from "@/modules/about";
 import { Onboarding } from "@/modules/onBoarding";
-import FocusSession from "@/modules/home/components/focusSession";
 import Home from "@/modules/home/pages/home";
-import FocusSetup from "@/modules/home/pages/focusSetup";
+import FocusLayout from "@/modules/home/pages/focusLayout";
 
 const router = createBrowserRouter([
   {
@@ -63,11 +62,7 @@ const router = createBrowserRouter([
           },
           {
             path: ROUTES.focusSetup,
-            element: <FocusSetup />,
-          },
-          {
-            path: ROUTES.focusSession,
-            element: <FocusSession />,
+            element: <FocusLayout />,
           },
         ],
       },
