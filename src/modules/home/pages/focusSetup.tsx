@@ -289,6 +289,7 @@ function FocusSetup() {
       <div className="mx-auto mt-8 max-w-7xl">
         <LoadingButton
           onClick={handleFocusSessionBtn}
+          disabled={selected === 0 && totalCustomMinutes == 0}
           loading={startLoading}
           loadingText={setupStrings.startLoadingButton}
           leftIcon={
