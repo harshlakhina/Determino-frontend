@@ -1,4 +1,4 @@
-import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { Icon } from "@iconify/react";
 import {
   clearSession,
@@ -14,6 +14,8 @@ type Props = {
 export default function TimerSuccessModal({ plannedDuration = 0 }: Props) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const { sessionEndType } = useAppSelector((state) => state.focus);
+  const showRepeatButton = sessionEndType === "AUTO";
 
   function handleContinue() {
     dispatch(closeSuccessModal());
@@ -164,16 +166,17 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: Props) {
         </div>
         {/* Buttons */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <button
-            className="flex-1 rounded-xl border border-white/10 py-3 text-sm font-medium text-white transition hover:bg-white/5"
-            onClick={handleRepeatSession}
-          >
-            <span className="flex items-center justify-center gap-2">
-              <Icon icon="solar:refresh-bold" />
-              Repeat Session
-            </span>
-          </button>
-
+          {showRepeatButton && (
+            <button
+              className="flex-1 rounded-xl border border-white/10 py-3 text-sm font-medium text-white transition hover:bg-white/5"
+              onClick={handleRepeatSession}
+            >
+              <span className="flex items-center justify-center gap-2">
+                <Icon icon="solar:refresh-bold" />
+                Repeat Session
+              </span>
+            </button>
+          )}
           <button
             className="flex-1 rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 py-3 text-sm font-medium text-white transition hover:opacity-90"
             onClick={() => navigate(ROUTES.home)}

@@ -74,7 +74,7 @@ function FocusSession() {
   }
 
   function handleFinishSession() {
-    dispatch(finishSessionRequest());
+    dispatch(finishSessionRequest({ endType: "MANUAL" }));
     setShowFinishModal(false);
   }
 

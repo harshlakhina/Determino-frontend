@@ -132,7 +132,7 @@ function* handleResumeSession() {
   }
 }
 
-function* handleFinishSession() {
+function* handleFinishSession(action: PayloadAction<string>) {
   try {
     const token: string = yield select(selectAccessToken);
 
@@ -147,7 +147,7 @@ function* handleFinishSession() {
       },
     );
 
-    yield put(finishSessionSuccess());
+    yield put(finishSessionSuccess({ endType: action.payload }));
   } catch (error) {
     const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
 
@@ -156,7 +156,7 @@ function* handleFinishSession() {
 }
 
 function* handleSessionExpired() {
-  yield put(finishSessionRequest());
+  yield put(finishSessionRequest({ endType: "AUTO" }));
 }
 
 export function* focusSaga() {
