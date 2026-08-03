@@ -20,6 +20,8 @@ export type FocusState = {
   finishLoading: boolean;
 
   error: string | null;
+
+    showSuccessModal: boolean;
 };
 
 export type StartFocusSessionPayload = {

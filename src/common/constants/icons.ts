@@ -21,4 +21,5 @@ export const ICONS = {
   solar: "solar:refresh-circle-bold-duotone",
   notification: "mingcute:notification-line",
   play: "mdi-light:play",
+  timer: "material-symbols:timer-outline",
 };

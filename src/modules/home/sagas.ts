@@ -19,6 +19,7 @@ import {
   finishSessionRequest,
   resumeSessionFailure,
   finishSessionFailure,
+  sessionExpired,
 } from "./slice";
 import { errorToast, successToast } from "@/common/utils/toast";
 import { getApiErrorMessage } from "@/common/utils/apiError";
@@ -74,7 +75,6 @@ function* handleStartFocusSession(
     );
 
     yield put(startFocusSessionSuccess(response.data.data));
-    successToast(focusToast.startSuccess);
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       focusToast.fallbackError,
@@ -149,11 +149,14 @@ function* handleFinishSession() {
 
     yield put(finishSessionSuccess());
   } catch (error) {
-      const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
+    const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
 
     yield put(finishSessionFailure(errorMessage));
-
   }
+}
+
+function* handleSessionExpired() {
+  yield put(finishSessionRequest());
 }
 
 export function* focusSaga() {
@@ -162,4 +165,5 @@ export function* focusSaga() {
   yield takeLatest(pauseSessionRequest.type, handlePauseSession);
   yield takeLatest(resumeSessionRequest.type, handleResumeSession);
   yield takeLatest(finishSessionRequest.type, handleFinishSession);
+  yield takeLatest(sessionExpired.type, handleSessionExpired);
 }
