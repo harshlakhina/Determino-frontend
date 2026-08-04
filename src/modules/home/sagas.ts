@@ -156,7 +156,7 @@ function* handleFinishSession(action: PayloadAction<string>) {
 }
 
 function* handleSessionExpired() {
-  yield put(finishSessionRequest({ endType: "AUTO" }));
+  yield put(finishSessionRequest("AUTO"));
 }
 
 export function* focusSaga() {

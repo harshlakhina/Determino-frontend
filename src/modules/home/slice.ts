@@ -19,6 +19,8 @@ const initialState: FocusState = {
 
   showSuccessModal: false,
   sessionEndType: null,
+
+  isFinishing: false,
 };
 
 const focusSlice = createSlice({
@@ -102,6 +104,7 @@ const focusSlice = createSlice({
 
     finishSessionSuccess: (state, action) => {
       state.finishLoading = false;
+      state.isFinishing = false;
       state.showSuccessModal = true;
       state.sessionEndType = action.payload.endType;
     },
@@ -109,9 +112,12 @@ const focusSlice = createSlice({
     finishSessionFailure: (state, action: PayloadAction<string>) => {
       state.finishLoading = false;
       state.error = action.payload;
+       state.isFinishing = false;
     },
 
-    sessionExpired: () => {},
+    sessionExpired: (state) => {
+      state.isFinishing = true;
+    },
 
     closeSuccessModal: (state) => {
       state.showSuccessModal = false;

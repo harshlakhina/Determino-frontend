@@ -23,6 +23,8 @@ export type FocusState = {
 
   showSuccessModal: boolean;
   sessionEndType: "AUTO" | "MANUAL" | null;
+
+  isFinishing: boolean;
 };
 
 export type StartFocusSessionPayload = {

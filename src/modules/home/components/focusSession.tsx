@@ -34,6 +34,7 @@ function FocusSession() {
     resumeLoading,
     finishLoading,
     showSuccessModal,
+    isFinishing,
   } = useAppSelector((state) => state.focus);
 
   const buttonLoading = pauseLoading || resumeLoading || finishLoading;
@@ -57,7 +58,7 @@ function FocusSession() {
   useEffect(() => {
     if (!session) return;
 
-    if (session.status === "RUNNING" && secondsLeft <= 1) {
+    if (session.status === "RUNNING" && secondsLeft <= 1 && !isFinishing) {
       dispatch(sessionExpired());
     }
   }, [session, secondsLeft, dispatch]);
@@ -74,7 +75,7 @@ function FocusSession() {
   }
 
   function handleFinishSession() {
-    dispatch(finishSessionRequest({ endType: "MANUAL" }));
+    dispatch(finishSessionRequest("MANUAL"));
     setShowFinishModal(false);
   }
 
