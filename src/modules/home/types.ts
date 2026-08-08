@@ -27,7 +27,7 @@ export type FocusState = {
   isFinishing: boolean;
 
   analyticsLoading: boolean;
-  analyticsData: any|null;
+  analyticsData: unknown | null;
   analticsFailure: string | null;
 };
 
@@ -36,3 +36,39 @@ export type StartFocusSessionPayload = {
 };
 
 export type FocusSessionApiResponse = ApiResponse<FocusSessionData>;
+
+export type RecentSession = {
+  id: string;
+  startedAt: string;
+  endedAt: string;
+  plannedDurationMinutes: number;
+  totalPausedSeconds: number;
+  actualStudyMinutes: number;
+  focusPercentage: number;
+};
+
+export type RecentSessionsProps = {
+  data?: RecentSession[];
+};
+
+export type HomeStatsCardProps = {
+  data?: {
+    todaymin?: number;
+    totalmin?: number;
+  };
+};
+
+export type CardProps = {
+  card: {
+    title: string;
+    value: string;
+    subtitle?: string;
+    progress?: number;
+    icon: string;
+    color: string;
+  };
+};
+
+export type TimerSuccessModalProps = {
+  plannedDuration?: number;
+};

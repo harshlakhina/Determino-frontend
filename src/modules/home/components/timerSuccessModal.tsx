@@ -9,12 +9,9 @@ import {
   closeSuccessModal,
   startFocusSessionRequest,
 } from "../slice";
+import type { TimerSuccessModalProps } from "../types";
 
-type Props = {
-  plannedDuration?: number;
-};
-
-export default function TimerSuccessModal({ plannedDuration = 0 }: Props) {
+export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessModalProps) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 

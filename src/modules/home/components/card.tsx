@@ -1,17 +1,7 @@
 import { Icon } from "@iconify/react";
+import type { CardProps } from "../types";
 
-type Props = {
-  card: {
-    title: string;
-    value: string;
-    subtitle?: string;
-    progress?: number;
-    icon: string;
-    color: string;
-  };
-};
-
-export default function Card({ card }: Props) {
+export default function Card({ card }: CardProps) {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:shadow-md">
       {/* Header */}

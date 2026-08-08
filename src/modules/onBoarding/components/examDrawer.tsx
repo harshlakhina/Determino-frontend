@@ -4,18 +4,7 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 
 import { STRINGS } from "@/common/constants/string";
-import type { ExamOption } from "../types";
-
-interface ExamDrawerProps {
-  exams: ExamOption[];
-  error?: string | null;
-  loading?: boolean;
-  open: boolean;
-  selectedExamId: string;
-  onClose: () => void;
-  onRetry: () => void;
-  onSelect: (exam: ExamOption) => void;
-}
+import type { ExamOption, ExamDrawerProps } from "../types";
 
 function ExamDrawer({
   exams,

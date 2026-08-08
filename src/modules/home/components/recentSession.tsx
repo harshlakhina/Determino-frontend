@@ -2,19 +2,7 @@ import { Icon } from "@iconify/react";
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 
-type RecentSession = {
-  id: string;
-  startedAt: string;
-  endedAt: string;
-  plannedDurationMinutes: number;
-  totalPausedSeconds: number;
-  actualStudyMinutes: number;
-  focusPercentage: number;
-};
-
-type RecentSessionsProps = {
-  data?: RecentSession[];
-};
+import type { RecentSessionsProps } from "../types";
 
 /* =========================================================
    HELPERS

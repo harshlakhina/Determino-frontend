@@ -1,11 +1,6 @@
 import Card from "./card";
 
-type HomeStatsCardProps = {
-  data?: {
-    todaymin?: number;
-    totalmin?: number;
-  };
-};
+import type { HomeStatsCardProps } from "../types";
 
 function HomeStastsCard({ data }: HomeStatsCardProps) {
   if (!data) return null;

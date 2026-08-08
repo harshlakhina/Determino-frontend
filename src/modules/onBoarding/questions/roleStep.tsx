@@ -7,15 +7,7 @@ import { STRINGS } from "@/common/constants/string";
 import colors from "@/common/theme/colors";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { submitOnBoardingSteps } from "../onBoardingSlice";
-
-type UserStatus = "ASPIRANT" | "CLEARED_CANDIDATE";
-
-type StatusOption = {
-  value: UserStatus;
-  title: string;
-  description: string;
-  icon: string;
-};
+import type { UserStatus, StatusOption } from "../types";
 
 const roleText = STRINGS.onBoarding.role;
 const statusOptions = roleText.options as StatusOption[];
