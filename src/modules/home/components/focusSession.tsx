@@ -152,9 +152,9 @@ function FocusSession() {
                 cx={knobX}
                 cy={knobY}
                 r="7"
-                fill="#e9d5ff"
+                fill="#D9D2FF"
                 style={{
-                  filter: "drop-shadow(0 0 8px #c084fc)",
+                  filter: "drop-shadow(0 0 8px #9D88FF)",
                 }}
               />
             </svg>
@@ -163,10 +163,10 @@ function FocusSession() {
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <Icon
                 icon="solar:leaf-bold-duotone"
-                className="mb-2 text-2xl text-purple-400"
+                className="mb-2 text-2xl text-primary-400"
               />
 
-              <span className="text-xs tracking-[0.25em] text-purple-300">
+              <span className="text-xs tracking-[0.25em] text-primary-300">
                 {STRINGS.home.focus.setup.focusing}
               </span>
 
@@ -207,7 +207,7 @@ function FocusSession() {
               type="button"
               disabled={buttonLoading}
               onClick={() => setShowFinishModal(true)}
-              className="flex w-full items-center justify-center rounded-full bg-purple-600 px-8 py-3 sm:w-auto"
+              className="flex w-full items-center justify-center rounded-full bg-primary-600 px-8 py-3 sm:w-auto"
             >
               <Icon icon="mdi:stop" className="h-6 w-6" />
 

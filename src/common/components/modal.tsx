@@ -18,10 +18,10 @@ function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div className="w-full max-w-md rounded-2xl bg-[#16141f] p-6 shadow-xl">
         <div className="mb-4 flex justify-center">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-500/20">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-500/20">
             <Icon
               icon={ICONS.timer}
-              className="h-8 w-8 text-violet-400"
+              className="h-8 w-8 text-primary-400"
             />
           </div>
         </div>

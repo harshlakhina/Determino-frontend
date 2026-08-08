@@ -41,14 +41,14 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
           {/* Success Icon */}
           <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
             {/* Glow */}
-            <div className="absolute inset-2 rounded-full bg-violet-600/20 blur-xl" />
+            <div className="absolute inset-2 rounded-full bg-primary-600/20 blur-xl" />
 
             {/* Circle */}
-            <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-purple-700">
+            <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-primary-700">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
                 <Icon
                   icon="mdi:check-bold"
-                  className="h-7 w-7 text-violet-600"
+                  className="h-7 w-7 text-primary-600"
                 />
               </div>
             </div>
@@ -56,7 +56,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
             {/* Small stars */}
             <Icon
               icon="solar:star-bold"
-              className="absolute left-0 top-5 h-3 w-3 text-violet-400"
+              className="absolute left-0 top-5 h-3 w-3 text-primary-400"
             />
 
             <Icon
@@ -66,14 +66,14 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
 
             <Icon
               icon="solar:star-bold"
-              className="absolute right-0 bottom-4 h-2.5 w-2.5 text-violet-400"
+              className="absolute right-0 bottom-4 h-2.5 w-2.5 text-primary-400"
             />
           </div>
 
           {/* Heading */}
           <div className="mt-2 text-center">
             <h1 className="text-2xl font-bold text-white">
-              {STRINGS.home.timerSuccessModal.session} <span className="text-violet-400">{STRINGS.home.timerSuccessModal.complete}</span>
+              {STRINGS.home.timerSuccessModal.session} <span className="text-primary-400">{STRINGS.home.timerSuccessModal.complete}</span>
             </h1>
 
             <p className="mt-2 text-sm text-gray-400">
@@ -87,7 +87,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
 
           {/* Session Recorded */}
           <div className="mt-6 flex items-center gap-3 rounded-xl border border-white/10 bg-[#1b1828] p-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-600">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-600">
               <Icon icon="mdi:check" className="h-7 w-7 text-white" />
             </div>
 
@@ -123,7 +123,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
               <button
                 type="button"
                 onClick={handleRepeatSession}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 text-sm font-medium text-violet-300 transition hover:bg-white/5"
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 text-sm font-medium text-primary-300 transition hover:bg-white/5"
               >
                 <Icon icon="solar:refresh-bold" className="h-4 w-4" />
                 {STRINGS.home.timerSuccessModal.startAnother}
@@ -133,7 +133,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
             <button
               type="button"
               onClick={handleViewProgress}
-              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 text-sm font-semibold text-white transition hover:opacity-90"
+              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 text-sm font-semibold text-white transition hover:opacity-90"
             >
               <Icon icon="solar:chart-2-bold" className="h-4 w-4" />
               {STRINGS.home.timerSuccessModal.viewProgress}

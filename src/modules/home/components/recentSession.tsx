@@ -125,7 +125,7 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
 
         <button
           type="button"
-          className="text-sm font-medium text-violet-600 transition hover:text-violet-700"
+          className="text-sm font-medium text-primary-600 transition hover:text-primary-700"
         >
           {STRINGS.home.recentSession.viewAll}
         </button>
@@ -133,8 +133,8 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
 
       {recentSessions.length === 0 && (
         <div className="flex min-h-[220px] flex-col items-center justify-center px-6 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100">
-            <Icon icon={ICONS.timer} className="h-6 w-6 text-violet-600" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100">
+            <Icon icon={ICONS.timer} className="h-6 w-6 text-primary-600" />
           </div>
 
           <h3 className="mt-4 text-sm font-semibold text-gray-900">
@@ -182,10 +182,10 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
               <div className="flex min-w-0 items-center gap-4">
                 {/* Icon */}
 
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-100">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-100">
                   <Icon
                     icon={ICONS.timer}
-                    className="h-6 w-6 text-violet-600"
+                    className="h-6 w-6 text-primary-600"
                   />
                 </div>
 
@@ -231,9 +231,9 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
                   <span className="text-sm text-gray-500">{STRINGS.home.recentSession.focusedLabel}</span>
                 </div>
 
-                <div className="h-2 w-full overflow-hidden rounded-full bg-violet-100">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-primary-100">
                   <div
-                    className="h-full rounded-full bg-violet-600 transition-all duration-500"
+                    className="h-full rounded-full bg-primary-600 transition-all duration-500"
                     style={{
                       width: `${focusPercentage}%`,
                     }}
@@ -254,10 +254,10 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
               {/* Top */}
 
               <div className="flex items-start gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-100">
                   <Icon
                     icon={ICONS.timer}
-                    className="h-5 w-5 text-violet-600"
+                    className="h-5 w-5 text-primary-600"
                   />
                 </div>
 
@@ -321,9 +321,9 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
                   </span>
                 </div>
 
-                <div className="h-2 overflow-hidden rounded-full bg-violet-100">
+                <div className="h-2 overflow-hidden rounded-full bg-primary-100">
                   <div
-                    className="h-full rounded-full bg-violet-600 transition-all duration-500"
+                    className="h-full rounded-full bg-primary-600 transition-all duration-500"
                     style={{
                       width: `${focusPercentage}%`,
                     }}
