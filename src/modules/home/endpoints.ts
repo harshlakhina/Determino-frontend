@@ -4,4 +4,5 @@ export const HOME_ENDPOINTS = {
   pauseSession: "study-session/pause",
   resumeSession: "study-session/resume",
   finishSession: "study-session/finish",
+  analyticDashboard: "analytics/dashboard",
 };

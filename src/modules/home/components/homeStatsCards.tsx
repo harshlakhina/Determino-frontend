@@ -1,0 +1,57 @@
+import Card from "./card";
+
+type HomeStatsCardProps = {
+  data?: {
+    todaymin?: number;
+    totalmin?: number;
+  };
+};
+
+function HomeStastsCard({ data }: HomeStatsCardProps) {
+  if (!data) return null;
+
+  const homeStatsCards = [
+    {
+      id: 1,
+      title: "Today's Study",
+      icon: "solar:clock-circle-bold",
+      value: `${data.todaymin ?? 0} min`,
+      subtitle: "Goal: 04h 00m",
+      color: "violet",
+    },
+    {
+      id: 2,
+      title: "Study Streak",
+      icon: "solar:fire-bold",
+      value: "12 Days",
+      subtitle: "Keep it up! 🔥",
+      color: "orange",
+    },
+    {
+      id: 3,
+      title: "Total Hours",
+      icon: "solar:clock-circle-bold",
+      value: `${data.totalmin ?? 0} min`,
+      subtitle: "This Month",
+      color: "blue",
+    },
+    {
+      id: 4,
+      title: "Rank",
+      icon: "solar:crown-bold",
+      value: "#142",
+      subtitle: "In your league",
+      color: "purple",
+    },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 gap-4 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+      {homeStatsCards.map((card) => (
+        <Card key={card.id} card={card} />
+      ))}
+    </div>
+  );
+}
+
+export default HomeStastsCard;

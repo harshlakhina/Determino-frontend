@@ -20,6 +20,9 @@ import {
   resumeSessionFailure,
   finishSessionFailure,
   sessionExpired,
+  analyticsRequest,
+  analyticsFailure,
+  analyticsSuccess,
 } from "./slice";
 import { errorToast, successToast } from "@/common/utils/toast";
 import { getApiErrorMessage } from "@/common/utils/apiError";
@@ -30,6 +33,7 @@ import type {
   StartFocusSessionPayload,
 } from "./types";
 import type { RootState } from "@/store/store";
+import type { SagaIterator } from "redux-saga";
 
 const focusToast = STRINGS.home.focus.toast;
 
@@ -159,6 +163,21 @@ function* handleSessionExpired() {
   yield put(finishSessionRequest("AUTO"));
 }
 
+function* getAnalyticsData(): SagaIterator {
+  try {
+    const token: string = yield select(selectAccessToken);
+    const response = yield call(api.get, HOME_ENDPOINTS.analyticDashboard, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    yield put(analyticsSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
+    yield put(analyticsFailure(errorMessage));
+  }
+}
+
 export function* focusSaga() {
   yield takeLatest(checkCurrentSessionRequest.type, handleCheckCurrentSession);
   yield takeLatest(startFocusSessionRequest.type, handleStartFocusSession);
@@ -166,4 +185,5 @@ export function* focusSaga() {
   yield takeLatest(resumeSessionRequest.type, handleResumeSession);
   yield takeLatest(finishSessionRequest.type, handleFinishSession);
   yield takeLatest(sessionExpired.type, handleSessionExpired);
+  yield takeLatest(analyticsRequest.type, getAnalyticsData);
 }

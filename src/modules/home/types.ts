@@ -25,6 +25,10 @@ export type FocusState = {
   sessionEndType: "AUTO" | "MANUAL" | null;
 
   isFinishing: boolean;
+
+  analyticsLoading: boolean;
+  analyticsData: any|null;
+  analticsFailure: string | null;
 };
 
 export type StartFocusSessionPayload = {

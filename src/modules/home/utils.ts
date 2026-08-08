@@ -71,3 +71,90 @@ export const calculateProgressMath = (
     knobY,
   };
 };
+
+export function getDaysOfYear(year: number) {
+  const days: Date[] = [];
+
+  const current = new Date(year, 0, 1);
+  const last = new Date(year, 11, 31);
+
+  while (current <= last) {
+    days.push(new Date(current));
+    current.setDate(current.getDate() + 1);
+  }
+
+  return days;
+}
+export function groupIntoWeeks(days: Date[]) {
+  const weeks = [];
+
+  let week = [];
+
+  const firstDay = days[0].getDay();
+
+  for (let i = 0; i < firstDay; i++) {
+    week.push(null);
+  }
+
+  for (const day of days) {
+    week.push(day);
+
+    if (week.length === 7) {
+      weeks.push(week);
+      week = [];
+    }
+  }
+
+  while (week.length > 0 && week.length < 7) {
+    week.push(null);
+  }
+
+  if (week.length) {
+    weeks.push(week);
+  }
+
+  return weeks;
+}
+
+export function createActivityMap(data: { date: string; studiedMinutes: number }[]) {
+  const map = new Map<string, number>();
+
+  data.forEach((item) => {
+    map.set(item.date, item.studiedMinutes);
+  });
+
+  return map;
+}
+
+export const HEATMAP_COLORS = [
+  "#F3F4F6",
+  "#EFEAFF",
+  "#DDD0FF",
+  "#B69CFF",
+  "#7A5AF8",
+];
+
+export function getLevel(minutes: number) {
+  if (minutes === 0) return 0;
+  if (minutes <= 30) return 1;
+  if (minutes <= 60) return 2;
+  if (minutes <= 120) return 3;
+  return 4;
+}
+
+export const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export function getMonthLabels(weeks: any) {
+  const labels = [];
+  let lastmonth = -1;
+
+  for (const week of weeks) {
+    const firstday = week.find(Boolean);
+
+    if (firstday && firstday.getMonth() != lastmonth) {
+      lastmonth = firstday.getMonth();
+      labels.push(firstday.toLocaleString("default", { month: "short" }));
+    } else labels.push("");
+  }
+
+  return labels;
+}

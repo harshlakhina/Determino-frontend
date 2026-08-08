@@ -21,6 +21,10 @@ const initialState: FocusState = {
   sessionEndType: null,
 
   isFinishing: false,
+
+  analyticsLoading: false,
+  analyticsData: null,
+  analticsFailure: null,
 };
 
 const focusSlice = createSlice({
@@ -112,7 +116,7 @@ const focusSlice = createSlice({
     finishSessionFailure: (state, action: PayloadAction<string>) => {
       state.finishLoading = false;
       state.error = action.payload;
-       state.isFinishing = false;
+      state.isFinishing = false;
     },
 
     sessionExpired: (state) => {
@@ -124,6 +128,20 @@ const focusSlice = createSlice({
     },
     clearSession: (state) => {
       state.session = null;
+    },
+
+    analyticsRequest: (state) => {
+      state.analyticsLoading = true;
+      state.analticsFailure = null;
+    },
+    analyticsSuccess: (state, action) => {
+      state.analyticsLoading = false;
+      state.analyticsData = action.payload;
+    },
+
+    analyticsFailure: (state, action) => {
+      state.analyticsLoading = false;
+      state.analticsFailure = action.payload;
     },
   },
 });
@@ -153,6 +171,10 @@ export const {
 
   closeSuccessModal,
   clearSession,
+
+  analyticsRequest,
+  analyticsFailure,
+  analyticsSuccess,
 } = focusSlice.actions;
 
 export default focusSlice.reducer;
