@@ -1,3 +1,4 @@
+import { STRINGS } from "@/common/constants/string";
 import {
   HEATMAP_COLORS,
   WEEK_DAYS,
@@ -41,7 +42,7 @@ function HeatMap({ data }: any) {
 
   return (
     <div className="w-full rounded-3xl border border-gray-100 bg-white p-6 shadow-md mt-10">
-      <h2 className="mb-6 text-2xl font-bold text-gray-800">Study Heatmap</h2>
+      <h2 className="mb-6 text-2xl font-bold text-gray-800">{STRINGS.home.heatMap.title}</h2>
 
       <div className="overflow-x-auto">
         <div className="inline-block min-w-max">
@@ -113,7 +114,7 @@ function HeatMap({ data }: any) {
 
           {/* Legend */}
           <div className="mt-6 flex justify-center items-center gap-2 text-sm text-gray-500">
-            <span>Less</span>
+            <span>{STRINGS.home.heatMap.less}</span>
             {HEATMAP_COLORS.map((color, index) => (
               <div
                 key={index}
@@ -121,7 +122,7 @@ function HeatMap({ data }: any) {
                 style={{ backgroundColor: color }}
               />
             ))}
-            <span>More</span>
+            <span>{STRINGS.home.heatMap.more}</span>
           </div>
         </div>
       </div>

@@ -65,7 +65,7 @@ function FocusBanner() {
         {/* <div className="relative hidden h-[260px] lg:block">
           <img
             src={IMAGES.focusTorch}
-            alt="Focus workspace"
+            alt={bannerStrings.workspaceImageAlt}
             draggable={false}
             className="absolute bottom-0 right-0 h-full w-full select-none object-contain"
           />

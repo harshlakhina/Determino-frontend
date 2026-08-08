@@ -49,7 +49,7 @@ function* logoutSaga() {
     yield put(logoutSuccess());
   } catch (error) {
     yield put(
-      logoutFailure(error instanceof Error ? error.message : "Logout failed"),
+      logoutFailure(error instanceof Error ? error.message : loginToast.logoutFailure),
     );
   }
 }

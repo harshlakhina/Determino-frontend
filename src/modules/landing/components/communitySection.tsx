@@ -15,7 +15,7 @@ export default function CommunitySection() {
         <div className="order-1 flex w-full justify-center lg:justify-start">
           <img
             src={IMAGES.demo}
-            alt={community.imageAlt || "Community illustration"}
+            alt={community.imageAlt || community.imageAltFallback}
             className="
               h-auto
               w-full

@@ -261,7 +261,7 @@ function FocusSetup() {
           <div className="w-full max-w-md">
             <img
               src={IMAGES.signUp}
-              alt="Focus"
+              alt={setupStrings.focusImageAlt}
               className="mx-auto w-full max-w-sm object-contain lg:max-w-md"
             />
 

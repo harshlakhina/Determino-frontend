@@ -219,10 +219,10 @@ function FocusSession() {
 
       <Modal
         open={showFinishModal}
-        title="Complete Focus Session?"
-        description="  Your progress will be saved automatically. You can always start another focus session whenever you're ready."
-        confirmText="Finish"
-        cancelText="Continue Studying"
+        title={sessionStrings.finishModalTitle}
+        description={sessionStrings.finishModalDesc}
+        confirmText={sessionStrings.finishModalConfirm}
+        cancelText={sessionStrings.finishModalCancel}
         confirmLoading={finishLoading}
         onCancel={() => setShowFinishModal(false)}
         onConfirm={handleFinishSession}

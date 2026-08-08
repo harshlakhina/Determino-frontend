@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { ROUTES } from "@/common/constants/routes";
+import { STRINGS } from "@/common/constants/string";
 
 import {
-  clearSession,
   closeSuccessModal,
   startFocusSessionRequest,
 } from "../slice";
@@ -76,15 +76,15 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: Props) {
           {/* Heading */}
           <div className="mt-2 text-center">
             <h1 className="text-2xl font-bold text-white">
-              Session <span className="text-violet-400">Complete!</span>
+              {STRINGS.home.timerSuccessModal.session} <span className="text-violet-400">{STRINGS.home.timerSuccessModal.complete}</span>
             </h1>
 
             <p className="mt-2 text-sm text-gray-400">
-              You stayed focused and got the work done.
+              {STRINGS.home.timerSuccessModal.subtitle}
             </p>
 
             <p className="mt-1 text-sm text-gray-400">
-              Keep the streak going! 🔥
+              {STRINGS.home.timerSuccessModal.streak}
             </p>
           </div>
 
@@ -96,11 +96,11 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: Props) {
 
             <div>
               <p className="text-sm font-semibold text-white">
-                Focus session recorded
+                {STRINGS.home.timerSuccessModal.recordedTitle}
               </p>
 
               <p className="mt-1 text-xs text-gray-400">
-                Your study time has been saved successfully.
+                {STRINGS.home.timerSuccessModal.recordedDesc}
               </p>
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: Props) {
                 icon="solar:star-bold"
                 className="h-3.5 w-3.5 text-yellow-400"
               />
-              Small steps today. Big results tomorrow.
+              {STRINGS.home.timerSuccessModal.quote}
             </div>
 
             <div className="h-px flex-1 bg-white/10" />
@@ -129,7 +129,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: Props) {
                 className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 text-sm font-medium text-violet-300 transition hover:bg-white/5"
               >
                 <Icon icon="solar:refresh-bold" className="h-4 w-4" />
-                Start Another Session
+                {STRINGS.home.timerSuccessModal.startAnother}
               </button>
             )}
 
@@ -139,7 +139,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: Props) {
               className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 text-sm font-semibold text-white transition hover:opacity-90"
             >
               <Icon icon="solar:chart-2-bold" className="h-4 w-4" />
-              View Progress
+              {STRINGS.home.timerSuccessModal.viewProgress}
               <Icon icon="solar:arrow-right-bold" className="h-4 w-4" />
             </button>
           </div>

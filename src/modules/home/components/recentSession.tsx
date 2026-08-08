@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import { ICONS } from "@/common/constants/icons";
+import { STRINGS } from "@/common/constants/string";
 
 type RecentSession = {
   id: string;
@@ -87,15 +88,15 @@ const getDayLabel = (dateString: string) => {
   );
 
   if (difference === 0) {
-    return "Today";
+    return STRINGS.home.recentSession.today;
   }
 
   if (difference === 1) {
-    return "Yesterday";
+    return STRINGS.home.recentSession.yesterday;
   }
 
   if (difference === 2) {
-    return "2 days ago";
+    return STRINGS.home.recentSession.twoDaysAgo;
   }
 
   return date.toLocaleDateString([], {
@@ -131,14 +132,14 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
 
       <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 sm:px-6">
         <h2 className="text-base font-semibold text-gray-900 sm:text-lg">
-          Recent Focus Sessions
+          {STRINGS.home.recentSession.title}
         </h2>
 
         <button
           type="button"
           className="text-sm font-medium text-violet-600 transition hover:text-violet-700"
         >
-          View All
+          {STRINGS.home.recentSession.viewAll}
         </button>
       </div>
 
@@ -149,11 +150,11 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
           </div>
 
           <h3 className="mt-4 text-sm font-semibold text-gray-900">
-            No focus sessions yet
+            {STRINGS.home.recentSession.emptyTitle}
           </h3>
 
           <p className="mt-1 max-w-sm text-sm text-gray-500">
-            Complete a focus session and your recent activity will appear here.
+            {STRINGS.home.recentSession.emptyDescription}
           </p>
         </div>
       )}
@@ -230,7 +231,7 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
                   {formatDuration(session.actualStudyMinutes)}
                 </p>
 
-                <p className="mt-2 text-sm text-gray-500">focused</p>
+                <p className="mt-2 text-sm text-gray-500">{STRINGS.home.recentSession.focusedLabel}</p>
               </div>
 
               <div className="min-w-0">
@@ -239,7 +240,7 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
                     {focusPercentage}%
                   </span>
 
-                  <span className="text-sm text-gray-500">focused</span>
+                  <span className="text-sm text-gray-500">{STRINGS.home.recentSession.focusedLabel}</span>
                 </div>
 
                 <div className="h-2 w-full overflow-hidden rounded-full bg-violet-100">
@@ -257,7 +258,7 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
                   {formatDuration(totalMinutes)}
                 </p>
 
-                <p className="mt-2 text-sm text-gray-500">total</p>
+                <p className="mt-2 text-sm text-gray-500">{STRINGS.home.recentSession.totalLabel}</p>
               </div>
             </div>
 
@@ -301,7 +302,7 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
                 {/* Focused */}
 
                 <div className="rounded-xl bg-gray-50 p-3">
-                  <p className="text-xs text-gray-500">Focused</p>
+                  <p className="text-xs text-gray-500">{STRINGS.home.recentSession.focusedCapitalized}</p>
 
                   <p className="mt-1 text-lg font-semibold text-gray-900">
                     {formatDuration(session.actualStudyMinutes)}
@@ -311,7 +312,7 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
                 {/* Total */}
 
                 <div className="rounded-xl bg-gray-50 p-3">
-                  <p className="text-xs text-gray-500">Total</p>
+                  <p className="text-xs text-gray-500">{STRINGS.home.recentSession.totalCapitalized}</p>
 
                   <p className="mt-1 text-lg font-semibold text-gray-900">
                     {formatDuration(totalMinutes)}
@@ -324,7 +325,7 @@ function RecentSessions({ data = [] }: RecentSessionsProps) {
               <div className="mt-4">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-xs font-medium text-gray-500">
-                    Focus
+                    {STRINGS.home.recentSession.focusLabel}
                   </span>
 
                   <span className="text-sm font-semibold text-gray-900">
