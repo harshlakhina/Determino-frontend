@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import { useEffect, useState } from "react";
+import { ICONS } from "../constants/icons";
 
 function CurrentTime() {
   const [currentTime, setCurrentTime] = useState("");
@@ -23,7 +24,7 @@ function CurrentTime() {
 
   return (
     <span className="text-md flex items-center gap-2 text-text-secondary">
-      <Icon icon="solar:moon-outline" />
+      <Icon icon={ICONS.moon} />
       {currentTime}
     </span>
   );

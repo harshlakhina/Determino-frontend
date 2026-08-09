@@ -34,7 +34,7 @@ function FocusBanner() {
 
           <div className="mt-10 flex gap-3">
             <Icon
-              icon="solar:quote-up-bold"
+              icon={ICONS.quoteUp}
               className="mt-1 text-[28px] text-primary-600"
             />
 

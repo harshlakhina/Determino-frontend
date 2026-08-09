@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { ROUTES } from "@/common/constants/routes";
 import { STRINGS } from "@/common/constants/string";
+import { ICONS } from "@/common/constants/icons";
 
 import {
   closeSuccessModal,
@@ -47,7 +48,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
             <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-primary-700">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
                 <Icon
-                  icon="mdi:check-bold"
+                  icon={ICONS.check}
                   className="h-7 w-7 text-primary-600"
                 />
               </div>
@@ -55,17 +56,17 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
 
             {/* Small stars */}
             <Icon
-              icon="solar:star-bold"
+              icon={ICONS.starSolid}
               className="absolute left-0 top-5 h-3 w-3 text-primary-400"
             />
 
             <Icon
-              icon="solar:star-bold"
+              icon={ICONS.starSolid}
               className="absolute right-1 top-3 h-3 w-3 text-yellow-400"
             />
 
             <Icon
-              icon="solar:star-bold"
+              icon={ICONS.starSolid}
               className="absolute right-0 bottom-4 h-2.5 w-2.5 text-primary-400"
             />
           </div>
@@ -88,7 +89,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
           {/* Session Recorded */}
           <div className="mt-6 flex items-center gap-3 rounded-xl border border-white/10 bg-[#1b1828] p-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-600">
-              <Icon icon="mdi:check" className="h-7 w-7 text-white" />
+              <Icon icon={ICONS.checkSimple} className="h-7 w-7 text-white" />
             </div>
 
             <div>
@@ -108,7 +109,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
 
             <div className="flex items-center gap-2 whitespace-nowrap text-xs text-gray-400">
               <Icon
-                icon="solar:star-bold"
+                icon={ICONS.starSolid}
                 className="h-3.5 w-3.5 text-yellow-400"
               />
               {STRINGS.home.timerSuccessModal.quote}
@@ -125,7 +126,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
                 onClick={handleRepeatSession}
                 className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 text-sm font-medium text-primary-300 transition hover:bg-white/5"
               >
-                <Icon icon="solar:refresh-bold" className="h-4 w-4" />
+                <Icon icon={ICONS.refreshSolid} className="h-4 w-4" />
                 {STRINGS.home.timerSuccessModal.startAnother}
               </button>
             )}
@@ -135,9 +136,9 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
               onClick={handleViewProgress}
               className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 text-sm font-semibold text-white transition hover:opacity-90"
             >
-              <Icon icon="solar:chart-2-bold" className="h-4 w-4" />
+              <Icon icon={ICONS.chart} className="h-4 w-4" />
               {STRINGS.home.timerSuccessModal.viewProgress}
-              <Icon icon="solar:arrow-right-bold" className="h-4 w-4" />
+              <Icon icon={ICONS.arrowRightSolid} className="h-4 w-4" />
             </button>
           </div>
         </div>

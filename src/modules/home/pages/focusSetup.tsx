@@ -102,7 +102,7 @@ function FocusSetup() {
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-50">
                     <Icon
-                      icon="solar:clock-circle-linear"
+                      icon={ICONS.clockLinear}
                       width={18}
                       className="text-primary-600"
                     />
@@ -161,7 +161,7 @@ function FocusSetup() {
                       onClick={() => updateCustomTime("hours", 1)}
                       className="mx-auto mt-4 flex h-8 w-8 items-center justify-center rounded-full text-primary-600 hover:bg-primary-50"
                     >
-                      <Icon icon="solar:alt-arrow-up-linear" width={22} />
+                      <Icon icon={ICONS.arrowUpLinear} width={22} />
                     </button>
 
                     <p className="mt-3 text-5xl font-bold text-primary-700">
@@ -173,7 +173,7 @@ function FocusSetup() {
                       onClick={() => updateCustomTime("hours", -1)}
                       className="mx-auto mt-3 flex h-8 w-8 items-center justify-center rounded-full text-primary-600 hover:bg-primary-50"
                     >
-                      <Icon icon="solar:alt-arrow-down-linear" width={22} />
+                      <Icon icon={ICONS.arrowDownLinear} width={22} />
                     </button>
                   </div>
 
@@ -190,7 +190,7 @@ function FocusSetup() {
                       onClick={() => updateCustomTime("minutes", 5)}
                       className="mx-auto mt-4 flex h-8 w-8 items-center justify-center rounded-full text-primary-600 hover:bg-primary-50"
                     >
-                      <Icon icon="solar:alt-arrow-up-linear" width={22} />
+                      <Icon icon={ICONS.arrowUpLinear} width={22} />
                     </button>
 
                     <p className="mt-3 text-5xl font-bold text-primary-700">
@@ -202,13 +202,13 @@ function FocusSetup() {
                       onClick={() => updateCustomTime("minutes", -5)}
                       className="mx-auto mt-3 flex h-8 w-8 items-center justify-center rounded-full text-primary-600 hover:bg-primary-50"
                     >
-                      <Icon icon="solar:alt-arrow-down-linear" width={22} />
+                      <Icon icon={ICONS.arrowDownLinear} width={22} />
                     </button>
                   </div>
                 </div>
 
                 <div className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-primary-50 px-4 py-2 text-xs font-medium text-text-secondary">
-                  <Icon icon="solar:clock-circle-linear" width={14} />
+                  <Icon icon={ICONS.clockLinear} width={14} />
 
                   {setupStrings.sessionDurationLabel}
 
@@ -267,7 +267,7 @@ function FocusSetup() {
 
             <div className="space-y-3 px-2 pt-6 text-center sm:px-6">
               <Icon
-                icon="mingcute:quote-left-fill"
+                icon={ICONS.quoteLeft}
                 width={28}
                 className="mx-auto text-primary-600"
               />

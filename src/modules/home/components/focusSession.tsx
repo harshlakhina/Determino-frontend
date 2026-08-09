@@ -19,6 +19,7 @@ import {
 } from "../utils";
 import Modal from "@/common/components/modal";
 import TimerSuccessModal from "./timerSuccessModal";
+import { ICONS } from "@/common/constants/icons";
 
 const sessionStrings = STRINGS.home.focus.session;
 
@@ -85,7 +86,7 @@ function FocusSession() {
         {/* Header */}
         <header className="relative z-20 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Icon icon="jam:leaf" className="h-6 w-6 text-primary-400" />
+            <Icon icon={ICONS.leafOutline} className="h-6 w-6 text-primary-400" />
 
             <span className="text-lg tracking-tight">
               {sessionStrings.title}
@@ -162,7 +163,7 @@ function FocusSession() {
             {/* Center Timer */}
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <Icon
-                icon="solar:leaf-bold-duotone"
+                icon={ICONS.leafSolid}
                 className="mb-2 text-2xl text-primary-400"
               />
 
@@ -209,7 +210,7 @@ function FocusSession() {
               onClick={() => setShowFinishModal(true)}
               className="flex w-full items-center justify-center rounded-full bg-primary-600 px-8 py-3 sm:w-auto"
             >
-              <Icon icon="mdi:stop" className="h-6 w-6" />
+              <Icon icon={ICONS.stop} className="h-6 w-6" />
 
               {sessionStrings.finishButton}
             </button>

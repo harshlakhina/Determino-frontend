@@ -56,7 +56,7 @@ function ExamDrawer({
             <div className="min-w-0">
               <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-50 to-primary-100 text-primary-700 shadow-sm">
                 <Icon
-                  icon="solar:notebook-bookmark-bold-duotone"
+                  icon={ICONS.notebook}
                   className="text-2xl"
                 />
               </div>
@@ -76,7 +76,7 @@ function ExamDrawer({
               aria-label={drawerText.closeAriaLabel}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-text-tertiary transition-all duration-200 hover:bg-background-secondary hover:text-text-primary focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-100"
             >
-              <Icon icon="solar:close-circle-linear" className="text-xl" />
+              <Icon icon={ICONS.closeCircleLinear} className="text-xl" />
             </button>
           </div>
 
@@ -86,7 +86,7 @@ function ExamDrawer({
 
           <div className="relative mt-4">
             <Icon
-              icon="solar:magnifer-linear"
+              icon={ICONS.magnifier}
               className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-lg text-text-tertiary"
             />
 
@@ -107,7 +107,7 @@ function ExamDrawer({
                 aria-label={drawerText.clearSearchAriaLabel}
                 className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-text-tertiary transition hover:bg-background-secondary hover:text-text-primary"
               >
-                <Icon icon="solar:close-circle-bold" className="text-lg" />
+                <Icon icon={ICONS.closeCircleSolid} className="text-lg" />
               </button>
             )}
           </div>
@@ -132,7 +132,7 @@ function ExamDrawer({
             <div className="flex min-h-[260px] flex-col items-center justify-center px-5 text-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-error-50 text-error-500">
                 <Icon
-                  icon="solar:refresh-circle-bold-duotone"
+                  icon={ICONS.solar}
                   className="text-3xl"
                 />
               </div>
@@ -205,13 +205,13 @@ function ExamDrawer({
                     {isSelected ? (
                       <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-600 text-common-white shadow-md">
                         <Icon
-                          icon="solar:check-read-bold"
+                          icon={ICONS.checkRead}
                           className="text-sm"
                         />
                       </span>
                     ) : (
                       <Icon
-                        icon="solar:alt-arrow-right-linear"
+                        icon={ICONS.arrowRightLinear}
                         className="shrink-0 text-sm text-text-tertiary transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary-600"
                       />
                     )}
@@ -224,7 +224,7 @@ function ExamDrawer({
           {!loading && !error && filteredExams.length === 0 && (
             <div className="flex min-h-[260px] flex-col items-center justify-center px-5 text-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-50 text-primary-500">
-                <Icon icon="solar:magnifer-linear" className="text-2xl" />
+                <Icon icon={ICONS.magnifier} className="text-2xl" />
               </div>
 
               <h3 className="mt-3 text-base font-extrabold text-text-primary">

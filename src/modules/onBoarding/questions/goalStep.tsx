@@ -106,7 +106,7 @@ function GoalStep() {
               >
                 {isSelected && (
                   <span className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-common-white shadow-md">
-                    <Icon icon="solar:check-read-bold" className="text-base" />
+                    <Icon icon={ICONS.checkRead} className="text-base" />
                   </span>
                 )}
 
