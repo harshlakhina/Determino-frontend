@@ -1,3 +1,4 @@
+import { STRINGS } from "@/common/constants/string";
 import type { FocusSessionData } from "./types";
 
 export function getRemainingSeconds(session: FocusSessionData) {
@@ -143,7 +144,7 @@ export function getLevel(minutes: number) {
 }
 
 export const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-export function getMonthLabels(weeks: any) {
+export function getMonthLabels(weeks: (Date | null)[][]) {
   const labels = [];
   let lastmonth = -1;
 
@@ -158,3 +159,122 @@ export function getMonthLabels(weeks: any) {
 
   return labels;
 }
+
+export const formatClockTime = (dateString: string) => {
+  const date = new Date(dateString);
+
+  return date.toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+};
+
+export const formatDuration = (minutes: number) => {
+  if (!minutes || minutes <= 0) {
+    return "0m";
+  }
+
+  if (minutes < 60) {
+    return `${minutes}m`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+
+  if (remainingMinutes === 0) {
+    return `${hours}h`;
+  }
+
+  return `${hours}h ${remainingMinutes}m`;
+};
+
+export const formatPausedTime = (seconds: number) => {
+  if (!seconds || seconds <= 0) {
+    return "0s";
+  }
+
+  if (seconds < 60) {
+    return `${seconds}s`;
+  }
+
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+
+  if (remainingSeconds === 0) {
+    return `${minutes}m`;
+  }
+
+  return `${minutes}m ${remainingSeconds}s`;
+};
+
+export const getDayLabel = (dateString: string) => {
+  const date = new Date(dateString);
+  const today = new Date();
+
+  const dateStart = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+  );
+
+  const todayStart = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate(),
+  );
+
+  const difference = Math.floor(
+    (todayStart.getTime() - dateStart.getTime()) / (1000 * 60 * 60 * 24),
+  );
+
+  if (difference === 0) {
+    return STRINGS.home.recentSession.today;
+  }
+
+  if (difference === 1) {
+    return STRINGS.home.recentSession.yesterday;
+  }
+
+  if (difference === 2) {
+    return STRINGS.home.recentSession.twoDaysAgo;
+  }
+
+  return date.toLocaleDateString([], {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+};
+
+export const getTotalMinutes = (startedAt: string, endedAt: string) => {
+  const start = new Date(startedAt).getTime();
+  const end = new Date(endedAt).getTime();
+
+  if (Number.isNaN(start) || Number.isNaN(end)) {
+    return 0;
+  }
+
+  return Math.max(0, Math.floor((end - start) / 60000));
+};
+
+export function toLocalDateKey(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export const formatStudyTime = (minutes: number) => {
+  if (minutes < 60) {
+    return `${minutes} min`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+
+  if (remainingMinutes === 0) {
+    return `${hours}h`;
+  }
+
+  return `${hours}h ${remainingMinutes}m`;
+};

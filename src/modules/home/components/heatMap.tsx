@@ -7,34 +7,14 @@ import {
   getLevel,
   getMonthLabels,
   groupIntoWeeks,
+  toLocalDateKey,
+  formatStudyTime,
 } from "../utils";
 
 const CELL_SIZE = 16;
 const GAP = 4;
 
-function toLocalDateKey(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-const formatStudyTime = (minutes: number) => {
-  if (minutes < 60) {
-    return `${minutes} min`;
-  }
-
-  const hours = Math.floor(minutes / 60);
-  const remainingMinutes = minutes % 60;
-
-  if (remainingMinutes === 0) {
-    return `${hours}h`;
-  }
-
-  return `${hours}h ${remainingMinutes}m`;
-};
-
-function HeatMap({ data }: any) {
+function HeatMap({ data }: { data: { date: string; studiedMinutes: number }[] }) {
   if (!data) return null;
   const weeks = groupIntoWeeks(getDaysOfYear(2026));
   const activityMap = createActivityMap(data);
