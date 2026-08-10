@@ -16,7 +16,23 @@ import {
    COMPONENT
 ========================================================= */
 
-function RecentSessions({ data = [] }: RecentSessionsProps) {
+function RecentSessions({ data = [], isLoading }: RecentSessionsProps) {
+  if (isLoading) {
+    return (
+      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white mt-10">
+        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 sm:px-6">
+          <div className="h-6 w-40 animate-pulse rounded bg-gray-200" />
+          <div className="h-5 w-20 animate-pulse rounded bg-gray-200" />
+        </div>
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="border-b border-gray-100 last:border-b-0 p-5">
+            <div className="h-20 w-full animate-pulse rounded-lg bg-gray-100" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   const recentSessions = Array.isArray(data) ? data : [];
 
   return (

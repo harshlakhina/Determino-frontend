@@ -1,4 +1,5 @@
 import { STRINGS } from "@/common/constants/string";
+import type { HeatMapProps } from "../types";
 import {
   HEATMAP_COLORS,
   WEEK_DAYS,
@@ -14,7 +15,16 @@ import {
 const CELL_SIZE = 16;
 const GAP = 4;
 
-function HeatMap({ data }: { data: { date: string; studiedMinutes: number }[] }) {
+function HeatMap({ data, isLoading }: HeatMapProps) {
+  if (isLoading) {
+    return (
+      <div className="w-full rounded-3xl border border-gray-100 bg-white p-6 shadow-md mt-10">
+        <div className="h-8 w-48 animate-pulse rounded bg-gray-200 mb-6" />
+        <div className="h-40 w-full animate-pulse rounded-lg bg-gray-100" />
+      </div>
+    );
+  }
+
   if (!data) return null;
   const weeks = groupIntoWeeks(getDaysOfYear(2026));
   const activityMap = createActivityMap(data);

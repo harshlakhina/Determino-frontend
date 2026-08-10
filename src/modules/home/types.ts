@@ -27,7 +27,7 @@ export type FocusState = {
   isFinishing: boolean;
 
   analyticsLoading: boolean;
-  analyticsData: unknown | null;
+  analyticsData: AnalyticsData | null;
   analticsFailure: string | null;
 };
 
@@ -47,8 +47,16 @@ export type RecentSession = {
   focusPercentage: number;
 };
 
+export type AnalyticsData = {
+  todayStudyMinutes: number;
+  totalStudyMinutes: number;
+  heatMap: { date: string; studiedMinutes: number }[];
+  recentSessions: RecentSession[];
+};
+
 export type RecentSessionsProps = {
   data?: RecentSession[];
+  isLoading?: boolean;
 };
 
 export type HomeStatsCardProps = {
@@ -56,6 +64,12 @@ export type HomeStatsCardProps = {
     todaymin?: number;
     totalmin?: number;
   };
+  isLoading?: boolean;
+};
+
+export type HeatMapProps = {
+  data?: { date: string; studiedMinutes: number }[];
+  isLoading?: boolean;
 };
 
 export type CardProps = {
