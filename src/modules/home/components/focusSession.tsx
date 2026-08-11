@@ -187,7 +187,7 @@ function FocusSession() {
 
             <button
               type="button"
-              // disabled={buttonLoading}
+              disabled={buttonLoading}
               onClick={handleSessionAction}
               className="w-full rounded-full border border-white/10 bg-white/5 px-8 py-3 sm:w-auto"
             >

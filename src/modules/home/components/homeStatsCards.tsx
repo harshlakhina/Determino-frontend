@@ -1,13 +1,17 @@
 import Card from "./card";
 
 import type { HomeStatsCardProps } from "../types";
+import { ICONS } from "@/common/constants/icons";
 
 function HomeStastsCard({ data, isLoading }: HomeStatsCardProps) {
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 gap-4 pt-10 sm:grid-cols-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-28 w-full animate-pulse rounded-2xl bg-gray-200" />
+          <div
+            key={i}
+            className="h-28 w-full animate-pulse rounded-2xl bg-gray-200"
+          />
         ))}
       </div>
     );
@@ -19,10 +23,10 @@ function HomeStastsCard({ data, isLoading }: HomeStatsCardProps) {
     {
       id: 1,
       title: "Today's Study",
-      icon: "solar:clock-circle-bold",
+      icon: ICONS.timer,
       value: `${data.todaymin ?? 0} min`,
-      subtitle: "Goal: 04h 00m",
-      color: "violet",
+      subtitle: "",
+      color: "5746DF",
     },
     {
       id: 2,
@@ -37,7 +41,7 @@ function HomeStastsCard({ data, isLoading }: HomeStatsCardProps) {
       title: "Total Hours",
       icon: "solar:clock-circle-bold",
       value: `${data.totalmin ?? 0} min`,
-      subtitle: "This Month",
+      subtitle: "",
       color: "blue",
     },
     {
