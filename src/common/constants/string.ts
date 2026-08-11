@@ -4,11 +4,11 @@ export const STRINGS = {
   app: {
     name: "Determino",
   },
-  
+
   about: {
     title: "About",
   },
-  
+
   features: {
     title: "Features",
   },
@@ -496,15 +496,17 @@ export const STRINGS = {
       },
       setup: {
         title: "Choose Duration",
-        description: "Select the duration that works best for your focus session.",
+        description:
+          "Select the duration that works best for your focus session.",
         customTitle: "Custom Focus Session",
-        customDescription: "Create a session that fits your schedule perfectly.",
+        customDescription:
+          "Create a session that fits your schedule perfectly.",
         suggestedTitle: "Suggested Durations",
         sessionDurationLabel: "Session Duration:",
         hours: "Hours",
         minutes: "Minutes",
         quoteText:
-          "\"The key is not to prioritize what's on your schedule, but to schedule your priorities.\"",
+          '"The key is not to prioritize what\'s on your schedule, but to schedule your priorities."',
         quoteAuthor: "— Stephen Covey",
         startButton: "Start Focus Session",
         startLoadingButton: "Starting Session...",
@@ -518,7 +520,8 @@ export const STRINGS = {
         finishButton: "Finish Session",
         ofLabel: "of",
         finishModalTitle: "Complete Focus Session?",
-        finishModalDesc: "  Your progress will be saved automatically. You can always start another focus session whenever you're ready.",
+        finishModalDesc:
+          "  Your progress will be saved automatically. You can always start another focus session whenever you're ready.",
         finishModalConfirm: "Finish",
         finishModalCancel: "Continue Studying",
       },
@@ -542,7 +545,8 @@ export const STRINGS = {
       title: "Recent Focus Sessions",
       viewAll: "View All",
       emptyTitle: "No focus sessions yet",
-      emptyDescription: "Complete a focus session and your recent activity will appear here.",
+      emptyDescription:
+        "Complete a focus session and your recent activity will appear here.",
       focusedLabel: "focused",
       totalLabel: "total",
       focusedCapitalized: "Focused",
@@ -565,6 +569,23 @@ export const STRINGS = {
     },
   },
 
+  connect: {
+    title: "Connect",
+    description: "Connect, share and grow together.",
+    activeStudyRooms: {
+      title: "Active Study Rooms",
+      viewAll: "View All",
+      liveNow: "LIVE NOW",
+    },
+
+    questionList: {
+      moreOptions: "More options",
+      helpful: "Helpful",
+      discuss: "Discuss",
+      save: "Save",
+      share: "Share",
+    },
+  },
   common: {
     save: "Save",
     cancel: "Cancel",

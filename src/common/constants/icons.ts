@@ -46,4 +46,5 @@ export const ICONS = {
   quoteLeft: "mingcute:quote-left-fill",
   moon: "solar:moon-outline",
   cross: "akar-icons:cross",
+  message:"mage:message-round"
 };

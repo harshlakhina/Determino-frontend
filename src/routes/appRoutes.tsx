@@ -12,6 +12,7 @@ import { About } from "@/modules/about";
 import { Onboarding } from "@/modules/onBoarding";
 import Home from "@/modules/home/pages/home";
 import FocusLayout from "@/modules/home/pages/focusLayout";
+import { Connect } from "@/modules/connect";
 
 const router = createBrowserRouter([
   {
@@ -63,6 +64,10 @@ const router = createBrowserRouter([
           {
             path: ROUTES.focusSetup,
             element: <FocusLayout />,
+          },
+          {
+            path: ROUTES.connect,
+            element: <Connect />,
           },
         ],
       },
