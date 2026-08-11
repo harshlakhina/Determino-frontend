@@ -1,0 +1,68 @@
+import { Icon } from "@iconify/react";
+import { NavLink } from "react-router-dom";
+
+import { ROUTES } from "@/common/constants/routes";
+
+const navigationItems = [
+  {
+    label: "Home",
+    path: ROUTES.home,
+    icon: "solar:home-2-bold-duotone",
+  },
+  {
+    label: "Connect",
+    path: ROUTES.connect,
+    icon: "solar:users-group-rounded-bold-duotone",
+  },
+  {
+    label: "Progress",
+    path: ROUTES.progress,
+    icon: "solar:chart-2-bold-duotone",
+  },
+  {
+    label: "Profile",
+    path: ROUTES.profile,
+    icon: "solar:user-rounded-bold-duotone",
+  },
+];
+
+function BottomNavigation() {
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border-light bg-background-card/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_30px_rgba(30,20,70,0.08)] backdrop-blur-xl">
+      <div className="mx-auto grid max-w-3xl grid-cols-4">
+        {navigationItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) =>
+              `relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-xs font-medium transition ${
+                isActive
+                  ? "text-primary-600"
+                  : "text-text-secondary hover:text-primary-600"
+              }`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <Icon
+                  icon={item.icon}
+                  className={`text-xl transition-transform ${
+                    isActive ? "scale-110" : ""
+                  }`}
+                />
+
+                <span>{item.label}</span>
+
+                {isActive && (
+                  <span className="absolute -bottom-2 h-1 w-8 rounded-full bg-primary-600" />
+                )}
+              </>
+            )}
+          </NavLink>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+export default BottomNavigation;

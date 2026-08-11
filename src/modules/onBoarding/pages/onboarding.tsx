@@ -59,7 +59,7 @@ function OnBoarding() {
   }
 
   if (isOnboardingCompleted) {
-    return <Navigate to={ROUTES.dashboard} replace />;
+    return <Navigate to={ROUTES.home} replace />;
   }
 
   if (!currentOnboardingStep) {

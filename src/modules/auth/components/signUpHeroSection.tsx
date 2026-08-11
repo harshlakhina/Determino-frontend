@@ -3,6 +3,8 @@ import { IMAGES } from "@/common/constants/images";
 import { Icon } from "@iconify/react";
 import type { SignUpHeroSectionProps } from "../types";
 
+import { STRINGS } from "@/common/constants/string";
+
 const featureIconByName: Record<string, string> = {
   shield: ICONS.shield,
   lightning: ICONS.lightning,
@@ -18,7 +20,7 @@ function SignUpHeroSection({ content }: SignUpHeroSectionProps) {
       <div className="relative z-10">
         <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary-200 bg-background-card/80 px-4 py-2 text-sm font-medium text-primary-700 shadow-sm backdrop-blur">
           <Icon icon={ICONS.trophy} className="h-4 w-4" />
-          Start your learning journey
+          {STRINGS.auth.signUp.hero.startJourney}
         </div>
 
         <h1 className="max-w-lg text-4xl font-bold leading-[1.15] tracking-tight text-text-primary xl:text-5xl">

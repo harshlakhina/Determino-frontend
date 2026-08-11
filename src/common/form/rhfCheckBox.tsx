@@ -1,10 +1,6 @@
-import type { InputHTMLAttributes } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
-type RHFCheckboxProps = {
-  name: string;
-  label: React.ReactNode;
-} & Omit<InputHTMLAttributes<HTMLInputElement>, "name" | "type">;
+import type { RHFCheckboxProps } from "./types";
 
 export default function RHFCheckbox({
   name,

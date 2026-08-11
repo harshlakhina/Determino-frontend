@@ -1,19 +1,21 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
+import BottomNavigation from "@/common/components/bottomNavigation";
+import { ROUTES } from "@/common/constants/routes";
 
 function MainLayout() {
-  return (
-    <div className="min-h-screen bg-background-secondary">
-      <header className="bg-background-card px-6 py-4 shadow">
-        <h2 className="text-xl font-semibold text-text-primary">Determino</h2>
-      </header>
+  const { pathname } = useLocation();
 
-      <main className="p-6">
+  const hideBottomNavRoutes = [ROUTES.focusSetup];
+
+  const hideBottomNav = hideBottomNavRoutes.includes(pathname);
+
+  return (
+    <div className="min-h-dvh bg-background-secondary">
+      <main className={hideBottomNav ? "" : "pb-24"}>
         <Outlet />
       </main>
 
-      <footer className="bg-background-card px-6 py-4 text-center text-text-secondary">
-        Footer
-      </footer>
+      {!hideBottomNav && <BottomNavigation />}
     </div>
   );
 }

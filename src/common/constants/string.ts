@@ -4,6 +4,14 @@ export const STRINGS = {
   app: {
     name: "Determino",
   },
+  
+  about: {
+    title: "About",
+  },
+  
+  features: {
+    title: "Features",
+  },
 
   landingPage: {
     hero: {
@@ -84,6 +92,7 @@ export const STRINGS = {
       description:
         "Surround yourself with the right people, resources, and motivation to stay focused and achieve your goals.",
       imageAlt: "Community of determined aspirants",
+      imageAltFallback: "Community illustration",
 
       features: [
         "Real conversations with real aspirants",
@@ -117,6 +126,7 @@ export const STRINGS = {
   auth: {
     signUp: {
       hero: {
+        startJourney: "Start your learning journey",
         titleLine1: "Learn together.",
         titleLine2: "Grow together.",
         titleHighlight: "Achieve together.",
@@ -240,6 +250,7 @@ export const STRINGS = {
       toast: {
         success: "Login successful",
         fallbackError: "Something went wrong",
+        logoutFailure: "Logout failed",
       },
     },
     validation: {
@@ -468,6 +479,90 @@ export const STRINGS = {
     ],
 
     copyright: "All rights reserved.",
+  },
+
+  home: {
+    focus: {
+      toast: {
+        fallbackError: "Something went wrong",
+        startSuccess: "Focus session started",
+      },
+      banner: {
+        title: "Ready to focus?",
+        description: "Block distractions and build your future.",
+        quote: "Discipline today, freedom tomorrow.",
+        startButton: "Start Focus Session",
+        workspaceImageAlt: "Focus workspace",
+      },
+      setup: {
+        title: "Choose Duration",
+        description: "Select the duration that works best for your focus session.",
+        customTitle: "Custom Focus Session",
+        customDescription: "Create a session that fits your schedule perfectly.",
+        suggestedTitle: "Suggested Durations",
+        sessionDurationLabel: "Session Duration:",
+        hours: "Hours",
+        minutes: "Minutes",
+        quoteText:
+          "\"The key is not to prioritize what's on your schedule, but to schedule your priorities.\"",
+        quoteAuthor: "— Stephen Covey",
+        startButton: "Start Focus Session",
+        startLoadingButton: "Starting Session...",
+        focusing: "FOCUSING",
+        focusImageAlt: "Focus",
+      },
+      session: {
+        title: "focus",
+        pauseButton: "Pause",
+        resumeButton: "Resume",
+        finishButton: "Finish Session",
+        ofLabel: "of",
+        finishModalTitle: "Complete Focus Session?",
+        finishModalDesc: "  Your progress will be saved automatically. You can always start another focus session whenever you're ready.",
+        finishModalConfirm: "Finish",
+        finishModalCancel: "Continue Studying",
+      },
+    },
+    header: {
+      notificationsAriaLabel: "Notifications",
+    },
+    greeting: {
+      morning: "Good Morning",
+      afternoon: "Good Afternoon",
+      evening: "Good Evening",
+      night: "Good Night",
+      subtitle: "Let's make today a step closer to your goal.",
+    },
+    heatMap: {
+      title: "Study Heatmap",
+      less: "Less",
+      more: "More",
+    },
+    recentSession: {
+      title: "Recent Focus Sessions",
+      viewAll: "View All",
+      emptyTitle: "No focus sessions yet",
+      emptyDescription: "Complete a focus session and your recent activity will appear here.",
+      focusedLabel: "focused",
+      totalLabel: "total",
+      focusedCapitalized: "Focused",
+      totalCapitalized: "Total",
+      focusLabel: "Focus",
+      today: "Today",
+      yesterday: "Yesterday",
+      twoDaysAgo: "2 days ago",
+    },
+    timerSuccessModal: {
+      session: "Session",
+      complete: "Complete!",
+      subtitle: "You stayed focused and got the work done.",
+      streak: "Keep the streak going! 🔥",
+      recordedTitle: "Focus session recorded",
+      recordedDesc: "Your study time has been saved successfully.",
+      quote: "Small steps today. Big results tomorrow.",
+      startAnother: "Start Another Session",
+      viewProgress: "View Progress",
+    },
   },
 
   common: {

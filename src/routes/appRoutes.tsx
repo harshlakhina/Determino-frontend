@@ -1,7 +1,6 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import { Login, SignUp } from "@/modules/auth";
-import { DashBoard } from "@/modules/dashboard/page";
 import MainLayout from "@/layouts/mainLayout";
 import ProtectedRoute from "./protectedRoute";
 import AuthLayout from "@/layouts/authLayout";
@@ -11,6 +10,8 @@ import { ROUTES } from "@/common/constants/routes";
 import { Features } from "@/modules/features";
 import { About } from "@/modules/about";
 import { Onboarding } from "@/modules/onBoarding";
+import Home from "@/modules/home/pages/home";
+import FocusLayout from "@/modules/home/pages/focusLayout";
 
 const router = createBrowserRouter([
   {
@@ -56,8 +57,12 @@ const router = createBrowserRouter([
         element: <MainLayout />,
         children: [
           {
-            path: ROUTES.dashboard,
-            element: <DashBoard />,
+            path: ROUTES.home,
+            element: <Home />,
+          },
+          {
+            path: ROUTES.focusSetup,
+            element: <FocusLayout />,
           },
         ],
       },

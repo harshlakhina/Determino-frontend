@@ -86,18 +86,18 @@ function ExamStep() {
 
             <div className="relative z-10 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-gradient-to-br from-primary-50 to-primary-100 shadow-sm">
               <Icon
-                icon="solar:diploma-verified-bold-duotone"
+                icon={ICONS.diploma}
                 className="text-[40px] text-primary-700"
               />
             </div>
 
             <Icon
-              icon="solar:stars-bold-duotone"
+              icon={ICONS.star}
               className="absolute left-5 top-1 text-base text-primary-300"
             />
 
             <Icon
-              icon="solar:stars-bold-duotone"
+              icon={ICONS.star}
               className="absolute right-5 top-2 text-base text-primary-300"
             />
           </div>
@@ -138,7 +138,7 @@ function ExamStep() {
                   {isSelected && (
                     <span className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-common-white shadow-md">
                       <Icon
-                        icon="solar:check-read-bold"
+                        icon={ICONS.checkRead}
                         className="text-base"
                       />
                     </span>
@@ -207,7 +207,7 @@ function ExamStep() {
                   </span>
                 ) : (
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-                    <Icon icon="solar:menu-dots-bold" className="text-lg" />
+                    <Icon icon={ICONS.menuDots} className="text-lg" />
                   </span>
                 )}
 
@@ -225,7 +225,7 @@ function ExamStep() {
 
               {isOtherExamSelected && (
                 <span className="absolute right-4 flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-common-white shadow-md">
-                  <Icon icon="solar:check-read-bold" className="text-base" />
+                  <Icon icon={ICONS.checkRead} className="text-base" />
                 </span>
               )}
             </button>

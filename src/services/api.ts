@@ -1,3 +1,5 @@
+import { logoutRequest } from "@/modules/auth/loginSlice";
+import { store } from "@/store/store";
 import axios from "axios";
 
 const api = axios.create({
@@ -7,5 +9,16 @@ const api = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      store.dispatch(logoutRequest());
+    }
+
+    return Promise.reject(error);
+  },
+);
 
 export default api;

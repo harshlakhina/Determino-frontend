@@ -7,12 +7,7 @@ import { Controller, useFormContext } from "react-hook-form";
 
 import PasswordToggleButton from "@/common/components/passwordToggleButton";
 
-type RHFTextFieldProps = {
-  name: string;
-  label?: string;
-  multiline?: boolean;
-} & InputHTMLAttributes<HTMLInputElement> &
-  TextareaHTMLAttributes<HTMLTextAreaElement>;
+import type { RHFTextFieldProps } from "./types";
 
 export default function RHFTextField({
   name,

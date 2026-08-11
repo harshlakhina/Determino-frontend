@@ -66,3 +66,31 @@ export type AllExamApiResponse = ApiResponse<ExamOption[]>;
 export type AllGoalsApiResponse = ApiResponse<Goal[]>;
 
 export type OnBoardingApiErrorResponse = ApiErrorResponse;
+
+export type UserStatus = "ASPIRANT" | "CLEARED_CANDIDATE";
+
+export type StatusOption = {
+  value: UserStatus;
+  title: string;
+  description: string;
+  icon: string;
+};
+
+export type OnBoardingStepsProps = {
+  currentStep: number;
+};
+
+export interface ExamDrawerProps {
+  exams: ExamOption[];
+  error?: string | null;
+  loading?: boolean;
+  open: boolean;
+  selectedExamId: string;
+  onClose: () => void;
+  onRetry: () => void;
+  onSelect: (exam: ExamOption) => void;
+}
+
+export type AllQuestionsProps = {
+  currentOnboardingStep: number;
+};

@@ -1,10 +1,7 @@
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import { Icon } from "@iconify/react";
-
-type OnBoardingStepsProps = {
-  currentStep: number;
-};
+import type { OnBoardingStepsProps } from "../types";
 
 function OnBoardingSteps({ currentStep }: OnBoardingStepsProps) {
   return (

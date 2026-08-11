@@ -1,5 +1,7 @@
+import { STRINGS } from "@/common/constants/string";
+
 function About() {
-  return <h1>About</h1>;
+  return <h1>{STRINGS.about.title}</h1>;
 }
 
 export default About;

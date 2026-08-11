@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import type { DrawerProps } from "./types";
+import { ICONS } from "../constants/icons";
 
 function Drawer({
   isOpen,
@@ -41,7 +42,7 @@ function Drawer({
           )}
 
           <button onClick={onClose}>
-            <Icon icon="akar-icons:cross" width={20} height={20} />
+            <Icon icon={ICONS.cross} width={20} height={20} />
           </button>
         </div>
 

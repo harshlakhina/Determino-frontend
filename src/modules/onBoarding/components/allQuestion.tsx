@@ -4,9 +4,7 @@ import RoleStep from "../questions/roleStep";
 import ExamStep from "../questions/examStep";
 import GoalStep from "../questions/goalStep";
 
-type AllQuestionsProps = {
-  currentOnboardingStep: number;
-};
+import type { AllQuestionsProps } from "../types";
 
 function AllQuestions({ currentOnboardingStep }: AllQuestionsProps) {
   switch (currentOnboardingStep) {

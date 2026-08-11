@@ -15,7 +15,7 @@ export default function CommunitySection() {
         <div className="order-1 flex w-full justify-center lg:justify-start">
           <img
             src={IMAGES.demo}
-            alt={community.imageAlt || "Community illustration"}
+            alt={community.imageAlt || community.imageAltFallback}
             className="
               h-auto
               w-full
@@ -29,7 +29,7 @@ export default function CommunitySection() {
 
         {/* Content */}
         <div className="order-2 mx-auto w-full max-w-xl text-center lg:mx-0 lg:text-left">
-          <span className="inline-flex rounded-full bg-purple-100 px-3 py-1.5 text-xs font-semibold text-purple-600 sm:px-4 sm:py-2 sm:text-sm">
+          <span className="inline-flex rounded-full bg-primary-100 px-3 py-1.5 text-xs font-semibold text-primary-600 sm:px-4 sm:py-2 sm:text-sm">
             {community.badge}
           </span>
 

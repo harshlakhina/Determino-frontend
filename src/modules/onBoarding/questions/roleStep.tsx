@@ -7,15 +7,7 @@ import { STRINGS } from "@/common/constants/string";
 import colors from "@/common/theme/colors";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { submitOnBoardingSteps } from "../onBoardingSlice";
-
-type UserStatus = "ASPIRANT" | "CLEARED_CANDIDATE";
-
-type StatusOption = {
-  value: UserStatus;
-  title: string;
-  description: string;
-  icon: string;
-};
+import type { UserStatus, StatusOption } from "../types";
 
 const roleText = STRINGS.onBoarding.role;
 const statusOptions = roleText.options as StatusOption[];
@@ -66,38 +58,38 @@ function RoleStep() {
 
           <div className="relative z-10 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-gradient-to-br from-primary-50 to-primary-100 shadow-sm">
             <Icon
-              icon="solar:user-check-rounded-linear"
+              icon={ICONS.userCheck}
               className="text-[45px] text-primary-700"
             />
           </div>
 
           <Icon
-            icon="solar:stars-bold-duotone"
+            icon={ICONS.star}
             className="absolute left-5 top-2 text-base text-primary-300"
           />
 
           <Icon
-            icon="solar:stars-bold-duotone"
+            icon={ICONS.star}
             className="absolute right-5 top-3 text-base text-primary-300"
           />
 
           <Icon
-            icon="solar:stars-bold-duotone"
+            icon={ICONS.star}
             className="absolute left-1 top-11 text-sm text-success-100"
           />
 
           <Icon
-            icon="solar:stars-bold-duotone"
+            icon={ICONS.star}
             className="absolute right-1 top-12 text-sm text-success-100"
           />
 
           <Icon
-            icon="solar:stars-bold-duotone"
+            icon={ICONS.star}
             className="absolute bottom-1 left-8 text-xs text-primary-100"
           />
 
           <Icon
-            icon="solar:stars-bold-duotone"
+            icon={ICONS.star}
             className="absolute bottom-0 right-8 text-xs text-primary-100"
           />
         </div>
@@ -135,7 +127,7 @@ function RoleStep() {
                 {isSelected && (
                   <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-common-white shadow-sm">
                     <Icon
-                      icon="solar:check-circle-bold"
+                      icon={ICONS.checkCircle}
                       className="text-[16px]"
                     />
                   </span>
@@ -149,7 +141,7 @@ function RoleStep() {
 
                   {option.value === "ASPIRANT" && (
                     <Icon
-                      icon="solar:leaf-bold-duotone"
+                      icon={ICONS.leafSolid}
                       className="absolute -bottom-1 -right-1 rotate-12 text-[27px] text-success-500"
                     />
                   )}
@@ -157,12 +149,12 @@ function RoleStep() {
                   {option.value === "CLEARED_CANDIDATE" && (
                     <>
                       <Icon
-                        icon="solar:star-bold"
+                        icon={ICONS.starSolid}
                         className="absolute -right-3 top-0 text-[14px] text-warning-500"
                       />
 
                       <Icon
-                        icon="solar:star-bold"
+                        icon={ICONS.starSolid}
                         className="absolute -right-4 top-5 text-[10px] text-warning-500"
                       />
                     </>
