@@ -39,17 +39,33 @@ export type CreatePostDialogFooterProps = {
 };
 
 export type Question = {
-  id: number;
-  name: string;
-  category: string;
-  subject: string;
-  time: string;
-  title: string;
-  description: string;
-  tags: string[];
+  id: string;
+  content: string;
   type: string;
-  helpful: string;
-  replies: string;
+  createdAt: string;
+
+  author: {
+    id: string;
+    name: string;
+  };
+
+  helpfulCount: number;
+  isHelpful: boolean;
+
+  attachments: {
+    id: string;
+    type: string;
+    fileName: string;
+    mimeType: string;
+    fileSize: string;
+    url: string;
+  }[];
+};
+
+export type ConnectState = {
+  loading: boolean;
+  posts: Question[];
+  error: string | null;
 };
 
 export interface QuestionCardProps {
@@ -81,4 +97,3 @@ export type StudyGroupItem = {
   name: string;
   members: string;
 };
-
