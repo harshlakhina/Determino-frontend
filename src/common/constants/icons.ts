@@ -46,5 +46,17 @@ export const ICONS = {
   quoteLeft: "mingcute:quote-left-fill",
   moon: "solar:moon-outline",
   cross: "akar-icons:cross",
-  message:"mage:message-round"
-};
+  message: "mage:message-round",
+
+  // Connect
+  edit: "solar:pen-2-linear",
+  image: "solar:gallery-linear",
+  link: "solar:link-linear",
+  poll: "solar:chart-2-linear",
+  document: "solar:document-text-linear",
+  question: "solar:question-circle-linear",
+  like: "solar:like-linear",
+  discuss: "solar:chat-round-linear",
+  bookmark: "solar:bookmark-linear",
+  share: "solar:share-linear",
+} as const;

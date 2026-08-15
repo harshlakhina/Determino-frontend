@@ -572,12 +572,63 @@ export const STRINGS = {
   connect: {
     title: "Connect",
     description: "Connect, share and grow together.",
+    header: {
+      notificationsAriaLabel: "Notifications",
+      messageAriaLabel: "Messages",
+      userName: "Agam Sidana",
+      userRole: "Aspirant",
+      closeAriaLabel: "Close",
+    },
+    tabs: {
+      posts: "Posts",
+      questions: "Questions",
+      groups: "Groups",
+      studyRooms: "Study Rooms",
+    },
+    filters: {
+      forYou: "For You",
+      following: "Following",
+      trending: "Trending",
+    },
+    createPost: {
+      title: "Create Post",
+      subtitle: "Share something with your community",
+      placeholder: "What's on your mind?",
+      inputPlaceholder: "What are you working on today?",
+      cancel: "Cancel",
+      post: "Post",
+      draftSaved: "Draft saved",
+      addToPost: "Add to your post",
+      image: "Image",
+      link: "Link",
+      poll: "Poll",
+      document: "Document",
+      postLink: "Post link",
+      linkPlaceholder: "https://example.com",
+      userName: "Agam Sidana",
+      userRole: "Aspirant",
+      remove: "Remove",
+    },
+    emptyState: {
+      title: "No questions yet",
+      description:
+        "There are no questions to show right now. Be the first one to ask a question and start the discussion.",
+    },
+    studyGroups: {
+      title: "Study Groups",
+      viewAll: "View All",
+      activeNow: "Active now",
+      join: "Join",
+    },
+    trendingTopics: {
+      title: "Trending Topics",
+      viewAll: "View All",
+    },
     activeStudyRooms: {
       title: "Active Study Rooms",
       viewAll: "View All",
       liveNow: "LIVE NOW",
     },
-
     questionList: {
       moreOptions: "More options",
       helpful: "Helpful",

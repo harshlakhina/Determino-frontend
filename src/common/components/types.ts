@@ -42,3 +42,10 @@ export type ModalProps = {
   onConfirm: () => void;
   onCancel: () => void;
 };
+
+
+export type DialogProps = {
+  open: boolean;
+  onClose: () => void;
+  children: ReactNode;
+};
