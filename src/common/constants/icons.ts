@@ -59,4 +59,6 @@ export const ICONS = {
   discuss: "solar:chat-round-linear",
   bookmark: "solar:bookmark-linear",
   share: "solar:share-linear",
+  fileTextBold: "solar:file-text-bold",
+  fileBold: "solar:file-bold",
 } as const;

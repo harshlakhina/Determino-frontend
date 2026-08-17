@@ -1,4 +1,4 @@
-import { call, put, select, takeLatest } from "redux-saga/effects";
+import { call, put, select, takeEvery, takeLatest } from "redux-saga/effects";
 
 import {
   getAllPostsRequest,
@@ -6,8 +6,13 @@ import {
   allPostsFailure,
   removeHelpfulRequest,
   helpfulRequest,
-  helpfulFailure,
   removeHelpfulFailure,
+  createPostRequest,
+  createPostSuccess,
+  createPostFailure,
+  uploadAttachmentRequest,
+  uploadAttachmentFailure,
+  uploadAttachmentSuccess,
 } from "./slice";
 
 import type { RootState } from "@/store/store";
@@ -16,6 +21,9 @@ import { CONNECT_ENDPOINTS } from "./endpoints";
 import type { SagaIterator } from "redux-saga";
 import { getApiErrorMessage } from "@/common/utils/apiError";
 import { errorToast } from "@/common/utils/toast";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import type { CreatePostPayload, UploadAttachmentUrlPayload } from "./types";
+import { STRINGS } from "@/common/constants/string";
 
 const selectAccessToken = (state: RootState) =>
   state.login.user?.accessToken || state.signUp.user?.accessToken;
@@ -32,7 +40,11 @@ function* handleGetAllPosts(): SagaIterator {
 
     yield put(allPostsSuccess(response.data.data.posts));
   } catch (error: unknown) {
-    const errorMessage = getApiErrorMessage(error, "Failed to fetch posts");
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchPostsFailed,
+    );
+
     yield put(allPostsFailure(errorMessage));
   }
 }
@@ -54,8 +66,12 @@ function* handleHelpful(
       },
     );
   } catch (error: unknown) {
-    console.error("Helpful API failed", error);
-    errorToast("Helpful API failed");
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.helpfulFailed,
+    );
+    console.error("Helpful API failed", errorMessage);
+    errorToast(errorMessage);
   }
 }
 
@@ -70,14 +86,102 @@ function* handleRemoveHelpful(
         Authorization: `Bearer ${token}`,
       },
     });
-    
   } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.removeHelpfulFailed,
+    );
     yield put(removeHelpfulFailure(action.payload));
-    errorToast("Remove helpful API failed");
+    errorToast(errorMessage);
   }
 }
+
+function* handleCreatePost(
+  action: PayloadAction<CreatePostPayload>,
+): SagaIterator {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.createPost,
+      action.payload,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    yield put(createPostSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.createPostFailed,
+    );
+
+    yield put(createPostFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleUploadAttachment(
+  action: PayloadAction<UploadAttachmentUrlPayload>,
+): SagaIterator {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.uploadAttachmentUrl,
+      {
+        fileName: action.payload.fileName,
+        mimeType: action.payload.mimeType,
+        fileSize: action.payload.fileSize,
+        type: action.payload.type,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    const { uploadId, storagePath, uploadUrl } = response.data.data;
+
+    yield call(api.put, uploadUrl, action.payload.file, {
+      headers: {
+        "Content-Type": action.payload.mimeType,
+      },
+    });
+
+    yield put(
+      uploadAttachmentSuccess({
+        uploadId,
+        storagePath,
+        uploadUrl,
+        type: action.payload.type,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.uploadAttachmentFailed,
+    );
+
+    yield put(uploadAttachmentFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
+
   yield takeLatest(helpfulRequest.type, handleHelpful);
+
   yield takeLatest(removeHelpfulRequest.type, handleRemoveHelpful);
+
+  yield takeEvery(uploadAttachmentRequest.type, handleUploadAttachment);
+
+  yield takeLatest(createPostRequest.type, handleCreatePost);
 }

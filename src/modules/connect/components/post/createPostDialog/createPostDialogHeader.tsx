@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import { STRINGS } from "@/common/constants/string";
 import type { CreatePostDialogHeaderProps } from "@/modules/connect/types";
+import { ICONS } from "@/common/constants/icons";
 
 function CreatePostDialogHeader({ onClose }: CreatePostDialogHeaderProps) {
   const { createPost, header } = STRINGS.connect;
@@ -20,10 +21,10 @@ function CreatePostDialogHeader({ onClose }: CreatePostDialogHeaderProps) {
       <button
         type="button"
         onClick={onClose}
-        aria-label={header.closeAriaLabel || "Close"}
-        className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition hover:bg-background-secondary"
+        aria-label={header.closeAriaLabel}
+        className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition-colors duration-200 hover:bg-background-secondary hover:text-text-primary"
       >
-        <Icon icon="solar:close-circle-linear" className="text-[23px]" />
+        <Icon icon={ICONS.cross} width={18} height={18} />
       </button>
     </header>
   );

@@ -1,9 +1,62 @@
 export type CreatePostFormValues = {
   content: string;
-  image: File | null;
+  image: File[];
   link: string;
-  document: File | null;
+  document: File[];
 };
+
+export type AttachmentType = "IMAGE" | "DOCUMENT";
+
+export type CreatePostAttachment = {
+  type: AttachmentType;
+  uploadId: string;
+  url: string;
+};
+
+export type CreatePostPayload = {
+  content: string;
+  type: string;
+  attachments: CreatePostAttachment[];
+};
+
+export type AttachmentItem = {
+  id: string;
+  type: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: string;
+  url: string;
+};
+
+export type QuestionAuthor = {
+  id: string;
+  name: string;
+  exam: string;
+};
+
+export type CreatePostResponse = {
+  id: string;
+  type: string;
+  content: string;
+  hashtags: string[];
+  attachments: AttachmentItem[];
+  poll: unknown | null;
+  createdAt: string;
+};
+
+export interface UploadAttachmentUrlPayload {
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+  type: AttachmentType;
+  file: File;
+}
+
+export interface UploadAttachmentUrlResponse {
+  uploadUrl: string;
+  url?: string;
+  attachmentId?: string;
+}
 
 export type CreatePostDialogProps = {
   open: boolean;
@@ -28,10 +81,10 @@ export type CreatePostMediaActionsProps = {
 
 export type CreatePostPreviewsProps = {
   showLink: boolean;
-  image: File | null;
-  document: File | null;
-  onRemoveImage: () => void;
-  onRemoveDocument: () => void;
+  image: File[];
+  document: File[];
+  onRemoveImage: (index: number) => void;
+  onRemoveDocument: (index: number) => void;
 };
 
 export type CreatePostDialogFooterProps = {
@@ -44,28 +97,33 @@ export type Question = {
   type: string;
   createdAt: string;
 
-  author: {
-    id: string;
-    name: string;
-  };
+  author: QuestionAuthor;
 
   helpfulCount: number;
   isHelpful: boolean;
 
-  attachments: {
-    id: string;
-    type: string;
-    fileName: string;
-    mimeType: string;
-    fileSize: string;
-    url: string;
-  }[];
+  attachments: AttachmentItem[];
 };
+
+export interface UploadAttachmentResponse {
+  uploadId: string;
+  storagePath: string;
+  uploadUrl: string;
+  type: AttachmentType;
+}
 
 export type ConnectState = {
   loading: boolean;
   posts: Question[];
   error: string | null;
+
+  createPostLoading: boolean;
+  createPostData: CreatePostResponse | null;
+  createPostError: string | null;
+
+  uploadAttachmentLoading: boolean;
+  uploadAttachmentData: UploadAttachmentResponse[];
+  uploadAttachmentError: string | null;
 };
 
 export interface QuestionCardProps {

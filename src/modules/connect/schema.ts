@@ -1,4 +1,5 @@
 import * as yup from "yup";
+import { STRINGS } from "@/common/constants/string";
 import type { CreatePostFormValues } from "./types";
 
 export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
@@ -6,12 +7,13 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
     content: yup
       .string()
       .trim()
-      .required("Please write something before posting.")
-      .max(500, "Post cannot exceed 500 characters."),
+      .required(STRINGS.connect.validation.contentRequired)
+      .max(500, STRINGS.connect.validation.contentMax),
 
-    image: yup.mixed<File>().nullable().defined(),
+    image: yup.array().of(yup.mixed<File>().required()).defined(),
 
     link: yup.string().defined(),
 
-    document: yup.mixed<File>().nullable().defined(),
+    document: yup.array().of(yup.mixed<File>().required()).defined(),
   });
+

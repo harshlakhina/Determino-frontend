@@ -1,5 +1,7 @@
 export const CONNECT_ENDPOINTS = {
   getAllPosts: "post",
+  createPost: "post",
+  uploadAttachmentUrl: "post/attachments/upload-url",
   postHelpful: (postId: string) => `post/${postId}/helpful`,
   deleteHelpful: (postId: string) => `post/${postId}/helpful`,
 };

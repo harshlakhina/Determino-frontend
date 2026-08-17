@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAppSelector } from "@/common/hooks/reduxHooks";
 
 import QuestionListSkeleton from "./questionListSkeleton";
@@ -10,15 +10,23 @@ import CreatePostDialog from "../post/createPostDialog";
 const QuestionList = () => {
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
 
-  const { posts, loading } = useAppSelector((state) => state.connect);
+  const { posts, loading, createPostData } = useAppSelector(
+    (state) => state.connect,
+  );
 
   const handleOpenCreatePost = () => {
     setIsCreatePostOpen(true);
   };
 
-  const handleCloseCreatePost = () => {
+  const handleCloseCreatePost = useCallback(() => {
     setIsCreatePostOpen(false);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (createPostData) {
+      setIsCreatePostOpen(false);
+    }
+  }, [createPostData]);
 
   return (
     <>

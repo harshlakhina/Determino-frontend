@@ -1,14 +1,35 @@
+import { useRef, useState } from "react";
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import { Icon } from "@iconify/react";
 import type { QuestionCardProps } from "../../types";
-import { getRelativeTime } from "../../utils";
+import { formatFileSize, getDocumentIcon, getRelativeTime } from "../../utils";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import { helpfulRequest, removeHelpfulRequest } from "../../slice";
 
 const QuestionCard = ({ question }: QuestionCardProps) => {
   const { questionList } = STRINGS.connect;
   const dispatch = useAppDispatch();
+
+  const [expanded, setExpanded] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const imageAttachments =
+    question.attachments?.filter(
+      (attachment) => attachment.type === "IMAGE",
+    ) ?? [];
+
+  const documentAttachments =
+    question.attachments?.filter(
+      (attachment) => attachment.type === "DOCUMENT",
+    ) ?? [];
+
+  const hasImages = imageAttachments.length > 0;
+  const hasMultipleImages = imageAttachments.length > 1;
+
+  const isLongContent = question.content.length > 120;
 
   function handleHelpful() {
     if (question.isHelpful) {
@@ -18,96 +39,230 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
     }
   }
 
+  function handleScroll() {
+    const el = scrollRef.current;
+
+    if (!el) return;
+
+    const index = Math.round(el.scrollLeft / el.clientWidth);
+
+    setActiveSlide(index);
+  }
+
+  function goToSlide(index: number) {
+    const el = scrollRef.current;
+
+    if (!el) return;
+
+    el.scrollTo({
+      left: index * el.clientWidth,
+      behavior: "smooth",
+    });
+
+    setActiveSlide(index);
+  }
+
   return (
-    <div className="rounded-xl border border-border-default bg-white p-4">
+    <div className="w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.06),0_1px_3px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(16,24,40,0.08),0_8px_20px_rgba(16,24,40,0.08)]">
       {/* Header */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-50">
-            <Icon icon={ICONS.user} className="text-xl text-primary-600" />
+      <div className="flex items-center justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          {/* Avatar */}
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600">
+            <Icon icon={ICONS.user} className="text-2xl" />
           </div>
 
-          <div>
-            <span className="text-sm font-semibold text-text-primary">
-              {question.author.name}
+          {/* Author */}
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex flex-wrap items-center gap-x-2">
+              <span className="truncate text-[15px] font-semibold leading-[1.3] text-text-primary">
+                {question.author.name}
+              </span>
+
+              <span className="truncate rounded-md bg-primary-50 px-1.5 py-[1px] text-[11px] font-semibold leading-[1.4] text-primary-600">
+                {question.author.exam}
+              </span>
+            </div>
+
+            <span className="text-[12.5px] leading-[1.4] text-text-secondary">
+              {getRelativeTime(question.createdAt)}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          {/* <span className="hidden rounded-md bg-primary-50 px-2 py-1 text-[10px] font-semibold text-primary-600 sm:block">
-            {question.type}
-          </span> */}
-
-          <button
-            type="button"
-            aria-label={questionList.moreOptions}
-            className="text-text-secondary transition hover:text-text-primary"
-          >
-            <Icon icon={ICONS.menuDots} className="text-lg" />
-          </button>
-        </div>
+        {/* More options */}
+        <button
+          type="button"
+          aria-label={questionList.moreOptions}
+          className="shrink-0 rounded-full p-2 text-text-secondary transition hover:bg-background-secondary hover:text-text-primary"
+        >
+          <Icon icon={ICONS.menuDots} className="text-lg" />
+        </button>
       </div>
 
+      {/* Images */}
+      {hasImages && (
+        <div className="px-4 pb-1 pt-3 sm:px-5">
+          <div className="relative w-full select-none overflow-hidden rounded-xl bg-background-secondary">
+            {/* Image counter */}
+            {hasMultipleImages && (
+              <div className="pointer-events-none absolute right-2.5 top-2.5 z-10 rounded-full bg-black/55 px-2.5 py-1 text-[11.5px] font-semibold tracking-wide text-white">
+                {activeSlide + 1} / {imageAttachments.length}
+              </div>
+            )}
+
+            {/* Images */}
+            <div
+              ref={scrollRef}
+              onScroll={handleScroll}
+              className="flex w-full snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {imageAttachments.map((attachment, index) => (
+                <div
+                  key={attachment.id ?? index}
+                  className="w-full shrink-0 snap-center snap-always"
+                >
+                  <img
+                    src={attachment.url}
+                    alt={attachment.fileName}
+                    className="max-h-[380px] w-full object-contain"
+                    loading="lazy"
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Dots */}
+            {hasMultipleImages && (
+              <div className="pointer-events-none absolute bottom-2.5 left-0 right-0 flex items-center justify-center gap-1.5">
+                {imageAttachments.map((_, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    aria-label={`${questionList.goToImage} ${index + 1}`}
+                    onClick={() => goToSlide(index)}
+                    className={`pointer-events-auto h-1.5 rounded-full transition-all duration-300 ${
+                      activeSlide === index
+                        ? "w-5 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.15)]"
+                        : "w-1.5 bg-white/60 hover:bg-white/90"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Content */}
-      <div className="sm:ml-[52px]">
-        <p className="text-sm leading-5 text-text-primary">
+      <div className="px-4 pb-2 pt-3 sm:px-5">
+        <p
+          className={`min-w-0 max-w-full break-words text-[14.5px] leading-[1.55] text-text-primary [overflow-wrap:anywhere] ${
+            !expanded && isLongContent ? "line-clamp-2" : ""
+          }`}
+        >
           {question.content}
         </p>
 
-        {/* Actions */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-5">
-            {/* Helpful */}
-            <button
-              type="button"
-              onClick={handleHelpful}
-              className={`flex items-center gap-1.5 text-xs transition ${
-                question.isHelpful
-                  ? "text-primary-600"
-                  : "text-text-secondary hover:text-primary-600"
-              }`}
+        {/* See more */}
+        {isLongContent && (
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="mt-1 text-[13px] font-semibold text-primary-600 transition hover:text-primary-700"
+          >
+            {expanded ? questionList.seeLess : questionList.seeMore}
+          </button>
+        )}
+      </div>
+
+      {/* Documents */}
+      {documentAttachments.length > 0 && (
+        <div className="space-y-2 px-4 pb-3 sm:px-5">
+          {documentAttachments.map((document) => (
+            <div
+              key={document.id}
+              className="flex items-center gap-3 rounded-xl border border-border-default bg-background-secondary p-3"
             >
-              <Icon icon={ICONS.like} className="text-base" />
+              {/* Document Icon */}
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
+                <Icon
+                  icon={getDocumentIcon(document.mimeType)}
+                  className="text-xl"
+                />
+              </div>
 
-              <span>
-                {question.helpfulCount} {questionList.helpful}
-              </span>
-            </button>
+              {/* File Information */}
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[13px] font-semibold text-text-primary">
+                  {document.fileName}
+                </p>
 
-            {/* Discuss */}
-            <button
-              type="button"
-              className="flex items-center gap-1.5 text-xs text-text-secondary transition hover:text-primary-600"
-            >
-              <Icon icon={ICONS.discuss} className="text-base" />
-              {questionList.discuss}
-            </button>
+                <p className="mt-0.5 text-[11px] text-text-secondary">
+                  {formatFileSize(document.fileSize)}
+                </p>
+              </div>
 
-            {/* Save */}
-            <button
-              type="button"
-              className="flex items-center gap-1.5 text-xs text-text-secondary transition hover:text-primary-600"
-            >
-              <Icon icon={ICONS.bookmark} className="text-base" />
-              {questionList.save}
-            </button>
-
-            {/* Share */}
-            <button
-              type="button"
-              className="flex items-center gap-1.5 text-xs text-text-secondary transition hover:text-primary-600"
-            >
-              <Icon icon={ICONS.share} className="text-base" />
-              {questionList.share}
-            </button>
-          </div>
-
-          {/* Created At */}
-          <div className="text-[10px] text-text-secondary">
-            {getRelativeTime(question.createdAt)}
-          </div>
+              {/* Open */}
+              <a
+                href={document.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 rounded-lg border border-border-default bg-white px-3 py-1.5 text-[12px] font-semibold text-primary-600 transition hover:bg-primary-50"
+              >
+                {questionList.open}
+              </a>
+            </div>
+          ))}
         </div>
+      )}
+
+      {/* Actions */}
+      <div className="mt-1 flex items-center px-3 py-1.5 sm:px-4">
+        {/* Helpful */}
+        <button
+          type="button"
+          onClick={handleHelpful}
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium transition sm:flex-none sm:px-5 ${
+            question.isHelpful
+              ? "text-primary-600"
+              : "text-text-secondary hover:bg-background-secondary hover:text-primary-600"
+          }`}
+        >
+          <Icon icon={ICONS.like} className="text-[17px]" />
+
+          <span>
+            {question.helpfulCount} {questionList.helpful}
+          </span>
+        </button>
+
+        {/* Discuss */}
+        <button
+          type="button"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
+        >
+          <Icon icon={ICONS.discuss} className="text-[17px]" />
+          <span>{questionList.discuss}</span>
+        </button>
+
+        {/* Save */}
+        <button
+          type="button"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
+        >
+          <Icon icon={ICONS.bookmark} className="text-[17px]" />
+          <span>{questionList.save}</span>
+        </button>
+
+        {/* Share */}
+        <button
+          type="button"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
+        >
+          <Icon icon={ICONS.share} className="text-[17px]" />
+          <span>{questionList.share}</span>
+        </button>
       </div>
     </div>
   );

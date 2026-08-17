@@ -1,20 +1,17 @@
-import { STRINGS } from "@/common/constants/string";
-import type { CreatePostUserSectionProps } from "@/modules/connect/types";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/store/store";
+import { getDisplayName, getInitials } from "@/modules/connect/utils";
 
-function CreatePostUserSection({
-  userName,
-  userRole,
-}: CreatePostUserSectionProps) {
-  const { createPost } = STRINGS.connect;
+function CreatePostUserSection() {
+  const loggedInUser = useSelector((state: RootState) => state.login.user);
 
-  const displayName = userName || createPost.userName;
-  const displayRole = userRole || createPost.userRole;
-  const initials = displayName
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .substring(0, 2)
-    .toUpperCase();
+  const displayName = getDisplayName(
+    loggedInUser?.profile?.firstName,
+    loggedInUser?.profile?.lastName,
+  );
+
+  const displayRole = loggedInUser?.profile?.role;
+  const initials = getInitials(displayName);
 
   return (
     <div className="flex items-center px-4">
@@ -32,12 +29,9 @@ function CreatePostUserSection({
             {displayName}
           </p>
 
-          <button
-            type="button"
-            className="mt-[1px] flex items-center gap-[4px] whitespace-nowrap text-left text-[13px] leading-[18px] text-text-secondary"
-          >
-            <span>{displayRole}</span>
-          </button>
+          <p className="text-[12px] font-semibold leading-5 text-text-secondary">
+            {displayRole}
+          </p>
         </div>
       </div>
     </div>

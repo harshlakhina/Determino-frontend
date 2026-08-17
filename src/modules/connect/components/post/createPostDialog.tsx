@@ -13,16 +13,24 @@ import CreatePostUserSection from "./createPostDialog/createPostUserSection";
 import CreatePostMediaActions from "./createPostDialog/createPostMediaActions";
 import CreatePostPreviews from "./createPostDialog/createPostPreviews";
 import CreatePostDialogFooter from "./createPostDialog/createPostDialogFooter";
+import RHFTextField from "@/common/form/rhfTextField";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { createPostRequest, uploadAttachmentRequest } from "../../slice";
+import type { RootState } from "@/store/store";
 
 function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showLink, setShowLink] = useState(false);
+  const dispatch = useAppDispatch();
+  const uploadAttachmentData = useAppSelector(
+    (state: RootState) => state.connect.uploadAttachmentData,
+  );
 
   const methods = useForm<CreatePostFormValues>({
     defaultValues: {
       content: "",
-      image: null,
+      image: [],
       link: "",
-      document: null,
+      document: [],
     },
     resolver: yupResolver(createPostSchema),
   });
@@ -32,17 +40,87 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const document = methods.watch("document");
 
   const onSubmit = (data: CreatePostFormValues) => {
-    console.log(data);
+    const attachments = uploadAttachmentData.map((attachment) => ({
+      type: attachment.type,
+      uploadId: attachment.uploadId,
+      url: attachment.uploadUrl,
+    }));
+
+    const payload = {
+      content: data.content,
+      type: "POST",
+      attachments,
+    };
+    dispatch(createPostRequest(payload));
   };
 
-  const removeImage = () => {
-    methods.setValue("image", null);
+  const handleSelectImage = (file: File) => {
+    methods.setValue("image", [...methods.getValues("image"), file]);
+
+    methods.setValue("document", []);
+    methods.setValue("link", "");
+    setShowLink(false);
+
+    dispatch(
+      uploadAttachmentRequest({
+        fileName: file.name,
+        mimeType: file.type,
+        fileSize: file.size,
+        type: "IMAGE",
+        file,
+      }),
+    );
   };
 
-  const removeDocument = () => {
-    methods.setValue("document", null);
+  const handleSelectDocument = (file: File) => {
+    methods.setValue("document", [...methods.getValues("document"), file]);
+    methods.setValue("image", []);
+    methods.setValue("link", "");
+    setShowLink(false);
+
+    dispatch(
+      uploadAttachmentRequest({
+        fileName: file.name,
+        mimeType: file.type,
+        fileSize: file.size,
+        type: "DOCUMENT",
+        file,
+      }),
+    );
   };
 
+  const handleToggleLink = () => {
+    setShowLink((prev) => {
+      const next = !prev;
+
+      if (next) {
+        methods.setValue("image", []);
+        methods.setValue("document", []);
+      } else {
+        methods.setValue("link", "");
+      }
+
+      return next;
+    });
+  };
+
+  const removeImage = (index: number) => {
+    const currentImages = methods.getValues("image");
+
+    methods.setValue(
+      "image",
+      currentImages.filter((_, i) => i !== index),
+    );
+  };
+
+  const removeDocument = (index: number) => {
+    const currentDocuments = methods.getValues("document");
+
+    methods.setValue(
+      "document",
+      currentDocuments.filter((_, i) => i !== index),
+    );
+  };
   return (
     <Dialog open={open} onClose={onClose}>
       <FormProvider {...methods}>
@@ -59,11 +137,11 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
 
                 {/* Input */}
                 <div className="px-4 pt-4">
-                  <textarea
-                    {...methods.register("content")}
+                  <RHFTextField
+                    name="content"
+                    multiline
+                    className="h-[105px] min-h-[105px] resize-none border-0 bg-transparent p-0 text-[16px] font-normal leading-6 shadow-none ring-0 placeholder:text-text-tertiary"
                     placeholder={STRINGS.connect.createPost.inputPlaceholder}
-                    maxLength={500}
-                    className="block h-[105px] min-h-[105px] w-full resize-none border-0 bg-transparent p-0 text-[16px] font-normal leading-6 text-text-primary outline-none shadow-none ring-0 placeholder:text-text-tertiary focus:border-0 focus:outline-none focus:ring-0 focus:shadow-none"
                   />
 
                   {/* Character count / Draft */}
@@ -81,9 +159,9 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
 
                 <CreatePostMediaActions
                   showLink={showLink}
-                  onToggleLink={() => setShowLink((prev) => !prev)}
-                  onSelectImage={(file) => methods.setValue("image", file)}
-                  onSelectDocument={(file) => methods.setValue("document", file)}
+                  onToggleLink={handleToggleLink}
+                  onSelectImage={handleSelectImage}
+                  onSelectDocument={handleSelectDocument}
                 />
               </div>
 
