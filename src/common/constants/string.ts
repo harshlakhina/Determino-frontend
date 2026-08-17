@@ -610,9 +610,9 @@ export const STRINGS = {
       remove: "Remove",
     },
     emptyState: {
-      title: "No questions yet",
+      title: "No posts yet",
       description:
-        "There are no questions to show right now. Be the first one to ask a question and start the discussion.",
+        "There are no posts to show right now. Be the first one to create a post and start the discussion.",
     },
     studyGroups: {
       title: "Study Groups",
@@ -629,7 +629,7 @@ export const STRINGS = {
       viewAll: "View All",
       liveNow: "LIVE NOW",
     },
-    questionList: {
+    postList: {
       moreOptions: "More options",
       helpful: "Helpful",
       discuss: "Discuss",

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { STRINGS } from "@/common/constants/string";
 import { filterTabsData, mainTabsData } from "../../data";
-import QuestionList from "../questions/questionList";
+import PostList from "../post/postList";
 
 function ConnectFeed() {
   const [activeMainTab, setActiveMainTab] = useState(
@@ -76,7 +76,7 @@ function ConnectFeed() {
       {/* Tab Content */}
       <div className="mt-2">
         {activeMainTab === mainTabsData[0]?.label ? (
-          <QuestionList />
+          <PostList />
         ) : (
           <div className="flex flex-col items-center justify-center rounded-xl border border-border-default bg-white p-12 text-center">
             <p className="text-base font-semibold text-text-primary">

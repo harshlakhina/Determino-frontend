@@ -2,13 +2,13 @@ import { useRef, useState } from "react";
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import { Icon } from "@iconify/react";
-import type { QuestionCardProps } from "../../types";
+import type { PostCardProps } from "../../types";
 import { formatFileSize, getDocumentIcon, getRelativeTime } from "../../utils";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import { helpfulRequest, removeHelpfulRequest } from "../../slice";
 
-const QuestionCard = ({ question }: QuestionCardProps) => {
-  const { questionList } = STRINGS.connect;
+const PostCard = ({ post }: PostCardProps) => {
+  const { postList } = STRINGS.connect;
   const dispatch = useAppDispatch();
 
   const [expanded, setExpanded] = useState(false);
@@ -17,25 +17,25 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const imageAttachments =
-    question.attachments?.filter(
+    post.attachments?.filter(
       (attachment) => attachment.type === "IMAGE",
     ) ?? [];
 
   const documentAttachments =
-    question.attachments?.filter(
+    post.attachments?.filter(
       (attachment) => attachment.type === "DOCUMENT",
     ) ?? [];
 
   const hasImages = imageAttachments.length > 0;
   const hasMultipleImages = imageAttachments.length > 1;
 
-  const isLongContent = question.content.length > 120;
+  const isLongContent = post.content.length > 120;
 
   function handleHelpful() {
-    if (question.isHelpful) {
-      dispatch(removeHelpfulRequest(question.id));
+    if (post.isHelpful) {
+      dispatch(removeHelpfulRequest(post.id));
     } else {
-      dispatch(helpfulRequest(question.id));
+      dispatch(helpfulRequest(post.id));
     }
   }
 
@@ -76,16 +76,16 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex flex-wrap items-center gap-x-2">
               <span className="truncate text-[15px] font-semibold leading-[1.3] text-text-primary">
-                {question.author.name}
+                {post.author.name}
               </span>
 
               <span className="truncate rounded-md bg-primary-50 px-1.5 py-[1px] text-[11px] font-semibold leading-[1.4] text-primary-600">
-                {question.author.exam}
+                {post.author.exam}
               </span>
             </div>
 
             <span className="text-[12.5px] leading-[1.4] text-text-secondary">
-              {getRelativeTime(question.createdAt)}
+              {getRelativeTime(post.createdAt)}
             </span>
           </div>
         </div>
@@ -93,7 +93,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
         {/* More options */}
         <button
           type="button"
-          aria-label={questionList.moreOptions}
+          aria-label={postList.moreOptions}
           className="shrink-0 rounded-full p-2 text-text-secondary transition hover:bg-background-secondary hover:text-text-primary"
         >
           <Icon icon={ICONS.menuDots} className="text-lg" />
@@ -140,7 +140,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
                   <button
                     key={index}
                     type="button"
-                    aria-label={`${questionList.goToImage} ${index + 1}`}
+                    aria-label={`${postList.goToImage} ${index + 1}`}
                     onClick={() => goToSlide(index)}
                     className={`pointer-events-auto h-1.5 rounded-full transition-all duration-300 ${
                       activeSlide === index
@@ -162,7 +162,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
             !expanded && isLongContent ? "line-clamp-2" : ""
           }`}
         >
-          {question.content}
+          {post.content}
         </p>
 
         {/* See more */}
@@ -172,7 +172,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
             onClick={() => setExpanded((prev) => !prev)}
             className="mt-1 text-[13px] font-semibold text-primary-600 transition hover:text-primary-700"
           >
-            {expanded ? questionList.seeLess : questionList.seeMore}
+            {expanded ? postList.seeLess : postList.seeMore}
           </button>
         )}
       </div>
@@ -211,7 +211,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
                 rel="noopener noreferrer"
                 className="shrink-0 rounded-lg border border-border-default bg-white px-3 py-1.5 text-[12px] font-semibold text-primary-600 transition hover:bg-primary-50"
               >
-                {questionList.open}
+                {postList.open}
               </a>
             </div>
           ))}
@@ -225,7 +225,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
           type="button"
           onClick={handleHelpful}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium transition sm:flex-none sm:px-5 ${
-            question.isHelpful
+            post.isHelpful
               ? "text-primary-600"
               : "text-text-secondary hover:bg-background-secondary hover:text-primary-600"
           }`}
@@ -233,7 +233,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
           <Icon icon={ICONS.like} className="text-[17px]" />
 
           <span>
-            {question.helpfulCount} {questionList.helpful}
+            {post.helpfulCount} {postList.helpful}
           </span>
         </button>
 
@@ -243,7 +243,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
           className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
         >
           <Icon icon={ICONS.discuss} className="text-[17px]" />
-          <span>{questionList.discuss}</span>
+          <span>{postList.discuss}</span>
         </button>
 
         {/* Save */}
@@ -252,7 +252,7 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
           className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
         >
           <Icon icon={ICONS.bookmark} className="text-[17px]" />
-          <span>{questionList.save}</span>
+          <span>{postList.save}</span>
         </button>
 
         {/* Share */}
@@ -261,11 +261,11 @@ const QuestionCard = ({ question }: QuestionCardProps) => {
           className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
         >
           <Icon icon={ICONS.share} className="text-[17px]" />
-          <span>{questionList.share}</span>
+          <span>{postList.share}</span>
         </button>
       </div>
     </div>
   );
 };
 
-export default QuestionCard;
+export default PostCard;

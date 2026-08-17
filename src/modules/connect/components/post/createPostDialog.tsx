@@ -21,8 +21,8 @@ import type { RootState } from "@/store/store";
 function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showLink, setShowLink] = useState(false);
   const dispatch = useAppDispatch();
-  const uploadAttachmentData = useAppSelector(
-    (state: RootState) => state.connect.uploadAttachmentData,
+  const { uploadAttachmentData, createPostLoading } = useAppSelector(
+    (state: RootState) => state.connect,
   );
 
   const methods = useForm<CreatePostFormValues>({
@@ -175,7 +175,10 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
             </div>
           </div>
 
-          <CreatePostDialogFooter onClose={onClose} />
+          <CreatePostDialogFooter
+            onClose={onClose}
+            loading={createPostLoading}
+          />
         </form>
       </FormProvider>
     </Dialog>

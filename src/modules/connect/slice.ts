@@ -3,7 +3,7 @@ import type {
   ConnectState,
   CreatePostPayload,
   CreatePostResponse,
-  Question,
+  Post,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
 } from "./types";
@@ -33,7 +33,7 @@ const connectSlice = createSlice({
       state.error = null;
     },
 
-    allPostsSuccess: (state, action: PayloadAction<Question[]>) => {
+    allPostsSuccess: (state, action: PayloadAction<Post[]>) => {
       state.loading = false;
       state.posts = action.payload;
     },

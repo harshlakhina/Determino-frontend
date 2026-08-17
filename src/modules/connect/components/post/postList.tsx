@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAppSelector } from "@/common/hooks/reduxHooks";
 
-import QuestionListSkeleton from "./questionListSkeleton";
-import QuestionCard from "./questionCard";
-import EmptyQuestionState from "./emptyQuestionState";
-import CreatePost from "../post/createPost";
-import CreatePostDialog from "../post/createPostDialog";
+import PostListSkeleton from "./postListSkeleton";
+import PostCard from "./postCard";
+import EmptyPostState from "./emptyPostState";
+import CreatePost from "./createPost";
+import CreatePostDialog from "./createPostDialog";
 
-const QuestionList = () => {
+const PostList = () => {
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
 
   const { posts, loading, createPostData } = useAppSelector(
@@ -32,16 +32,16 @@ const QuestionList = () => {
     <>
       <div className="space-y-4">
         {loading ? (
-          <QuestionListSkeleton />
+          <PostListSkeleton />
         ) : (
           <>
             <CreatePost onClick={handleOpenCreatePost} />
 
             {posts.length === 0 ? (
-              <EmptyQuestionState />
+              <EmptyPostState />
             ) : (
               posts.map((post) => (
-                <QuestionCard key={post.id} question={post} />
+                <PostCard key={post.id} post={post} />
               ))
             )}
           </>
@@ -56,4 +56,4 @@ const QuestionList = () => {
   );
 };
 
-export default QuestionList;
+export default PostList;

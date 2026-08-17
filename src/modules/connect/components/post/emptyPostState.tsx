@@ -2,7 +2,7 @@ import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import { Icon } from "@iconify/react";
 
-const EmptyQuestionState = () => {
+const EmptyPostState = () => {
   const { emptyState } = STRINGS.connect;
 
   return (
@@ -22,4 +22,4 @@ const EmptyQuestionState = () => {
   );
 };
 
-export default EmptyQuestionState;
+export default EmptyPostState;

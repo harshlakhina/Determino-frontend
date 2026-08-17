@@ -28,7 +28,7 @@ export type AttachmentItem = {
   url: string;
 };
 
-export type QuestionAuthor = {
+export type PostAuthor = {
   id: string;
   name: string;
   exam: string;
@@ -89,15 +89,16 @@ export type CreatePostPreviewsProps = {
 
 export type CreatePostDialogFooterProps = {
   onClose: () => void;
+  loading?: boolean;
 };
 
-export type Question = {
+export type Post = {
   id: string;
   content: string;
   type: string;
   createdAt: string;
 
-  author: QuestionAuthor;
+  author: PostAuthor;
 
   helpfulCount: number;
   isHelpful: boolean;
@@ -114,7 +115,7 @@ export interface UploadAttachmentResponse {
 
 export type ConnectState = {
   loading: boolean;
-  posts: Question[];
+  posts: Post[];
   error: string | null;
 
   createPostLoading: boolean;
@@ -126,8 +127,8 @@ export type ConnectState = {
   uploadAttachmentError: string | null;
 };
 
-export interface QuestionCardProps {
-  question: Question;
+export interface PostCardProps {
+  post: Post;
 }
 
 export interface CreatePostProps {

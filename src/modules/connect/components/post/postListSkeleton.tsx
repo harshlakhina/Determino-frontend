@@ -1,4 +1,4 @@
-const QuestionListSkeleton = () => {
+const PostListSkeleton = () => {
   return (
     <div className="space-y-4">
       {/* Create Post Skeleton */}
@@ -21,7 +21,7 @@ const QuestionListSkeleton = () => {
         </div>
       </div>
 
-      {/* Question Skeletons */}
+      {/* Post Skeletons */}
       {[1, 2, 3].map((item) => (
         <div
           key={item}
@@ -80,4 +80,4 @@ const QuestionListSkeleton = () => {
   );
 };
 
-export default QuestionListSkeleton;
+export default PostListSkeleton;
