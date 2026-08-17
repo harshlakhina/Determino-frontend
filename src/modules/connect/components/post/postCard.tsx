@@ -17,14 +17,11 @@ const PostCard = ({ post }: PostCardProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const imageAttachments =
-    post.attachments?.filter(
-      (attachment) => attachment.type === "IMAGE",
-    ) ?? [];
+    post.attachments?.filter((attachment) => attachment.type === "IMAGE") ?? [];
 
   const documentAttachments =
-    post.attachments?.filter(
-      (attachment) => attachment.type === "DOCUMENT",
-    ) ?? [];
+    post.attachments?.filter((attachment) => attachment.type === "DOCUMENT") ??
+    [];
 
   const hasImages = imageAttachments.length > 0;
   const hasMultipleImages = imageAttachments.length > 1;
@@ -237,13 +234,13 @@ const PostCard = ({ post }: PostCardProps) => {
           </span>
         </button>
 
-        {/* Discuss */}
+        {/* Insights */}
         <button
           type="button"
           className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
         >
-          <Icon icon={ICONS.discuss} className="text-[17px]" />
-          <span>{postList.discuss}</span>
+          <Icon icon={ICONS.insights} className="text-[17px]" />
+          <span>{postList.insights}</span>
         </button>
 
         {/* Save */}

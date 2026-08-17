@@ -633,6 +633,7 @@ export const STRINGS = {
       moreOptions: "More options",
       helpful: "Helpful",
       discuss: "Discuss",
+      insights: "Insights",
       save: "Save",
       share: "Share",
       seeMore: "See more",

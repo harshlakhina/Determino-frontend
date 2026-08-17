@@ -57,6 +57,7 @@ export const ICONS = {
   question: "solar:question-circle-linear",
   like: "solar:like-linear",
   discuss: "solar:chat-round-linear",
+  insights: "lucide:messages-square",
   bookmark: "solar:bookmark-linear",
   share: "solar:share-linear",
   fileTextBold: "solar:file-text-bold",
