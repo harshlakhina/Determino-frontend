@@ -224,6 +224,7 @@ const PostCard = ({ post }: PostCardProps) => {
             <a
               key={link.id}
               href={link.url}
+              target="_blank"
               className="block rounded-xl border border-border-default bg-background-secondary p-3 transition hover:border-primary-600 hover:bg-primary-50"
             >
               <p className="truncate text-[13px] font-medium text-primary-600">
@@ -248,9 +249,13 @@ const PostCard = ({ post }: PostCardProps) => {
         >
           <Icon icon={ICONS.like} className="text-[17px]" />
 
-          <span>
-            {post.helpfulCount} {postList.helpful}
-          </span>
+          {post.helpfulCount == 0 ? (
+            <span>{postList.helpful}</span>
+          ) : (
+            <span>
+              {post.helpfulCount} {postList.helpful}
+            </span>
+          )}
         </button>
 
         {/* Insights */}
