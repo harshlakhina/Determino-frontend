@@ -12,8 +12,16 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
 
     image: yup.array().of(yup.mixed<File>().required()).defined(),
 
-    link: yup.string().defined(),
+    link: yup
+      .array()
+      .of(
+        yup
+          .string()
+          .url("Please enter a valid URL")
+          .required("URL is required"),
+      )
+      .required()
+      .default([]),
 
     document: yup.array().of(yup.mixed<File>().required()).defined(),
   });
-

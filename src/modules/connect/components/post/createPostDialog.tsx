@@ -5,7 +5,11 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import Dialog from "@/common/components/dialog";
 import { STRINGS } from "@/common/constants/string";
 
-import type { CreatePostDialogProps, CreatePostFormValues } from "../../types";
+import type {
+  CreatePostAttachment,
+  CreatePostDialogProps,
+  CreatePostFormValues,
+} from "../../types";
 import { createPostSchema } from "../../schema";
 
 import CreatePostDialogHeader from "./createPostDialog/createPostDialogHeader";
@@ -17,6 +21,7 @@ import RHFTextField from "@/common/form/rhfTextField";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { createPostRequest, uploadAttachmentRequest } from "../../slice";
 import type { RootState } from "@/store/store";
+import CreatePostLinkInput from "./createPostDialog/createPostLinkInput";
 
 function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showLink, setShowLink] = useState(false);
@@ -29,7 +34,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     defaultValues: {
       content: "",
       image: [],
-      link: "",
+      link: [],
       document: [],
     },
     resolver: yupResolver(createPostSchema),
@@ -38,6 +43,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const content = methods.watch("content") || "";
   const image = methods.watch("image");
   const document = methods.watch("document");
+  const link = methods.watch("link");
 
   const onSubmit = (data: CreatePostFormValues) => {
     const attachments = uploadAttachmentData.map((attachment) => ({
@@ -46,10 +52,15 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       url: attachment.uploadUrl,
     }));
 
+    const links: CreatePostAttachment[] = data.link.map((value) => ({
+      type: "LINK",
+      url: value,
+    }));
+
     const payload = {
       content: data.content,
       type: "POST",
-      attachments,
+      attachments: attachments.length > 0 ? attachments : links,
     };
     dispatch(createPostRequest(payload));
   };
@@ -58,7 +69,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     methods.setValue("image", [...methods.getValues("image"), file]);
 
     methods.setValue("document", []);
-    methods.setValue("link", "");
+    methods.setValue("link", []);
     setShowLink(false);
 
     dispatch(
@@ -75,7 +86,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const handleSelectDocument = (file: File) => {
     methods.setValue("document", [...methods.getValues("document"), file]);
     methods.setValue("image", []);
-    methods.setValue("link", "");
+    methods.setValue("link", []);
     setShowLink(false);
 
     dispatch(
@@ -97,11 +108,17 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
         methods.setValue("image", []);
         methods.setValue("document", []);
       } else {
-        methods.setValue("link", "");
+        methods.setValue("link", []);
       }
 
       return next;
     });
+  };
+
+  const handleAddLink = (url: string) => {
+    const currentLink = methods.getValues("link");
+
+    methods.setValue("link", [...currentLink, url]);
   };
 
   const removeImage = (index: number) => {
@@ -119,6 +136,15 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     methods.setValue(
       "document",
       currentDocuments.filter((_, i) => i !== index),
+    );
+  };
+
+  const handleRemoveLink = (index: number) => {
+    const currentLinks = methods.getValues("link");
+
+    methods.setValue(
+      "link",
+      currentLinks.filter((_, i) => i !== index),
     );
   };
   return (
@@ -163,10 +189,16 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
                   onSelectImage={handleSelectImage}
                   onSelectDocument={handleSelectDocument}
                 />
+                {showLink && (
+                  <CreatePostLinkInput
+                    links={link}
+                    onAdd={handleAddLink}
+                    onRemove={handleRemoveLink}
+                  />
+                )}
               </div>
 
               <CreatePostPreviews
-                showLink={showLink}
                 image={image}
                 document={document}
                 onRemoveImage={removeImage}

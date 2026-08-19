@@ -22,6 +22,8 @@ const PostCard = ({ post }: PostCardProps) => {
   const documentAttachments =
     post.attachments?.filter((attachment) => attachment.type === "DOCUMENT") ??
     [];
+  const linkAttachments =
+    post.attachments?.filter((attachment) => attachment.type === "LINK") ?? [];
 
   const hasImages = imageAttachments.length > 0;
   const hasMultipleImages = imageAttachments.length > 1;
@@ -211,6 +213,23 @@ const PostCard = ({ post }: PostCardProps) => {
                 {postList.open}
               </a>
             </div>
+          ))}
+        </div>
+      )}
+
+      {/* Links */}
+      {linkAttachments.length > 0 && (
+        <div className="space-y-2 px-4 pb-3 sm:px-5">
+          {linkAttachments.map((link) => (
+            <a
+              key={link.id}
+              href={link.url}
+              className="block rounded-xl border border-border-default bg-background-secondary p-3 transition hover:border-primary-600 hover:bg-primary-50"
+            >
+              <p className="truncate text-[13px] font-medium text-primary-600">
+                {link.url}
+              </p>
+            </a>
           ))}
         </div>
       )}

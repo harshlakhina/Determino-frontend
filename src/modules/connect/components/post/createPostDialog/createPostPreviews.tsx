@@ -1,11 +1,9 @@
 import { Icon } from "@iconify/react";
-import RHFTextField from "@/common/form/rhfTextField";
 import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
 import type { CreatePostPreviewsProps } from "@/modules/connect/types";
 
 function CreatePostPreviews({
-  showLink,
   image,
   document,
   onRemoveImage,
@@ -15,17 +13,6 @@ function CreatePostPreviews({
 
   return (
     <>
-      {/* LINK */}
-      {showLink && (
-        <div className="mt-3">
-          <RHFTextField
-            name="link"
-            label={createPost.postLink}
-            placeholder={createPost.linkPlaceholder}
-          />
-        </div>
-      )}
-
       {/* IMAGES */}
       {image.length > 0 && (
         <div className="mt-3">
@@ -82,10 +69,7 @@ function CreatePostPreviews({
                 className="flex items-center gap-2 rounded-lg border border-border-default bg-background-secondary p-2"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-50 text-primary-600">
-                  <Icon
-                    icon={ICONS.document}
-                    className="text-lg"
-                  />
+                  <Icon icon={ICONS.document} className="text-lg" />
                 </div>
 
                 <p className="flex-1 truncate text-xs font-medium text-text-primary">

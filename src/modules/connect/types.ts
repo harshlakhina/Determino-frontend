@@ -1,15 +1,15 @@
 export type CreatePostFormValues = {
   content: string;
   image: File[];
-  link: string;
+  link: string[];
   document: File[];
 };
 
-export type AttachmentType = "IMAGE" | "DOCUMENT";
+export type AttachmentType = "IMAGE" | "DOCUMENT" | "LINK";
 
 export type CreatePostAttachment = {
-  type: AttachmentType;
-  uploadId: string;
+  type?: AttachmentType;
+  uploadId?: string;
   url: string;
 };
 
@@ -80,7 +80,6 @@ export type CreatePostMediaActionsProps = {
 };
 
 export type CreatePostPreviewsProps = {
-  showLink: boolean;
   image: File[];
   document: File[];
   onRemoveImage: (index: number) => void;
@@ -156,3 +155,9 @@ export type StudyGroupItem = {
   name: string;
   members: string;
 };
+
+export interface CreatePostLinkInputProps {
+  links: string[];
+  onAdd: (url: string) => void;
+  onRemove: (index: number) => void;
+}
