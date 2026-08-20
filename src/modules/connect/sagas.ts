@@ -13,6 +13,7 @@ import {
   uploadAttachmentRequest,
   uploadAttachmentFailure,
   uploadAttachmentSuccess,
+  helpfulFailure,
 } from "./slice";
 
 import type { RootState } from "@/store/store";
@@ -71,6 +72,7 @@ function* handleHelpful(
       STRINGS.connect.toast.helpfulFailed,
     );
     console.error("Helpful API failed", errorMessage);
+    yield put(helpfulFailure(action.payload));
     errorToast(errorMessage);
   }
 }
