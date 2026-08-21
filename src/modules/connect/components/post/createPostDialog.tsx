@@ -22,9 +22,11 @@ import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { createPostRequest, uploadAttachmentRequest } from "../../slice";
 import type { RootState } from "@/store/store";
 import CreatePostLinkInput from "./createPostDialog/createPostLinkInput";
+import { errorToast } from "@/common/utils/toast";
 
 function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showLink, setShowLink] = useState(false);
+  const [showImage, setShowImage] = useState(false);
   const dispatch = useAppDispatch();
   const { uploadAttachmentData, createPostLoading } = useAppSelector(
     (state: RootState) => state.connect,
@@ -65,12 +67,23 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     dispatch(createPostRequest(payload));
   };
 
-  const handleSelectImage = (file: File) => {
-    methods.setValue("image", [...methods.getValues("image"), file]);
+  const handleSelectImage = () => {
+    setShowImage(true);
 
     methods.setValue("document", []);
     methods.setValue("link", []);
     setShowLink(false);
+  };
+
+  const handleAddImage = (file: File) => {
+    const currentImages = methods.getValues("image");
+
+    if (currentImages.length >= 5) {
+      errorToast("You can add up to 5 images only.");
+      return;
+    }
+
+    methods.setValue("image", [...currentImages, file]);
 
     dispatch(
       uploadAttachmentRequest({
@@ -185,6 +198,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
 
                 <CreatePostMediaActions
                   showLink={showLink}
+                   showImage={showImage}
                   onToggleLink={handleToggleLink}
                   onSelectImage={handleSelectImage}
                   onSelectDocument={handleSelectDocument}
@@ -201,8 +215,10 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
               <CreatePostPreviews
                 image={image}
                 document={document}
+                showImage={showImage}
                 onRemoveImage={removeImage}
                 onRemoveDocument={removeDocument}
+                onAddImage={handleAddImage}
               />
             </div>
           </div>

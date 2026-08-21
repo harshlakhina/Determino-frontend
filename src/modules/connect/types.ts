@@ -74,8 +74,9 @@ export type CreatePostUserSectionProps = {
 
 export type CreatePostMediaActionsProps = {
   showLink: boolean;
+  showImage: boolean;
   onToggleLink: () => void;
-  onSelectImage: (file: File) => void;
+  onSelectImage: () => void;
   onSelectDocument: (file: File) => void;
 };
 
@@ -84,6 +85,8 @@ export type CreatePostPreviewsProps = {
   document: File[];
   onRemoveImage: (index: number) => void;
   onRemoveDocument: (index: number) => void;
+  showImage: boolean;
+  onAddImage: (file: File) => void;
 };
 
 export type CreatePostDialogFooterProps = {

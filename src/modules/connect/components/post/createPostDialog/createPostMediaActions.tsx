@@ -8,6 +8,7 @@ function CreatePostMediaActions({
   onToggleLink,
   onSelectImage,
   onSelectDocument,
+  showImage,
 }: CreatePostMediaActionsProps) {
   const { createPost } = STRINGS.connect;
 
@@ -19,23 +20,18 @@ function CreatePostMediaActions({
 
       <div className="flex flex-wrap gap-2">
         {/* IMAGE */}
-        <label className="inline-flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[7px] border border-border-default px-[10px] text-[12px] font-medium text-text-secondary transition hover:border-primary-600 hover:bg-primary-50 hover:text-primary-600">
+        <button
+          type="button"
+          onClick={onSelectImage}
+          className={`inline-flex h-[34px] items-center gap-[6px] rounded-[7px] border px-[10px] text-[12px] font-medium transition ${
+            showImage
+              ? "border-primary-600 bg-primary-50 text-primary-600"
+              : "border-border-default text-text-secondary hover:border-primary-600 hover:bg-primary-50 hover:text-primary-600"
+          }`}
+        >
           <Icon icon={ICONS.image} className="text-[17px]" />
           <span>{createPost.image}</span>
-
-          <input
-            type="file"
-            hidden
-            accept="image/*"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-
-              if (file) {
-                onSelectImage(file);
-              }
-            }}
-          />
-        </label>
+        </button>
 
         {/* LINK */}
         <button
