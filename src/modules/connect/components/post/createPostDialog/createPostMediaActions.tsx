@@ -9,6 +9,7 @@ function CreatePostMediaActions({
   onSelectImage,
   onSelectDocument,
   showImage,
+  showDocument,
 }: CreatePostMediaActionsProps) {
   const { createPost } = STRINGS.connect;
 
@@ -57,23 +58,19 @@ function CreatePostMediaActions({
         </button>
 
         {/* DOCUMENT */}
-        <label className="inline-flex h-[34px] cursor-pointer items-center gap-[6px] rounded-[7px] border border-border-default px-[10px] text-[12px] font-medium text-text-secondary transition hover:border-primary-600 hover:bg-primary-50 hover:text-primary-600">
+
+        <button
+          type="button"
+          onClick={onSelectDocument}
+          className={`inline-flex h-[34px] items-center gap-[6px] rounded-[7px] border px-[10px] text-[12px] font-medium transition ${
+            showDocument
+              ? "border-primary-600 bg-primary-50 text-primary-600"
+              : "border-border-default text-text-secondary hover:border-primary-600 hover:bg-primary-50 hover:text-primary-600"
+          }`}
+        >
           <Icon icon={ICONS.document} className="text-[17px]" />
           <span>{createPost.document}</span>
-
-          <input
-            type="file"
-            hidden
-            accept=".pdf,.doc,.docx,.txt"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-
-              if (file) {
-                onSelectDocument(file);
-              }
-            }}
-          />
-        </label>
+        </button>
       </div>
     </div>
   );

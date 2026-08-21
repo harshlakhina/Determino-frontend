@@ -10,6 +10,8 @@ function CreatePostPreviews({
   onRemoveDocument,
   showImage,
   onAddImage,
+  onAddDocument,
+  showDocument,
 }: CreatePostPreviewsProps) {
   const { createPost } = STRINGS.connect;
 
@@ -43,7 +45,6 @@ function CreatePostPreviews({
               ))}
 
               {/* ADD MORE IMAGES */}
-
               {image.length < 5 && (
                 <label className="flex h-[90px] w-[120px] shrink-0 cursor-pointer flex-col items-center justify-center rounded-[11px] border border-dashed border-border-default bg-background-primary transition hover:bg-background-secondary">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-white">
@@ -66,6 +67,8 @@ function CreatePostPreviews({
                       if (file) {
                         onAddImage(file);
                       }
+
+                      e.target.value = "";
                     }}
                   />
                 </label>
@@ -80,39 +83,88 @@ function CreatePostPreviews({
       )}
 
       {/* DOCUMENTS */}
-      {document.length > 0 && (
-        <div className="mt-3 w-full min-w-0">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-text-secondary">
-              {createPost.document}
-            </p>
+      {showDocument && (
+        <div className="mt-4 w-full min-w-0">
+          {/* Header */}
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-text-primary">
+                {createPost.document}
+              </p>
+
+              <p className="mt-0.5 text-[11px] text-text-secondary">
+                PDF · Max 10 MB
+              </p>
+            </div>
           </div>
 
-          <div className="mt-2 space-y-2">
+          {/* Files */}
+          <div className="space-y-2">
             {document.map((file, index) => (
               <div
                 key={`${file.name}-${index}`}
-                className="flex min-w-0 items-center gap-2 rounded-lg border border-border-default bg-background-secondary p-2"
+                className="flex min-w-0 items-center gap-3 rounded-lg border border-border-default bg-background-secondary p-2.5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-50 text-primary-600">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary-50 text-primary-600">
                   <Icon icon={ICONS.document} className="text-lg" />
                 </div>
 
-                <p className="min-w-0 flex-1 truncate text-xs font-medium text-text-primary">
-                  {file.name}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <p
+                    className="truncate text-xs font-medium text-text-primary"
+                    title={file.name}
+                  >
+                    {file.name}
+                  </p>
+
+                  <p className="mt-0.5 text-[10px] text-text-secondary">
+                    {(file.size / (1024 * 1024)).toFixed(2)} MB
+                  </p>
+                </div>
 
                 <button
                   type="button"
                   onClick={() => onRemoveDocument(index)}
                   aria-label={createPost.remove}
-                  className="flex shrink-0 items-center justify-center text-error-500 transition hover:opacity-80"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-text-secondary transition hover:bg-error-50 hover:text-error-500"
                 >
                   <Icon icon={ICONS.cross} className="h-4 w-4" />
                 </button>
               </div>
             ))}
+
+            {/* ADD MORE DOCUMENT */}
+            {document.length < 5 && (
+              <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border-default bg-background-primary py-3 text-xs font-medium text-primary-600 transition hover:bg-background-secondary">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-white">
+                  <Icon icon={ICONS.fileTextBold} className="h-4 w-4" />
+                </span>
+
+                <span>
+                  {document.length > 0 ? "Add more documents" : "Add document"}
+                </span>
+
+                <input
+                  type="file"
+                  hidden
+                  accept=".pdf,application/pdf"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+
+                    if (file) {
+                      onAddDocument(file);
+                    }
+
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+            )}
           </div>
+
+          <p className="mt-2 text-xs text-text-secondary">
+            You can add up to 5 documents
+          </p>
         </div>
       )}
     </div>

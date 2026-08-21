@@ -27,6 +27,7 @@ import { errorToast } from "@/common/utils/toast";
 function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showLink, setShowLink] = useState(false);
   const [showImage, setShowImage] = useState(false);
+  const [showDocument, setShowDocument] = useState(false);
   const dispatch = useAppDispatch();
   const { uploadAttachmentData, createPostLoading } = useAppSelector(
     (state: RootState) => state.connect,
@@ -73,6 +74,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     methods.setValue("document", []);
     methods.setValue("link", []);
     setShowLink(false);
+    setShowDocument(false);
   };
 
   const handleAddImage = (file: File) => {
@@ -96,11 +98,19 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     );
   };
 
-  const handleSelectDocument = (file: File) => {
-    methods.setValue("document", [...methods.getValues("document"), file]);
+  const handleSelectDocument = () => {
+    setShowDocument(true);
+
     methods.setValue("image", []);
     methods.setValue("link", []);
     setShowLink(false);
+    setShowImage(false);
+  };
+
+  const handleAddDocment = (file: File) => {
+    const currentDocuments = methods.getValues("document");
+
+    methods.setValue("document", [...currentDocuments, file]);
 
     dispatch(
       uploadAttachmentRequest({
@@ -198,10 +208,11 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
 
                 <CreatePostMediaActions
                   showLink={showLink}
-                   showImage={showImage}
+                  showImage={showImage}
                   onToggleLink={handleToggleLink}
                   onSelectImage={handleSelectImage}
                   onSelectDocument={handleSelectDocument}
+                  showDocument={showDocument}
                 />
                 {showLink && (
                   <CreatePostLinkInput
@@ -216,9 +227,11 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
                 image={image}
                 document={document}
                 showImage={showImage}
+                showDocument={showDocument}
                 onRemoveImage={removeImage}
                 onRemoveDocument={removeDocument}
                 onAddImage={handleAddImage}
+                onAddDocument={handleAddDocment}
               />
             </div>
           </div>
