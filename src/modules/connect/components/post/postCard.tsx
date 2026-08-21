@@ -60,7 +60,6 @@ const PostCard = ({ post }: PostCardProps) => {
 
     setActiveSlide(index);
   }
-
   return (
     <div className="w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.06),0_1px_3px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(16,24,40,0.08),0_8px_20px_rgba(16,24,40,0.08)]">
       {/* Header */}
@@ -264,16 +263,31 @@ const PostCard = ({ post }: PostCardProps) => {
           className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
         >
           <Icon icon={ICONS.insights} className="text-[17px]" />
-          <span>{postList.insights}</span>
+
+          {post.replyCount == 0 ? (
+            <span>{postList.insights}</span>
+          ) : (
+            <span>
+              {post.replyCount} {postList.insights}
+            </span>
+          )}
         </button>
 
         {/* Save */}
         <button
           type="button"
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium text-text-secondary transition hover:bg-background-secondary hover:text-primary-600 sm:flex-none sm:px-5"
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium transition sm:flex-none sm:px-5 ${
+            post.isSaved
+              ? "text-primary-600"
+              : "text-text-secondary hover:bg-background-secondary hover:text-primary-600"
+          }`}
         >
           <Icon icon={ICONS.bookmark} className="text-[17px]" />
-          <span>{postList.save}</span>
+          {post.isSaved ? (
+            <span>{postList.saved}</span>
+          ) : (
+            <span>{postList.save}</span>
+          )}
         </button>
 
         {/* Share */}

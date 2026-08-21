@@ -635,6 +635,7 @@ export const STRINGS = {
       discuss: "Discuss",
       insights: "Insights",
       save: "Save",
+      saved:"Saved",
       share: "Share",
       seeMore: "See more",
       seeLess: "See less",

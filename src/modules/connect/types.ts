@@ -106,6 +106,9 @@ export type Post = {
   isHelpful: boolean;
 
   attachments: AttachmentItem[];
+
+  isSaved: boolean;
+  replyCount: number;
 };
 
 export interface UploadAttachmentResponse {
