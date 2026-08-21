@@ -5,7 +5,12 @@ import { Icon } from "@iconify/react";
 import type { PostCardProps } from "../../types";
 import { formatFileSize, getDocumentIcon, getRelativeTime } from "../../utils";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
-import { helpfulRequest, removeHelpfulRequest } from "../../slice";
+import {
+  helpfulRequest,
+  removeHelpfulRequest,
+  removeSave,
+  saveRequest,
+} from "../../slice";
 
 const PostCard = ({ post }: PostCardProps) => {
   const { postList } = STRINGS.connect;
@@ -35,6 +40,14 @@ const PostCard = ({ post }: PostCardProps) => {
       dispatch(removeHelpfulRequest(post.id));
     } else {
       dispatch(helpfulRequest(post.id));
+    }
+  }
+
+  function handleSave() {
+    if (post.isSaved) {
+      dispatch(removeSave(post.id));
+    } else {
+      dispatch(saveRequest(post.id));
     }
   }
 
@@ -276,6 +289,7 @@ const PostCard = ({ post }: PostCardProps) => {
         {/* Save */}
         <button
           type="button"
+          onClick={handleSave}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium transition sm:flex-none sm:px-5 ${
             post.isSaved
               ? "text-primary-600"

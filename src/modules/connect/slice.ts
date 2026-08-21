@@ -112,6 +112,36 @@ const connectSlice = createSlice({
       state.uploadAttachmentLoading = false;
       state.uploadAttachmentError = action.payload;
     },
+
+    saveRequest: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isSaved = true;
+    },
+
+    saveFailure: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isSaved = false;
+    },
+    removeSave: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isSaved = false;
+    },
+    removeSaveFailure: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isSaved = true;
+    },
   },
 });
 
@@ -133,5 +163,11 @@ export const {
   uploadAttachmentRequest,
   uploadAttachmentSuccess,
   uploadAttachmentFailure,
+
+  saveRequest,
+  saveFailure,
+
+  removeSave,
+  removeSaveFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

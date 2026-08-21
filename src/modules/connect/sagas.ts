@@ -14,6 +14,10 @@ import {
   uploadAttachmentFailure,
   uploadAttachmentSuccess,
   helpfulFailure,
+  saveRequest,
+  saveFailure,
+  removeSave,
+  removeSaveFailure,
 } from "./slice";
 
 import type { RootState } from "@/store/store";
@@ -94,6 +98,51 @@ function* handleRemoveHelpful(
       STRINGS.connect.toast.removeHelpfulFailed,
     );
     yield put(removeHelpfulFailure(action.payload));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleSave(action: ReturnType<typeof saveRequest>): SagaIterator {
+  try {
+    const token = yield select(selectAccessToken);
+    yield call(
+      api.post,
+      CONNECT_ENDPOINTS.postSave(action.payload),
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.helpfulFailed,
+    );
+
+    yield put(saveFailure(action.payload));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleRemoveSave(
+  action: ReturnType<typeof saveRequest>,
+): SagaIterator {
+  try {
+    const token = yield select(selectAccessToken);
+    yield call(api.delete, CONNECT_ENDPOINTS.postSave(action.payload), {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.helpfulFailed,
+    );
+
+    yield put(removeSaveFailure(action.payload));
     errorToast(errorMessage);
   }
 }
@@ -180,8 +229,10 @@ export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
 
   yield takeLatest(helpfulRequest.type, handleHelpful);
-
   yield takeLatest(removeHelpfulRequest.type, handleRemoveHelpful);
+
+  yield takeLatest(saveRequest.type, handleSave);
+  yield takeLatest(removeSave.type, handleRemoveSave);
 
   yield takeEvery(uploadAttachmentRequest.type, handleUploadAttachment);
 

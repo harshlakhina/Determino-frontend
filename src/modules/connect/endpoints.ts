@@ -4,4 +4,5 @@ export const CONNECT_ENDPOINTS = {
   uploadAttachmentUrl: "post/attachments/upload-url",
   postHelpful: (postId: string) => `post/${postId}/helpful`,
   deleteHelpful: (postId: string) => `post/${postId}/helpful`,
+  postSave: (postId: string) => `post/${postId}/save`,
 };
