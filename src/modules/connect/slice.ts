@@ -118,6 +118,17 @@ const connectSlice = createSlice({
       state.uploadAttachmentError = action.payload;
     },
 
+    removeUploadedAttachment: (state, action: PayloadAction<number>) => {
+      state.uploadAttachmentData = state.uploadAttachmentData.filter(
+        (_, index) => index !== action.payload,
+      );
+    },
+    clearUploadedAttachments: (state) => {
+      state.uploadAttachmentData = [];
+      state.uploadAttachmentError = null;
+      state.uploadAttachmentLoading = false;
+    },
+
     saveRequest: (state, action: PayloadAction<string>) => {
       const post = state.posts.find((post) => post.id === action.payload);
 
@@ -193,6 +204,8 @@ export const {
   uploadAttachmentRequest,
   uploadAttachmentSuccess,
   uploadAttachmentFailure,
+  removeUploadedAttachment,
+  clearUploadedAttachments,
 
   saveRequest,
   saveFailure,

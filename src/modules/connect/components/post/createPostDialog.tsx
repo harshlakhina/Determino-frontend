@@ -19,7 +19,12 @@ import CreatePostPreviews from "./createPostDialog/createPostPreviews";
 import CreatePostDialogFooter from "./createPostDialog/createPostDialogFooter";
 import RHFTextField from "@/common/form/rhfTextField";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
-import { createPostRequest, uploadAttachmentRequest } from "../../slice";
+import {
+  clearUploadedAttachments,
+  createPostRequest,
+  removeUploadedAttachment,
+  uploadAttachmentRequest,
+} from "../../slice";
 import type { RootState } from "@/store/store";
 import CreatePostLinkInput from "./createPostDialog/createPostLinkInput";
 import { errorToast } from "@/common/utils/toast";
@@ -74,11 +79,14 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
 
   const handleSelectImage = () => {
     setShowImage(true);
-
-    methods.setValue("document", []);
-    methods.setValue("link", []);
     setShowLink(false);
     setShowDocument(false);
+    // Clear other form attachments
+    methods.setValue("document", []);
+    methods.setValue("link", []);
+
+    // Clear previously uploaded documents/links from Redux
+    dispatch(clearUploadedAttachments());
   };
 
   const handleAddImage = (file: File) => {
@@ -104,11 +112,15 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
 
   const handleSelectDocument = () => {
     setShowDocument(true);
-
-    methods.setValue("image", []);
-    methods.setValue("link", []);
     setShowLink(false);
     setShowImage(false);
+
+    // Clear other form attachments
+    methods.setValue("image", []);
+    methods.setValue("link", []);
+
+    // Clear previously uploaded images
+    dispatch(clearUploadedAttachments());
   };
 
   const handleAddDocment = (file: File) => {
@@ -132,9 +144,18 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       const next = !prev;
 
       if (next) {
+        // Switching TO link mode
         methods.setValue("image", []);
         methods.setValue("document", []);
+
+        setShowImage(false);
+        setShowDocument(false);
+
+        // Very important:
+        // remove uploaded IMAGE/DOCUMENT data from Redux
+        dispatch(clearUploadedAttachments());
       } else {
+        // Closing link mode
         methods.setValue("link", []);
       }
 
@@ -168,6 +189,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       "image",
       currentImages.filter((_, i) => i !== index),
     );
+    dispatch(removeUploadedAttachment(index));
   };
 
   const removeDocument = (index: number) => {
@@ -177,6 +199,8 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       "document",
       currentDocuments.filter((_, i) => i !== index),
     );
+
+    dispatch(removeUploadedAttachment(index));
   };
 
   const handleRemoveLink = (index: number) => {
