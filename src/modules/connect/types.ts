@@ -115,6 +115,18 @@ export interface UploadAttachmentResponse {
   type: AttachmentType;
 }
 
+export interface CommentAuthor {
+  id: string;
+  name: string;
+}
+
+export interface PostComment {
+  id: string;
+  content: string;
+  createdAt: string;
+  author: CommentAuthor;
+}
+
 export type ConnectState = {
   loading: boolean;
   posts: Post[];
@@ -131,6 +143,14 @@ export type ConnectState = {
   hashtagSuggestionLoading: boolean;
   hashtagSuggestions: HashtagSuggestion[];
   hashtagSuggestionError: string | null;
+
+  getCommentsLoading: boolean;
+  comments: PostComment[];
+  getCommentsError: string | null;
+
+  createCommentLoading: boolean;
+  createCommentData: PostComment | null;
+  createCommentError: string | null;
 };
 
 export interface PostCardProps {
@@ -173,4 +193,25 @@ export interface CreatePostLinkInputProps {
   links: string[];
   onAdd: (url: string) => void;
   onRemove: (index: number) => void;
+}
+
+export interface Insight {
+  id: string;
+  authorName: string;
+  authorColor: string;
+  createdAt: string;
+  content: string;
+  isDeleted?: boolean;
+}
+export interface InsightItemProps {
+  insight: Insight;
+}
+export interface InsightInputProps {
+  postId: string;
+}
+
+export interface InsightDrawerProps {
+  onClose: () => void;
+  onSubmitInsight: (text: string) => void;
+  post: Post;
 }

@@ -4,6 +4,7 @@ import type {
   CreatePostPayload,
   HashtagSuggestion,
   Post,
+  PostComment,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
 } from "./types";
@@ -24,6 +25,14 @@ const initialState: ConnectState = {
   hashtagSuggestionLoading: false,
   hashtagSuggestions: [],
   hashtagSuggestionError: null,
+
+  getCommentsLoading: false,
+  comments: [],
+  getCommentsError: null,
+
+  createCommentLoading: false,
+  createCommentData: null,
+  createCommentError: null,
 };
 
 const connectSlice = createSlice({
@@ -182,6 +191,37 @@ const connectSlice = createSlice({
       state.hashtagSuggestionError = null;
       state.hashtagSuggestionLoading = false;
     },
+
+    getAllCommentsRequest: (state, _action: PayloadAction<string>) => {
+      state.getCommentsLoading = true;
+      state.getCommentsError = null;
+    },
+
+    getAllCommentsSuccess: (state, action: PayloadAction<PostComment[]>) => {
+      state.getCommentsLoading = false;
+      state.comments = action.payload;
+    },
+
+    getAllCommentsFailure: (state, action: PayloadAction<string>) => {
+      state.getCommentsLoading = false;
+      state.getCommentsError = action.payload;
+    },
+
+    createPostCommentRequest: (
+      state,
+      _action: PayloadAction<{ id: string; comment: string }>,
+    ) => {
+      state.createCommentLoading = true;
+      state.createCommentError = null;
+    },
+    createPostCommentSuccess: (state, action: PayloadAction<PostComment>) => {
+      state.createCommentLoading = false;
+      state.createCommentData = action.payload;
+    },
+    createPostCommentFailure: (state, action: PayloadAction<string>) => {
+      state.createCommentLoading = false;
+      state.createCommentError = action.payload;
+    },
   },
 });
 
@@ -216,5 +256,13 @@ export const {
   hashtagSuggestionSuccess,
   hashtagSuggestionFailure,
   clearHashtagSuggestions,
+
+  getAllCommentsRequest,
+  getAllCommentsSuccess,
+  getAllCommentsFailure,
+
+  createPostCommentRequest,
+  createPostCommentFailure,
+  createPostCommentSuccess,
 } = connectSlice.actions;
 export default connectSlice.reducer;

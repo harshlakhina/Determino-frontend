@@ -6,4 +6,6 @@ export const CONNECT_ENDPOINTS = {
   deleteHelpful: (postId: string) => `post/${postId}/helpful`,
   postSave: (postId: string) => `post/${postId}/save`,
   getSuggestedHashtags: "post/hashtags/suggest",
+  getAllComments: (postId: string) => `post/${postId}/comment`,
+  postComment: (postId: string) => `post/${postId}/comment`,
 };

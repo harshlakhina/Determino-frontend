@@ -21,6 +21,12 @@ import {
   hashtagSuggestionSuccess,
   hashtagSuggestionFailure,
   hashtagSuggestionRequest,
+  getAllCommentsRequest,
+  getAllCommentsFailure,
+  getAllCommentsSuccess,
+  createPostCommentRequest,
+  createPostCommentSuccess,
+  createPostCommentFailure,
 } from "./slice";
 
 import type { RootState } from "@/store/store";
@@ -259,6 +265,57 @@ function* handleHashtagSuggestion(
   }
 }
 
+function* handleGetAllComments(
+  action: ReturnType<typeof getAllCommentsRequest>,
+): SagaIterator {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllComments(action.payload),
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    yield put(getAllCommentsSuccess(response.data.data.comments));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed to fetch comments");
+    yield put(getAllCommentsFailure(errorMessage));
+  }
+}
+
+function* handleCreatePoseComment(
+  action: ReturnType<typeof createPostCommentRequest>,
+): SagaIterator {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const { id, comment } = action.payload;
+
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.postComment(id),
+      {
+        content: comment,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    yield put(createPostCommentSuccess(response.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed to create comment");
+
+    yield put(createPostCommentFailure(errorMessage));
+  }
+}
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
 
@@ -267,6 +324,8 @@ export function* connectSaga() {
 
   yield takeLatest(saveRequest.type, handleSave);
   yield takeLatest(removeSave.type, handleRemoveSave);
+  yield takeLatest(getAllCommentsRequest.type, handleGetAllComments);
+  yield takeLatest(createPostCommentRequest.type, handleCreatePoseComment);
 
   yield takeEvery(uploadAttachmentRequest.type, handleUploadAttachment);
 
