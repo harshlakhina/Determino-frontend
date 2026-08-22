@@ -2,7 +2,6 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   ConnectState,
   CreatePostPayload,
-  CreatePostResponse,
   HashtagSuggestion,
   Post,
   UploadAttachmentResponse,
@@ -87,7 +86,7 @@ const connectSlice = createSlice({
       state.createPostLoading = true;
       state.createPostError = null;
     },
-    createPostSuccess: (state, action: PayloadAction<CreatePostResponse>) => {
+    createPostSuccess: (state, action: PayloadAction<Post>) => {
       state.createPostLoading = false;
       state.createPostData = action.payload;
     },

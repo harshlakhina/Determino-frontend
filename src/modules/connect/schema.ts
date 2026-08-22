@@ -24,4 +24,9 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
       .default([]),
 
     document: yup.array().of(yup.mixed<File>().required()).defined(),
+
+    hashtags: yup
+      .array()
+      .of(yup.string().required())
+      .default([]),
   });

@@ -41,14 +41,18 @@ export type HashtagSuggestion = {
   name: string;
 };
 
-export type CreatePostResponse = {
+export type Post = {
   id: string;
-  type: string;
   content: string;
-  hashtags: string[];
-  attachments: AttachmentItem[];
-  poll: unknown | null;
+  type: string;
   createdAt: string;
+  author: PostAuthor;
+  helpfulCount: number;
+  isHelpful: boolean;
+  attachments: AttachmentItem[];
+  isSaved: boolean;
+  replyCount: number;
+  hashtags: HashtagSuggestion[];
 };
 
 export interface UploadAttachmentUrlPayload {
@@ -104,25 +108,6 @@ export type CreatePostDialogFooterProps = {
   loading?: boolean;
 };
 
-export type Post = {
-  id: string;
-  content: string;
-  type: string;
-  createdAt: string;
-
-  author: PostAuthor;
-
-  helpfulCount: number;
-  isHelpful: boolean;
-
-  attachments: AttachmentItem[];
-
-  isSaved: boolean;
-  replyCount: number;
-
-  hashtags: HashtagSuggestion[];
-};
-
 export interface UploadAttachmentResponse {
   uploadId: string;
   storagePath: string;
@@ -136,7 +121,7 @@ export type ConnectState = {
   error: string | null;
 
   createPostLoading: boolean;
-  createPostData: CreatePostResponse | null;
+  createPostData: Post | null;
   createPostError: string | null;
 
   uploadAttachmentLoading: boolean;
