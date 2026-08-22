@@ -18,6 +18,9 @@ import {
   saveFailure,
   removeSave,
   removeSaveFailure,
+  hashtagSuggestionSuccess,
+  hashtagSuggestionFailure,
+  hashtagSuggestionRequest,
 } from "./slice";
 
 import type { RootState } from "@/store/store";
@@ -225,6 +228,37 @@ function* handleUploadAttachment(
   }
 }
 
+function* handleHashtagSuggestion(
+  action: ReturnType<typeof hashtagSuggestionRequest>,
+): SagaIterator {
+  try {
+    const token: string = yield select(selectAccessToken);
+
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getSuggestedHashtags,
+      {
+        params: {
+          limit: 10,
+          q: action.payload,
+        },
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    yield put(hashtagSuggestionSuccess(response.data.data.hashtags));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Failed to fetch hashtag suggestions",
+    );
+
+    yield put(hashtagSuggestionFailure(errorMessage));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
 
@@ -237,4 +271,6 @@ export function* connectSaga() {
   yield takeEvery(uploadAttachmentRequest.type, handleUploadAttachment);
 
   yield takeLatest(createPostRequest.type, handleCreatePost);
+
+  yield takeLatest(hashtagSuggestionRequest.type, handleHashtagSuggestion);
 }

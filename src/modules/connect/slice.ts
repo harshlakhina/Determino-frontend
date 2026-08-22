@@ -3,6 +3,7 @@ import type {
   ConnectState,
   CreatePostPayload,
   CreatePostResponse,
+  HashtagSuggestion,
   Post,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
@@ -20,6 +21,10 @@ const initialState: ConnectState = {
   uploadAttachmentLoading: false,
   uploadAttachmentData: [],
   uploadAttachmentError: null,
+
+  hashtagSuggestionLoading: false,
+  hashtagSuggestions: [],
+  hashtagSuggestionError: null,
 };
 
 const connectSlice = createSlice({
@@ -142,6 +147,31 @@ const connectSlice = createSlice({
 
       post.isSaved = true;
     },
+
+    hashtagSuggestionRequest: (state, _action: PayloadAction<string>) => {
+      state.hashtagSuggestionLoading = true;
+      state.hashtagSuggestionError = null;
+    },
+
+    hashtagSuggestionSuccess: (
+      state,
+      action: PayloadAction<HashtagSuggestion[]>,
+    ) => {
+      state.hashtagSuggestionLoading = false;
+      state.hashtagSuggestions = action.payload;
+    },
+
+    hashtagSuggestionFailure: (state, action: PayloadAction<string>) => {
+      state.hashtagSuggestionLoading = false;
+      state.hashtagSuggestionError = action.payload;
+      state.hashtagSuggestions = [];
+    },
+
+    clearHashtagSuggestions: (state) => {
+      state.hashtagSuggestions = [];
+      state.hashtagSuggestionError = null;
+      state.hashtagSuggestionLoading = false;
+    },
   },
 });
 
@@ -169,5 +199,10 @@ export const {
 
   removeSave,
   removeSaveFailure,
+
+  hashtagSuggestionRequest,
+  hashtagSuggestionSuccess,
+  hashtagSuggestionFailure,
+  clearHashtagSuggestions,
 } = connectSlice.actions;
 export default connectSlice.reducer;

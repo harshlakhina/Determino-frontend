@@ -3,6 +3,7 @@ export type CreatePostFormValues = {
   image: File[];
   link: string[];
   document: File[];
+  hashtags: string[];
 };
 
 export type AttachmentType = "IMAGE" | "DOCUMENT" | "LINK";
@@ -17,6 +18,7 @@ export type CreatePostPayload = {
   content: string;
   type: string;
   attachments: CreatePostAttachment[];
+  hashtags: string[];
 };
 
 export type AttachmentItem = {
@@ -32,6 +34,11 @@ export type PostAuthor = {
   id: string;
   name: string;
   exam: string;
+};
+
+export type HashtagSuggestion = {
+  id: string;
+  name: string;
 };
 
 export type CreatePostResponse = {
@@ -112,6 +119,8 @@ export type Post = {
 
   isSaved: boolean;
   replyCount: number;
+
+  hashtags: HashtagSuggestion[];
 };
 
 export interface UploadAttachmentResponse {
@@ -133,6 +142,10 @@ export type ConnectState = {
   uploadAttachmentLoading: boolean;
   uploadAttachmentData: UploadAttachmentResponse[];
   uploadAttachmentError: string | null;
+
+  hashtagSuggestionLoading: boolean;
+  hashtagSuggestions: HashtagSuggestion[];
+  hashtagSuggestionError: string | null;
 };
 
 export interface PostCardProps {
@@ -142,6 +155,12 @@ export interface PostCardProps {
 export interface CreatePostProps {
   onClick?: () => void;
 }
+
+export type CreatePostTagsProps = {
+  hashtags: string[];
+  onAdd: (hashtag: string) => void;
+  onRemove: (index: number) => void;
+};
 
 export type MainTabItem = {
   label: string;

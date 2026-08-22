@@ -23,6 +23,7 @@ import { createPostRequest, uploadAttachmentRequest } from "../../slice";
 import type { RootState } from "@/store/store";
 import CreatePostLinkInput from "./createPostDialog/createPostLinkInput";
 import { errorToast } from "@/common/utils/toast";
+import CreatePostTags from "./createPostDialog/createPostTags";
 
 function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showLink, setShowLink] = useState(false);
@@ -39,6 +40,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       image: [],
       link: [],
       document: [],
+      hashtags: [],
     },
     resolver: yupResolver(createPostSchema),
   });
@@ -47,6 +49,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const image = methods.watch("image");
   const document = methods.watch("document");
   const link = methods.watch("link");
+  const hashtags = methods.watch("hashtags");
 
   const onSubmit = (data: CreatePostFormValues) => {
     const attachments = uploadAttachmentData.map((attachment) => ({
@@ -64,6 +67,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       content: data.content,
       type: "POST",
       attachments: attachments.length > 0 ? attachments : links,
+      hashtags,
     };
     dispatch(createPostRequest(payload));
   };
@@ -144,6 +148,19 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     methods.setValue("link", [...currentLink, url]);
   };
 
+  const handleAddHashtag = (hashtag: string) => {
+    const currentHashtags = methods.getValues("hashtags");
+    methods.setValue("hashtags", [...currentHashtags, hashtag]);
+  };
+
+  const handleRemoveHashtag = (index: number) => {
+    const currentHashtags = methods.getValues("hashtags");
+
+    methods.setValue(
+      "hashtags",
+      currentHashtags.filter((_, i) => i !== index),
+    );
+  };
   const removeImage = (index: number) => {
     const currentImages = methods.getValues("image");
 
@@ -232,6 +249,11 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
                 onRemoveDocument={removeDocument}
                 onAddImage={handleAddImage}
                 onAddDocument={handleAddDocment}
+              />
+              <CreatePostTags
+                hashtags={hashtags}
+                onAdd={handleAddHashtag}
+                onRemove={handleRemoveHashtag}
               />
             </div>
           </div>

@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import { Icon } from "@iconify/react";
-import type { PostCardProps } from "../../types";
+import type { HashtagSuggestion, PostCardProps } from "../../types";
 import { formatFileSize, getDocumentIcon, getRelativeTime } from "../../utils";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import {
@@ -27,6 +27,7 @@ const PostCard = ({ post }: PostCardProps) => {
   const documentAttachments =
     post.attachments?.filter((attachment) => attachment.type === "DOCUMENT") ??
     [];
+
   const linkAttachments =
     post.attachments?.filter((attachment) => attachment.type === "LINK") ?? [];
 
@@ -73,6 +74,7 @@ const PostCard = ({ post }: PostCardProps) => {
 
     setActiveSlide(index);
   }
+
   return (
     <div className="w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.06),0_1px_3px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(16,24,40,0.08),0_8px_20px_rgba(16,24,40,0.08)]">
       {/* Header */}
@@ -188,6 +190,20 @@ const PostCard = ({ post }: PostCardProps) => {
         )}
       </div>
 
+      {/* Hashtags */}
+      {post.hashtags?.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 px-4 pb-3 sm:px-5">
+          {post.hashtags.map((hashtag: HashtagSuggestion) => (
+            <span
+              key={hashtag.id}
+              className="inline-flex items-center border border-primary-200 bg-primary-50 px-2.5 py-1 text-[12px] font-medium text-primary-600 transition-colors hover:border-primary-300 hover:bg-primary-100"
+            >
+              #{hashtag.name}
+            </span>
+          ))}
+        </div>
+      )}
+
       {/* Documents */}
       {documentAttachments.length > 0 && (
         <div className="space-y-2 px-4 pb-3 sm:px-5">
@@ -196,7 +212,6 @@ const PostCard = ({ post }: PostCardProps) => {
               key={document.id}
               className="flex items-center gap-3 rounded-xl border border-border-default bg-background-secondary p-3"
             >
-              {/* Document Icon */}
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
                 <Icon
                   icon={getDocumentIcon(document.mimeType)}
@@ -204,7 +219,6 @@ const PostCard = ({ post }: PostCardProps) => {
                 />
               </div>
 
-              {/* File Information */}
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-semibold text-text-primary">
                   {document.fileName}
@@ -215,7 +229,6 @@ const PostCard = ({ post }: PostCardProps) => {
                 </p>
               </div>
 
-              {/* Open */}
               <a
                 href={document.url}
                 target="_blank"
@@ -297,6 +310,7 @@ const PostCard = ({ post }: PostCardProps) => {
           }`}
         >
           <Icon icon={ICONS.bookmark} className="text-[17px]" />
+
           {post.isSaved ? (
             <span>{postList.saved}</span>
           ) : (

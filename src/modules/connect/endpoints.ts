@@ -5,4 +5,5 @@ export const CONNECT_ENDPOINTS = {
   postHelpful: (postId: string) => `post/${postId}/helpful`,
   deleteHelpful: (postId: string) => `post/${postId}/helpful`,
   postSave: (postId: string) => `post/${postId}/save`,
+  getSuggestedHashtags: "post/hashtags/suggest",
 };
