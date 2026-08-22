@@ -265,7 +265,7 @@ function FocusSetup() {
           >
             <div className="w-full max-w-md">
               <img
-                src={IMAGES.signUp}
+                src={IMAGES.timerSetupRightSide}
                 alt={setupStrings.focusImageAlt}
                 className="mx-auto w-full max-w-sm object-contain lg:max-w-md"
               />
@@ -291,6 +291,7 @@ function FocusSetup() {
 
         {/* Button */}
 
+        {/* Button */}
         <div className="mx-auto mt-8 max-w-7xl">
           <LoadingButton
             onClick={handleFocusSessionBtn}
