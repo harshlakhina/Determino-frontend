@@ -1,4 +1,6 @@
 export const ICONS = {
+  heart: "mdi:heart",
+  heartOutline: "mdi:heart-outline",
   rightArrow: "mdi:arrow-right",
   leftArrow: "mdi:arrow-left",
   star: "solar:stars-bold-duotone",

@@ -222,6 +222,42 @@ const connectSlice = createSlice({
       state.createCommentLoading = false;
       state.createCommentError = action.payload;
     },
+    likeCommentRequest: (state, action: PayloadAction<string>) => {
+      const comment = state.comments.find(
+        (comment) => comment.id === action.payload,
+      );
+
+      if (!comment) return;
+      comment.isLiked = true;
+    },
+    likeCommentFailure: (state, action: PayloadAction<string>) => {
+      const comment = state.comments.find(
+        (comment) => comment.id === action.payload,
+      );
+
+      if (!comment) return;
+
+      comment.isLiked = false;
+    },
+    deleteLikeCommentRequest: (state, action: PayloadAction<string>) => {
+      const comment = state.comments.find(
+        (comment) => comment.id === action.payload,
+      );
+
+      if (!comment) return;
+
+      comment.isLiked = false;
+    },
+
+    deleteLikeCommentFailure: (state, action: PayloadAction<string>) => {
+      const comment = state.comments.find(
+        (comment) => comment.id === action.payload,
+      );
+
+      if (!comment) return;
+
+      comment.isLiked = true;
+    },
   },
 });
 
@@ -264,5 +300,10 @@ export const {
   createPostCommentRequest,
   createPostCommentFailure,
   createPostCommentSuccess,
+
+  likeCommentRequest,
+  likeCommentFailure,
+  deleteLikeCommentRequest,
+  deleteLikeCommentFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

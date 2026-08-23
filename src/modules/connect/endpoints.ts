@@ -8,4 +8,6 @@ export const CONNECT_ENDPOINTS = {
   getSuggestedHashtags: "post/hashtags/suggest",
   getAllComments: (postId: string) => `post/${postId}/comment`,
   postComment: (postId: string) => `post/${postId}/comment`,
+  commentLike: (commentId: string) => `post/comment/${commentId}/like`,
+  deleteCommentLike: (commentId: string) => `post/comment/${commentId}/like`,
 };

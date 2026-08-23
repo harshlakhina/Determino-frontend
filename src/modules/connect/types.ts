@@ -125,6 +125,8 @@ export interface PostComment {
   content: string;
   createdAt: string;
   author: CommentAuthor;
+  isLiked: boolean;
+  likeCount: number;
 }
 
 export type ConnectState = {
@@ -202,6 +204,8 @@ export interface Insight {
   createdAt: string;
   content: string;
   isDeleted?: boolean;
+  isLike: boolean;
+  likeCount: number;
 }
 export interface InsightItemProps {
   insight: Insight;

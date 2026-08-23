@@ -722,6 +722,8 @@ export const STRINGS = {
       emptyDescription: "Be the first to share an insight.",
       unknownAuthor: "Unknown",
       deleted: "This insight has been deleted.",
+      like: "Like",
+      liked: "Liked",
       you: "You",
       relativeTime: {
         justNow: "just now",

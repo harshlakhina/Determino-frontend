@@ -10,27 +10,9 @@ import { getAllCommentsRequest } from "@/modules/connect/slice";
 import type { InsightDrawerProps } from "@/modules/connect/types";
 import InsightInput from "./insightInput";
 import InsightItem from "./insightItem";
+import { InsightSkeleton } from "../skeleton";
 
-
-function InsightSkeleton() {
-  return (
-    <div className="flex gap-3 border-b border-border-default py-4">
-      <div className="h-10 w-10 shrink-0 animate-pulse rounded-full bg-gray-200" />
-
-      <div className="min-w-0 flex-1 space-y-2">
-        <div className="h-4 w-32 animate-pulse rounded bg-gray-200" />
-        <div className="h-3 w-full animate-pulse rounded bg-gray-200" />
-        <div className="h-3 w-4/5 animate-pulse rounded bg-gray-200" />
-        <div className="h-3 w-20 animate-pulse rounded bg-gray-200" />
-      </div>
-    </div>
-  );
-}
-
-export default function InsightDrawer({
-  onClose,
-  post,
-}: InsightDrawerProps) {
+export default function InsightDrawer({ onClose, post }: InsightDrawerProps) {
   const dispatch = useAppDispatch();
   const { insights } = STRINGS.connect;
 
@@ -165,6 +147,8 @@ export default function InsightDrawer({
                   authorColor: "",
                   createdAt: comment.createdAt,
                   content: comment.content,
+                  isLike: comment.isLiked,
+                  likeCount: comment.likeCount,
                 }}
               />
             ))

@@ -27,6 +27,10 @@ import {
   createPostCommentRequest,
   createPostCommentSuccess,
   createPostCommentFailure,
+  likeCommentRequest,
+  likeCommentFailure,
+  deleteLikeCommentRequest,
+  deleteLikeCommentFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -55,11 +59,7 @@ function* handleHelpful(
   action: ReturnType<typeof helpfulRequest>,
 ): SagaIterator {
   try {
-    yield call(
-      api.post,
-      CONNECT_ENDPOINTS.postHelpful(action.payload),
-      {},
-    );
+    yield call(api.post, CONNECT_ENDPOINTS.postHelpful(action.payload), {});
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
@@ -88,11 +88,7 @@ function* handleRemoveHelpful(
 
 function* handleSave(action: ReturnType<typeof saveRequest>): SagaIterator {
   try {
-    yield call(
-      api.post,
-      CONNECT_ENDPOINTS.postSave(action.payload),
-      {},
-    );
+    yield call(api.post, CONNECT_ENDPOINTS.postSave(action.payload), {});
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
@@ -227,13 +223,9 @@ function* handleCreatePoseComment(
 ): SagaIterator {
   try {
     const { id, comment } = action.payload;
-    const response = yield call(
-      api.post,
-      CONNECT_ENDPOINTS.postComment(id),
-      {
-        content: comment,
-      },
-    );
+    const response = yield call(api.post, CONNECT_ENDPOINTS.postComment(id), {
+      content: comment,
+    });
     yield put(createPostCommentSuccess(response.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
@@ -244,6 +236,26 @@ function* handleCreatePoseComment(
   }
 }
 
+function* handleLikeComment(
+  action: ReturnType<typeof likeCommentRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.commentLike(action.payload), {});
+  } catch (error: unknown) {
+    yield put(likeCommentFailure(action.payload));
+  }
+}
+
+function* handleDeleteLikeComment(
+  action: ReturnType<typeof deleteLikeCommentRequest>,
+): SagaIterator {
+  try {
+    yield call(api.delete, CONNECT_ENDPOINTS.deleteCommentLike(action.payload));
+  } catch (error: unknown) {
+    yield put(deleteLikeCommentFailure(action.payload));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(helpfulRequest.type, handleHelpful);
@@ -251,6 +263,8 @@ export function* connectSaga() {
   yield takeLatest(saveRequest.type, handleSave);
   yield takeLatest(removeSave.type, handleRemoveSave);
   yield takeLatest(getAllCommentsRequest.type, handleGetAllComments);
+  yield takeLatest(likeCommentRequest.type, handleLikeComment);
+  yield takeLatest(deleteLikeCommentRequest.type, handleDeleteLikeComment);
   yield takeLatest(createPostCommentRequest.type, handleCreatePoseComment);
   yield takeEvery(uploadAttachmentRequest.type, handleUploadAttachment);
   yield takeLatest(createPostRequest.type, handleCreatePost);
