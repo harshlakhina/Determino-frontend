@@ -119,7 +119,9 @@ export function groupIntoWeeks(days: Date[]) {
   return weeks;
 }
 
-export function createActivityMap(data: { date: string; studiedMinutes: number }[]) {
+export function createActivityMap(
+  data: { date: string; studiedMinutes: number }[],
+) {
   const map = new Map<string, number>();
 
   data.forEach((item) => {
@@ -280,3 +282,13 @@ export const formatStudyTime = (minutes: number) => {
 
   return `${hours}h ${remainingMinutes}m`;
 };
+
+export function getGreeting() {
+  const greetingStrings = STRINGS.home.greeting;
+  const hour = new Date().getHours();
+
+  if (hour >= 5 && hour < 12) return greetingStrings.morning;
+  if (hour >= 12 && hour < 17) return greetingStrings.afternoon;
+  if (hour >= 17 && hour < 21) return greetingStrings.evening;
+  return greetingStrings.night;
+}

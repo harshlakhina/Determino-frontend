@@ -118,10 +118,7 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
 
     document: yup.array().of(yup.mixed<File>().required()).defined(),
 
-    hashtags: yup
-      .array()
-      .of(yup.string().required())
-      .default([]),
+    hashtags: yup.array().of(yup.string().required()).default([]),
   });
 
 export const mainTabsData: MainTabItem[] = [
@@ -201,3 +198,47 @@ export const trendingTopicsData: string[] = [
   "Polity",
   "Time Management",
 ];
+
+export function formatCreatedAt(createdAt: string | undefined): string {
+  if (!createdAt) return "";
+
+  const date = new Date(createdAt);
+
+  const diff = Math.max(0, Date.now() - date.getTime());
+
+  const seconds = Math.floor(diff / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+  const weeks = Math.floor(days / 7);
+  const months = Math.floor(days / 30);
+  const years = Math.floor(days / 365);
+
+  const { relativeTime } = STRINGS.connect.insights;
+
+  if (seconds < 60) {
+    return relativeTime.justNow;
+  }
+
+  if (minutes < 60) {
+    return `${minutes}${relativeTime.minuteAgo}`;
+  }
+
+  if (hours < 24) {
+    return `${hours}${relativeTime.hourAgo}`;
+  }
+
+  if (days < 7) {
+    return `${days}${relativeTime.dayAgo}`;
+  }
+
+  if (weeks < 5) {
+    return `${weeks}${relativeTime.weekAgo}`;
+  }
+
+  if (months < 12) {
+    return `${months}${relativeTime.monthAgo}`;
+  }
+
+  return `${years}${relativeTime.yearAgo}`;
+}

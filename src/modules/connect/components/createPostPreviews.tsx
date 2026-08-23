@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
+import { formatFileSize } from "../utils";
 import type { CreatePostPreviewsProps } from "../types";
 
 function CreatePostPreviews({
@@ -118,7 +119,7 @@ function CreatePostPreviews({
                   </p>
 
                   <p className="mt-0.5 text-[10px] text-text-secondary">
-                    {(file.size / (1024 * 1024)).toFixed(2)} MB
+                    {formatFileSize(String(file.size))}
                   </p>
                 </div>
 
