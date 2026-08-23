@@ -13,13 +13,11 @@ function getGreeting(): string {
 }
 
 function GreetingSection() {
-  const loginUser = useAppSelector((state) => state.login.user);
-  const signUpUser = useAppSelector((state) => state.signUp.user);
+  const authUser = useAppSelector((state) => state.auth.user);
   const onBoardingUser = useAppSelector((state) => state.onBoarding.user);
 
   const firstName =
-    loginUser?.profile?.firstName ||
-    signUpUser?.profile?.firstName ||
+    authUser?.profile?.firstName ||
     onBoardingUser?.profile?.firstName ||
     "";
 

@@ -1,5 +1,5 @@
 import type { AxiosResponse } from "axios";
-import { call, put, select, takeLatest } from "redux-saga/effects";
+import { call, put, takeLatest } from "redux-saga/effects";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
 import api from "@/services/api";
@@ -32,31 +32,20 @@ import type {
   FocusSessionApiResponse,
   StartFocusSessionPayload,
 } from "./types";
-import type { RootState } from "@/store/store";
 import type { SagaIterator } from "redux-saga";
 
 const focusToast = STRINGS.home.focus.toast;
 
-const selectAccessToken = (state: RootState) =>
-  state.login.user?.accessToken || state.signUp.user?.accessToken;
-
 function* handleCheckCurrentSession() {
   try {
-    const token: string = yield select(selectAccessToken);
     const response: AxiosResponse<FocusSessionApiResponse> = yield call(
       api.get,
       HOME_ENDPOINTS.getCurrentSession,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     yield put(checkCurrentSessionSuccess(response.data.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
-
     yield put(checkCurrentSessionFailure(errorMessage));
   }
 }
@@ -65,17 +54,10 @@ function* handleStartFocusSession(
   action: PayloadAction<StartFocusSessionPayload>,
 ) {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response: AxiosResponse<FocusSessionApiResponse> = yield call(
       api.post,
       HOME_ENDPOINTS.checkoutFocusSession,
       action.payload,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     yield put(startFocusSessionSuccess(response.data.data));
@@ -92,40 +74,25 @@ function* handleStartFocusSession(
 
 function* handlePauseSession() {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response: AxiosResponse<FocusSessionApiResponse> = yield call(
       api.patch,
       HOME_ENDPOINTS.pauseSession,
       {},
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     yield put(pauseSessionSuccess(response.data.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
-
     yield put(pauseSessionFailure(errorMessage));
   }
 }
 
 function* handleResumeSession() {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response: AxiosResponse<FocusSessionApiResponse> = yield call(
       api.patch,
       HOME_ENDPOINTS.resumeSession,
       {},
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     yield put(resumeSessionSuccess(response.data.data));
@@ -138,23 +105,15 @@ function* handleResumeSession() {
 
 function* handleFinishSession(action: PayloadAction<string>) {
   try {
-    const token: string = yield select(selectAccessToken);
-
     yield call(
       api.patch,
       HOME_ENDPOINTS.finishSession,
       {},
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     yield put(finishSessionSuccess({ endType: action.payload }));
   } catch (error) {
     const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
-
     yield put(finishSessionFailure(errorMessage));
   }
 }
@@ -165,12 +124,7 @@ function* handleSessionExpired() {
 
 function* getAnalyticsData(): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-    const response = yield call(api.get, HOME_ENDPOINTS.analyticDashboard, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = yield call(api.get, HOME_ENDPOINTS.analyticDashboard);
     yield put(analyticsSuccess(response.data.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
@@ -187,3 +141,5 @@ export function* focusSaga() {
   yield takeLatest(sessionExpired.type, handleSessionExpired);
   yield takeLatest(analyticsRequest.type, getAnalyticsData);
 }
+
+export default focusSaga;

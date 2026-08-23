@@ -1,34 +1,46 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
-  LoginData,
+  AuthState,
+  AuthUserData,
   LoginFormValues,
-  LoginState,
-  SignUpData,
   SignUpFinalFormValues,
-  SignUpState,
 } from "./types";
 
-const initialLoginState: LoginState = {
+const initialState: AuthState = {
   user: null,
   loading: false,
   error: null,
 };
 
-const LoginSlice = createSlice({
-  name: "login",
-  initialState: initialLoginState,
+const authSlice = createSlice({
+  name: "auth",
+  initialState,
   reducers: {
     loginRequest: (state, action: PayloadAction<LoginFormValues>) => {
       void action.payload;
       state.loading = true;
       state.error = null;
     },
-    loginSuccess: (state, action: PayloadAction<LoginData>) => {
+    loginSuccess: (state, action: PayloadAction<AuthUserData>) => {
       state.loading = false;
       state.error = null;
       state.user = action.payload;
     },
     loginFailure: (state, action: PayloadAction<string>) => {
+      state.loading = false;
+      state.error = action.payload;
+    },
+    signUpRequest: (state, action: PayloadAction<SignUpFinalFormValues>) => {
+      void action.payload;
+      state.loading = true;
+      state.error = null;
+    },
+    signUpSuccess: (state, action: PayloadAction<AuthUserData>) => {
+      state.loading = false;
+      state.error = null;
+      state.user = action.payload;
+    },
+    signUpFailure: (state, action: PayloadAction<string>) => {
       state.loading = false;
       state.error = action.payload;
     },
@@ -48,44 +60,17 @@ const LoginSlice = createSlice({
   },
 });
 
-const initialSignUpState: SignUpState = {
-  user: null,
-  loading: false,
-  error: null,
-};
-
-const SignUpSlice = createSlice({
-  name: "signUp",
-  initialState: initialSignUpState,
-  reducers: {
-    signUpRequest: (state, action: PayloadAction<SignUpFinalFormValues>) => {
-      void action.payload;
-      state.loading = true;
-      state.error = null;
-    },
-    signUpSuccess: (state, action: PayloadAction<SignUpData>) => {
-      state.loading = false;
-      state.error = null;
-      state.user = action.payload;
-    },
-    signUpFailure: (state, action: PayloadAction<string>) => {
-      state.loading = false;
-      state.error = action.payload;
-    },
-  },
-});
-
 export const {
   loginRequest,
   loginSuccess,
   loginFailure,
+  signUpRequest,
+  signUpSuccess,
+  signUpFailure,
   logoutRequest,
   logoutSuccess,
   logoutFailure,
-} = LoginSlice.actions;
+} = authSlice.actions;
 
-export const { signUpFailure, signUpRequest, signUpSuccess } =
-  SignUpSlice.actions;
-
-export const loginReducer = LoginSlice.reducer;
-export const signUpReducer = SignUpSlice.reducer;
+export const authReducer = authSlice.reducer;
+export default authSlice.reducer;

@@ -76,7 +76,7 @@ function InsightItem({ insight }: InsightItemProps) {
 
           {insight.createdAt && (
             <span className="text-xs text-text-secondary">
-              ┬╖ {formatCreatedAt(insight.createdAt)}
+              .{formatCreatedAt(insight.createdAt)}
             </span>
           )}
         </div>
@@ -88,9 +88,7 @@ function InsightItem({ insight }: InsightItemProps) {
               : "text-text-primary"
           }`}
         >
-          {insight.isDeleted
-            ? insights.deleted
-            : insight.content}
+          {insight.isDeleted ? insights.deleted : insight.content}
         </p>
       </div>
     </div>

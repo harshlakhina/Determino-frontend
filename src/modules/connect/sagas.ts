@@ -1,4 +1,4 @@
-import { call, put, select, takeEvery, takeLatest } from "redux-saga/effects";
+import { call, put, takeEvery, takeLatest } from "redux-saga/effects";
 
 import {
   getAllPostsRequest,
@@ -29,7 +29,6 @@ import {
   createPostCommentFailure,
 } from "./slice";
 
-import type { RootState } from "@/store/store";
 import api from "@/services/api";
 import { CONNECT_ENDPOINTS } from "./endpoints";
 import type { SagaIterator } from "redux-saga";
@@ -39,26 +38,15 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 import type { CreatePostPayload, UploadAttachmentUrlPayload } from "./types";
 import { STRINGS } from "@/common/constants/string";
 
-const selectAccessToken = (state: RootState) =>
-  state.login.user?.accessToken || state.signUp.user?.accessToken;
-
 function* handleGetAllPosts(): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-
-    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllPosts, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllPosts);
     yield put(allPostsSuccess(response.data.data.posts));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
       STRINGS.connect.toast.fetchPostsFailed,
     );
-
     yield put(allPostsFailure(errorMessage));
   }
 }
@@ -67,17 +55,10 @@ function* handleHelpful(
   action: ReturnType<typeof helpfulRequest>,
 ): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-
     yield call(
       api.post,
       CONNECT_ENDPOINTS.postHelpful(action.payload),
       {},
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
@@ -94,13 +75,7 @@ function* handleRemoveHelpful(
   action: ReturnType<typeof removeHelpfulRequest>,
 ): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-
-    yield call(api.delete, CONNECT_ENDPOINTS.deleteHelpful(action.payload), {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    yield call(api.delete, CONNECT_ENDPOINTS.deleteHelpful(action.payload));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
@@ -113,23 +88,16 @@ function* handleRemoveHelpful(
 
 function* handleSave(action: ReturnType<typeof saveRequest>): SagaIterator {
   try {
-    const token = yield select(selectAccessToken);
     yield call(
       api.post,
       CONNECT_ENDPOINTS.postSave(action.payload),
       {},
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
       STRINGS.connect.toast.helpfulFailed,
     );
-
     yield put(saveFailure(action.payload));
     errorToast(errorMessage);
   }
@@ -139,18 +107,12 @@ function* handleRemoveSave(
   action: ReturnType<typeof saveRequest>,
 ): SagaIterator {
   try {
-    const token = yield select(selectAccessToken);
-    yield call(api.delete, CONNECT_ENDPOINTS.postSave(action.payload), {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    yield call(api.delete, CONNECT_ENDPOINTS.postSave(action.payload));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
       STRINGS.connect.toast.helpfulFailed,
     );
-
     yield put(removeSaveFailure(action.payload));
     errorToast(errorMessage);
   }
@@ -160,26 +122,17 @@ function* handleCreatePost(
   action: PayloadAction<CreatePostPayload>,
 ): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response = yield call(
       api.post,
       CONNECT_ENDPOINTS.createPost,
       action.payload,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
-
     yield put(createPostSuccess(response.data.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
       STRINGS.connect.toast.createPostFailed,
     );
-
     yield put(createPostFailure(errorMessage));
     errorToast(errorMessage);
   }
@@ -189,8 +142,6 @@ function* handleUploadAttachment(
   action: PayloadAction<UploadAttachmentUrlPayload>,
 ): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response = yield call(
       api.post,
       CONNECT_ENDPOINTS.uploadAttachmentUrl,
@@ -199,11 +150,6 @@ function* handleUploadAttachment(
         mimeType: action.payload.mimeType,
         fileSize: action.payload.fileSize,
         type: action.payload.type,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       },
     );
 
@@ -228,7 +174,6 @@ function* handleUploadAttachment(
       error,
       STRINGS.connect.toast.uploadAttachmentFailed,
     );
-
     yield put(uploadAttachmentFailure(errorMessage));
     errorToast(errorMessage);
   }
@@ -238,8 +183,6 @@ function* handleHashtagSuggestion(
   action: ReturnType<typeof hashtagSuggestionRequest>,
 ): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response = yield call(
       api.get,
       CONNECT_ENDPOINTS.getSuggestedHashtags,
@@ -247,9 +190,6 @@ function* handleHashtagSuggestion(
         params: {
           limit: 10,
           q: action.payload,
-        },
-        headers: {
-          Authorization: `Bearer ${token}`,
         },
       },
     );
@@ -260,7 +200,6 @@ function* handleHashtagSuggestion(
       error,
       STRINGS.connect.toast.fetchHashtagsFailed,
     );
-
     yield put(hashtagSuggestionFailure(errorMessage));
   }
 }
@@ -269,18 +208,10 @@ function* handleGetAllComments(
   action: ReturnType<typeof getAllCommentsRequest>,
 ): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response = yield call(
       api.get,
       CONNECT_ENDPOINTS.getAllComments(action.payload),
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
-
     yield put(getAllCommentsSuccess(response.data.data.comments));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
@@ -295,47 +226,35 @@ function* handleCreatePoseComment(
   action: ReturnType<typeof createPostCommentRequest>,
 ): SagaIterator {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const { id, comment } = action.payload;
-
     const response = yield call(
       api.post,
       CONNECT_ENDPOINTS.postComment(id),
       {
         content: comment,
       },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
-
     yield put(createPostCommentSuccess(response.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
       STRINGS.connect.toast.createCommentFailed,
     );
-
     yield put(createPostCommentFailure(errorMessage));
   }
 }
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
-
   yield takeLatest(helpfulRequest.type, handleHelpful);
   yield takeLatest(removeHelpfulRequest.type, handleRemoveHelpful);
-
   yield takeLatest(saveRequest.type, handleSave);
   yield takeLatest(removeSave.type, handleRemoveSave);
   yield takeLatest(getAllCommentsRequest.type, handleGetAllComments);
   yield takeLatest(createPostCommentRequest.type, handleCreatePoseComment);
-
   yield takeEvery(uploadAttachmentRequest.type, handleUploadAttachment);
-
   yield takeLatest(createPostRequest.type, handleCreatePost);
-
   yield takeLatest(hashtagSuggestionRequest.type, handleHashtagSuggestion);
 }
+
+export default connectSaga;

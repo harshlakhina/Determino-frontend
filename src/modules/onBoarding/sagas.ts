@@ -1,6 +1,5 @@
 import api from "@/services/api";
-import { call, put, select, takeLatest } from "redux-saga/effects";
-import type { RootState } from "@/store/store";
+import { call, put, takeLatest } from "redux-saga/effects";
 import type { AxiosResponse } from "axios";
 import { ENDPOINT } from "./endpoints";
 import {
@@ -32,25 +31,14 @@ import { STRINGS } from "@/common/constants/string";
 
 const onBoardingText = STRINGS.onBoarding;
 
-const selectAccessToken = (state: RootState) =>
-  state.login.user?.accessToken || state.signUp.user?.accessToken;
-
 function* handleOnBoarding() {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response: AxiosResponse<OnBoardingApiResponse> = yield call(
       api.get,
       ENDPOINT.me,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     const onBoardingData = response.data.data;
-
     yield put(onBoardingSuccess(onBoardingData));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
@@ -64,21 +52,13 @@ function* handleOnBoarding() {
 
 function* handleOnBoardingSteps(action: PayloadAction<OnBoardingStepPayload>) {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response: AxiosResponse<OnBoardingApiResponse> = yield call(
       api.patch,
       ENDPOINT.updateProfile,
       action.payload,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     const onBoardingData = response.data.data;
-
     yield put(onBoardingSuccess(onBoardingData));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
@@ -92,20 +72,12 @@ function* handleOnBoardingSteps(action: PayloadAction<OnBoardingStepPayload>) {
 
 function* handlePopularExam() {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response: AxiosResponse<PopularExamApiResponse> = yield call(
       api.get,
       ENDPOINT.getPopularExam,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     const exams = response.data.data;
-
     yield put(popularExamSuccess(exams));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
@@ -120,20 +92,12 @@ function* handlePopularExam() {
 
 function* handleAllExam() {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response: AxiosResponse<AllExamApiResponse> = yield call(
       api.get,
       ENDPOINT.getAllExam,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     const exams = response.data.data;
-
     yield put(allExamSuccess(exams));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
@@ -148,16 +112,9 @@ function* handleAllExam() {
 
 function* handleAllGoal() {
   try {
-    const token: string = yield select(selectAccessToken);
-
     const response: AxiosResponse<AllGoalsApiResponse> = yield call(
       api.get,
       ENDPOINT.getAllGoals,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
     );
 
     const goals = response.data.data;

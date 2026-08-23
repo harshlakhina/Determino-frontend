@@ -12,7 +12,7 @@ const signUpContent = STRINGS.auth.signUp;
 
 function SignUpPage() {
   const dispatch = useAppDispatch();
-  const { loading } = useAppSelector((state) => state.signUp);
+  const { loading } = useAppSelector((state) => state.auth);
   const formMethods = useForm<SignUpFormValues>({
     resolver: yupResolver(signUpSchema),
     defaultValues: {

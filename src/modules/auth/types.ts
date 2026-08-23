@@ -6,7 +6,7 @@ export type LoginFormValues = {
   password: string;
 };
 
-export type LoginData = {
+export type AuthUserData = {
   accessToken: string;
   profile: {
     firstName: string;
@@ -19,34 +19,19 @@ export type LoginData = {
   };
 };
 
-export type LoginState = {
-  user: LoginData | null;
+export type AuthState = {
+  user: AuthUserData | null;
   loading: boolean;
   error: string | null;
 };
 
-export type LoginApiResponse = ApiResponse<LoginData>;
+export type LoginData = AuthUserData;
+export type LoginState = AuthState;
+export type LoginApiResponse = ApiResponse<AuthUserData>;
 
-export type SignUpData = {
-  accessToken: string;
-  profile: {
-    firstName: string;
-    lastName: string;
-    role: string;
-  };
-  user: {
-    id: string;
-    email: string;
-  };
-};
-
-export type SignUpState = {
-  user: SignUpData | null;
-  loading: boolean;
-  error: string | null;
-};
-
-export type SignUpApiResponse = ApiResponse<SignUpData>;
+export type SignUpData = AuthUserData;
+export type SignUpState = AuthState;
+export type SignUpApiResponse = ApiResponse<AuthUserData>;
 
 export type SignUpFormValues = {
   firstName: string;

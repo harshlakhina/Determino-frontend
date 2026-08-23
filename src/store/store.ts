@@ -20,7 +20,7 @@ const sagaMiddleware = createSagaMiddleware();
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["login","signUp"],
+  whitelist: ["auth"],
 };
 
 const persistedReducer = persistReducer(

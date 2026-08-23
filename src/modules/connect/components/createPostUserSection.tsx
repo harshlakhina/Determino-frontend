@@ -3,7 +3,7 @@ import type { RootState } from "@/store/store";
 import { getDisplayName, getInitials } from "../utils";
 
 function CreatePostUserSection() {
-  const loggedInUser = useSelector((state: RootState) => state.login.user);
+  const loggedInUser = useSelector((state: RootState) => state.auth.user);
 
   const displayName = getDisplayName(
     loggedInUser?.profile?.firstName,

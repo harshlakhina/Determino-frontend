@@ -12,7 +12,7 @@ const loginContent = STRINGS.auth.login;
 
 function Login() {
   const dispatch = useAppDispatch();
-  const { loading } = useAppSelector((state) => state.login);
+  const { loading } = useAppSelector((state) => state.auth);
   const formMethods = useForm<LoginFormValues>({
     resolver: yupResolver(loginSchema),
     defaultValues: {
