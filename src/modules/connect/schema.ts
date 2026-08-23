@@ -17,8 +17,8 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
       .of(
         yup
           .string()
-          .url("Please enter a valid URL")
-          .required("URL is required"),
+          .url(STRINGS.connect.validation.urlInvalid)
+          .required(STRINGS.connect.validation.urlRequired),
       )
       .required()
       .default([]),

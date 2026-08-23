@@ -93,7 +93,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     const currentImages = methods.getValues("image");
 
     if (currentImages.length >= 5) {
-      errorToast("You can add up to 5 images only.");
+      errorToast(STRINGS.connect.createPost.maxImagesAlert);
       return;
     }
 

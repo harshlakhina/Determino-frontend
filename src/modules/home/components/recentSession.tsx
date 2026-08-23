@@ -202,7 +202,8 @@ function RecentSessions({ data = [], isLoading }: RecentSessionsProps) {
                   </p>
 
                   <p className="mt-1 text-xs text-gray-400">
-                    {formatPausedTime(session.totalPausedSeconds)} paused
+                    {formatPausedTime(session.totalPausedSeconds)}{" "}
+                    {STRINGS.home.recentSession.paused}
                   </p>
                 </div>
               </div>

@@ -15,7 +15,7 @@ function Footer() {
           <div className="max-w-sm">
             <a
               href="/"
-              aria-label={`${app.name} home`}
+              aria-label={`${app.name} ${footer.brandAriaLabel}`}
               className="inline-flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-border-focus focus:ring-offset-4"
             >
               <img

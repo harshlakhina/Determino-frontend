@@ -268,6 +268,10 @@ export const STRINGS = {
       passwordsMismatch: "Passwords do not match",
       termsRequired: "Please accept the terms and conditions",
     },
+    passwordToggle: {
+      hide: "Hide password",
+      show: "Show password",
+    },
   },
 
   onBoarding: {
@@ -479,9 +483,28 @@ export const STRINGS = {
     ],
 
     copyright: "All rights reserved.",
+    brandAriaLabel: "home",
+  },
+
+  bottomNavigation: {
+    home: "Home",
+    connect: "Connect",
+    progress: "Progress",
+    profile: "Profile",
   },
 
   home: {
+    stats: {
+      todayStudy: "Today's Study",
+      studyStreak: "Study Streak",
+      streakSubtitle: "Keep it up! 🔥",
+      streakValue: "12 Days",
+      totalHours: "Total Hours",
+      rank: "Rank",
+      rankValue: "#142",
+      rankSubtitle: "In your league",
+      minutesUnit: "min",
+    },
     focus: {
       toast: {
         fallbackError: "Something went wrong",
@@ -512,6 +535,33 @@ export const STRINGS = {
         startLoadingButton: "Starting Session...",
         focusing: "FOCUSING",
         focusImageAlt: "Focus",
+        durations: [
+          {
+            id: 25,
+            title: "25 Minutes",
+            subtitle: "Pomodoro",
+          },
+          {
+            id: 45,
+            title: "45 Minutes",
+            subtitle: "Deep Focus",
+          },
+          {
+            id: 60,
+            title: "60 Minutes",
+            subtitle: "Long Session",
+          },
+          {
+            id: 90,
+            title: "90 Minutes",
+            subtitle: "Power Focus",
+          },
+          {
+            id: 0,
+            title: "Custom",
+            subtitle: "Set your own time",
+          },
+        ],
       },
       session: {
         title: "focus",
@@ -555,6 +605,7 @@ export const STRINGS = {
       today: "Today",
       yesterday: "Yesterday",
       twoDaysAgo: "2 days ago",
+      paused: "paused",
     },
     timerSuccessModal: {
       session: "Session",
@@ -608,6 +659,21 @@ export const STRINGS = {
       userName: "Agam Sidana",
       userRole: "Aspirant",
       remove: "Remove",
+      maxImagesAlert: "You can add up to 5 images only.",
+      enterUrlPlaceholder: "Enter URL",
+      addMoreImages: "Add more",
+      imagesLabel: "images",
+      maxImagesHint: "You can add up to 5 images",
+      documentSizeHint: "PDF · Max 10 MB",
+      addMoreDocuments: "Add more documents",
+      addDocument: "Add document",
+      maxDocumentsHint: "You can add up to 5 documents",
+      addTags: "Add tags",
+      hashtagPlaceholder: "Add a hashtag...",
+      searchingHashtags: "Searching...",
+      suggestions: "Suggestions",
+      newHashtag: "New hashtag",
+      hashtagsHint: "Add hashtags to help people discover your post.",
     },
     emptyState: {
       title: "No posts yet",
@@ -635,16 +701,42 @@ export const STRINGS = {
       discuss: "Discuss",
       insights: "Insights",
       save: "Save",
-      saved:"Saved",
+      saved: "Saved",
       share: "Share",
       seeMore: "See more",
       seeLess: "See less",
       goToImage: "Go to image",
       open: "Open",
     },
+    insights: {
+      title: "Insights",
+      ariaLabel: "Insights",
+      closeAriaLabel: "Close insights",
+      sendAriaLabel: "Send insight",
+      inputPlaceholder: "Add an insight...",
+      loading: "Loading...",
+      errorTitle: "Failed to load insights",
+      errorDescription: "Please try again later.",
+      emptyTitle: "No insights yet",
+      emptyDescription: "Be the first to share an insight.",
+      unknownAuthor: "Unknown",
+      deleted: "This insight has been deleted.",
+      you: "You",
+      relativeTime: {
+        justNow: "just now",
+        minuteAgo: "m ago",
+        hourAgo: "h ago",
+        dayAgo: "d ago",
+        weekAgo: "w ago",
+        monthAgo: "mo ago",
+        yearAgo: "y ago",
+      },
+    },
     validation: {
       contentRequired: "Please write something before posting.",
       contentMax: "Post cannot exceed 500 characters.",
+      urlRequired: "URL is required",
+      urlInvalid: "Please enter a valid URL",
     },
     toast: {
       fetchPostsFailed: "Failed to fetch posts",
@@ -652,6 +744,9 @@ export const STRINGS = {
       removeHelpfulFailed: "Remove helpful API failed",
       createPostFailed: "Failed to create post",
       uploadAttachmentFailed: "Failed to upload attachment",
+      fetchHashtagsFailed: "Failed to fetch hashtag suggestions",
+      fetchCommentsFailed: "Failed to fetch comments",
+      createCommentFailed: "Failed to create comment",
     },
     relativeTime: {
       justNow: "Just now",
@@ -666,7 +761,19 @@ export const STRINGS = {
   common: {
     save: "Save",
     cancel: "Cancel",
+    confirm: "Confirm",
     next: "Next",
     previous: "Previous",
+    back: "Back",
+    goBack: "Go back",
+    close: "Close",
+    closeDialog: "Close dialog",
+    pleaseWait: "Please wait...",
+    loading: "Loading...",
+    add: "Add",
+    remove: "Remove",
+    searching: "Searching...",
+    unknown: "Unknown",
+    you: "You",
   },
 };

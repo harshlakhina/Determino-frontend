@@ -2,6 +2,7 @@ import Card from "./card";
 
 import type { HomeStatsCardProps } from "../types";
 import { ICONS } from "@/common/constants/icons";
+import { STRINGS } from "@/common/constants/string";
 
 function HomeStastsCard({ data, isLoading }: HomeStatsCardProps) {
   if (isLoading) {
@@ -19,37 +20,39 @@ function HomeStastsCard({ data, isLoading }: HomeStatsCardProps) {
 
   if (!data) return null;
 
+  const { stats } = STRINGS.home;
+
   const homeStatsCards = [
     {
       id: 1,
-      title: "Today's Study",
+      title: stats.todayStudy,
       icon: ICONS.timer,
-      value: `${data.todaymin ?? 0} min`,
+      value: `${data.todaymin ?? 0} ${stats.minutesUnit}`,
       subtitle: "",
       color: "5746DF",
     },
     {
       id: 2,
-      title: "Study Streak",
+      title: stats.studyStreak,
       icon: "solar:fire-bold",
-      value: "12 Days",
-      subtitle: "Keep it up! 🔥",
+      value: stats.streakValue,
+      subtitle: stats.streakSubtitle,
       color: "orange",
     },
     {
       id: 3,
-      title: "Total Hours",
+      title: stats.totalHours,
       icon: "solar:clock-circle-bold",
-      value: `${data.totalmin ?? 0} min`,
+      value: `${data.totalmin ?? 0} ${stats.minutesUnit}`,
       subtitle: "",
       color: "blue",
     },
     {
       id: 4,
-      title: "Rank",
+      title: stats.rank,
       icon: "solar:crown-bold",
-      value: "#142",
-      subtitle: "In your league",
+      value: stats.rankValue,
+      subtitle: stats.rankSubtitle,
       color: "purple",
     },
   ];

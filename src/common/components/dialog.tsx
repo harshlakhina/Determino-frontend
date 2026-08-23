@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { STRINGS } from "@/common/constants/string";
 import type { DialogProps } from "./types";
 
 function Dialog({ open, onClose, children }: DialogProps) {
@@ -11,7 +12,7 @@ function Dialog({ open, onClose, children }: DialogProps) {
       {/* Overlay */}
       <button
         type="button"
-        aria-label="Close dialog"
+        aria-label={STRINGS.common.closeDialog}
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-black/40"
       />

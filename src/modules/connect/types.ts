@@ -212,6 +212,5 @@ export interface InsightInputProps {
 
 export interface InsightDrawerProps {
   onClose: () => void;
-  onSubmitInsight: (text: string) => void;
   post: Post;
 }

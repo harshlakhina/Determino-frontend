@@ -1,5 +1,6 @@
 import type { CreatePostLinkInputProps } from "@/modules/connect/types";
 import { useState } from "react";
+import { STRINGS } from "@/common/constants/string";
 
 function CreatePostLinkInput({
   links,
@@ -13,12 +14,12 @@ function CreatePostLinkInput({
     const trimmedUrl = url.trim();
 
     if (!trimmedUrl) {
-      setError("URL is required");
+      setError(STRINGS.connect.validation.urlRequired);
       return;
     }
 
     if (!trimmedUrl.startsWith("http://") && !trimmedUrl.startsWith("https://")) {
-      setError("Please enter a valid URL");
+      setError(STRINGS.connect.validation.urlInvalid);
       return;
     }
 
@@ -37,7 +38,7 @@ function CreatePostLinkInput({
             setUrl(e.target.value);
             setError("");
           }}
-          placeholder="Enter URL"
+          placeholder={STRINGS.connect.createPost.enterUrlPlaceholder}
           className={`h-[38px] flex-1 rounded-[7px] border px-3 text-sm outline-none ${
             error
               ? "border-red-500"
@@ -50,7 +51,7 @@ function CreatePostLinkInput({
           onClick={handleAdd}
           className="h-[38px] rounded-[7px] bg-primary-600 px-4 text-sm font-medium text-white"
         >
-          Add
+          {STRINGS.common.add}
         </button>
       </div>
 
@@ -76,7 +77,7 @@ function CreatePostLinkInput({
                 onClick={() => onRemove(index)}
                 className="ml-2 text-sm text-red-500"
               >
-                Remove
+                {STRINGS.connect.createPost.remove}
               </button>
             </div>
           ))}

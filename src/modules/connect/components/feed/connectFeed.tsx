@@ -6,10 +6,10 @@ import PostList from "../post/postList";
 
 function ConnectFeed() {
   const [activeMainTab, setActiveMainTab] = useState(
-    mainTabsData[0]?.label || "Posts",
+    mainTabsData[0]?.label || STRINGS.connect.tabs.posts,
   );
   const [activeFilterTab, setActiveFilterTab] = useState(
-    filterTabsData[0]?.label || "For You",
+    filterTabsData[0]?.label || STRINGS.connect.filters.forYou,
   );
 
   return (

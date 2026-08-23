@@ -24,7 +24,7 @@ import {
   analyticsFailure,
   analyticsSuccess,
 } from "./slice";
-import { errorToast, successToast } from "@/common/utils/toast";
+import { errorToast } from "@/common/utils/toast";
 import { getApiErrorMessage } from "@/common/utils/apiError";
 import { STRINGS } from "@/common/constants/string";
 import { HOME_ENDPOINTS } from "./endpoints";

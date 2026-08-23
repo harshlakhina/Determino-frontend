@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Icon } from "@iconify/react";
 
+import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { createPostCommentRequest } from "@/modules/connect/slice";
 import type { InsightInputProps } from "@/modules/connect/types";
 
 export default function InsightInput({ postId }: InsightInputProps) {
   const dispatch = useAppDispatch();
+  const { insights } = STRINGS.connect;
 
   const [value, setValue] = useState("");
 
@@ -40,7 +42,7 @@ export default function InsightInput({ postId }: InsightInputProps) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           disabled={createCommentLoading}
-          placeholder="Add an insight..."
+          placeholder={insights.inputPlaceholder}
           className="
             h-10 flex-1 rounded-full
             border border-border-default
@@ -58,7 +60,7 @@ export default function InsightInput({ postId }: InsightInputProps) {
           type="button"
           onClick={handleSubmit}
           disabled={!value.trim() || createCommentLoading}
-          aria-label="Send insight"
+          aria-label={insights.sendAriaLabel}
           className="
             flex h-10 w-10 shrink-0 items-center justify-center
             rounded-full bg-primary-100 text-primary-600

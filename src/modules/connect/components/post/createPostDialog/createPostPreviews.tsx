@@ -52,9 +52,9 @@ function CreatePostPreviews({
                   </span>
 
                   <span className="mt-1 text-center text-[10px] font-medium leading-[12px] text-primary-600">
-                    Add more
+                    {createPost.addMoreImages}
                     <br />
-                    images
+                    {createPost.imagesLabel}
                   </span>
 
                   <input
@@ -77,7 +77,7 @@ function CreatePostPreviews({
           </div>
 
           <p className="mt-2 text-xs text-text-secondary">
-            You can add up to 5 images
+            {createPost.maxImagesHint}
           </p>
         </div>
       )}
@@ -93,7 +93,7 @@ function CreatePostPreviews({
               </p>
 
               <p className="mt-0.5 text-[11px] text-text-secondary">
-                PDF · Max 10 MB
+                {createPost.documentSizeHint}
               </p>
             </div>
           </div>
@@ -141,7 +141,9 @@ function CreatePostPreviews({
                 </span>
 
                 <span>
-                  {document.length > 0 ? "Add more documents" : "Add document"}
+                  {document.length > 0
+                    ? createPost.addMoreDocuments
+                    : createPost.addDocument}
                 </span>
 
                 <input
@@ -163,7 +165,7 @@ function CreatePostPreviews({
           </div>
 
           <p className="mt-2 text-xs text-text-secondary">
-            You can add up to 5 documents
+            {createPost.maxDocumentsHint}
           </p>
         </div>
       )}

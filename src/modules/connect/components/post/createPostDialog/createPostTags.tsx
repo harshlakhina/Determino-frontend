@@ -1,4 +1,5 @@
 import { ICONS } from "@/common/constants/icons";
+import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import {
   clearHashtagSuggestions,
@@ -10,6 +11,7 @@ import { useEffect, useState } from "react";
 
 function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
   const dispatch = useAppDispatch();
+  const { createPost } = STRINGS.connect;
 
   const { hashtagSuggestions, hashtagSuggestionLoading } = useAppSelector(
     (state) => state.connect,
@@ -67,7 +69,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
           />
         </span>
 
-        <span>Add tags</span>
+        <span>{createPost.addTags}</span>
 
         {hashtags.length > 0 && (
           <span className="rounded-full bg-background-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
@@ -113,7 +115,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
                 type="text"
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
-                placeholder="Add a hashtag..."
+                placeholder={createPost.hashtagPlaceholder}
                 className="min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-text-primary outline-none placeholder:text-text-tertiary focus:ring-0"
               />
 
@@ -136,7 +138,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
                     <div className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-border-default border-t-primary-500" />
 
                     <span className="text-sm text-text-secondary">
-                      Searching...
+                      {createPost.searchingHashtags}
                     </span>
                   </div>
                 )}
@@ -144,7 +146,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
                 {!hashtagSuggestionLoading && hashtagSuggestions.length > 0 && (
                   <div className="max-h-60 overflow-y-auto py-1.5">
                     <div className="px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">
-                      Suggestions
+                      {createPost.suggestions}
                     </div>
 
                     {hashtagSuggestions.map((hashtag) => (
@@ -181,7 +183,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
 
                         <div className="min-w-0 flex-1">
                           <p className="text-xs font-medium uppercase tracking-wide text-text-tertiary">
-                            New hashtag
+                            {createPost.newHashtag}
                           </p>
 
                           <p className="mt-0.5 truncate text-sm font-semibold text-text-primary">
@@ -190,7 +192,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
                         </div>
 
                         <div className="flex h-7 items-center rounded-md bg-background-secondary px-2.5 text-xs font-medium text-text-secondary transition-colors group-hover:bg-background-primary group-hover:text-text-primary">
-                          Add
+                          {STRINGS.common.add}
                         </div>
                       </button>
                     </div>
@@ -200,7 +202,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
           </div>
 
           <p className="mt-2 text-xs text-text-tertiary">
-            Add hashtags to help people discover your post.
+            {createPost.hashtagsHint}
           </p>
         </div>
       )}

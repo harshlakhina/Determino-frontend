@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 
 import { STRINGS } from "@/common/constants/string";
+import { ICONS } from "@/common/constants/icons";
 import type { ExamOption, ExamDrawerProps } from "../types";
 
 function ExamDrawer({

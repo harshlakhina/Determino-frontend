@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react";
 import { useEffect } from "react";
 
 import { ICONS } from "@/common/constants/icons";
+import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
 import { getAllCommentsRequest } from "@/modules/connect/slice";
@@ -28,10 +29,10 @@ function InsightSkeleton() {
 
 export default function InsightDrawer({
   onClose,
-  onSubmitInsight,
   post,
 }: InsightDrawerProps) {
   const dispatch = useAppDispatch();
+  const { insights } = STRINGS.connect;
 
   /**
    * IMPORTANT:
@@ -61,7 +62,7 @@ export default function InsightDrawer({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Insights"
+        aria-label={insights.ariaLabel}
         className="
           fixed inset-x-0 bottom-0 z-[1000]
           flex h-[85dvh] w-full flex-col
@@ -93,19 +94,21 @@ export default function InsightDrawer({
           "
         >
           <div>
-            <h2 className="text-xl font-bold text-text-primary">Insights</h2>
+            <h2 className="text-xl font-bold text-text-primary">
+              {insights.title}
+            </h2>
 
             <span className="text-xs text-text-secondary">
               {getCommentsLoading
-                ? "Loading..."
-                : `${comments.length} insights`}
+                ? insights.loading
+                : `${comments.length} ${insights.title.toLowerCase()}`}
             </span>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close insights"
+            aria-label={insights.closeAriaLabel}
             className="
               flex h-9 w-9
               items-center justify-center
@@ -132,11 +135,11 @@ export default function InsightDrawer({
             <div className="flex h-full items-center justify-center">
               <div className="text-center">
                 <p className="text-sm font-medium text-text-primary">
-                  Failed to load insights
+                  {insights.errorTitle}
                 </p>
 
                 <p className="mt-1 text-xs text-text-secondary">
-                  Please try again later.
+                  {insights.errorDescription}
                 </p>
               </div>
             </div>
@@ -144,11 +147,11 @@ export default function InsightDrawer({
             <div className="flex h-full items-center justify-center">
               <div className="text-center">
                 <p className="text-sm font-medium text-text-primary">
-                  No insights yet
+                  {insights.emptyTitle}
                 </p>
 
                 <p className="mt-1 text-xs text-text-secondary">
-                  Be the first to share an insight.
+                  {insights.emptyDescription}
                 </p>
               </div>
             </div>
@@ -158,7 +161,7 @@ export default function InsightDrawer({
                 key={comment.id}
                 insight={{
                   id: comment.id,
-                  authorName: comment.author?.name ?? "Unknown",
+                  authorName: comment.author?.name ?? insights.unknownAuthor,
                   authorColor: "",
                   createdAt: comment.createdAt,
                   content: comment.content,

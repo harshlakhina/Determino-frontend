@@ -258,7 +258,7 @@ function* handleHashtagSuggestion(
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
-      "Failed to fetch hashtag suggestions",
+      STRINGS.connect.toast.fetchHashtagsFailed,
     );
 
     yield put(hashtagSuggestionFailure(errorMessage));
@@ -283,7 +283,10 @@ function* handleGetAllComments(
 
     yield put(getAllCommentsSuccess(response.data.data.comments));
   } catch (error: unknown) {
-    const errorMessage = getApiErrorMessage(error, "Failed to fetch comments");
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchCommentsFailed,
+    );
     yield put(getAllCommentsFailure(errorMessage));
   }
 }
@@ -311,7 +314,10 @@ function* handleCreatePoseComment(
 
     yield put(createPostCommentSuccess(response.data));
   } catch (error: unknown) {
-    const errorMessage = getApiErrorMessage(error, "Failed to create comment");
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.createCommentFailed,
+    );
 
     yield put(createPostCommentFailure(errorMessage));
   }

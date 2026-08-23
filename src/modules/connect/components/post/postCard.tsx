@@ -5,7 +5,7 @@ import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
 
-import type { HashtagSuggestion, Insight, PostCardProps } from "../../types";
+import type { HashtagSuggestion, PostCardProps } from "../../types";
 import { formatFileSize, getDocumentIcon, getRelativeTime } from "../../utils";
 import {
   helpfulRequest,
@@ -22,8 +22,6 @@ const PostCard = ({ post }: PostCardProps) => {
   const [expanded, setExpanded] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [showInsights, setShowInsights] = useState(false);
-
-  const [insights, setInsights] = useState<Insight[]>([]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -76,19 +74,6 @@ const PostCard = ({ post }: PostCardProps) => {
     });
 
     setActiveSlide(index);
-  }
-
-  function handleAddInsight(text: string) {
-    setInsights((prev) => [
-      {
-        id: crypto.randomUUID(),
-        authorName: "You",
-        authorColor: "bg-sky-400",
-        createdAt: "just now",
-        content: text,
-      },
-      ...prev,
-    ]);
   }
 
   return (
@@ -345,7 +330,6 @@ const PostCard = ({ post }: PostCardProps) => {
       {showInsights && (
         <InsightDrawer
           onClose={() => setShowInsights(false)}
-          onSubmitInsight={handleAddInsight}
           post={post}
         />
       )}

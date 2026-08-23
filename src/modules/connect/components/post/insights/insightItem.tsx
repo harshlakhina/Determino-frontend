@@ -1,3 +1,4 @@
+import { STRINGS } from "@/common/constants/string";
 import type { InsightItemProps } from "@/modules/connect/types";
 
 function formatCreatedAt(createdAt: string | undefined): string {
@@ -17,35 +18,38 @@ function formatCreatedAt(createdAt: string | undefined): string {
   const months = Math.floor(days / 30);
   const years = Math.floor(days / 365);
 
+  const { relativeTime } = STRINGS.connect.insights;
+
   if (seconds < 60) {
-    return "just now";
+    return relativeTime.justNow;
   }
 
   if (minutes < 60) {
-    return `${minutes}m ago`;
+    return `${minutes}${relativeTime.minuteAgo}`;
   }
 
   if (hours < 24) {
-    return `${hours}h ago`;
+    return `${hours}${relativeTime.hourAgo}`;
   }
 
   if (days < 7) {
-    return `${days}d ago`;
+    return `${days}${relativeTime.dayAgo}`;
   }
 
   if (weeks < 5) {
-    return `${weeks}w ago`;
+    return `${weeks}${relativeTime.weekAgo}`;
   }
 
   if (months < 12) {
-    return `${months}mo ago`;
+    return `${months}${relativeTime.monthAgo}`;
   }
 
-  return `${years}y ago`;
+  return `${years}${relativeTime.yearAgo}`;
 }
 
 function InsightItem({ insight }: InsightItemProps) {
-  const authorName = insight.authorName?.trim() || "Unknown";
+  const { insights } = STRINGS.connect;
+  const authorName = insight.authorName?.trim() || insights.unknownAuthor;
   const firstLetter = authorName.charAt(0).toUpperCase();
 
   return (
@@ -85,7 +89,7 @@ function InsightItem({ insight }: InsightItemProps) {
           }`}
         >
           {insight.isDeleted
-            ? "This insight has been deleted."
+            ? insights.deleted
             : insight.content}
         </p>
       </div>
