@@ -1,7 +1,9 @@
 import { combineReducers } from "@reduxjs/toolkit";
-import LoginReducer from "@/modules/auth/loginSlice";
-import SignUpReducer from "@/modules/auth/signUpSlice";
-import OnBoardingReducer from "@/modules/onBoarding/onBoardingSlice";
+import {
+  loginReducer as LoginReducer,
+  signUpReducer as SignUpReducer,
+} from "@/modules/auth/slice";
+import OnBoardingReducer from "@/modules/onBoarding/slice";
 import focusReducer from "@/modules/home/slice";
 import connectReducer from "@/modules/connect/slice";
 

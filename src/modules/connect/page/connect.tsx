@@ -1,6 +1,6 @@
-import ConnectHeader from "../components/header/connectHeader";
-import LeftSection from "../components/feed/leftSection";
-import RightSection from "../components/sidebar/rightSection";
+import ConnectHeader from "../components/connectHeader";
+import LeftSection from "../components/leftSection";
+import RightSection from "../components/rightSection";
 
 function Connect() {
   return (

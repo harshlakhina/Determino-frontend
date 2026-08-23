@@ -10,8 +10,7 @@ import { ROUTES } from "@/common/constants/routes";
 import { Features } from "@/modules/features";
 import { About } from "@/modules/about";
 import { Onboarding } from "@/modules/onBoarding";
-import Home from "@/modules/home/pages/home";
-import FocusLayout from "@/modules/home/pages/focusLayout";
+import { Home, FocusLayout } from "@/modules/home";
 import { Connect } from "@/modules/connect";
 
 const router = createBrowserRouter([

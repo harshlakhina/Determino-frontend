@@ -1,1 +1,1 @@
-export { default as Onboarding } from "./pages/onboarding";
+export { default as Onboarding } from "./page/onboarding";

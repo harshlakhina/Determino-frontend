@@ -1,6 +1,8 @@
 import { STRINGS } from "@/common/constants/string";
 import type { FocusSessionData } from "./types";
 
+export const durations = STRINGS.home.focus.setup.durations;
+
 export function getRemainingSeconds(session: FocusSessionData) {
   const totalSeconds = session.plannedDurationMinutes * 60;
 

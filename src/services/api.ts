@@ -1,4 +1,4 @@
-import { logoutRequest } from "@/modules/auth/loginSlice";
+import { logoutRequest } from "@/modules/auth/slice";
 import { store } from "@/store/store";
 import axios from "axios";
 
