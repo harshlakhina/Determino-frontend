@@ -1,4 +1,5 @@
 import { STRINGS } from "@/common/constants/string";
+import { ICONS } from "@/common/constants/icons";
 import { Icon } from "@iconify/react";
 import { studyRoomsData } from "../utils";
 
@@ -30,7 +31,7 @@ function ActiveStudyRooms() {
                 )}
 
                 <Icon
-                  icon="solar:satellite-linear"
+                  icon={ICONS.satellite}
                   className="text-[20px] text-primary-600"
                 />
               </div>

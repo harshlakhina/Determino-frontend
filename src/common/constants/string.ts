@@ -1,4 +1,5 @@
 import colors from "../theme/colors";
+import { ICONS } from "./icons";
 
 export const STRINGS = {
   app: {
@@ -33,7 +34,7 @@ export const STRINGS = {
           title: "Communities",
           description:
             "Connect with aspirants preparing for the same exam as you.",
-          icon: "mdi:account-group",
+          icon: ICONS.accountGroup,
           iconBg: colors.teal[50],
           iconColor: colors.teal[600],
         },
@@ -42,7 +43,7 @@ export const STRINGS = {
           title: "Study Circles",
           description:
             "Join or create study groups to learn, discuss and grow together.",
-          icon: "mdi:book-open-page-variant",
+          icon: ICONS.bookOpenPageVariant,
           iconBg: colors.accent[50],
           iconColor: colors.accent[500],
         },
@@ -51,7 +52,7 @@ export const STRINGS = {
           title: "Mentorship",
           description:
             "Learn from successful candidates and get personal guidance.",
-          icon: "mdi:account-tie",
+          icon: ICONS.accountTie,
           iconBg: colors.orange[50],
           iconColor: colors.orange[600],
         },
@@ -60,7 +61,7 @@ export const STRINGS = {
           title: "Daily Challenges",
           description:
             "Build consistency with daily goals and track your progress.",
-          icon: "mdi:clipboard-check",
+          icon: ICONS.clipboardCheck,
           iconBg: colors.cyan[50],
           iconColor: colors.cyan[600],
         },
@@ -69,7 +70,7 @@ export const STRINGS = {
           title: "Discussions",
           description:
             "Ask doubts, share notes and get answers from the community.",
-          icon: "mdi:message-processing",
+          icon: ICONS.messageProcessing,
           iconBg: colors.accent[50],
           iconColor: colors.accent[500],
         },
@@ -78,7 +79,7 @@ export const STRINGS = {
           title: "Track Progress",
           description:
             "Track your preparation with insightful analytics and stats.",
-          icon: "mdi:chart-bar",
+          icon: ICONS.chartBar,
           iconBg: colors.success[50],
           iconColor: colors.success[600],
         },
@@ -318,13 +319,13 @@ export const STRINGS = {
           value: "ASPIRANT",
           title: "I'm Already Preparing",
           description: "Actively preparing for exams",
-          icon: "solar:book-2-bold-duotone",
+          icon: ICONS.book2Duotone,
         },
         {
           value: "CLEARED_CANDIDATE",
           title: "I've Cleared My Exam",
           description: "Cleared and looking ahead",
-          icon: "solar:cup-star-bold-duotone",
+          icon: ICONS.cupStarDuotone,
         },
       ],
     },
@@ -460,25 +461,25 @@ export const STRINGS = {
         id: "instagram",
         label: "Instagram",
         href: "https://instagram.com",
-        icon: "mdi:instagram",
+        icon: ICONS.instagram,
       },
       {
         id: "youtube",
         label: "YouTube",
         href: "https://youtube.com",
-        icon: "mdi:youtube",
+        icon: ICONS.youtube,
       },
       {
         id: "telegram",
         label: "Telegram",
         href: "https://telegram.org",
-        icon: "mdi:telegram",
+        icon: ICONS.telegram,
       },
       {
         id: "twitter",
         label: "Twitter",
         href: "https://twitter.com",
-        icon: "mdi:twitter",
+        icon: ICONS.twitter,
       },
     ],
 

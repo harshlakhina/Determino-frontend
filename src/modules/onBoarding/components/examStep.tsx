@@ -196,7 +196,7 @@ function ExamStep() {
                 {selectedOtherExam ? (
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-50">
                     <Icon
-                      icon={selectedOtherExam.icon ?? "solar:book-bold"}
+                      icon={selectedOtherExam.icon ?? ICONS.book}
                       className="text-lg"
                       style={{
                         color: selectedOtherExam.iconColor,

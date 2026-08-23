@@ -1,4 +1,5 @@
 import { STRINGS } from "@/common/constants/string";
+import { ICONS } from "@/common/constants/icons";
 import { Icon } from "@iconify/react";
 import { studyGroupsData } from "../utils";
 
@@ -26,7 +27,7 @@ function StudyGroups() {
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary-50">
                 <Icon
-                  icon="solar:users-group-rounded-bold"
+                  icon={ICONS.usersGroup}
                   className="text-[21px] text-primary-600"
                 />
               </div>

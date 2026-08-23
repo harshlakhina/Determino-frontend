@@ -1,7 +1,8 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Icon } from "@iconify/react";
 
 import { STRINGS } from "@/common/constants/string";
+import { ICONS } from "@/common/constants/icons";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { createPostCommentRequest } from "@/modules/connect/slice";
 import type { InsightInputProps } from "@/modules/connect/types";
@@ -71,7 +72,7 @@ export default function InsightInput({ postId }: InsightInputProps) {
           {createCommentLoading ? (
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-600 border-t-transparent" />
           ) : (
-            <Icon icon="mdi:send" />
+            <Icon icon={ICONS.send} />
           )}
         </button>
       </div>

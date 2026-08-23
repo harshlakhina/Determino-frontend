@@ -21,6 +21,8 @@ export const ICONS = {
   solar: "solar:refresh-circle-bold-duotone",
   notification: "mingcute:notification-line",
   play: "mdi-light:play",
+  playBold: "solar:play-bold",
+  pause: "solar:pause-bold",
   timer: "material-symbols:timer-outline",
   userCheck: "solar:user-check-rounded-linear",
   leafSolid: "solar:leaf-bold-duotone",
@@ -47,6 +49,30 @@ export const ICONS = {
   moon: "solar:moon-outline",
   cross: "akar-icons:cross",
   message: "mage:message-round",
+  book: "solar:book-bold",
+  book2Duotone: "solar:book-2-bold-duotone",
+  cupStarDuotone: "solar:cup-star-bold-duotone",
+  fire: "solar:fire-bold",
+  clockCircleBold: "solar:clock-circle-bold",
+  crown: "solar:crown-bold",
+  home: "solar:home-2-bold-duotone",
+  usersGroupDuotone: "solar:users-group-rounded-bold-duotone",
+  chartDuotone: "solar:chart-2-bold-duotone",
+  userRoundedDuotone: "solar:user-rounded-bold-duotone",
+
+  // Features Landing
+  accountGroup: "mdi:account-group",
+  bookOpenPageVariant: "mdi:book-open-page-variant",
+  accountTie: "mdi:account-tie",
+  clipboardCheck: "mdi:clipboard-check",
+  messageProcessing: "mdi:message-processing",
+  chartBar: "mdi:chart-bar",
+
+  // Social Links
+  instagram: "mdi:instagram",
+  youtube: "mdi:youtube",
+  telegram: "mdi:telegram",
+  twitter: "mdi:twitter",
 
   // Connect
   edit: "solar:pen-2-linear",
@@ -54,6 +80,7 @@ export const ICONS = {
   link: "solar:link-linear",
   poll: "solar:chart-2-linear",
   document: "solar:document-text-linear",
+  documentTextBold: "solar:document-text-bold",
   question: "solar:question-circle-linear",
   like: "solar:like-linear",
   discuss: "solar:chat-round-linear",
@@ -62,4 +89,9 @@ export const ICONS = {
   share: "solar:share-linear",
   fileTextBold: "solar:file-text-bold",
   fileBold: "solar:file-bold",
+  usersGroup: "solar:users-group-rounded-bold",
+  usersGroupLinear: "solar:users-group-rounded-linear",
+  calendar: "solar:calendar-linear",
+  satellite: "solar:satellite-linear",
+  send: "mdi:send",
 } as const;

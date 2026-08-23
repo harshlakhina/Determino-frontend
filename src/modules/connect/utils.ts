@@ -127,19 +127,19 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
 export const mainTabsData: MainTabItem[] = [
   {
     label: STRINGS.connect.tabs.posts,
-    icon: "solar:document-text-bold",
+    icon: ICONS.documentTextBold,
   },
   {
     label: STRINGS.connect.tabs.questions,
-    icon: "solar:chat-round-linear",
+    icon: ICONS.discuss,
   },
   {
     label: STRINGS.connect.tabs.groups,
-    icon: "solar:users-group-rounded-linear",
+    icon: ICONS.usersGroupLinear,
   },
   {
     label: STRINGS.connect.tabs.studyRooms,
-    icon: "solar:calendar-linear",
+    icon: ICONS.calendar,
   },
 ];
 

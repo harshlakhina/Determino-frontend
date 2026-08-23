@@ -34,7 +34,7 @@ function HomeStastsCard({ data, isLoading }: HomeStatsCardProps) {
     {
       id: 2,
       title: stats.studyStreak,
-      icon: "solar:fire-bold",
+      icon: ICONS.fire,
       value: stats.streakValue,
       subtitle: stats.streakSubtitle,
       color: "orange",
@@ -42,7 +42,7 @@ function HomeStastsCard({ data, isLoading }: HomeStatsCardProps) {
     {
       id: 3,
       title: stats.totalHours,
-      icon: "solar:clock-circle-bold",
+      icon: ICONS.clockCircleBold,
       value: `${data.totalmin ?? 0} ${stats.minutesUnit}`,
       subtitle: "",
       color: "blue",
@@ -50,7 +50,7 @@ function HomeStastsCard({ data, isLoading }: HomeStatsCardProps) {
     {
       id: 4,
       title: stats.rank,
-      icon: "solar:crown-bold",
+      icon: ICONS.crown,
       value: stats.rankValue,
       subtitle: stats.rankSubtitle,
       color: "purple",
