@@ -4,6 +4,7 @@ export type CreatePostFormValues = {
   link: string[];
   document: File[];
   hashtags: string[];
+  pollOptions: string[];
 };
 
 export type AttachmentType = "IMAGE" | "DOCUMENT" | "LINK";
@@ -87,9 +88,11 @@ export type CreatePostMediaActionsProps = {
   showLink: boolean;
   showDocument: boolean;
   showImage: boolean;
+  showPoll: boolean;
   onToggleLink: () => void;
   onSelectImage: () => void;
   onSelectDocument: () => void;
+  onTogglePoll: () => void;
 };
 
 export type CreatePostPreviewsProps = {
@@ -218,3 +221,10 @@ export interface InsightDrawerProps {
   onClose: () => void;
   post: Post;
 }
+
+export type CreatePostPollProps = {
+  options: string[];
+  onAddOption: () => void;
+  onChangeOption: (index: number, value: string) => void;
+  onRemoveOption: (index: number) => void;
+};

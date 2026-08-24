@@ -61,6 +61,7 @@ export const ICONS = {
   usersGroupDuotone: "solar:users-group-rounded-bold-duotone",
   chartDuotone: "solar:chart-2-bold-duotone",
   userRoundedDuotone: "solar:user-rounded-bold-duotone",
+  plus: "mdi:plus",
 
   // Features Landing
   accountGroup: "mdi:account-group",

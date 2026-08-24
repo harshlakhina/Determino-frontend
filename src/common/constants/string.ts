@@ -654,6 +654,12 @@ export const STRINGS = {
       image: "Image",
       link: "Link",
       poll: "Poll",
+
+      // Poll
+      pollTitle: "Create poll",
+      pollOptionPlaceholder: "Option",
+      addPollOption: "Add option",
+
       document: "Document",
       postLink: "Post link",
       linkPlaceholder: "https://example.com",

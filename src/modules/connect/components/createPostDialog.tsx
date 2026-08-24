@@ -29,11 +29,13 @@ import type { RootState } from "@/store/store";
 import CreatePostLinkInput from "./createPostLinkInput";
 import { errorToast } from "@/common/utils/toast";
 import CreatePostTags from "./createPostTags";
+import CreatePostPoll from "./createPostPoll";
 
 function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showLink, setShowLink] = useState(false);
   const [showImage, setShowImage] = useState(false);
   const [showDocument, setShowDocument] = useState(false);
+  const [showPoll, setShowPoll] = useState(false);
   const dispatch = useAppDispatch();
   const { uploadAttachmentData, createPostLoading } = useAppSelector(
     (state: RootState) => state.connect,
@@ -46,6 +48,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       link: [],
       document: [],
       hashtags: [],
+      pollOptions: ["", ""],
     },
     resolver: yupResolver(createPostSchema),
   });
@@ -55,6 +58,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const document = methods.watch("document");
   const link = methods.watch("link");
   const hashtags = methods.watch("hashtags");
+  const pollOptions = methods.watch("pollOptions");
 
   const onSubmit = (data: CreatePostFormValues) => {
     const attachments = uploadAttachmentData.map((attachment) => ({
@@ -68,11 +72,14 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       url: value,
     }));
 
+    const poll = showPoll ? { options: data.pollOptions } : undefined;
+
     const payload = {
       content: data.content,
       type: "POST",
       attachments: attachments.length > 0 ? attachments : links,
       hashtags,
+      poll,
     };
     dispatch(createPostRequest(payload));
   };
@@ -81,9 +88,11 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     setShowImage(true);
     setShowLink(false);
     setShowDocument(false);
+    setShowPoll(false);
     // Clear other form attachments
     methods.setValue("document", []);
     methods.setValue("link", []);
+    methods.setValue("pollOptions", ["", ""]);
 
     // Clear previously uploaded documents/links from Redux
     dispatch(clearUploadedAttachments());
@@ -114,12 +123,27 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     setShowDocument(true);
     setShowLink(false);
     setShowImage(false);
+    setShowPoll(false);
 
     // Clear other form attachments
     methods.setValue("image", []);
     methods.setValue("link", []);
+    methods.setValue("pollOptions", ["", ""]);
 
     // Clear previously uploaded images
+    dispatch(clearUploadedAttachments());
+  };
+
+  const handleSelectPoll = () => {
+    setShowPoll((prev) => !prev);
+    setShowDocument(false);
+    setShowLink(false);
+    setShowImage(false);
+
+    methods.setValue("image", []);
+    methods.setValue("link", []);
+    methods.setValue("document", []);
+
     dispatch(clearUploadedAttachments());
   };
 
@@ -139,6 +163,30 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     );
   };
 
+  const handleAddPollOption = () => {
+    const currentOptions = methods.getValues("pollOptions");
+
+    methods.setValue("pollOptions", [...currentOptions, ""]);
+  };
+
+  const handleChangePollOption = (index: number, value: string) => {
+    const currentOptions = methods.getValues("pollOptions");
+
+    const updatedOptions = [...currentOptions];
+    updatedOptions[index] = value;
+
+    methods.setValue("pollOptions", updatedOptions);
+  };
+
+  const handleRemovePollOption = (index: number) => {
+    const currentOptions = methods.getValues("pollOptions");
+
+    methods.setValue(
+      "pollOptions",
+      currentOptions.filter((_, i) => i !== index),
+    );
+  };
+
   const handleToggleLink = () => {
     setShowLink((prev) => {
       const next = !prev;
@@ -147,9 +195,11 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
         // Switching TO link mode
         methods.setValue("image", []);
         methods.setValue("document", []);
+        methods.setValue("pollOptions", ["", ""]);
 
         setShowImage(false);
         setShowDocument(false);
+        setShowPoll(false);
 
         // Very important:
         // remove uploaded IMAGE/DOCUMENT data from Redux
@@ -250,16 +300,27 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
                 <CreatePostMediaActions
                   showLink={showLink}
                   showImage={showImage}
+                  showDocument={showDocument}
+                  showPoll={showPoll}
                   onToggleLink={handleToggleLink}
                   onSelectImage={handleSelectImage}
                   onSelectDocument={handleSelectDocument}
-                  showDocument={showDocument}
+                  onTogglePoll={handleSelectPoll}
                 />
                 {showLink && (
                   <CreatePostLinkInput
                     links={link}
                     onAdd={handleAddLink}
                     onRemove={handleRemoveLink}
+                  />
+                )}
+
+                {showPoll && (
+                  <CreatePostPoll
+                    options={pollOptions}
+                    onAddOption={handleAddPollOption}
+                    onChangeOption={handleChangePollOption}
+                    onRemoveOption={handleRemovePollOption}
                   />
                 )}
               </div>

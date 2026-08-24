@@ -10,6 +10,8 @@ function CreatePostMediaActions({
   onSelectDocument,
   showImage,
   showDocument,
+  showPoll,
+  onTogglePoll,
 }: CreatePostMediaActionsProps) {
   const { createPost } = STRINGS.connect;
 
@@ -51,7 +53,12 @@ function CreatePostMediaActions({
         {/* POLL */}
         <button
           type="button"
-          className="inline-flex h-[34px] items-center gap-[6px] rounded-[7px] border border-border-default px-[10px] text-[12px] font-medium text-text-secondary transition hover:border-primary-600 hover:bg-primary-50 hover:text-primary-600"
+          onClick={onTogglePoll}
+          className={`inline-flex h-[34px] items-center gap-[6px] rounded-[7px] border px-[10px] text-[12px] font-medium transition ${
+            showPoll
+              ? "border-primary-600 bg-primary-50 text-primary-600"
+              : "border-border-default text-text-secondary hover:border-primary-600 hover:bg-primary-50 hover:text-primary-600"
+          }`}
         >
           <Icon icon={ICONS.poll} className="text-[17px]" />
           <span>{createPost.poll}</span>
