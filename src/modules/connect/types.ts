@@ -20,6 +20,9 @@ export type CreatePostPayload = {
   type: string;
   attachments: CreatePostAttachment[];
   hashtags: string[];
+  poll?: {
+    options: string[];
+  };
 };
 
 export type AttachmentItem = {
