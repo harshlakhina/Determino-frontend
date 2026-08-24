@@ -13,6 +13,8 @@ import { Login, SignUp } from "@/modules/auth";
 import { Onboarding } from "@/modules/onBoarding";
 import { Home, FocusLayout } from "@/modules/home";
 import { Connect } from "@/modules/connect";
+import { Progress } from "@/modules/progress";
+import { Profile } from "@/modules/profile";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -69,6 +71,14 @@ const router = createBrowserRouter([
           {
             path: ROUTES.connect,
             element: <Connect />,
+          },
+          {
+            path: ROUTES.progress,
+            element: <Progress />,
+          },
+          {
+            path: ROUTES.profile,
+            element: <Profile />,
           },
         ],
       },

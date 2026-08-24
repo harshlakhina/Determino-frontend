@@ -14,11 +14,11 @@ const { navbar } = STRINGS;
 const navigationLinks = [
   {
     label: navbar.features,
-    path: "/features",
+    path: ROUTES.features,
   },
   {
     label: navbar.about,
-    path: "/about",
+    path: ROUTES.about,
   },
 ];
 

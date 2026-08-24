@@ -63,7 +63,7 @@ function* handleStartFocusSession(
     yield put(startFocusSessionSuccess(response.data.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
-      focusToast.fallbackError,
+      error,
       focusToast.fallbackError,
     );
 
