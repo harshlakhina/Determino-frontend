@@ -119,6 +119,7 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
     document: yup.array().of(yup.mixed<File>().required()).defined(),
 
     hashtags: yup.array().of(yup.string().required()).default([]),
+    pollOptions: yup.array().of(yup.string().required()).default([]),
   });
 
 export const mainTabsData: MainTabItem[] = [
@@ -241,4 +242,18 @@ export function formatCreatedAt(createdAt: string | undefined): string {
   }
 
   return `${years}${relativeTime.yearAgo}`;
+}
+
+// poll Percentage
+export function getPollPercentage(
+  voteCount: number,
+  totalVotes: number,
+): number {
+  if (totalVotes <= 0) return 0;
+
+  return Math.floor((voteCount / totalVotes) * 100);
+}
+
+export function getTotalVotes(options: { voteCount: number }[]) {
+  return options.reduce((sum, option) => sum + option.voteCount, 0);
 }

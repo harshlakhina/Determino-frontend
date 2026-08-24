@@ -45,6 +45,18 @@ export type HashtagSuggestion = {
   name: string;
 };
 
+export type PollOption = {
+  id: string;
+  text: string;
+  position: number;
+  voteCount: number;
+  isSelected: boolean;
+};
+export type Poll = {
+  id: string;
+  options: PollOption[];
+};
+
 export type Post = {
   id: string;
   content: string;
@@ -57,6 +69,7 @@ export type Post = {
   isSaved: boolean;
   replyCount: number;
   hashtags: HashtagSuggestion[];
+  poll?: Poll;
 };
 
 export interface UploadAttachmentUrlPayload {
