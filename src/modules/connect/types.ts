@@ -172,6 +172,9 @@ export type ConnectState = {
   createCommentLoading: boolean;
   createCommentData: PostComment | null;
   createCommentError: string | null;
+
+  postPollVoteLoading: boolean;
+  postPollVoteError: string | null;
 };
 
 export interface PostCardProps {
@@ -244,3 +247,14 @@ export type CreatePostPollProps = {
   onChangeOption: (index: number, value: string) => void;
   onRemoveOption: (index: number) => void;
 };
+
+export interface PostPollVotePayload {
+  postId: string;
+  optionId: string;
+}
+
+export interface PostPollVoteFailure {
+  postId: string;
+  optionId: string;
+  error: string;
+}

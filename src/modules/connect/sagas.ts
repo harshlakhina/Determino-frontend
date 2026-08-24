@@ -31,6 +31,9 @@ import {
   likeCommentFailure,
   deleteLikeCommentRequest,
   deleteLikeCommentFailure,
+  postPollVoteRequest,
+  postPollVoteFailure,
+  postPollVoteSuccess,
 } from "./slice";
 
 import api from "@/services/api";
@@ -256,6 +259,34 @@ function* handleDeleteLikeComment(
   }
 }
 
+function* handlePostPollVote(
+  action: ReturnType<typeof postPollVoteRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.post,
+      CONNECT_ENDPOINTS.postPollVote(action.payload.postId),
+      {
+        optionId: action.payload.optionId,
+      },
+    );
+
+    yield put(postPollVoteSuccess());
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.pollVoteFailed,
+    );
+    yield put(
+      postPollVoteFailure({
+        postId: action.payload.postId,
+        optionId: action.payload.optionId,
+        error: errorMessage,
+      }),
+    );
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(helpfulRequest.type, handleHelpful);
@@ -269,6 +300,7 @@ export function* connectSaga() {
   yield takeEvery(uploadAttachmentRequest.type, handleUploadAttachment);
   yield takeLatest(createPostRequest.type, handleCreatePost);
   yield takeLatest(hashtagSuggestionRequest.type, handleHashtagSuggestion);
+  yield takeLatest(postPollVoteRequest.type, handlePostPollVote);
 }
 
 export default connectSaga;

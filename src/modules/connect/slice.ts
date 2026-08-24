@@ -5,6 +5,8 @@ import type {
   HashtagSuggestion,
   Post,
   PostComment,
+  PostPollVoteFailure,
+  PostPollVotePayload,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
 } from "./types";
@@ -33,6 +35,9 @@ const initialState: ConnectState = {
   createCommentLoading: false,
   createCommentData: null,
   createCommentError: null,
+
+  postPollVoteLoading: false,
+  postPollVoteError: null,
 };
 
 const connectSlice = createSlice({
@@ -258,6 +263,65 @@ const connectSlice = createSlice({
 
       comment.isLiked = true;
     },
+
+    postPollVoteRequest: (
+      state,
+      action: PayloadAction<PostPollVotePayload>,
+    ) => {
+      const { postId, optionId } = action.payload;
+
+      const post = state.posts.find((post) => post.id === postId);
+
+      if (!post?.poll) return;
+
+      // Select clicked option
+      post.poll.options.forEach((option) => {
+        option.isSelected = option.id === optionId;
+      });
+
+      // Increase vote count
+      const selectedOption = post.poll.options.find(
+        (option) => option.id === optionId,
+      );
+
+      if (selectedOption) {
+        selectedOption.voteCount += 1;
+      }
+
+      state.postPollVoteLoading = true;
+      state.postPollVoteError = null;
+    },
+    postPollVoteSuccess: (state) => {
+      state.postPollVoteLoading = false;
+      state.postPollVoteError = null;
+    },
+    postPollVoteFailure: (
+      state,
+      action: PayloadAction<PostPollVoteFailure>,
+    ) => {
+      const { postId, optionId, error } = action.payload;
+
+      const post = state.posts.find((post) => post.id === postId);
+
+      if (!post?.poll) return;
+
+      const selectedOption = post.poll.options.find(
+        (option) => option.id === optionId,
+      );
+
+      // Rollback optimistic vote count
+      if (selectedOption && selectedOption.voteCount > 0) {
+        selectedOption.voteCount -= 1;
+      }
+
+      // Rollback selection
+      if (selectedOption) {
+        selectedOption.isSelected = false;
+      }
+
+      state.postPollVoteLoading = false;
+      state.postPollVoteError = error;
+    },
   },
 });
 
@@ -305,5 +369,9 @@ export const {
   likeCommentFailure,
   deleteLikeCommentRequest,
   deleteLikeCommentFailure,
+
+  postPollVoteRequest,
+  postPollVoteSuccess,
+  postPollVoteFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

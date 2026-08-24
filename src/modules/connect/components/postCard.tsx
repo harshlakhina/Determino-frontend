@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
-import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
 import type { HashtagSuggestion, PostCardProps } from "../types";
 import {
@@ -15,6 +15,7 @@ import {
 } from "../utils";
 import {
   helpfulRequest,
+  postPollVoteRequest,
   removeHelpfulRequest,
   removeSave,
   saveRequest,
@@ -23,6 +24,7 @@ import InsightDrawer from "./insightDrawer";
 
 const PostCard = ({ post }: PostCardProps) => {
   const { postList } = STRINGS.connect;
+  const { postPollVoteLoading } = useAppSelector((state) => state.connect);
   const poll = post.poll;
   const totalVotes = poll ? getTotalVotes(poll.options) : 0;
   const dispatch = useAppDispatch();
@@ -82,6 +84,10 @@ const PostCard = ({ post }: PostCardProps) => {
     });
 
     setActiveSlide(index);
+  }
+
+  function handlePollButton(pollId: string) {
+    dispatch(postPollVoteRequest({ postId: post.id, optionId: pollId }));
   }
 
   return (
@@ -264,6 +270,7 @@ const PostCard = ({ post }: PostCardProps) => {
           </div>
         )}
 
+        {/* Poll */}
         {poll && (
           <div className="px-4 pb-3 sm:px-5">
             <div className="space-y-2">
@@ -275,6 +282,11 @@ const PostCard = ({ post }: PostCardProps) => {
 
                 return (
                   <button
+                    onClick={() => handlePollButton(option.id)}
+                    disabled={
+                      postPollVoteLoading ||
+                      poll.options.some((option) => option.isSelected)
+                    }
                     key={option.id}
                     type="button"
                     className={`group relative flex w-full items-center overflow-hidden rounded-xl border text-left transition-all duration-200 ${
