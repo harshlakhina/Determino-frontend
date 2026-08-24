@@ -258,3 +258,48 @@ export interface PostPollVoteFailure {
   optionId: string;
   error: string;
 }
+
+export interface PostActionsProps {
+  post: Post;
+  labels: {
+    helpful: string;
+    insights: string;
+    saved: string;
+    save: string;
+    share: string;
+  };
+  onHelpful: () => void;
+  onInsights: () => void;
+  onSave: () => void;
+}
+export interface PostContentProps {
+  content: string;
+  seeMoreLabel: string;
+  seeLessLabel: string;
+}
+
+export interface PostDocumentsProps {
+  documents: AttachmentItem[];
+  openLabel: string;
+}
+export interface PostImagesProps {
+  images: AttachmentItem[];
+  goToImageLabel: string;
+}
+
+export interface PostLinksProps {
+  links: AttachmentItem[];
+}
+
+export interface PostPollProps {
+  poll: Poll;
+  onVote: (optionId: string) => void;
+}
+
+export interface PostHashtagsProps {
+  hashtags?: HashtagSuggestion[];
+}
+
+export interface PostHeaderProps {
+  post: Post;
+}

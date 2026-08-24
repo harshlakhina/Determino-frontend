@@ -9,7 +9,10 @@ import type {
   StudyRoomItem,
 } from "./types";
 
-export { getRelativeTime, formatCompactRelativeTime as formatCreatedAt } from "@/common/utils/dateTime";
+export {
+  getRelativeTime,
+  formatCompactRelativeTime as formatCreatedAt,
+} from "@/common/utils/dateTime";
 export { formatFileSize, getDocumentIcon } from "@/common/utils/file";
 
 export const getDisplayName = (
@@ -52,7 +55,7 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
     document: yup.array().of(yup.mixed<File>().required()).defined(),
 
     hashtags: yup.array().of(yup.string().required()).default([]),
-    pollOptions: yup.array().of(yup.string().required()).default([]),
+    pollOptions: yup.array().of(yup.string().defined()).default([]),
   });
 
 export const mainTabsData: MainTabItem[] = [
