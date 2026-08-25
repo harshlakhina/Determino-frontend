@@ -10,7 +10,7 @@ const PostHashtags = ({ hashtags }: PostHashtagsProps) => {
       {hashtags.map((hashtag) => (
         <span
           key={hashtag.id}
-          className="inline-flex items-center border border-primary-200 bg-primary-50 px-2.5 py-1 text-[12px] font-medium text-primary-600 transition-colors hover:border-primary-300 hover:bg-primary-100"
+          className="inline-flex items-center rounded-full bg-indigo-50 px-4 py-1 text-sm font-medium text-indigo-600 "
         >
           #{hashtag.name}
         </span>

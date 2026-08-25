@@ -68,19 +68,28 @@ const PostCard = ({ post }: PostCardProps) => {
       <article className="w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.06),0_1px_3px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(16,24,40,0.08),0_8px_20px_rgba(16,24,40,0.08)]">
         <PostHeader post={post} />
 
-        <PostImages
-          images={imageAttachments}
-          goToImageLabel={postList.goToImage}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+          {/* Content */}
+          <div className="min-w-0 flex flex-col justify-between">
+            <PostContent
+              content={post.content}
+              seeMoreLabel={postList.seeMore}
+              seeLessLabel={postList.seeLess}
+            />
 
-        <PostContent
-          content={post.content}
-          seeMoreLabel={postList.seeMore}
-          seeLessLabel={postList.seeLess}
-        />
+            <div className="mt-4">
+              <PostHashtags hashtags={post.hashtags} />
+            </div>
+          </div>
 
-        <PostHashtags hashtags={post.hashtags} />
-
+          {/* Images */}
+          <div className="min-w-0 w-full">
+            <PostImages
+              images={imageAttachments}
+              goToImageLabel={postList.goToImage}
+            />
+          </div>
+        </div>
         <PostDocuments
           documents={documentAttachments}
           openLabel={postList.open}

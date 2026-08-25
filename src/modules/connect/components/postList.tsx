@@ -30,7 +30,7 @@ const PostList = () => {
 
   return (
     <>
-      <div className="space-y-4">
+      <div className="w-full min-w-0 space-y-4">
         {loading ? (
           <PostListSkeleton />
         ) : (
@@ -40,9 +40,7 @@ const PostList = () => {
             {posts.length === 0 ? (
               <EmptyPostState />
             ) : (
-              posts.map((post) => (
-                <PostCard key={post.id} post={post} />
-              ))
+              posts.map((post) => <PostCard key={post.id} post={post} />)
             )}
           </>
         )}

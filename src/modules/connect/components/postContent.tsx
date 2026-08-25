@@ -13,8 +13,8 @@ const PostContent = ({
   return (
     <div className="px-4 pb-2 pt-3 sm:px-5">
       <p
-        className={`min-w-0 max-w-full break-words text-[14.5px] leading-[1.55] text-text-primary [overflow-wrap:anywhere] ${
-          !expanded && isLongContent ? "line-clamp-2" : ""
+        className={`min-w-0 max-w-full break-words text-[14.5px] leading-[1.55] text-text-primary [overflow-wrap:anywhere]  ${
+          !expanded && isLongContent ? "line-clamp-5" : ""
         }`}
       >
         {content}
