@@ -47,7 +47,7 @@ const connectSlice = createSlice({
 
   reducers: {
     getAllPostsRequest: (state) => {
-      state.loading = true;
+        state.loading = true;
       state.error = null;
     },
 
@@ -234,6 +234,7 @@ const connectSlice = createSlice({
 
       if (!comment) return;
       comment.isLiked = true;
+      comment.likeCount += 1;
     },
     likeCommentFailure: (state, action: PayloadAction<string>) => {
       const comment = state.comments.find(
@@ -243,6 +244,7 @@ const connectSlice = createSlice({
       if (!comment) return;
 
       comment.isLiked = false;
+      comment.likeCount -= 1;
     },
     deleteLikeCommentRequest: (state, action: PayloadAction<string>) => {
       const comment = state.comments.find(
@@ -252,6 +254,7 @@ const connectSlice = createSlice({
       if (!comment) return;
 
       comment.isLiked = false;
+      comment.likeCount -= 1;
     },
 
     deleteLikeCommentFailure: (state, action: PayloadAction<string>) => {
@@ -262,6 +265,7 @@ const connectSlice = createSlice({
       if (!comment) return;
 
       comment.isLiked = true;
+      comment.likeCount += 1;
     },
 
     postPollVoteRequest: (

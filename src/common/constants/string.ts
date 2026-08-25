@@ -717,10 +717,11 @@ export const STRINGS = {
     },
     insights: {
       title: "Insights",
+      subtitle: "people shared their thoughts",
       ariaLabel: "Insights",
       closeAriaLabel: "Close insights",
       sendAriaLabel: "Send insight",
-      inputPlaceholder: "Add an insight...",
+      inputPlaceholder: "Share an insight...",
       loading: "Loading...",
       errorTitle: "Failed to load insights",
       errorDescription: "Please try again later.",

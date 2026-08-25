@@ -83,7 +83,7 @@ export default function InsightDrawer({ onClose, post }: InsightDrawerProps) {
             <span className="text-xs text-text-secondary">
               {getCommentsLoading
                 ? insights.loading
-                : `${comments.length} ${insights.title.toLowerCase()}`}
+                : `${comments.length} ${insights.subtitle}`}
             </span>
           </div>
 

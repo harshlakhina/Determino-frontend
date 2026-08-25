@@ -72,7 +72,6 @@ function InsightItem({ insight }: InsightItemProps) {
               insight.isLike ? "text-primary-600" : "text-text-secondary"
             }`}
           >
-            <span>{insight.isLike ? insights.liked : insights.like}</span>
             <Icon
               icon={insight.isLike ? ICONS.heart : ICONS.heartOutline}
               className={`h-4 w-4 ${
