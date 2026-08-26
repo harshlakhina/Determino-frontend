@@ -72,6 +72,7 @@ const PostCard = ({ post }: PostCardProps) => {
           {/* Content */}
           <div className="min-w-0 flex flex-col justify-between">
             <PostContent
+              title={post.title}
               content={post.content}
               seeMoreLabel={postList.seeMore}
               seeLessLabel={postList.seeLess}

@@ -1,4 +1,5 @@
 export type CreatePostFormValues = {
+  title: string;
   content: string;
   image: File[];
   link: string[];
@@ -16,6 +17,7 @@ export type CreatePostAttachment = {
 };
 
 export type CreatePostPayload = {
+  title: string;
   content: string;
   type: string;
   attachments: CreatePostAttachment[];
@@ -59,6 +61,7 @@ export type Poll = {
 
 export type Post = {
   id: string;
+  title: string;
   content: string;
   type: string;
   createdAt: string;
@@ -277,6 +280,7 @@ export interface PostActionsProps {
   onSave: () => void;
 }
 export interface PostContentProps {
+  title: string;
   content: string;
   seeMoreLabel: string;
   seeLessLabel: string;
@@ -311,3 +315,7 @@ export interface PostHeaderProps {
 export interface PendingPostProps {
   name: string;
 }
+
+export type CreatePostContentInputProps = {
+  content: string;
+};

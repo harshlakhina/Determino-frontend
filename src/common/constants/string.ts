@@ -646,6 +646,7 @@ export const STRINGS = {
       title: "Create Post",
       subtitle: "Share something with your community",
       placeholder: "What's on your mind?",
+      titleInputPlaceholder: "Add a title...",
       inputPlaceholder: "What are you working on today?",
       cancel: "Cancel",
       post: "Post",
@@ -743,6 +744,8 @@ export const STRINGS = {
       },
     },
     validation: {
+      titleRequired: "Title is required",
+      titleMax: "Title must be 100 characters or less",
       contentRequired: "Please write something before posting.",
       contentMax: "Post cannot exceed 500 characters.",
       urlRequired: "URL is required",

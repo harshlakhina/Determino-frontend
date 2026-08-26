@@ -33,10 +33,24 @@ export const getInitials = (name: string) => {
 
 export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
   yup.object({
+    title: yup
+      .string()
+      .required(STRINGS.connect.validation.titleRequired)
+      .test(
+        "not-empty",
+        STRINGS.connect.validation.titleRequired,
+        (value) => !!value?.trim(),
+      )
+      .max(100, STRINGS.connect.validation.titleMax),
+
     content: yup
       .string()
-      .trim()
       .required(STRINGS.connect.validation.contentRequired)
+      .test(
+        "not-empty",
+        STRINGS.connect.validation.contentRequired,
+        (value) => !!value?.trim(),
+      )
       .max(500, STRINGS.connect.validation.contentMax),
 
     image: yup.array().of(yup.mixed<File>().required()).defined(),
@@ -55,6 +69,7 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
     document: yup.array().of(yup.mixed<File>().required()).defined(),
 
     hashtags: yup.array().of(yup.string().required()).default([]),
+
     pollOptions: yup.array().of(yup.string().defined()).default([]),
   });
 

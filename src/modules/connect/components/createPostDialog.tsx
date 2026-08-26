@@ -17,7 +17,6 @@ import CreatePostUserSection from "./createPostUserSection";
 import CreatePostMediaActions from "./createPostMediaActions";
 import CreatePostPreviews from "./createPostPreviews";
 import CreatePostDialogFooter from "./createPostDialogFooter";
-import RHFTextField from "@/common/form/rhfTextField";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import {
   clearUploadedAttachments,
@@ -30,6 +29,7 @@ import CreatePostLinkInput from "./createPostLinkInput";
 import { errorToast } from "@/common/utils/toast";
 import CreatePostTags from "./createPostTags";
 import CreatePostPoll from "./createPostPoll";
+import CreatePostContentInput from "./createPostContentInput";
 
 function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showLink, setShowLink] = useState(false);
@@ -43,6 +43,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
 
   const methods = useForm<CreatePostFormValues>({
     defaultValues: {
+      title: "",
       content: "",
       image: [],
       link: [],
@@ -75,6 +76,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
     const poll = showPoll ? { options: data.pollOptions } : undefined;
 
     const payload = {
+      title: data.title,
       content: data.content,
       type: "POST",
       attachments: attachments.length > 0 ? attachments : links,
@@ -277,26 +279,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
                 <CreatePostUserSection />
 
                 {/* Input */}
-                <div className="px-4 pt-4">
-                  <RHFTextField
-                    name="content"
-                    multiline
-                    className="h-[105px] min-h-[105px] resize-none border-0 bg-transparent p-0 text-[16px] font-normal leading-6 shadow-none ring-0 placeholder:text-text-tertiary"
-                    placeholder={STRINGS.connect.createPost.inputPlaceholder}
-                  />
-
-                  {/* Character count / Draft */}
-                  <div className="flex h-[38px] items-end justify-between border-b border-border-default pb-[8px]">
-                    <div className="flex items-center gap-[5px] text-[12px] text-text-tertiary">
-                      <span className="h-[5px] w-[5px] rounded-full bg-text-tertiary" />
-                      <span>{STRINGS.connect.createPost.draftSaved}</span>
-                    </div>
-
-                    <span className="text-[12px] font-medium text-text-tertiary">
-                      {content.length} / 500
-                    </span>
-                  </div>
-                </div>
+                <CreatePostContentInput content={content} />
 
                 <CreatePostMediaActions
                   showLink={showLink}

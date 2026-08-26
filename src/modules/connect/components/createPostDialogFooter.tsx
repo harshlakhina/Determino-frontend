@@ -23,7 +23,7 @@ function CreatePostDialogFooter({
         type="submit"
         loading={loading}
         fullWidth={false}
-        className="h-9 min-h-0 px-7 sm:h-9 text-[14px] sm:text-[14px] rounded-lg bg-primary-600 font-semibold text-white shadow-none hover:bg-primary-700 hover:translate-y-0"
+        className="!h-9 !min-h-0 !rounded-md !px-5 !text-sm !font-medium !shadow-none hover:!translate-y-0"
       >
         {createPost.post}
       </LoadingButton>
