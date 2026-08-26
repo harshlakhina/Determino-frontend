@@ -6,13 +6,12 @@ import PostCard from "./postCard";
 import EmptyPostState from "./emptyPostState";
 import CreatePost from "./createPost";
 import CreatePostDialog from "./createPostDialog";
+import PendingPost from "./pendingPost";
 
 const PostList = () => {
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
 
-  const { posts, loading, createPostData } = useAppSelector(
-    (state) => state.connect,
-  );
+  const { posts, loading } = useAppSelector((state) => state.connect);
 
   const handleOpenCreatePost = () => {
     setIsCreatePostOpen(true);
@@ -22,27 +21,25 @@ const PostList = () => {
     setIsCreatePostOpen(false);
   }, []);
 
-  useEffect(() => {
-    if (createPostData) {
-      setIsCreatePostOpen(false);
-    }
-  }, [createPostData]);
-
   return (
     <>
       <div className="w-full min-w-0 space-y-4">
-        {loading ? (
-          <PostListSkeleton />
-        ) : (
-          <>
-            <CreatePost onClick={handleOpenCreatePost} />
+        <CreatePost onClick={handleOpenCreatePost} />
 
-            {posts.length === 0 ? (
-              <EmptyPostState />
+        {posts.length === 0 ? (
+          loading ? (
+            <PostListSkeleton />
+          ) : (
+            <EmptyPostState />
+          )
+        ) : (
+          posts.map((post) =>
+            post.isPending ? (
+              <PendingPost key={post.id} name={post.author.name} />
             ) : (
-              posts.map((post) => <PostCard key={post.id} post={post} />)
-            )}
-          </>
+              <PostCard key={post.id} post={post} />
+            ),
+          )
         )}
       </div>
 
@@ -54,4 +51,4 @@ const PostList = () => {
   );
 };
 
-export default PostList;
+export default PostList

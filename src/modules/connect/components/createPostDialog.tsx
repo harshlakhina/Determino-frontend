@@ -82,6 +82,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       poll,
     };
     dispatch(createPostRequest(payload));
+    onClose();
   };
 
   const handleSelectImage = () => {

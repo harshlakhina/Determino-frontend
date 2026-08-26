@@ -70,6 +70,8 @@ export type Post = {
   replyCount: number;
   hashtags: HashtagSuggestion[];
   poll?: Poll;
+
+  isPending?: boolean;
 };
 
 export interface UploadAttachmentUrlPayload {
@@ -304,4 +306,8 @@ export interface PostHashtagsProps {
 
 export interface PostHeaderProps {
   post: Post;
+}
+
+export interface PendingPostProps {
+  name: string;
 }

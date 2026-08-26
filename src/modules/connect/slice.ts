@@ -96,17 +96,49 @@ const connectSlice = createSlice({
       post.helpfulCount += 1;
     },
 
-    createPostRequest: (state, _action: PayloadAction<CreatePostPayload>) => {
+    createPostRequest: (state, action: PayloadAction<CreatePostPayload>) => {
       state.createPostLoading = true;
       state.createPostError = null;
+
+      const tempPost: Post = {
+        id: `temp-${Date.now()}`,
+        content: action.payload.content,
+        type: action.payload.type,
+        createdAt: new Date().toISOString(),
+
+        isPending: true,
+
+        author: {
+          id: "temp-user",
+          name: "You",
+          exam: "",
+        },
+
+        helpfulCount: 0,
+        isHelpful: false,
+        attachments: [],
+        isSaved: false,
+        replyCount: 0,
+        hashtags: [],
+      };
+
+      state.posts.unshift(tempPost);
     },
     createPostSuccess: (state, action: PayloadAction<Post>) => {
       state.createPostLoading = false;
       state.createPostData = action.payload;
+
+      const tempPostIndex = state.posts.findIndex((post) => post.isPending);
+
+      if (tempPostIndex !== -1) {
+        state.posts[tempPostIndex] = action.payload;
+      }
     },
     createPostFailure: (state, action: PayloadAction<string>) => {
       state.createPostLoading = false;
       state.createPostError = action.payload;
+
+      state.posts = state.posts.filter((post) => post.isPending === false);
     },
 
     uploadAttachmentRequest: (
