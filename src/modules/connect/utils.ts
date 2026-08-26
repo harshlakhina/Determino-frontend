@@ -41,6 +41,7 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
         STRINGS.connect.validation.titleRequired,
         (value) => !!value?.trim(),
       )
+      .min(10, STRINGS.connect.validation.titleMin)
       .max(100, STRINGS.connect.validation.titleMax),
 
     content: yup
@@ -53,8 +54,15 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
       )
       .max(500, STRINGS.connect.validation.contentMax),
 
-    image: yup.array().of(yup.mixed<File>().required()).defined(),
-
+    image: yup
+      .array()
+      .of(
+        yup.object({
+          tempId: yup.string().required(),
+          file: yup.mixed<File>().required(),
+        }),
+      )
+      .defined(),
     link: yup
       .array()
       .of(
@@ -66,8 +74,17 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
       .required()
       .default([]),
 
-    document: yup.array().of(yup.mixed<File>().required()).defined(),
-
+    document: yup
+      .array()
+      .of(
+        yup
+          .object({
+            tempId: yup.string().required(),
+            file: yup.mixed<File>().required(),
+          })
+          .required(),
+      )
+      .defined(),
     hashtags: yup.array().of(yup.string().required()).default([]),
 
     pollOptions: yup.array().of(yup.string().defined()).default([]),

@@ -7,6 +7,7 @@ import type {
   PostComment,
   PostPollVoteFailure,
   PostPollVotePayload,
+  UploadAttachmentError,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
 } from "./types";
@@ -20,7 +21,7 @@ const initialState: ConnectState = {
   createPostData: null,
   createPostError: null,
 
-  uploadAttachmentLoading: false,
+  uploadAttachmentLoading: {},
   uploadAttachmentData: [],
   uploadAttachmentError: null,
 
@@ -102,6 +103,7 @@ const connectSlice = createSlice({
 
       const tempPost: Post = {
         id: `temp-${Date.now()}`,
+        title: action.payload.title,
         content: action.payload.content,
         type: action.payload.type,
         createdAt: new Date().toISOString(),
@@ -143,9 +145,9 @@ const connectSlice = createSlice({
 
     uploadAttachmentRequest: (
       state,
-      _action: PayloadAction<UploadAttachmentUrlPayload>,
+      action: PayloadAction<UploadAttachmentUrlPayload>,
     ) => {
-      state.uploadAttachmentLoading = true;
+      state.uploadAttachmentLoading[action.payload.tempId] = true;
       state.uploadAttachmentError = null;
     },
 
@@ -153,14 +155,18 @@ const connectSlice = createSlice({
       state,
       action: PayloadAction<UploadAttachmentResponse>,
     ) => {
-      state.uploadAttachmentLoading = false;
+      const { tempId } = action.payload;
+      state.uploadAttachmentLoading[tempId] = false;
 
       state.uploadAttachmentData.push(action.payload);
     },
 
-    uploadAttachmentFailure: (state, action: PayloadAction<string>) => {
-      state.uploadAttachmentLoading = false;
-      state.uploadAttachmentError = action.payload;
+    uploadAttachmentFailure: (
+      state,
+      action: PayloadAction<UploadAttachmentError>,
+    ) => {
+      state.uploadAttachmentLoading[action.payload.tempId] = false;
+      state.uploadAttachmentError = action.payload.error;
     },
 
     removeUploadedAttachment: (state, action: PayloadAction<number>) => {
@@ -171,7 +177,7 @@ const connectSlice = createSlice({
     clearUploadedAttachments: (state) => {
       state.uploadAttachmentData = [];
       state.uploadAttachmentError = null;
-      state.uploadAttachmentLoading = false;
+      state.uploadAttachmentLoading = {};
     },
 
     saveRequest: (state, action: PayloadAction<string>) => {

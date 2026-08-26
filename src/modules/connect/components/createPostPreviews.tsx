@@ -13,6 +13,7 @@ function CreatePostPreviews({
   onAddImage,
   onAddDocument,
   showDocument,
+  uploadAttachmentLoading,
 }: CreatePostPreviewsProps) {
   const { createPost } = STRINGS.connect;
 
@@ -23,27 +24,39 @@ function CreatePostPreviews({
         <div className="mt-3 w-full min-w-0">
           <div className="w-full min-w-0 overflow-x-auto overflow-y-hidden scrollbar-hide">
             <div className="flex w-max min-w-full gap-2.5">
-              {image.map((file, index) => (
-                <div
-                  key={`${file.name}-${index}`}
-                  className="relative h-[90px] w-[120px] shrink-0 overflow-hidden rounded-[11px]"
-                >
-                  <img
-                    src={URL.createObjectURL(file)}
-                    alt={file.name}
-                    className="h-full w-full object-cover"
-                  />
+              {image.map((attachment, index) => {
+                const { file, tempId } = attachment;
 
-                  <button
-                    type="button"
-                    onClick={() => onRemoveImage(index)}
-                    aria-label={createPost.remove}
-                    className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/75"
+                const isUploading = uploadAttachmentLoading[tempId];
+
+                return (
+                  <div
+                    key={tempId}
+                    className="relative h-[90px] w-[120px] shrink-0 overflow-hidden rounded-[11px]"
                   >
-                    <Icon icon={ICONS.cross} className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              ))}
+                    <img
+                      src={URL.createObjectURL(file)}
+                      alt={file.name}
+                      className="h-full w-full object-cover"
+                    />
+
+                    {isUploading && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                        <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                      </div>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => onRemoveImage(index)}
+                      aria-label={createPost.remove}
+                      className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/75"
+                    >
+                      <Icon icon={ICONS.cross} className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                );
+              })}
 
               {/* ADD MORE IMAGES */}
               {image.length < 5 && (
@@ -53,7 +66,9 @@ function CreatePostPreviews({
                   </span>
 
                   <span className="mt-1 text-center text-[10px] font-medium leading-[12px] text-primary-600">
-                    {createPost.addMoreImages}
+                    {image.length > 0
+                      ? createPost.addMoreImages
+                      : createPost.add}
                     <br />
                     {createPost.imagesLabel}
                   </span>
@@ -101,38 +116,48 @@ function CreatePostPreviews({
 
           {/* Files */}
           <div className="space-y-2">
-            {document.map((file, index) => (
-              <div
-                key={`${file.name}-${index}`}
-                className="flex min-w-0 items-center gap-3 rounded-lg border border-border-default bg-background-secondary p-2.5"
-              >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary-50 text-primary-600">
-                  <Icon icon={ICONS.document} className="text-lg" />
-                </div>
+            {document.map((attachment, index) => {
+              const { file, tempId } = attachment;
 
-                <div className="min-w-0 flex-1">
-                  <p
-                    className="truncate text-xs font-medium text-text-primary"
-                    title={file.name}
-                  >
-                    {file.name}
-                  </p>
+              const isUploading = uploadAttachmentLoading[tempId];
 
-                  <p className="mt-0.5 text-[10px] text-text-secondary">
-                    {formatFileSize(String(file.size))}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onRemoveDocument(index)}
-                  aria-label={createPost.remove}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-text-secondary transition hover:bg-error-50 hover:text-error-500"
+              return (
+                <div
+                  key={tempId}
+                  className="flex min-w-0 items-center gap-3 rounded-lg border border-border-default bg-background-secondary p-2.5"
                 >
-                  <Icon icon={ICONS.cross} className="h-4 w-4" />
-                </button>
-              </div>
-            ))}
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary-50 text-primary-600">
+                    <Icon icon={ICONS.document} className="text-lg" />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className="truncate text-xs font-medium text-text-primary"
+                      title={file.name}
+                    >
+                      {file.name}
+                    </p>
+
+                    <p className="mt-0.5 text-[10px] text-text-secondary">
+                      {formatFileSize(String(file.size))}
+                    </p>
+                  </div>
+
+                  {isUploading && (
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary-200 border-t-primary-600" />
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => onRemoveDocument(index)}
+                    aria-label={createPost.remove}
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-text-secondary transition hover:bg-error-50 hover:text-error-500"
+                  >
+                    <Icon icon={ICONS.cross} className="h-4 w-4" />
+                  </button>
+                </div>
+              );
+            })}
 
             {/* ADD MORE DOCUMENT */}
             {document.length < 5 && (

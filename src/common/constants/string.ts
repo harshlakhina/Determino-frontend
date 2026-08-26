@@ -670,6 +670,7 @@ export const STRINGS = {
       maxImagesAlert: "You can add up to 5 images only.",
       enterUrlPlaceholder: "Enter URL",
       addMoreImages: "Add more",
+      add:"Add",
       imagesLabel: "images",
       maxImagesHint: "You can add up to 5 images",
       documentSizeHint: "PDF · Max 10 MB",
@@ -745,6 +746,7 @@ export const STRINGS = {
     },
     validation: {
       titleRequired: "Title is required",
+      titleMin: "Title must be 10 characters or More",
       titleMax: "Title must be 100 characters or less",
       contentRequired: "Please write something before posting.",
       contentMax: "Post cannot exceed 500 characters.",

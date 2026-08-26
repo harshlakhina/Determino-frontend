@@ -37,8 +37,13 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showDocument, setShowDocument] = useState(false);
   const [showPoll, setShowPoll] = useState(false);
   const dispatch = useAppDispatch();
-  const { uploadAttachmentData, createPostLoading } = useAppSelector(
+
+  const { uploadAttachmentData, uploadAttachmentLoading } = useAppSelector(
     (state: RootState) => state.connect,
+  );
+
+  const isAttachmentUploading = Object.values(uploadAttachmentLoading).some(
+    Boolean,
   );
 
   const methods = useForm<CreatePostFormValues>({
@@ -109,10 +114,19 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       return;
     }
 
-    methods.setValue("image", [...currentImages, file]);
+    const tempId = crypto.randomUUID();
+
+    methods.setValue("image", [
+      ...currentImages,
+      {
+        tempId,
+        file,
+      },
+    ]);
 
     dispatch(
       uploadAttachmentRequest({
+        tempId,
         fileName: file.name,
         mimeType: file.type,
         fileSize: file.size,
@@ -121,7 +135,6 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
       }),
     );
   };
-
   const handleSelectDocument = () => {
     setShowDocument(true);
     setShowLink(false);
@@ -153,10 +166,19 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const handleAddDocment = (file: File) => {
     const currentDocuments = methods.getValues("document");
 
-    methods.setValue("document", [...currentDocuments, file]);
+    const tempId = crypto.randomUUID();
+
+    methods.setValue("document", [
+      ...currentDocuments,
+      {
+        tempId,
+        file,
+      },
+    ]);
 
     dispatch(
       uploadAttachmentRequest({
+        tempId,
         fileName: file.name,
         mimeType: file.type,
         fileSize: file.size,
@@ -314,6 +336,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
                 document={document}
                 showImage={showImage}
                 showDocument={showDocument}
+                uploadAttachmentLoading={uploadAttachmentLoading}
                 onRemoveImage={removeImage}
                 onRemoveDocument={removeDocument}
                 onAddImage={handleAddImage}
@@ -329,7 +352,7 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
 
           <CreatePostDialogFooter
             onClose={onClose}
-            loading={createPostLoading}
+            loading={isAttachmentUploading}
           />
         </form>
       </FormProvider>

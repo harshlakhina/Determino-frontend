@@ -162,6 +162,7 @@ function* handleUploadAttachment(
 
     yield put(
       uploadAttachmentSuccess({
+        tempId: action.payload.tempId,
         uploadId,
         storagePath,
         uploadUrl,
@@ -173,7 +174,12 @@ function* handleUploadAttachment(
       error,
       STRINGS.connect.toast.uploadAttachmentFailed,
     );
-    yield put(uploadAttachmentFailure(errorMessage));
+    yield put(
+      uploadAttachmentFailure({
+        error: errorMessage,
+        tempId: action.payload.tempId,
+      }),
+    );
     errorToast(errorMessage);
   }
 }

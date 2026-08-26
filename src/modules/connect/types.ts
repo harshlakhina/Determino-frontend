@@ -1,9 +1,14 @@
+export type CreatePostAttachmentFile = {
+  tempId: string;
+  file: File;
+};
+
 export type CreatePostFormValues = {
   title: string;
   content: string;
-  image: File[];
+  image: CreatePostAttachmentFile[];
   link: string[];
-  document: File[];
+  document: CreatePostAttachmentFile[];
   hashtags: string[];
   pollOptions: string[];
 };
@@ -78,6 +83,7 @@ export type Post = {
 };
 
 export interface UploadAttachmentUrlPayload {
+  tempId: string;
   fileName: string;
   mimeType: string;
   fileSize: number;
@@ -117,14 +123,15 @@ export type CreatePostMediaActionsProps = {
 };
 
 export type CreatePostPreviewsProps = {
-  image: File[];
-  document: File[];
+  image: CreatePostAttachmentFile[];
+  document: CreatePostAttachmentFile[];
   onRemoveImage: (index: number) => void;
   onRemoveDocument: (index: number) => void;
   showImage: boolean;
   onAddImage: (file: File) => void;
   onAddDocument: (file: File) => void;
   showDocument: boolean;
+  uploadAttachmentLoading: Record<string, boolean>;
 };
 
 export type CreatePostDialogFooterProps = {
@@ -133,10 +140,16 @@ export type CreatePostDialogFooterProps = {
 };
 
 export interface UploadAttachmentResponse {
+  tempId: string;
   uploadId: string;
   storagePath: string;
   uploadUrl: string;
   type: AttachmentType;
+}
+
+export interface UploadAttachmentError {
+  tempId: string;
+  error: string;
 }
 
 export interface CommentAuthor {
@@ -163,7 +176,7 @@ export type ConnectState = {
   createPostData: Post | null;
   createPostError: string | null;
 
-  uploadAttachmentLoading: boolean;
+  uploadAttachmentLoading: Record<string, boolean>;
   uploadAttachmentData: UploadAttachmentResponse[];
   uploadAttachmentError: string | null;
 

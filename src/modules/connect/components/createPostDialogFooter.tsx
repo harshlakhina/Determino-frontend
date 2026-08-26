@@ -21,7 +21,7 @@ function CreatePostDialogFooter({
 
       <LoadingButton
         type="submit"
-        loading={loading}
+        disabled={loading}
         fullWidth={false}
         className="!h-9 !min-h-0 !rounded-md !px-5 !text-sm !font-medium !shadow-none hover:!translate-y-0"
       >
