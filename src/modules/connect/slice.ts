@@ -47,7 +47,7 @@ const connectSlice = createSlice({
 
   reducers: {
     getAllPostsRequest: (state) => {
-        state.loading = true;
+      state.loading = true;
       state.error = null;
     },
 
@@ -214,18 +214,43 @@ const connectSlice = createSlice({
 
     createPostCommentRequest: (
       state,
-      _action: PayloadAction<{ id: string; comment: string }>,
+      action: PayloadAction<{ id: string; comment: string }>,
     ) => {
       state.createCommentLoading = true;
       state.createCommentError = null;
+
+      const tempComment: PostComment = {
+        id: `temp-${Date.now()}`,
+        content: action.payload.comment,
+        createdAt: new Date().toISOString(),
+        author: {
+          id: "temp-user",
+          name: "You",
+        },
+        isLiked: false,
+        likeCount: 0,
+        isPending: true,
+      };
+
+      state.comments.unshift(tempComment);
     },
     createPostCommentSuccess: (state, action: PayloadAction<PostComment>) => {
       state.createCommentLoading = false;
       state.createCommentData = action.payload;
+
+      const tempCommentIndex = state.comments.findIndex(
+        (comment) => comment.isPending,
+      );
+
+      if (tempCommentIndex !== -1) {
+        state.comments[tempCommentIndex] = action.payload;
+      }
     },
     createPostCommentFailure: (state, action: PayloadAction<string>) => {
       state.createCommentLoading = false;
       state.createCommentError = action.payload;
+
+      state.comments = state.comments.filter((comment) => !comment.isPending);
     },
     likeCommentRequest: (state, action: PayloadAction<string>) => {
       const comment = state.comments.find(

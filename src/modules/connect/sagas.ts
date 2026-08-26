@@ -229,7 +229,8 @@ function* handleCreatePoseComment(
     const response = yield call(api.post, CONNECT_ENDPOINTS.postComment(id), {
       content: comment,
     });
-    yield put(createPostCommentSuccess(response.data));
+
+    yield put(createPostCommentSuccess(response.data.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,

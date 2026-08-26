@@ -149,6 +149,7 @@ export default function InsightDrawer({ onClose, post }: InsightDrawerProps) {
                   content: comment.content,
                   isLike: comment.isLiked,
                   likeCount: comment.likeCount,
+                  isPending: comment.isPending,
                 }}
               />
             ))

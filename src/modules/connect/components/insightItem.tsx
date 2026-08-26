@@ -45,7 +45,9 @@ function InsightItem({ insight }: InsightItemProps) {
               <span className="text-xs text-text-secondary">·</span>
 
               <span className="shrink-0 text-xs text-text-secondary">
-                {formatCreatedAt(insight.createdAt)}
+                {insight.isPending
+                  ? "Posting..."
+                  : formatCreatedAt(insight.createdAt)}
               </span>
             </>
           )}
