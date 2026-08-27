@@ -34,6 +34,7 @@ import {
   postPollVoteRequest,
   postPollVoteFailure,
   postPollVoteSuccess,
+  helpfulSuccess,
 } from "./slice";
 
 import api from "@/services/api";
@@ -63,12 +64,13 @@ function* handleHelpful(
 ): SagaIterator {
   try {
     yield call(api.post, CONNECT_ENDPOINTS.postHelpful(action.payload), {});
+
+    yield put(helpfulSuccess(action.payload));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
       STRINGS.connect.toast.helpfulFailed,
     );
-    console.error("Helpful API failed", errorMessage);
     yield put(helpfulFailure(action.payload));
     errorToast(errorMessage);
   }

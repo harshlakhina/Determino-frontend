@@ -17,6 +17,9 @@ const initialState: ConnectState = {
   posts: [],
   error: null,
 
+  helpfulLoading: {},
+  helpfulSuccess: {},
+
   createPostLoading: false,
   createPostData: null,
   createPostError: null,
@@ -61,8 +64,13 @@ const connectSlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     },
+
     helpfulRequest: (state, action: PayloadAction<string>) => {
-      const post = state.posts.find((post) => post.id === action.payload);
+      const postId = action.payload;
+
+      state.helpfulLoading[postId] = true;
+
+      const post = state.posts.find((post) => post.id === postId);
 
       if (!post) return;
 
@@ -70,8 +78,18 @@ const connectSlice = createSlice({
       post.helpfulCount += 1;
     },
 
-    removeHelpfulRequest: (state, action: PayloadAction<string>) => {
-      const post = state.posts.find((post) => post.id === action.payload);
+    helpfulSuccess: (state, action: PayloadAction<string>) => {
+      const postId = action.payload;
+
+      state.helpfulLoading[postId] = false;
+      state.helpfulSuccess[postId] = true;
+    },
+    helpfulFailure: (state, action: PayloadAction<string>) => {
+      const postId = action.payload;
+
+      state.helpfulLoading[postId] = false;
+
+      const post = state.posts.find((post) => post.id === postId);
 
       if (!post) return;
 
@@ -79,7 +97,11 @@ const connectSlice = createSlice({
       post.helpfulCount -= 1;
     },
 
-    helpfulFailure: (state, action: PayloadAction<string>) => {
+    clearHelpfulSuccess: (state, action: PayloadAction<string>) => {
+      state.helpfulSuccess[action.payload] = false;
+    },
+
+    removeHelpfulRequest: (state, action: PayloadAction<string>) => {
       const post = state.posts.find((post) => post.id === action.payload);
 
       if (!post) return;
@@ -398,7 +420,9 @@ export const {
   allPostsFailure,
 
   helpfulRequest,
+  helpfulSuccess,
   helpfulFailure,
+  clearHelpfulSuccess,
 
   removeHelpfulRequest,
   removeHelpfulFailure,

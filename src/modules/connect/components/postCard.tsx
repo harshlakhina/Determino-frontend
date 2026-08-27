@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { STRINGS } from "@/common/constants/string";
 
 import type { PostCardProps } from "../types";
 import {
+  clearHelpfulSuccess,
   helpfulRequest,
   postPollVoteRequest,
   removeHelpfulRequest,
@@ -21,12 +22,20 @@ import PostLinks from "./postLinks";
 import PostPoll from "./postPoll";
 import PostActions from "./postActions";
 import PostHashtags from "./postHashtags";
+import HelpfulToast from "./helpfulToast";
 
 const PostCard = ({ post }: PostCardProps) => {
   const { postList } = STRINGS.connect;
   const dispatch = useAppDispatch();
+  const helpfulLoading = useAppSelector(
+    (state) => state.connect.helpfulLoading[post.id] ?? false,
+  );
+  const helpfulSuccess = useAppSelector(
+    (state) => state.connect.helpfulSuccess[post.id] ?? false,
+  );
 
   const [showInsights, setShowInsights] = useState(false);
+  const [showHelpfulToast, setShowHelpfulToast] = useState(false);
 
   const imageAttachments =
     post.attachments?.filter((attachment) => attachment.type === "IMAGE") ?? [];
@@ -63,9 +72,16 @@ const PostCard = ({ post }: PostCardProps) => {
     );
   };
 
+  useEffect(() => {
+    if (!helpfulSuccess) return;
+
+    setShowHelpfulToast(true);
+    dispatch(clearHelpfulSuccess(post.id));
+  }, [helpfulSuccess, dispatch, post.id]);
+
   return (
-    <>
-      <article className="w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.06),0_1px_3px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(16,24,40,0.08),0_8px_20px_rgba(16,24,40,0.08)]">
+    <div className="relative">
+      <article className="relative w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.06),0_1px_3px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(16,24,40,0.08),0_8px_20px_rgba(16,24,40,0.08)]">
         <PostHeader post={post} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
@@ -106,13 +122,18 @@ const PostCard = ({ post }: PostCardProps) => {
           onHelpful={handleHelpful}
           onInsights={() => setShowInsights(true)}
           onSave={handleSave}
+          helpfulLoading={helpfulLoading}
         />
       </article>
 
       {showInsights && (
         <InsightDrawer onClose={() => setShowInsights(false)} post={post} />
       )}
-    </>
+
+      {showHelpfulToast && (
+        <HelpfulToast onClose={() => setShowHelpfulToast(false)} />
+      )}
+    </div>
   );
 };
 

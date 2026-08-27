@@ -172,6 +172,9 @@ export type ConnectState = {
   posts: Post[];
   error: string | null;
 
+  helpfulLoading: Record<string, boolean>;
+  helpfulSuccess: Record<string, boolean>;
+
   createPostLoading: boolean;
   createPostData: Post | null;
   createPostError: string | null;
@@ -291,6 +294,7 @@ export interface PostActionsProps {
   onHelpful: () => void;
   onInsights: () => void;
   onSave: () => void;
+  helpfulLoading: boolean;
 }
 export interface PostContentProps {
   title: string;
@@ -332,3 +336,7 @@ export interface PendingPostProps {
 export type CreatePostContentInputProps = {
   content: string;
 };
+
+export interface HelpfulToastProps {
+  onClose: () => void;
+}

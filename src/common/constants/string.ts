@@ -670,7 +670,7 @@ export const STRINGS = {
       maxImagesAlert: "You can add up to 5 images only.",
       enterUrlPlaceholder: "Enter URL",
       addMoreImages: "Add more",
-      add:"Add",
+      add: "Add",
       imagesLabel: "images",
       maxImagesHint: "You can add up to 5 images",
       documentSizeHint: "PDF · Max 10 MB",
@@ -707,6 +707,7 @@ export const STRINGS = {
     postList: {
       moreOptions: "More options",
       helpful: "Helpful",
+      helpfulMarked: "Marked as helpful",
       discuss: "Discuss",
       insights: "Insights",
       save: "Save",
