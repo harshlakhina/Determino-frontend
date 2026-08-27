@@ -38,6 +38,9 @@ import {
   postPollVoteFailure,
   postPollVoteSuccess,
   helpfulSuccess,
+  loadMoreCommentsSuccess,
+  loadMoreCommentsRequest,
+  loadMoreCommentsFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -244,6 +247,9 @@ function* handleGetAllComments(
     const response = yield call(
       api.get,
       CONNECT_ENDPOINTS.getAllComments(action.payload),
+      {
+        params: { page: 1, limit: 10 },
+      },
     );
     yield put(getAllCommentsSuccess(response.data.data.comments));
   } catch (error: unknown) {
@@ -252,6 +258,27 @@ function* handleGetAllComments(
       STRINGS.connect.toast.fetchCommentsFailed,
     );
     yield put(getAllCommentsFailure(errorMessage));
+  }
+}
+
+function* handleLoadAllComments(
+  action: ReturnType<typeof loadMoreCommentsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllComments(action.payload.postId),
+      {
+        params: { page: action.payload.page, limit: action.payload.limit },
+      },
+    );
+    yield put(loadMoreCommentsSuccess(response.data.data.comments));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchCommentsFailed,
+    );
+    yield put(loadMoreCommentsFailure(errorMessage));
   }
 }
 
@@ -330,6 +357,7 @@ export function* connectSaga() {
   yield takeLatest(saveRequest.type, handleSave);
   yield takeLatest(removeSave.type, handleRemoveSave);
   yield takeLatest(getAllCommentsRequest.type, handleGetAllComments);
+  yield takeLatest(loadMoreCommentsRequest.type, handleLoadAllComments);
   yield takeLatest(likeCommentRequest.type, handleLikeComment);
   yield takeLatest(deleteLikeCommentRequest.type, handleDeleteLikeComment);
   yield takeLatest(createPostCommentRequest.type, handleCreatePoseComment);
