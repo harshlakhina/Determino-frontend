@@ -196,6 +196,11 @@ export type ConnectState = {
   comments: PostComment[];
   getCommentsError: string | null;
 
+  pageComments: number;
+  commentsLimit: number;
+  hasMoreComments: boolean;
+  loadMoreCommentsLoading: boolean;
+
   createCommentLoading: boolean;
   createCommentData: PostComment | null;
   createCommentError: string | null;

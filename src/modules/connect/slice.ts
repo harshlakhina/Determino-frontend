@@ -41,6 +41,11 @@ const initialState: ConnectState = {
   comments: [],
   getCommentsError: null,
 
+  pageComments: 1,
+  commentsLimit: 10,
+  hasMoreComments: true,
+  loadMoreCommentsLoading: false,
+
   createCommentLoading: false,
   createCommentData: null,
   createCommentError: null,
@@ -291,10 +296,31 @@ const connectSlice = createSlice({
     getAllCommentsSuccess: (state, action: PayloadAction<PostComment[]>) => {
       state.getCommentsLoading = false;
       state.comments = action.payload;
+      state.pageComments = 1;
+      state.hasMoreComments = action.payload.length === state.commentsLimit;
     },
 
     getAllCommentsFailure: (state, action: PayloadAction<string>) => {
       state.getCommentsLoading = false;
+      state.getCommentsError = action.payload;
+    },
+
+    loadMoreCommentsRequest: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number; postId: string }>,
+    ) => {
+      state.loadMoreCommentsLoading = true;
+    },
+
+    loadMoreCommentsSuccess: (state, action: PayloadAction<PostComment[]>) => {
+      state.loadMoreCommentsLoading = false;
+      state.comments = [...state.comments, ...action.payload];
+      state.pageComments += 1;
+      state.hasMoreComments = action.payload.length === state.commentsLimit;
+    },
+
+    loadMoreCommentsFailure: (state, action: PayloadAction<string>) => {
+      state.loadMoreCommentsLoading = false;
       state.getCommentsError = action.payload;
     },
 
@@ -477,6 +503,10 @@ export const {
   getAllCommentsRequest,
   getAllCommentsSuccess,
   getAllCommentsFailure,
+
+  loadMoreCommentsRequest,
+  loadMoreCommentsSuccess,
+  loadMoreCommentsFailure,
 
   createPostCommentRequest,
   createPostCommentFailure,

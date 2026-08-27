@@ -6,11 +6,15 @@ import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
-import { getAllCommentsRequest } from "@/modules/connect/slice";
+import {
+  getAllCommentsRequest,
+  loadMoreCommentsRequest,
+} from "@/modules/connect/slice";
 import type { InsightDrawerProps } from "@/modules/connect/types";
 import InsightInput from "./insightInput";
 import InsightItem from "./insightItem";
 import { InsightSkeleton } from "../skeleton";
+import { store } from "@/store/store";
 
 export default function InsightDrawer({ onClose, post }: InsightDrawerProps) {
   const dispatch = useAppDispatch();
@@ -25,12 +29,55 @@ export default function InsightDrawer({ onClose, post }: InsightDrawerProps) {
   const comments = connectState?.comments ?? [];
   const getCommentsLoading = connectState?.getCommentsLoading ?? false;
   const getCommentsError = connectState?.getCommentsError ?? null;
+  const loadMoreCommentsLoading =
+    connectState?.loadMoreCommentsLoading ?? false;
 
   useEffect(() => {
     if (!post?.id) return;
 
     dispatch(getAllCommentsRequest(post.id));
   }, [dispatch, post?.id]);
+
+  useEffect(() => {
+    const scrollContainer = document.getElementById("insight-comment-scroll");
+    if (!scrollContainer) return;
+
+    const handleScroll = () => {
+      const {
+        pageComments,
+        commentsLimit,
+        hasMoreComments,
+        loadMoreCommentsLoading,
+        getCommentsLoading,
+      } = store.getState().connect;
+
+      const scrollTop = scrollContainer.scrollTop;
+      const clientHeight = scrollContainer.clientHeight;
+      const scrollHeight = scrollContainer.scrollHeight;
+
+      const threshold = 250;
+      const reachedBottom =
+        scrollTop + clientHeight >= scrollHeight - threshold;
+
+      if (!reachedBottom) return;
+      if (getCommentsLoading || loadMoreCommentsLoading || !hasMoreComments)
+        return;
+
+      dispatch(
+        loadMoreCommentsRequest({
+          page: pageComments + 1,
+          limit: commentsLimit,
+          postId: post.id,
+        }),
+      );
+    };
+
+    scrollContainer.addEventListener("scroll", handleScroll);
+
+    return () => {
+      scrollContainer.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return createPortal(
     <>
@@ -105,7 +152,10 @@ export default function InsightDrawer({ onClose, post }: InsightDrawerProps) {
         </header>
 
         {/* Content */}
-        <main className="min-h-0 flex-1 overflow-y-auto px-5">
+        <main
+          id="insight-comment-scroll"
+          className="min-h-0 flex-1 overflow-y-auto px-5"
+        >
           {getCommentsLoading ? (
             /*
              * ALWAYS render exactly 5 skeletons while loading.
@@ -153,6 +203,10 @@ export default function InsightDrawer({ onClose, post }: InsightDrawerProps) {
                 }}
               />
             ))
+          )}
+
+          {loadMoreCommentsLoading && (
+            <Icon icon={ICONS.loading} className="h-5 w-5 animate-spin" />
           )}
         </main>
 
