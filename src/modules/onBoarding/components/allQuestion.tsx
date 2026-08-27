@@ -1,8 +1,8 @@
 import { STRINGS } from "@/common/constants/string";
-import WelcomeStep from "../questions/welcomeStep";
-import RoleStep from "../questions/roleStep";
-import ExamStep from "../questions/examStep";
-import GoalStep from "../questions/goalStep";
+import WelcomeStep from "./welcomeStep";
+import RoleStep from "./roleStep";
+import ExamStep from "./examStep";
+import GoalStep from "./goalStep";
 
 import type { AllQuestionsProps } from "../types";
 

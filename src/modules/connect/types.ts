@@ -1,0 +1,347 @@
+export type CreatePostAttachmentFile = {
+  tempId: string;
+  file: File;
+};
+
+export type CreatePostFormValues = {
+  title: string;
+  content: string;
+  image: CreatePostAttachmentFile[];
+  link: string[];
+  document: CreatePostAttachmentFile[];
+  hashtags: string[];
+  pollOptions: string[];
+};
+
+export type AttachmentType = "IMAGE" | "DOCUMENT" | "LINK";
+
+export type CreatePostAttachment = {
+  type?: AttachmentType;
+  uploadId?: string;
+  url: string;
+};
+
+export type CreatePostPayload = {
+  title: string;
+  content: string;
+  type: string;
+  attachments: CreatePostAttachment[];
+  hashtags: string[];
+  poll?: {
+    options: string[];
+  };
+};
+
+export type AttachmentItem = {
+  id: string;
+  type: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: string;
+  url: string;
+};
+
+export type PostAuthor = {
+  id: string;
+  name: string;
+  exam: string;
+};
+
+export type HashtagSuggestion = {
+  id: string;
+  name: string;
+};
+
+export type PollOption = {
+  id: string;
+  text: string;
+  position: number;
+  voteCount: number;
+  isSelected: boolean;
+};
+export type Poll = {
+  id: string;
+  options: PollOption[];
+};
+
+export type Post = {
+  id: string;
+  title: string;
+  content: string;
+  type: string;
+  createdAt: string;
+  author: PostAuthor;
+  helpfulCount: number;
+  isHelpful: boolean;
+  attachments: AttachmentItem[];
+  isSaved: boolean;
+  replyCount: number;
+  hashtags: HashtagSuggestion[];
+  poll?: Poll;
+
+  isPending?: boolean;
+};
+
+export interface UploadAttachmentUrlPayload {
+  tempId: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+  type: AttachmentType;
+  file: File;
+}
+
+export interface UploadAttachmentUrlResponse {
+  uploadUrl: string;
+  url?: string;
+  attachmentId?: string;
+}
+
+export type CreatePostDialogProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+export type CreatePostDialogHeaderProps = {
+  onClose: () => void;
+};
+
+export type CreatePostUserSectionProps = {
+  userName?: string;
+  userRole?: string;
+};
+
+export type CreatePostMediaActionsProps = {
+  showLink: boolean;
+  showDocument: boolean;
+  showImage: boolean;
+  showPoll: boolean;
+  onToggleLink: () => void;
+  onSelectImage: () => void;
+  onSelectDocument: () => void;
+  onTogglePoll: () => void;
+};
+
+export type CreatePostPreviewsProps = {
+  image: CreatePostAttachmentFile[];
+  document: CreatePostAttachmentFile[];
+  onRemoveImage: (index: number) => void;
+  onRemoveDocument: (index: number) => void;
+  showImage: boolean;
+  onAddImage: (file: File) => void;
+  onAddDocument: (file: File) => void;
+  showDocument: boolean;
+  uploadAttachmentLoading: Record<string, boolean>;
+};
+
+export type CreatePostDialogFooterProps = {
+  onClose: () => void;
+  loading?: boolean;
+};
+
+export interface UploadAttachmentResponse {
+  tempId: string;
+  uploadId: string;
+  storagePath: string;
+  uploadUrl: string;
+  type: AttachmentType;
+}
+
+export interface UploadAttachmentError {
+  tempId: string;
+  error: string;
+}
+
+export interface CommentAuthor {
+  id: string;
+  name: string;
+}
+
+export interface PostComment {
+  id: string;
+  content: string;
+  createdAt: string;
+  author: CommentAuthor;
+  isLiked: boolean;
+  likeCount: number;
+  isPending?: boolean;
+}
+
+export type ConnectState = {
+  loading: boolean;
+  posts: Post[];
+  error: string | null;
+
+  page: number;
+  limit: number;
+  hasMore: boolean;
+  loadMoreLoading: boolean;
+
+  helpfulLoading: Record<string, boolean>;
+  helpfulSuccess: Record<string, boolean>;
+
+  createPostLoading: boolean;
+  createPostData: Post | null;
+  createPostError: string | null;
+
+  uploadAttachmentLoading: Record<string, boolean>;
+  uploadAttachmentData: UploadAttachmentResponse[];
+  uploadAttachmentError: string | null;
+
+  hashtagSuggestionLoading: boolean;
+  hashtagSuggestions: HashtagSuggestion[];
+  hashtagSuggestionError: string | null;
+
+  getCommentsLoading: boolean;
+  comments: PostComment[];
+  getCommentsError: string | null;
+
+  createCommentLoading: boolean;
+  createCommentData: PostComment | null;
+  createCommentError: string | null;
+
+  postPollVoteLoading: boolean;
+  postPollVoteError: string | null;
+};
+
+export interface PostCardProps {
+  post: Post;
+}
+
+export interface CreatePostProps {
+  onClick?: () => void;
+}
+
+export type CreatePostTagsProps = {
+  hashtags: string[];
+  onAdd: (hashtag: string) => void;
+  onRemove: (index: number) => void;
+};
+
+export type MainTabItem = {
+  label: string;
+  icon: string;
+};
+
+export type FilterTabItem = {
+  label: string;
+};
+
+export type StudyRoomItem = {
+  name: string;
+  category: string;
+  students: string;
+  count: string;
+  live: boolean;
+};
+
+export type StudyGroupItem = {
+  name: string;
+  members: string;
+};
+
+export interface CreatePostLinkInputProps {
+  links: string[];
+  onAdd: (url: string) => void;
+  onRemove: (index: number) => void;
+}
+
+export interface Insight {
+  id: string;
+  authorName: string;
+  authorColor: string;
+  createdAt: string;
+  content: string;
+  isDeleted?: boolean;
+  isPending?: boolean;
+  isLike: boolean;
+  likeCount: number;
+}
+export interface InsightItemProps {
+  insight: Insight;
+}
+export interface InsightInputProps {
+  postId: string;
+}
+
+export interface InsightDrawerProps {
+  onClose: () => void;
+  post: Post;
+}
+
+export type CreatePostPollProps = {
+  options: string[];
+  onAddOption: () => void;
+  onChangeOption: (index: number, value: string) => void;
+  onRemoveOption: (index: number) => void;
+};
+
+export interface PostPollVotePayload {
+  postId: string;
+  optionId: string;
+}
+
+export interface PostPollVoteFailure {
+  postId: string;
+  optionId: string;
+  error: string;
+}
+
+export interface PostActionsProps {
+  post: Post;
+  labels: {
+    helpful: string;
+    insights: string;
+    saved: string;
+    save: string;
+    share: string;
+  };
+  onHelpful: () => void;
+  onInsights: () => void;
+  onSave: () => void;
+  helpfulLoading: boolean;
+}
+export interface PostContentProps {
+  title: string;
+  content: string;
+  seeMoreLabel: string;
+  seeLessLabel: string;
+}
+
+export interface PostDocumentsProps {
+  documents: AttachmentItem[];
+  openLabel: string;
+}
+export interface PostImagesProps {
+  images: AttachmentItem[];
+  goToImageLabel: string;
+}
+
+export interface PostLinksProps {
+  links: AttachmentItem[];
+}
+
+export interface PostPollProps {
+  poll: Poll;
+  onVote: (optionId: string) => void;
+}
+
+export interface PostHashtagsProps {
+  hashtags?: HashtagSuggestion[];
+}
+
+export interface PostHeaderProps {
+  post: Post;
+}
+
+export interface PendingPostProps {
+  name: string;
+}
+
+export type CreatePostContentInputProps = {
+  content: string;
+};
+
+export interface HelpfulToastProps {
+  onClose: () => void;
+}

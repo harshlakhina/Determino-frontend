@@ -1,14 +1,15 @@
 import colors from "../theme/colors";
+import { ICONS } from "./icons";
 
 export const STRINGS = {
   app: {
     name: "Determino",
   },
-  
+
   about: {
     title: "About",
   },
-  
+
   features: {
     title: "Features",
   },
@@ -33,7 +34,7 @@ export const STRINGS = {
           title: "Communities",
           description:
             "Connect with aspirants preparing for the same exam as you.",
-          icon: "mdi:account-group",
+          icon: ICONS.accountGroup,
           iconBg: colors.teal[50],
           iconColor: colors.teal[600],
         },
@@ -42,7 +43,7 @@ export const STRINGS = {
           title: "Study Circles",
           description:
             "Join or create study groups to learn, discuss and grow together.",
-          icon: "mdi:book-open-page-variant",
+          icon: ICONS.bookOpenPageVariant,
           iconBg: colors.accent[50],
           iconColor: colors.accent[500],
         },
@@ -51,7 +52,7 @@ export const STRINGS = {
           title: "Mentorship",
           description:
             "Learn from successful candidates and get personal guidance.",
-          icon: "mdi:account-tie",
+          icon: ICONS.accountTie,
           iconBg: colors.orange[50],
           iconColor: colors.orange[600],
         },
@@ -60,7 +61,7 @@ export const STRINGS = {
           title: "Daily Challenges",
           description:
             "Build consistency with daily goals and track your progress.",
-          icon: "mdi:clipboard-check",
+          icon: ICONS.clipboardCheck,
           iconBg: colors.cyan[50],
           iconColor: colors.cyan[600],
         },
@@ -69,7 +70,7 @@ export const STRINGS = {
           title: "Discussions",
           description:
             "Ask doubts, share notes and get answers from the community.",
-          icon: "mdi:message-processing",
+          icon: ICONS.messageProcessing,
           iconBg: colors.accent[50],
           iconColor: colors.accent[500],
         },
@@ -78,7 +79,7 @@ export const STRINGS = {
           title: "Track Progress",
           description:
             "Track your preparation with insightful analytics and stats.",
-          icon: "mdi:chart-bar",
+          icon: ICONS.chartBar,
           iconBg: colors.success[50],
           iconColor: colors.success[600],
         },
@@ -268,6 +269,10 @@ export const STRINGS = {
       passwordsMismatch: "Passwords do not match",
       termsRequired: "Please accept the terms and conditions",
     },
+    passwordToggle: {
+      hide: "Hide password",
+      show: "Show password",
+    },
   },
 
   onBoarding: {
@@ -314,13 +319,13 @@ export const STRINGS = {
           value: "ASPIRANT",
           title: "I'm Already Preparing",
           description: "Actively preparing for exams",
-          icon: "solar:book-2-bold-duotone",
+          icon: ICONS.book2Duotone,
         },
         {
           value: "CLEARED_CANDIDATE",
           title: "I've Cleared My Exam",
           description: "Cleared and looking ahead",
-          icon: "solar:cup-star-bold-duotone",
+          icon: ICONS.cupStarDuotone,
         },
       ],
     },
@@ -456,32 +461,51 @@ export const STRINGS = {
         id: "instagram",
         label: "Instagram",
         href: "https://instagram.com",
-        icon: "mdi:instagram",
+        icon: ICONS.instagram,
       },
       {
         id: "youtube",
         label: "YouTube",
         href: "https://youtube.com",
-        icon: "mdi:youtube",
+        icon: ICONS.youtube,
       },
       {
         id: "telegram",
         label: "Telegram",
         href: "https://telegram.org",
-        icon: "mdi:telegram",
+        icon: ICONS.telegram,
       },
       {
         id: "twitter",
         label: "Twitter",
         href: "https://twitter.com",
-        icon: "mdi:twitter",
+        icon: ICONS.twitter,
       },
     ],
 
     copyright: "All rights reserved.",
+    brandAriaLabel: "home",
+  },
+
+  bottomNavigation: {
+    home: "Home",
+    connect: "Connect",
+    progress: "Progress",
+    profile: "Profile",
   },
 
   home: {
+    stats: {
+      todayStudy: "Today's Study",
+      studyStreak: "Study Streak",
+      streakSubtitle: "Keep it up! 🔥",
+      streakValue: "12 Days",
+      totalHours: "Total Hours",
+      rank: "Rank",
+      rankValue: "#142",
+      rankSubtitle: "In your league",
+      minutesUnit: "min",
+    },
     focus: {
       toast: {
         fallbackError: "Something went wrong",
@@ -496,20 +520,49 @@ export const STRINGS = {
       },
       setup: {
         title: "Choose Duration",
-        description: "Select the duration that works best for your focus session.",
+        description:
+          "Select the duration that works best for your focus session.",
         customTitle: "Custom Focus Session",
-        customDescription: "Create a session that fits your schedule perfectly.",
+        customDescription:
+          "Create a session that fits your schedule perfectly.",
         suggestedTitle: "Suggested Durations",
         sessionDurationLabel: "Session Duration:",
         hours: "Hours",
         minutes: "Minutes",
         quoteText:
-          "\"The key is not to prioritize what's on your schedule, but to schedule your priorities.\"",
+          '"The key is not to prioritize what\'s on your schedule, but to schedule your priorities."',
         quoteAuthor: "— Stephen Covey",
         startButton: "Start Focus Session",
         startLoadingButton: "Starting Session...",
         focusing: "FOCUSING",
         focusImageAlt: "Focus",
+        durations: [
+          {
+            id: 25,
+            title: "25 Minutes",
+            subtitle: "Pomodoro",
+          },
+          {
+            id: 45,
+            title: "45 Minutes",
+            subtitle: "Deep Focus",
+          },
+          {
+            id: 60,
+            title: "60 Minutes",
+            subtitle: "Long Session",
+          },
+          {
+            id: 90,
+            title: "90 Minutes",
+            subtitle: "Power Focus",
+          },
+          {
+            id: 0,
+            title: "Custom",
+            subtitle: "Set your own time",
+          },
+        ],
       },
       session: {
         title: "focus",
@@ -518,7 +571,8 @@ export const STRINGS = {
         finishButton: "Finish Session",
         ofLabel: "of",
         finishModalTitle: "Complete Focus Session?",
-        finishModalDesc: "  Your progress will be saved automatically. You can always start another focus session whenever you're ready.",
+        finishModalDesc:
+          "  Your progress will be saved automatically. You can always start another focus session whenever you're ready.",
         finishModalConfirm: "Finish",
         finishModalCancel: "Continue Studying",
       },
@@ -542,7 +596,8 @@ export const STRINGS = {
       title: "Recent Focus Sessions",
       viewAll: "View All",
       emptyTitle: "No focus sessions yet",
-      emptyDescription: "Complete a focus session and your recent activity will appear here.",
+      emptyDescription:
+        "Complete a focus session and your recent activity will appear here.",
       focusedLabel: "focused",
       totalLabel: "total",
       focusedCapitalized: "Focused",
@@ -551,6 +606,7 @@ export const STRINGS = {
       today: "Today",
       yesterday: "Yesterday",
       twoDaysAgo: "2 days ago",
+      paused: "paused",
     },
     timerSuccessModal: {
       session: "Session",
@@ -565,10 +621,176 @@ export const STRINGS = {
     },
   },
 
+  connect: {
+    title: "Connect",
+    description: "Connect, share and grow together.",
+    header: {
+      notificationsAriaLabel: "Notifications",
+      messageAriaLabel: "Messages",
+      userName: "Agam Sidana",
+      userRole: "Aspirant",
+      closeAriaLabel: "Close",
+    },
+    tabs: {
+      posts: "Posts",
+      questions: "Questions",
+      groups: "Groups",
+      studyRooms: "Study Rooms",
+    },
+    filters: {
+      forYou: "For You",
+      following: "Following",
+      trending: "Trending",
+    },
+    createPost: {
+      title: "Create Post",
+      subtitle: "Share something with your community",
+      placeholder: "What's on your mind?",
+      titleInputPlaceholder: "Add a title...",
+      inputPlaceholder: "What are you working on today?",
+      cancel: "Cancel",
+      post: "Post",
+      draftSaved: "Draft saved",
+      addToPost: "Add to your post",
+      image: "Image",
+      link: "Link",
+      poll: "Poll",
+
+      // Poll
+      pollTitle: "Create poll",
+      pollOptionPlaceholder: "Option",
+      addPollOption: "Add option",
+
+      document: "Document",
+      postLink: "Post link",
+      linkPlaceholder: "https://example.com",
+      userName: "Agam Sidana",
+      userRole: "Aspirant",
+      remove: "Remove",
+      maxImagesAlert: "You can add up to 5 images only.",
+      enterUrlPlaceholder: "Enter URL",
+      addMoreImages: "Add more",
+      add: "Add",
+      imagesLabel: "images",
+      maxImagesHint: "You can add up to 5 images",
+      documentSizeHint: "PDF · Max 10 MB",
+      addMoreDocuments: "Add more documents",
+      addDocument: "Add document",
+      maxDocumentsHint: "You can add up to 5 documents",
+      addTags: "Add tags",
+      hashtagPlaceholder: "Add a hashtag...",
+      searchingHashtags: "Searching...",
+      suggestions: "Suggestions",
+      newHashtag: "New hashtag",
+      hashtagsHint: "Add hashtags to help people discover your post.",
+    },
+    emptyState: {
+      title: "No posts yet",
+      description:
+        "There are no posts to show right now. Be the first one to create a post and start the discussion.",
+    },
+    studyGroups: {
+      title: "Study Groups",
+      viewAll: "View All",
+      activeNow: "Active now",
+      join: "Join",
+    },
+    trendingTopics: {
+      title: "Trending Topics",
+      viewAll: "View All",
+    },
+    activeStudyRooms: {
+      title: "Active Study Rooms",
+      viewAll: "View All",
+      liveNow: "LIVE NOW",
+    },
+    postList: {
+      moreOptions: "More options",
+      helpful: "Helpful",
+      helpfulMarked: "Marked as helpful",
+      discuss: "Discuss",
+      insights: "Insights",
+      save: "Save",
+      saved: "Saved",
+      share: "Share",
+      seeMore: "See more",
+      seeLess: "See less",
+      goToImage: "Go to image",
+      open: "Open",
+    },
+    insights: {
+      title: "Insights",
+      subtitle: "people shared their thoughts",
+      ariaLabel: "Insights",
+      closeAriaLabel: "Close insights",
+      sendAriaLabel: "Send insight",
+      inputPlaceholder: "Share an insight...",
+      loading: "Loading...",
+      errorTitle: "Failed to load insights",
+      errorDescription: "Please try again later.",
+      emptyTitle: "No insights yet",
+      emptyDescription: "Be the first to share an insight.",
+      unknownAuthor: "Unknown",
+      deleted: "This insight has been deleted.",
+      like: "Like",
+      liked: "Liked",
+      you: "You",
+      relativeTime: {
+        justNow: "just now",
+        minuteAgo: "m ago",
+        hourAgo: "h ago",
+        dayAgo: "d ago",
+        weekAgo: "w ago",
+        monthAgo: "mo ago",
+        yearAgo: "y ago",
+      },
+    },
+    validation: {
+      titleRequired: "Title is required",
+      titleMin: "Title must be 10 characters or More",
+      titleMax: "Title must be 100 characters or less",
+      contentRequired: "Please write something before posting.",
+      contentMax: "Post cannot exceed 500 characters.",
+      urlRequired: "URL is required",
+      urlInvalid: "Please enter a valid URL",
+    },
+    toast: {
+      fetchPostsFailed: "Failed to fetch posts",
+      helpfulFailed: "Helpful API failed",
+      removeHelpfulFailed: "Remove helpful API failed",
+      createPostFailed: "Failed to create post",
+      uploadAttachmentFailed: "Failed to upload attachment",
+      fetchHashtagsFailed: "Failed to fetch hashtag suggestions",
+      fetchCommentsFailed: "Failed to fetch comments",
+      createCommentFailed: "Failed to create comment",
+      pollVoteFailed: "Failed to vote on poll",
+    },
+    relativeTime: {
+      justNow: "Just now",
+      minuteAgo: "1 minute ago",
+      minutesAgo: "minutes ago",
+      hourAgo: "1 hour ago",
+      hoursAgo: "hours ago",
+      dayAgo: "1 day ago",
+      daysAgo: "days ago",
+    },
+  },
   common: {
     save: "Save",
     cancel: "Cancel",
+    confirm: "Confirm",
     next: "Next",
     previous: "Previous",
+    back: "Back",
+    goBack: "Go back",
+    close: "Close",
+    closeDialog: "Close dialog",
+    pleaseWait: "Please wait...",
+    loading: "Loading...",
+    add: "Add",
+    remove: "Remove",
+    searching: "Searching...",
+    unknown: "Unknown",
+    you: "You",
   },
 };

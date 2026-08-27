@@ -1,4 +1,4 @@
-import { logoutRequest } from "@/modules/auth/loginSlice";
+import { logoutRequest } from "@/modules/auth/slice";
 import { store } from "@/store/store";
 import axios from "axios";
 
@@ -8,6 +8,14 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+});
+
+api.interceptors.request.use((config) => {
+  const token = store.getState().auth?.user?.accessToken;
+  if (token && !config.headers.Authorization) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 api.interceptors.response.use(

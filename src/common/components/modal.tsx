@@ -1,13 +1,14 @@
 import { Icon } from "@iconify/react";
 import type { ModalProps } from "./types";
 import { ICONS } from "../constants/icons";
+import { STRINGS } from "../constants/string";
 
 function Modal({
   open,
   title,
   description,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  confirmText = STRINGS.common.confirm,
+  cancelText = STRINGS.common.cancel,
   confirmLoading = false,
   onConfirm,
   onCancel,
@@ -47,7 +48,7 @@ function Modal({
             onClick={onConfirm}
             className="flex-1 rounded-xl bg-primary-600 py-3 text-white transition hover:bg-primary-700 disabled:opacity-60"
           >
-            {confirmLoading ? "Please wait..." : confirmText}
+            {confirmLoading ? STRINGS.common.pleaseWait : confirmText}
           </button>
         </div>
       </div>

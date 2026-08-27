@@ -1,0 +1,494 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type {
+  ConnectState,
+  CreatePostPayload,
+  HashtagSuggestion,
+  Post,
+  PostComment,
+  PostPollVoteFailure,
+  PostPollVotePayload,
+  UploadAttachmentError,
+  UploadAttachmentResponse,
+  UploadAttachmentUrlPayload,
+} from "./types";
+
+const initialState: ConnectState = {
+  loading: false,
+  posts: [],
+  error: null,
+
+  page: 1,
+  limit: 10,
+  hasMore: true,
+  loadMoreLoading: false,
+
+  helpfulLoading: {},
+  helpfulSuccess: {},
+
+  createPostLoading: false,
+  createPostData: null,
+  createPostError: null,
+
+  uploadAttachmentLoading: {},
+  uploadAttachmentData: [],
+  uploadAttachmentError: null,
+
+  hashtagSuggestionLoading: false,
+  hashtagSuggestions: [],
+  hashtagSuggestionError: null,
+
+  getCommentsLoading: false,
+  comments: [],
+  getCommentsError: null,
+
+  createCommentLoading: false,
+  createCommentData: null,
+  createCommentError: null,
+
+  postPollVoteLoading: false,
+  postPollVoteError: null,
+};
+
+const connectSlice = createSlice({
+  name: "connect",
+
+  initialState,
+
+  reducers: {
+    getAllPostsRequest: (state) => {
+      state.loading = true;
+      state.error = null;
+    },
+
+    allPostsSuccess: (state, action: PayloadAction<Post[]>) => {
+      state.loading = false;
+      state.posts = action.payload;
+      state.page = 1;
+      state.hasMore = action.payload.length === state.limit;
+    },
+
+    allPostsFailure: (state, action: PayloadAction<string>) => {
+      state.loading = false;
+      state.error = action.payload;
+    },
+
+    loadMorePostsRequest: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number }>,
+    ) => {
+      state.loadMoreLoading = true;
+    },
+
+    loadMorePostsSuccess: (state, action: PayloadAction<Post[]>) => {
+      state.loadMoreLoading = false;
+      state.posts = [...state.posts, ...action.payload];
+      state.page += 1;
+      state.hasMore = action.payload.length === state.limit;
+    },
+
+    loadMorePostsFailure: (state, action: PayloadAction<string>) => {
+      state.loadMoreLoading = false;
+      state.error = action.payload;
+    },
+
+    helpfulRequest: (state, action: PayloadAction<string>) => {
+      const postId = action.payload;
+
+      state.helpfulLoading[postId] = true;
+
+      const post = state.posts.find((post) => post.id === postId);
+
+      if (!post) return;
+
+      post.isHelpful = true;
+      post.helpfulCount += 1;
+    },
+
+    helpfulSuccess: (state, action: PayloadAction<string>) => {
+      const postId = action.payload;
+
+      state.helpfulLoading[postId] = false;
+      state.helpfulSuccess[postId] = true;
+    },
+    helpfulFailure: (state, action: PayloadAction<string>) => {
+      const postId = action.payload;
+
+      state.helpfulLoading[postId] = false;
+
+      const post = state.posts.find((post) => post.id === postId);
+
+      if (!post) return;
+
+      post.isHelpful = false;
+      post.helpfulCount -= 1;
+    },
+
+    clearHelpfulSuccess: (state, action: PayloadAction<string>) => {
+      state.helpfulSuccess[action.payload] = false;
+    },
+
+    removeHelpfulRequest: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isHelpful = false;
+      post.helpfulCount -= 1;
+    },
+
+    removeHelpfulFailure: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isHelpful = true;
+      post.helpfulCount += 1;
+    },
+
+    createPostRequest: (state, action: PayloadAction<CreatePostPayload>) => {
+      state.createPostLoading = true;
+      state.createPostError = null;
+
+      const tempPost: Post = {
+        id: `temp-${Date.now()}`,
+        title: action.payload.title,
+        content: action.payload.content,
+        type: action.payload.type,
+        createdAt: new Date().toISOString(),
+
+        isPending: true,
+
+        author: {
+          id: "temp-user",
+          name: "You",
+          exam: "",
+        },
+
+        helpfulCount: 0,
+        isHelpful: false,
+        attachments: [],
+        isSaved: false,
+        replyCount: 0,
+        hashtags: [],
+      };
+
+      state.posts.unshift(tempPost);
+    },
+    createPostSuccess: (state, action: PayloadAction<Post>) => {
+      state.createPostLoading = false;
+      state.createPostData = action.payload;
+
+      const tempPostIndex = state.posts.findIndex((post) => post.isPending);
+
+      if (tempPostIndex !== -1) {
+        state.posts[tempPostIndex] = action.payload;
+      }
+    },
+    createPostFailure: (state, action: PayloadAction<string>) => {
+      state.createPostLoading = false;
+      state.createPostError = action.payload;
+
+      state.posts = state.posts.filter((post) => post.isPending === false);
+    },
+
+    uploadAttachmentRequest: (
+      state,
+      action: PayloadAction<UploadAttachmentUrlPayload>,
+    ) => {
+      state.uploadAttachmentLoading[action.payload.tempId] = true;
+      state.uploadAttachmentError = null;
+    },
+
+    uploadAttachmentSuccess: (
+      state,
+      action: PayloadAction<UploadAttachmentResponse>,
+    ) => {
+      const { tempId } = action.payload;
+      state.uploadAttachmentLoading[tempId] = false;
+
+      state.uploadAttachmentData.push(action.payload);
+    },
+
+    uploadAttachmentFailure: (
+      state,
+      action: PayloadAction<UploadAttachmentError>,
+    ) => {
+      state.uploadAttachmentLoading[action.payload.tempId] = false;
+      state.uploadAttachmentError = action.payload.error;
+    },
+
+    removeUploadedAttachment: (state, action: PayloadAction<number>) => {
+      state.uploadAttachmentData = state.uploadAttachmentData.filter(
+        (_, index) => index !== action.payload,
+      );
+    },
+    clearUploadedAttachments: (state) => {
+      state.uploadAttachmentData = [];
+      state.uploadAttachmentError = null;
+      state.uploadAttachmentLoading = {};
+    },
+
+    saveRequest: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isSaved = true;
+    },
+
+    saveFailure: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isSaved = false;
+    },
+    removeSave: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isSaved = false;
+    },
+    removeSaveFailure: (state, action: PayloadAction<string>) => {
+      const post = state.posts.find((post) => post.id === action.payload);
+
+      if (!post) return;
+
+      post.isSaved = true;
+    },
+
+    hashtagSuggestionRequest: (state, _action: PayloadAction<string>) => {
+      state.hashtagSuggestionLoading = true;
+      state.hashtagSuggestionError = null;
+    },
+
+    hashtagSuggestionSuccess: (
+      state,
+      action: PayloadAction<HashtagSuggestion[]>,
+    ) => {
+      state.hashtagSuggestionLoading = false;
+      state.hashtagSuggestions = action.payload;
+    },
+
+    hashtagSuggestionFailure: (state, action: PayloadAction<string>) => {
+      state.hashtagSuggestionLoading = false;
+      state.hashtagSuggestionError = action.payload;
+      state.hashtagSuggestions = [];
+    },
+
+    clearHashtagSuggestions: (state) => {
+      state.hashtagSuggestions = [];
+      state.hashtagSuggestionError = null;
+      state.hashtagSuggestionLoading = false;
+    },
+
+    getAllCommentsRequest: (state, _action: PayloadAction<string>) => {
+      state.getCommentsLoading = true;
+      state.getCommentsError = null;
+    },
+
+    getAllCommentsSuccess: (state, action: PayloadAction<PostComment[]>) => {
+      state.getCommentsLoading = false;
+      state.comments = action.payload;
+    },
+
+    getAllCommentsFailure: (state, action: PayloadAction<string>) => {
+      state.getCommentsLoading = false;
+      state.getCommentsError = action.payload;
+    },
+
+    createPostCommentRequest: (
+      state,
+      action: PayloadAction<{ id: string; comment: string }>,
+    ) => {
+      state.createCommentLoading = true;
+      state.createCommentError = null;
+
+      const tempComment: PostComment = {
+        id: `temp-${Date.now()}`,
+        content: action.payload.comment,
+        createdAt: new Date().toISOString(),
+        author: {
+          id: "temp-user",
+          name: "You",
+        },
+        isLiked: false,
+        likeCount: 0,
+        isPending: true,
+      };
+
+      state.comments.unshift(tempComment);
+    },
+    createPostCommentSuccess: (state, action: PayloadAction<PostComment>) => {
+      state.createCommentLoading = false;
+      state.createCommentData = action.payload;
+
+      const tempCommentIndex = state.comments.findIndex(
+        (comment) => comment.isPending,
+      );
+
+      if (tempCommentIndex !== -1) {
+        state.comments[tempCommentIndex] = action.payload;
+      }
+    },
+    createPostCommentFailure: (state, action: PayloadAction<string>) => {
+      state.createCommentLoading = false;
+      state.createCommentError = action.payload;
+
+      state.comments = state.comments.filter((comment) => !comment.isPending);
+    },
+    likeCommentRequest: (state, action: PayloadAction<string>) => {
+      const comment = state.comments.find(
+        (comment) => comment.id === action.payload,
+      );
+
+      if (!comment) return;
+      comment.isLiked = true;
+      comment.likeCount += 1;
+    },
+    likeCommentFailure: (state, action: PayloadAction<string>) => {
+      const comment = state.comments.find(
+        (comment) => comment.id === action.payload,
+      );
+
+      if (!comment) return;
+
+      comment.isLiked = false;
+      comment.likeCount -= 1;
+    },
+    deleteLikeCommentRequest: (state, action: PayloadAction<string>) => {
+      const comment = state.comments.find(
+        (comment) => comment.id === action.payload,
+      );
+
+      if (!comment) return;
+
+      comment.isLiked = false;
+      comment.likeCount -= 1;
+    },
+
+    deleteLikeCommentFailure: (state, action: PayloadAction<string>) => {
+      const comment = state.comments.find(
+        (comment) => comment.id === action.payload,
+      );
+
+      if (!comment) return;
+
+      comment.isLiked = true;
+      comment.likeCount += 1;
+    },
+
+    postPollVoteRequest: (
+      state,
+      action: PayloadAction<PostPollVotePayload>,
+    ) => {
+      const { postId, optionId } = action.payload;
+
+      const post = state.posts.find((post) => post.id === postId);
+
+      if (!post?.poll) return;
+
+      post.poll.options.forEach((option) => {
+        option.isSelected = option.id === optionId;
+      });
+
+      const selectedOption = post.poll.options.find(
+        (option) => option.id === optionId,
+      );
+
+      if (selectedOption) {
+        selectedOption.voteCount += 1;
+      }
+
+      state.postPollVoteLoading = true;
+      state.postPollVoteError = null;
+    },
+    postPollVoteSuccess: (state) => {
+      state.postPollVoteLoading = false;
+      state.postPollVoteError = null;
+    },
+    postPollVoteFailure: (
+      state,
+      action: PayloadAction<PostPollVoteFailure>,
+    ) => {
+      const { postId, optionId, error } = action.payload;
+
+      const post = state.posts.find((post) => post.id === postId);
+
+      if (!post?.poll) return;
+
+      const selectedOption = post.poll.options.find(
+        (option) => option.id === optionId,
+      );
+
+      if (selectedOption && selectedOption.voteCount > 0) {
+        selectedOption.voteCount -= 1;
+      }
+
+      if (selectedOption) {
+        selectedOption.isSelected = false;
+      }
+
+      state.postPollVoteLoading = false;
+      state.postPollVoteError = error;
+    },
+  },
+});
+
+export const {
+  getAllPostsRequest,
+  allPostsSuccess,
+  allPostsFailure,
+
+  loadMorePostsRequest,
+  loadMorePostsSuccess,
+  loadMorePostsFailure,
+
+  helpfulRequest,
+  helpfulSuccess,
+  helpfulFailure,
+  clearHelpfulSuccess,
+
+  removeHelpfulRequest,
+  removeHelpfulFailure,
+
+  createPostRequest,
+  createPostFailure,
+  createPostSuccess,
+
+  uploadAttachmentRequest,
+  uploadAttachmentSuccess,
+  uploadAttachmentFailure,
+  removeUploadedAttachment,
+  clearUploadedAttachments,
+
+  saveRequest,
+  saveFailure,
+
+  removeSave,
+  removeSaveFailure,
+
+  hashtagSuggestionRequest,
+  hashtagSuggestionSuccess,
+  hashtagSuggestionFailure,
+  clearHashtagSuggestions,
+
+  getAllCommentsRequest,
+  getAllCommentsSuccess,
+  getAllCommentsFailure,
+
+  createPostCommentRequest,
+  createPostCommentFailure,
+  createPostCommentSuccess,
+
+  likeCommentRequest,
+  likeCommentFailure,
+  deleteLikeCommentRequest,
+  deleteLikeCommentFailure,
+
+  postPollVoteRequest,
+  postPollVoteSuccess,
+  postPollVoteFailure,
+} = connectSlice.actions;
+export default connectSlice.reducer;

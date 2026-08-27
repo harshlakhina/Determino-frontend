@@ -1,8 +1,4 @@
-import {
-  type InputHTMLAttributes,
-  type TextareaHTMLAttributes,
-  useState,
-} from "react";
+import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 import PasswordToggleButton from "@/common/components/passwordToggleButton";

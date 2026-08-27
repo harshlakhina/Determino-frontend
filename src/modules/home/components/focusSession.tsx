@@ -193,7 +193,7 @@ function FocusSession() {
             >
               <div className="flex items-center justify-center gap-2">
                 <Icon
-                  icon={isRunning ? "solar:pause-bold" : "solar:play-bold"}
+                  icon={isRunning ? ICONS.pause : ICONS.playBold}
                 />
 
                 {isRunning

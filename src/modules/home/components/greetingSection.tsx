@@ -1,25 +1,15 @@
 import { STRINGS } from "@/common/constants/string";
 import { useAppSelector } from "@/common/hooks/reduxHooks";
+import { getGreeting } from "../utils";
 
 const greetingStrings = STRINGS.home.greeting;
 
-function getGreeting(): string {
-  const hour = new Date().getHours();
-
-  if (hour >= 5 && hour < 12) return greetingStrings.morning;
-  if (hour >= 12 && hour < 17) return greetingStrings.afternoon;
-  if (hour >= 17 && hour < 21) return greetingStrings.evening;
-  return greetingStrings.night;
-}
-
 function GreetingSection() {
-  const loginUser = useAppSelector((state) => state.login.user);
-  const signUpUser = useAppSelector((state) => state.signUp.user);
+  const authUser = useAppSelector((state) => state.auth.user);
   const onBoardingUser = useAppSelector((state) => state.onBoarding.user);
 
   const firstName =
-    loginUser?.profile?.firstName ||
-    signUpUser?.profile?.firstName ||
+    authUser?.profile?.firstName ||
     onBoardingUser?.profile?.firstName ||
     "";
 

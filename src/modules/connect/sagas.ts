@@ -1,0 +1,342 @@
+import { call, put, takeEvery, takeLatest } from "redux-saga/effects";
+
+import {
+  getAllPostsRequest,
+  allPostsSuccess,
+  allPostsFailure,
+  loadMorePostsRequest,
+  loadMorePostsSuccess,
+  loadMorePostsFailure,
+  removeHelpfulRequest,
+  helpfulRequest,
+  removeHelpfulFailure,
+  createPostRequest,
+  createPostSuccess,
+  createPostFailure,
+  uploadAttachmentRequest,
+  uploadAttachmentFailure,
+  uploadAttachmentSuccess,
+  helpfulFailure,
+  saveRequest,
+  saveFailure,
+  removeSave,
+  removeSaveFailure,
+  hashtagSuggestionSuccess,
+  hashtagSuggestionFailure,
+  hashtagSuggestionRequest,
+  getAllCommentsRequest,
+  getAllCommentsFailure,
+  getAllCommentsSuccess,
+  createPostCommentRequest,
+  createPostCommentSuccess,
+  createPostCommentFailure,
+  likeCommentRequest,
+  likeCommentFailure,
+  deleteLikeCommentRequest,
+  deleteLikeCommentFailure,
+  postPollVoteRequest,
+  postPollVoteFailure,
+  postPollVoteSuccess,
+  helpfulSuccess,
+} from "./slice";
+
+import api from "@/services/api";
+import { CONNECT_ENDPOINTS } from "./endpoints";
+import type { SagaIterator } from "redux-saga";
+import { getApiErrorMessage } from "@/common/utils/apiError";
+import { errorToast } from "@/common/utils/toast";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import type { CreatePostPayload, UploadAttachmentUrlPayload } from "./types";
+import { STRINGS } from "@/common/constants/string";
+
+function* handleGetAllPosts(): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllPosts, {
+      params: { page: 1, limit: 10 },
+    });
+    yield put(allPostsSuccess(response.data.data.posts));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchPostsFailed,
+    );
+    yield put(allPostsFailure(errorMessage));
+  }
+}
+
+function* handleLoadMorePosts(
+  action: ReturnType<typeof loadMorePostsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllPosts, {
+      params: {
+        page: action.payload.page,
+        limit: action.payload.limit,
+      },
+    });
+    yield put(loadMorePostsSuccess(response.data.data.posts));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchPostsFailed,
+    );
+    yield put(loadMorePostsFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleHelpful(
+  action: ReturnType<typeof helpfulRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.postHelpful(action.payload), {});
+
+    yield put(helpfulSuccess(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.helpfulFailed,
+    );
+    yield put(helpfulFailure(action.payload));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleRemoveHelpful(
+  action: ReturnType<typeof removeHelpfulRequest>,
+): SagaIterator {
+  try {
+    yield call(api.delete, CONNECT_ENDPOINTS.deleteHelpful(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.removeHelpfulFailed,
+    );
+    yield put(removeHelpfulFailure(action.payload));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleSave(action: ReturnType<typeof saveRequest>): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.postSave(action.payload), {});
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.helpfulFailed,
+    );
+    yield put(saveFailure(action.payload));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleRemoveSave(
+  action: ReturnType<typeof saveRequest>,
+): SagaIterator {
+  try {
+    yield call(api.delete, CONNECT_ENDPOINTS.postSave(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.helpfulFailed,
+    );
+    yield put(removeSaveFailure(action.payload));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleCreatePost(
+  action: PayloadAction<CreatePostPayload>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.createPost,
+      action.payload,
+    );
+    yield put(createPostSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.createPostFailed,
+    );
+    yield put(createPostFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleUploadAttachment(
+  action: PayloadAction<UploadAttachmentUrlPayload>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.uploadAttachmentUrl,
+      {
+        fileName: action.payload.fileName,
+        mimeType: action.payload.mimeType,
+        fileSize: action.payload.fileSize,
+        type: action.payload.type,
+      },
+    );
+
+    const { uploadId, storagePath, uploadUrl } = response.data.data;
+
+    yield call(api.put, uploadUrl, action.payload.file, {
+      headers: {
+        "Content-Type": action.payload.mimeType,
+      },
+    });
+
+    yield put(
+      uploadAttachmentSuccess({
+        tempId: action.payload.tempId,
+        uploadId,
+        storagePath,
+        uploadUrl,
+        type: action.payload.type,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.uploadAttachmentFailed,
+    );
+    yield put(
+      uploadAttachmentFailure({
+        error: errorMessage,
+        tempId: action.payload.tempId,
+      }),
+    );
+    errorToast(errorMessage);
+  }
+}
+
+function* handleHashtagSuggestion(
+  action: ReturnType<typeof hashtagSuggestionRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getSuggestedHashtags,
+      {
+        params: {
+          limit: 10,
+          q: action.payload,
+        },
+      },
+    );
+
+    yield put(hashtagSuggestionSuccess(response.data.data.hashtags));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchHashtagsFailed,
+    );
+    yield put(hashtagSuggestionFailure(errorMessage));
+  }
+}
+
+function* handleGetAllComments(
+  action: ReturnType<typeof getAllCommentsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllComments(action.payload),
+    );
+    yield put(getAllCommentsSuccess(response.data.data.comments));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchCommentsFailed,
+    );
+    yield put(getAllCommentsFailure(errorMessage));
+  }
+}
+
+function* handleCreatePoseComment(
+  action: ReturnType<typeof createPostCommentRequest>,
+): SagaIterator {
+  try {
+    const { id, comment } = action.payload;
+    const response = yield call(api.post, CONNECT_ENDPOINTS.postComment(id), {
+      content: comment,
+    });
+
+    yield put(createPostCommentSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.createCommentFailed,
+    );
+    yield put(createPostCommentFailure(errorMessage));
+  }
+}
+
+function* handleLikeComment(
+  action: ReturnType<typeof likeCommentRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.commentLike(action.payload), {});
+  } catch (error: unknown) {
+    yield put(likeCommentFailure(action.payload));
+  }
+}
+
+function* handleDeleteLikeComment(
+  action: ReturnType<typeof deleteLikeCommentRequest>,
+): SagaIterator {
+  try {
+    yield call(api.delete, CONNECT_ENDPOINTS.deleteCommentLike(action.payload));
+  } catch (error: unknown) {
+    yield put(deleteLikeCommentFailure(action.payload));
+  }
+}
+
+function* handlePostPollVote(
+  action: ReturnType<typeof postPollVoteRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.post,
+      CONNECT_ENDPOINTS.postPollVote(action.payload.postId),
+      {
+        optionId: action.payload.optionId,
+      },
+    );
+
+    yield put(postPollVoteSuccess());
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.pollVoteFailed,
+    );
+    yield put(
+      postPollVoteFailure({
+        postId: action.payload.postId,
+        optionId: action.payload.optionId,
+        error: errorMessage,
+      }),
+    );
+  }
+}
+
+export function* connectSaga() {
+  yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
+  yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
+  yield takeLatest(helpfulRequest.type, handleHelpful);
+  yield takeLatest(removeHelpfulRequest.type, handleRemoveHelpful);
+  yield takeLatest(saveRequest.type, handleSave);
+  yield takeLatest(removeSave.type, handleRemoveSave);
+  yield takeLatest(getAllCommentsRequest.type, handleGetAllComments);
+  yield takeLatest(likeCommentRequest.type, handleLikeComment);
+  yield takeLatest(deleteLikeCommentRequest.type, handleDeleteLikeComment);
+  yield takeLatest(createPostCommentRequest.type, handleCreatePoseComment);
+  yield takeEvery(uploadAttachmentRequest.type, handleUploadAttachment);
+  yield takeLatest(createPostRequest.type, handleCreatePost);
+  yield takeLatest(hashtagSuggestionRequest.type, handleHashtagSuggestion);
+  yield takeLatest(postPollVoteRequest.type, handlePostPollVote);
+}
+
+export default connectSaga;

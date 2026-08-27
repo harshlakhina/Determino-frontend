@@ -1,21 +1,25 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
-import { Login, SignUp } from "@/modules/auth";
 import MainLayout from "@/layouts/mainLayout";
-import ProtectedRoute from "./protectedRoute";
 import AuthLayout from "@/layouts/authLayout";
-import PublicRoutes from "./publicRoute";
-import { LandingPage } from "@/modules/landing";
+import ProtectedRoute from "./protectedRoute";
+import GuestRoute from "./guestRoute";
 import { ROUTES } from "@/common/constants/routes";
+
+import { LandingPage } from "@/modules/landing";
 import { Features } from "@/modules/features";
 import { About } from "@/modules/about";
+import { Login, SignUp } from "@/modules/auth";
 import { Onboarding } from "@/modules/onBoarding";
-import Home from "@/modules/home/pages/home";
-import FocusLayout from "@/modules/home/pages/focusLayout";
+import { Home, FocusLayout } from "@/modules/home";
+import { Connect } from "@/modules/connect";
+import { Progress } from "@/modules/progress";
+import { Profile } from "@/modules/profile";
 
 const router = createBrowserRouter([
+  // Guest Routes (Redirect to onboarding if authenticated)
   {
-    element: <PublicRoutes />,
+    element: <GuestRoute />,
     children: [
       {
         element: <AuthLayout />,
@@ -28,7 +32,6 @@ const router = createBrowserRouter([
             path: ROUTES.features,
             element: <Features />,
           },
-
           {
             path: ROUTES.about,
             element: <About />,
@@ -46,6 +49,7 @@ const router = createBrowserRouter([
     ],
   },
 
+  // Protected Pages
   {
     element: <ProtectedRoute />,
     children: [
@@ -63,6 +67,18 @@ const router = createBrowserRouter([
           {
             path: ROUTES.focusSetup,
             element: <FocusLayout />,
+          },
+          {
+            path: ROUTES.connect,
+            element: <Connect />,
+          },
+          {
+            path: ROUTES.progress,
+            element: <Progress />,
+          },
+          {
+            path: ROUTES.profile,
+            element: <Profile />,
           },
         ],
       },

@@ -4,10 +4,7 @@ import { useAppSelector } from "@/common/hooks/reduxHooks";
 
 function ProtectedRoute() {
   const isAuthenticated = Boolean(
-    useAppSelector(
-      (state) =>
-        state.login.user?.accessToken || state.signUp.user?.accessToken,
-    ),
+    useAppSelector((state) => state.auth.user?.accessToken),
   );
 
   if (!isAuthenticated) {

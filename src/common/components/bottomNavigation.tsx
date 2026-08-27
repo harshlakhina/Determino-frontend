@@ -2,27 +2,29 @@ import { Icon } from "@iconify/react";
 import { NavLink } from "react-router-dom";
 
 import { ROUTES } from "@/common/constants/routes";
+import { STRINGS } from "@/common/constants/string";
+import { ICONS } from "@/common/constants/icons";
 
 const navigationItems = [
   {
-    label: "Home",
+    label: STRINGS.bottomNavigation.home,
     path: ROUTES.home,
-    icon: "solar:home-2-bold-duotone",
+    icon: ICONS.home,
   },
   {
-    label: "Connect",
+    label: STRINGS.bottomNavigation.connect,
     path: ROUTES.connect,
-    icon: "solar:users-group-rounded-bold-duotone",
+    icon: ICONS.usersGroupDuotone,
   },
   {
-    label: "Progress",
+    label: STRINGS.bottomNavigation.progress,
     path: ROUTES.progress,
-    icon: "solar:chart-2-bold-duotone",
+    icon: ICONS.chartDuotone,
   },
   {
-    label: "Profile",
+    label: STRINGS.bottomNavigation.profile,
     path: ROUTES.profile,
-    icon: "solar:user-rounded-bold-duotone",
+    icon: ICONS.userRoundedDuotone,
   },
 ];
 
