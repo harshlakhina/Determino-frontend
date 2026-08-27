@@ -2,15 +2,31 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { STRINGS } from "@/common/constants/string";
 import { filterTabsData, mainTabsData } from "../utils";
-import PostList from "./postList";
+import { PostList } from "../posts";
 
-function ConnectFeed() {
-  const [activeMainTab, setActiveMainTab] = useState(
+function ConnectTabs() {
+  const [activeMainTab, setActiveMainTab] = useState<string>(
     mainTabsData[0]?.label || STRINGS.connect.tabs.posts,
   );
-  const [activeFilterTab, setActiveFilterTab] = useState(
+  const [activeFilterTab, setActiveFilterTab] = useState<string>(
     filterTabsData[0]?.label || STRINGS.connect.filters.forYou,
   );
+
+  const renderActiveTabContent = () => {
+    switch (activeMainTab) {
+      case STRINGS.connect.tabs.posts:
+        return <PostList />;
+
+      default:
+        return (
+          <div className="flex flex-col items-center justify-center rounded-xl border border-border-default bg-white p-12 text-center">
+            <p className="text-base font-semibold text-text-primary">
+              {activeMainTab}
+            </p>
+          </div>
+        );
+    }
+  };
 
   return (
     <section className="w-full">
@@ -25,6 +41,7 @@ function ConnectFeed() {
         </p>
       </div>
 
+      {/* Main Tabs */}
       <div className="mt-5 flex w-full min-w-0 items-center gap-7 overflow-x-auto overflow-y-hidden border-b border-border-default [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {mainTabsData.map((tab) => {
           const isActive = activeMainTab === tab.label;
@@ -52,6 +69,7 @@ function ConnectFeed() {
         })}
       </div>
 
+      {/* Filter Tabs */}
       <div className="flex items-center gap-3 overflow-x-auto py-4">
         {filterTabsData.map((tab) => {
           const isActive = activeFilterTab === tab.label;
@@ -74,19 +92,9 @@ function ConnectFeed() {
       </div>
 
       {/* Tab Content */}
-      <div className="mt-2">
-        {activeMainTab === mainTabsData[0]?.label ? (
-          <PostList />
-        ) : (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-border-default bg-white p-12 text-center">
-            <p className="text-base font-semibold text-text-primary">
-              {activeMainTab}
-            </p>
-          </div>
-        )}
-      </div>
+      <div className="mt-2">{renderActiveTabContent()}</div>
     </section>
   );
 }
 
-export default ConnectFeed;
+export default ConnectTabs;

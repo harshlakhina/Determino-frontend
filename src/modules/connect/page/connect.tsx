@@ -1,36 +1,45 @@
-import ConnectHeader from "../components/connectHeader";
-import LeftSection from "../components/leftSection";
-import RightSection from "../components/rightSection";
-
+import { useEffect } from "react";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { getAllPostsRequest, loadMorePostsRequest } from "../slice";
+import { store } from "@/store/store";
+import ConnectLayout from "../components/connectLayout";
 function Connect() {
-  return (
-    <div className="flex h-screen w-full flex-col overflow-hidden">
-      {/* Header */}
-      <div className="shrink-0 px-4 py-2">
-        <ConnectHeader />
-      </div>
+  const dispatch = useAppDispatch();
 
-      {/* Main */}
-      <main className="min-h-0 flex-1 px-4">
-        <div className="grid h-full min-h-0 w-full grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
-          {/* Left */}
-          <section
-            id="connect-feed-scroll"
-            className="min-h-0 min-w-0 overflow-y-auto overscroll-contain pb-28 pr-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            <LeftSection />
-          </section>
+  useEffect(() => {
+    dispatch(getAllPostsRequest());
+  }, [dispatch]);
 
-          {/* Right */}
-          <aside className="hidden min-h-0 min-w-0 lg:block">
-            <div className="h-full min-h-0 overflow-y-auto overscroll-contain pb-28 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <RightSection />
-            </div>
-          </aside>
-        </div>
-      </main>
-    </div>
-  );
+  useEffect(() => {
+    const scrollContainer = document.getElementById("connect-feed-scroll");
+    if (!scrollContainer) return;
+
+    const handleScroll = () => {
+      const { page, limit, hasMore, loadMoreLoading, loading } =
+        store.getState().connect;
+
+      const scrollTop = scrollContainer.scrollTop;
+      const clientHeight = scrollContainer.clientHeight;
+      const scrollHeight = scrollContainer.scrollHeight;
+
+      const threshold = 250;
+      const reachedBottom =
+        scrollTop + clientHeight >= scrollHeight - threshold;
+
+      if (!reachedBottom) return;
+      if (loading || loadMoreLoading || !hasMore) return;
+
+      dispatch(loadMorePostsRequest({ page: page + 1, limit }));
+    };
+
+    scrollContainer.addEventListener("scroll", handleScroll);
+
+    return () => {
+      scrollContainer.removeEventListener("scroll", handleScroll);
+    };
+  }, [dispatch]);
+
+  return <ConnectLayout />;
 }
 
 export default Connect;
