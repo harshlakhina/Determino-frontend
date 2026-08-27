@@ -17,6 +17,11 @@ const initialState: ConnectState = {
   posts: [],
   error: null,
 
+  page: 1,
+  limit: 10,
+  hasMore: true,
+  loadMoreLoading: false,
+
   helpfulLoading: {},
   helpfulSuccess: {},
 
@@ -58,10 +63,31 @@ const connectSlice = createSlice({
     allPostsSuccess: (state, action: PayloadAction<Post[]>) => {
       state.loading = false;
       state.posts = action.payload;
+      state.page = 1;
+      state.hasMore = action.payload.length === state.limit;
     },
 
     allPostsFailure: (state, action: PayloadAction<string>) => {
       state.loading = false;
+      state.error = action.payload;
+    },
+
+    loadMorePostsRequest: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number }>,
+    ) => {
+      state.loadMoreLoading = true;
+    },
+
+    loadMorePostsSuccess: (state, action: PayloadAction<Post[]>) => {
+      state.loadMoreLoading = false;
+      state.posts = [...state.posts, ...action.payload];
+      state.page += 1;
+      state.hasMore = action.payload.length === state.limit;
+    },
+
+    loadMorePostsFailure: (state, action: PayloadAction<string>) => {
+      state.loadMoreLoading = false;
       state.error = action.payload;
     },
 
@@ -363,12 +389,10 @@ const connectSlice = createSlice({
 
       if (!post?.poll) return;
 
-      // Select clicked option
       post.poll.options.forEach((option) => {
         option.isSelected = option.id === optionId;
       });
 
-      // Increase vote count
       const selectedOption = post.poll.options.find(
         (option) => option.id === optionId,
       );
@@ -398,12 +422,10 @@ const connectSlice = createSlice({
         (option) => option.id === optionId,
       );
 
-      // Rollback optimistic vote count
       if (selectedOption && selectedOption.voteCount > 0) {
         selectedOption.voteCount -= 1;
       }
 
-      // Rollback selection
       if (selectedOption) {
         selectedOption.isSelected = false;
       }
@@ -418,6 +440,10 @@ export const {
   getAllPostsRequest,
   allPostsSuccess,
   allPostsFailure,
+
+  loadMorePostsRequest,
+  loadMorePostsSuccess,
+  loadMorePostsFailure,
 
   helpfulRequest,
   helpfulSuccess,

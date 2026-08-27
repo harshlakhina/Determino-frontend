@@ -7,11 +7,16 @@ import EmptyPostState from "./emptyPostState";
 import CreatePost from "./createPost";
 import CreatePostDialog from "./createPostDialog";
 import PendingPost from "./pendingPost";
+import Loader from "@/common/components/loader";
+import { Icon } from "@iconify/react";
+import { ICONS } from "@/common/constants/icons";
 
 const PostList = () => {
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
 
-  const { posts, loading } = useAppSelector((state) => state.connect);
+  const { posts, loading, loadMoreLoading } = useAppSelector(
+    (state) => state.connect,
+  );
 
   const handleOpenCreatePost = () => {
     setIsCreatePostOpen(true);
@@ -41,6 +46,10 @@ const PostList = () => {
             ),
           )
         )}
+
+        {loadMoreLoading && (
+          <Icon icon={ICONS.loading} className="h-5 w-5 animate-spin" />
+        )}
       </div>
 
       <CreatePostDialog
@@ -51,4 +60,4 @@ const PostList = () => {
   );
 };
 
-export default PostList
+export default PostList;

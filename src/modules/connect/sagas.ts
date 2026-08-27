@@ -4,6 +4,9 @@ import {
   getAllPostsRequest,
   allPostsSuccess,
   allPostsFailure,
+  loadMorePostsRequest,
+  loadMorePostsSuccess,
+  loadMorePostsFailure,
   removeHelpfulRequest,
   helpfulRequest,
   removeHelpfulFailure,
@@ -48,7 +51,9 @@ import { STRINGS } from "@/common/constants/string";
 
 function* handleGetAllPosts(): SagaIterator {
   try {
-    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllPosts);
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllPosts, {
+      params: { page: 1, limit: 10 },
+    });
     yield put(allPostsSuccess(response.data.data.posts));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
@@ -56,6 +61,27 @@ function* handleGetAllPosts(): SagaIterator {
       STRINGS.connect.toast.fetchPostsFailed,
     );
     yield put(allPostsFailure(errorMessage));
+  }
+}
+
+function* handleLoadMorePosts(
+  action: ReturnType<typeof loadMorePostsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllPosts, {
+      params: {
+        page: action.payload.page,
+        limit: action.payload.limit,
+      },
+    });
+    yield put(loadMorePostsSuccess(response.data.data.posts));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchPostsFailed,
+    );
+    yield put(loadMorePostsFailure(errorMessage));
+    errorToast(errorMessage);
   }
 }
 
@@ -298,6 +324,7 @@ function* handlePostPollVote(
 
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
+  yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
   yield takeLatest(helpfulRequest.type, handleHelpful);
   yield takeLatest(removeHelpfulRequest.type, handleRemoveHelpful);
   yield takeLatest(saveRequest.type, handleSave);

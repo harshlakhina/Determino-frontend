@@ -172,6 +172,11 @@ export type ConnectState = {
   posts: Post[];
   error: string | null;
 
+  page: number;
+  limit: number;
+  hasMore: boolean;
+  loadMoreLoading: boolean;
+
   helpfulLoading: Record<string, boolean>;
   helpfulSuccess: Record<string, boolean>;
 
