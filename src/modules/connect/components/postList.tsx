@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useAppSelector } from "@/common/hooks/reduxHooks";
 
 import PostListSkeleton from "../skeleton/postListSkeleton";
@@ -7,7 +7,6 @@ import EmptyPostState from "./emptyPostState";
 import CreatePost from "./createPost";
 import CreatePostDialog from "./createPostDialog";
 import PendingPost from "./pendingPost";
-import Loader from "@/common/components/loader";
 import { Icon } from "@iconify/react";
 import { ICONS } from "@/common/constants/icons";
 
@@ -48,7 +47,12 @@ const PostList = () => {
         )}
 
         {loadMoreLoading && (
-          <Icon icon={ICONS.loading} className="h-5 w-5 animate-spin" />
+          <div className="flex w-full items-center justify-center">
+            <Icon
+              icon={ICONS.loading}
+              className="h-6 w-6 animate-spin text-text-primary"
+            />
+          </div>
         )}
       </div>
 

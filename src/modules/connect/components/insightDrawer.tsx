@@ -206,7 +206,12 @@ export default function InsightDrawer({ onClose, post }: InsightDrawerProps) {
           )}
 
           {loadMoreCommentsLoading && (
-            <Icon icon={ICONS.loading} className="h-5 w-5 animate-spin" />
+            <div className="flex w-full items-center justify-center py-6">
+              <Icon
+                icon={ICONS.loading}
+                className="h-6 w-6 animate-spin text-text-primary"
+              />
+            </div>
           )}
         </main>
 
