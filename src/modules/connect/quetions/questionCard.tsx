@@ -1,7 +1,27 @@
 import { Icon } from "@iconify/react";
+
 import type { QuestionCardProps } from "../types";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { upvoteQuestionRequest, dislikeQuestionRequest } from "../slice";
 
 function QuestionCard({ question }: QuestionCardProps) {
+  const dispatch = useAppDispatch();
+
+  const questionVoteLoading = useAppSelector(
+    (state) => state.connect.questionVoteLoading[question.id] ?? false,
+  );
+
+  const handleUpvote = () => {
+    if (questionVoteLoading) return;
+
+    if (question.isUpvoted) {
+      dispatch(dislikeQuestionRequest(question.id));
+      return;
+    }
+
+    dispatch(upvoteQuestionRequest(question.id));
+  };
+
   return (
     <article className="w-full min-w-0 rounded-2xl border border-border-default bg-white p-4 shadow-sm sm:p-5">
       {/* User */}
@@ -65,26 +85,56 @@ function QuestionCard({ question }: QuestionCardProps) {
       <div className="mt-4 flex flex-col gap-3 border-t border-border-default pt-3 sm:flex-row sm:items-center sm:justify-between">
         {/* Stats */}
         <div className="flex items-center gap-4">
+          {/* Upvote */}
           <button
             type="button"
-            className={`flex items-center gap-1.5 text-xs font-medium transition-colors ${
+            disabled={questionVoteLoading}
+            onClick={handleUpvote}
+            aria-label={
+              question.isUpvoted ? "Remove upvote" : "Upvote question"
+            }
+            className={`group relative flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium transition-all duration-200 ease-out active:scale-[0.98] sm:flex-none sm:px-5 ${
               question.isUpvoted
-                ? "text-[#4f46e5]"
-                : "text-[#64748b] hover:text-[#4f46e5]"
-            }`}
+                ? "bg-primary-50 text-primary-600"
+                : "text-text-secondary hover:text-primary-600"
+            } ${questionVoteLoading ? "cursor-wait opacity-70" : ""}`}
           >
-            <Icon icon="mdi:arrow-up" className="text-[18px]" />
-            <span>{question.upvoteCount} Upvotes</span>
+            <Icon
+              icon="mdi:arrow-up"
+              className={`text-[17px] transition-all duration-200 ease-out ${
+                question.isUpvoted ? "scale-110" : "group-hover:scale-105"
+              } ${
+                questionVoteLoading ? "animate-pulse" : ""
+              } group-active:scale-125 group-active:-rotate-6`}
+            />
+
+            <span>
+              {question.upvoteCount === 0
+                ? "Upvote"
+                : `${question.upvoteCount} ${
+                    question.upvoteCount === 1 ? "Upvote" : "Upvotes"
+                  }`}
+            </span>
           </button>
 
+          {/* Answers */}
           <button
             type="button"
-            className={`flex items-center gap-1.5 text-xs font-medium ${
-              question.hasAcceptedAnswer ? "text-[#16a34a]" : "text-[#64748b]"
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-[13px] font-medium transition sm:flex-none sm:px-5 ${
+              question.hasAcceptedAnswer
+                ? "text-[#16a34a]"
+                : "text-text-secondary hover:bg-background-secondary hover:text-primary-600"
             }`}
           >
             <Icon icon="mdi:check" className="text-[17px]" />
-            <span>{question.answerCount} Answers</span>
+
+            <span>
+              {question.answerCount === 0
+                ? "Answers"
+                : `${question.answerCount} ${
+                    question.answerCount === 1 ? "Answer" : "Answers"
+                  }`}
+            </span>
           </button>
         </div>
 
@@ -101,6 +151,7 @@ function QuestionCard({ question }: QuestionCardProps) {
           "
         >
           <Icon icon="mdi:pencil-outline" className="text-[15px]" />
+
           <span>Answer</span>
         </button>
       </div>

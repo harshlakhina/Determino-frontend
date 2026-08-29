@@ -64,6 +64,8 @@ const initialState: ConnectState = {
   getAllQuestionsLoading: false,
   getAllQuestionsData: [],
   getAllQuestionsError: null,
+
+  questionVoteLoading: {},
 };
 
 const connectSlice = createSlice({
@@ -547,6 +549,78 @@ const connectSlice = createSlice({
       state.getAllQuestionsLoading = false;
       state.getAllQuestionsError = action.payload;
     },
+
+    upvoteQuestionRequest: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = true;
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === questionId,
+      );
+
+      if (!question) return;
+
+      question.isUpvoted = true;
+      question.upvoteCount += 1;
+    },
+
+    upvoteQuestionSuccess: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = false;
+    },
+
+    upvoteQuestionFailure: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = false;
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === questionId,
+      );
+
+      if (!question) return;
+
+      question.isUpvoted = false;
+      question.upvoteCount = Math.max(0, question.upvoteCount - 1);
+    },
+
+    dislikeQuestionRequest: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = true;
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === questionId,
+      );
+
+      if (!question) return;
+
+      question.isUpvoted = false;
+      question.upvoteCount = Math.max(0, question.upvoteCount - 1);
+    },
+
+    dislikeQuestionSuccess: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = false;
+    },
+
+    dislikeQuestionFailure: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = false;
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === questionId,
+      );
+
+      if (!question) return;
+
+      question.isUpvoted = true;
+      question.upvoteCount += 1;
+    },
   },
 });
 
@@ -617,5 +691,13 @@ export const {
   getAllQuestionsRequest,
   getAllQuestionsSuccess,
   getAllQuestionsFailure,
+
+  upvoteQuestionRequest,
+  upvoteQuestionSuccess,
+  upvoteQuestionFailure,
+
+  dislikeQuestionRequest,
+  dislikeQuestionSuccess,
+  dislikeQuestionFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

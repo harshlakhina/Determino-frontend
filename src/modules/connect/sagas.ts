@@ -47,6 +47,12 @@ import {
   getAllQuestionsRequest,
   getAllQuestionsFailure,
   getAllQuestionsSuccess,
+  upvoteQuestionRequest,
+  upvoteQuestionFailure,
+  upvoteQuestionSuccess,
+  dislikeQuestionFailure,
+  dislikeQuestionRequest,
+  dislikeQuestionSuccess,
 } from "./slice";
 
 import api from "@/services/api";
@@ -391,6 +397,29 @@ function* handleGetAllQuestions(): SagaIterator {
     yield put(getAllQuestionsFailure(errorMessage));
   }
 }
+function* handleUpvoteQuestion(
+  action: ReturnType<typeof upvoteQuestionRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.postHelpful(action.payload), {});
+
+    yield put(upvoteQuestionSuccess(action.payload));
+  } catch (error: unknown) {
+    yield put(upvoteQuestionFailure(action.payload));
+  }
+}
+
+function* handleDislikeQuestion(
+  action: ReturnType<typeof dislikeQuestionRequest>,
+): SagaIterator {
+  try {
+    yield call(api.delete, CONNECT_ENDPOINTS.deleteHelpful(action.payload));
+
+    yield put(dislikeQuestionSuccess(action.payload));
+  } catch (error: unknown) {
+    yield put(dislikeQuestionFailure(action.payload));
+  }
+}
 
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
@@ -412,6 +441,8 @@ export function* connectSaga() {
   //Question
   yield takeLatest(createQuestionRequest.type, handleCreateQuestions);
   yield takeLatest(getAllQuestionsRequest.type, handleGetAllQuestions);
+  yield takeLatest(upvoteQuestionRequest.type, handleUpvoteQuestion);
+  yield takeLatest(dislikeQuestionRequest.type, handleDislikeQuestion);
 }
 
 export default connectSaga;

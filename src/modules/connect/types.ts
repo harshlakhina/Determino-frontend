@@ -240,6 +240,8 @@ export type ConnectState = {
   getAllQuestionsLoading: boolean;
   getAllQuestionsData: Questions[];
   getAllQuestionsError: string | null;
+
+  questionVoteLoading: Record<string, boolean>;
 };
 
 export interface PostCardProps {
