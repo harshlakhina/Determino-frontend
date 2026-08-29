@@ -167,9 +167,42 @@ export interface PostComment {
   isPending?: boolean;
 }
 
+export interface QuestionAuthor {
+  id: string;
+  name: string;
+  exam: string;
+}
+
+export interface QuestionHashtag {
+  id: string;
+  name: string;
+}
+
+export interface Questions {
+  id: string;
+  title: string;
+  content: string;
+  type: "QUESTION";
+  createdAt: string;
+
+  author: QuestionAuthor;
+
+  upvoteCount: number;
+  isUpvoted: boolean;
+  isSaved: boolean;
+
+  answerCount: number;
+  hasAcceptedAnswer: boolean;
+
+  hashtags?: QuestionHashtag[];
+
+  isPending?: boolean;
+}
+
 export type ConnectState = {
   loading: boolean;
   posts: Post[];
+  questions: Questions[];
   error: string | null;
   page: number;
   limit: number;
@@ -198,6 +231,11 @@ export type ConnectState = {
   createCommentError: string | null;
   postPollVoteLoading: boolean;
   postPollVoteError: string | null;
+
+  //Questions
+  createQuestionLoading: boolean;
+  createQuestionData: Questions | null;
+  createQuestionError: string | null;
 };
 
 export interface PostCardProps {
@@ -351,6 +389,12 @@ export type QuestionsHeaderProps = {
 };
 
 export type CreateQuestionFormValues = {
+  title: string;
+  content: string;
+  hashtags: string[];
+};
+
+export type CreateQuestionPayload = {
   title: string;
   content: string;
   hashtags: string[];

@@ -41,6 +41,9 @@ import {
   loadMoreCommentsSuccess,
   loadMoreCommentsRequest,
   loadMoreCommentsFailure,
+  createQuestionRequest,
+  createQuestionSuccess,
+  createQuestionFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -349,6 +352,27 @@ function* handlePostPollVote(
   }
 }
 
+function* handleCreateQuestions(
+  action: PayloadAction<CreatePostPayload>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.createQuestion,
+      action.payload,
+    );
+
+    yield put(createQuestionSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.createQuestionFailed,
+    );
+    yield put(createQuestionFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -365,6 +389,9 @@ export function* connectSaga() {
   yield takeLatest(createPostRequest.type, handleCreatePost);
   yield takeLatest(hashtagSuggestionRequest.type, handleHashtagSuggestion);
   yield takeLatest(postPollVoteRequest.type, handlePostPollVote);
+
+  //Question
+  yield takeLatest(createQuestionRequest.type, handleCreateQuestions);
 }
 
 export default connectSaga;

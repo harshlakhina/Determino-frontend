@@ -17,4 +17,7 @@ export const CONNECT_ENDPOINTS = {
 
   commentLike: (commentId: string) => `post/comment/${commentId}/like`,
   deleteCommentLike: (commentId: string) => `post/comment/${commentId}/like`,
+
+  //questions
+  createQuestion: "post/question",
 };

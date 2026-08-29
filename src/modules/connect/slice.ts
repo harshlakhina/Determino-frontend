@@ -2,11 +2,13 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   ConnectState,
   CreatePostPayload,
+  CreateQuestionPayload,
   HashtagSuggestion,
   Post,
   PostComment,
   PostPollVoteFailure,
   PostPollVotePayload,
+  Questions,
   UploadAttachmentError,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
@@ -52,6 +54,12 @@ const initialState: ConnectState = {
 
   postPollVoteLoading: false,
   postPollVoteError: null,
+
+  //Questions
+  questions: [],
+  createQuestionLoading: false,
+  createQuestionData: null,
+  createQuestionError: null,
 };
 
 const connectSlice = createSlice({
@@ -459,6 +467,66 @@ const connectSlice = createSlice({
       state.postPollVoteLoading = false;
       state.postPollVoteError = error;
     },
+
+    //Questions
+    createQuestionRequest: (
+      state,
+      action: PayloadAction<CreateQuestionPayload>,
+    ) => {
+      state.createQuestionLoading = true;
+      state.createQuestionError = null;
+
+      const tempQuestion: Questions = {
+        id: `temp-${Date.now()}`,
+        title: action.payload.title,
+        content: action.payload.content,
+        type: "QUESTION",
+        createdAt: new Date().toISOString(),
+
+        author: {
+          id: "temp-user",
+          name: "You",
+          exam: "",
+        },
+
+        upvoteCount: 0,
+        isUpvoted: false,
+        isSaved: false,
+        answerCount: 0,
+        hasAcceptedAnswer: false,
+
+        hashtags: (action.payload.hashtags ?? []).map((name, index) => ({
+          id: `temp-hashtag-${Date.now()}-${index}`,
+          name,
+        })),
+      };
+
+      state.questions.unshift(tempQuestion);
+    },
+
+    createQuestionSuccess: (state, action: PayloadAction<Questions>) => {
+      state.createQuestionLoading = false;
+      state.createQuestionData = action.payload;
+
+      const tempQuestionIndex = state.questions.findIndex(
+        (question) => question.isPending,
+      );
+
+      if (tempQuestionIndex !== -1) {
+        state.questions[tempQuestionIndex] = action.payload;
+      } else {
+        state.questions.unshift(action.payload);
+      }
+    },
+
+    createQuestionFailure: (state, action: PayloadAction<string>) => {
+      state.createQuestionLoading = false;
+      state.createQuestionError = action.payload;
+
+      state.questions = state.questions.filter(
+        (question) => question.isPending === false,
+      );
+    },
   },
 });
 
@@ -520,5 +588,10 @@ export const {
   postPollVoteRequest,
   postPollVoteSuccess,
   postPollVoteFailure,
+
+  //Questions
+  createQuestionSuccess,
+  createQuestionRequest,
+  createQuestionFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

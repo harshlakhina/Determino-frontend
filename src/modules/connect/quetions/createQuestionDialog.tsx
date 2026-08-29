@@ -9,6 +9,10 @@ import type {
 import CreateQuestionDialogHeader from "./createQuestionDialogHeader";
 import CreateQuestionDialogFooter from "./createQuestionDialogFooter";
 import CreateQuestionTags from "./createQuestionTags";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { createQuestionRequest } from "../slice";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { creatQuestionSchema } from "../utils";
 
 function CreateQuestionDialog({ open, onClose }: CreateQuestionDialogProps) {
   const methods = useForm<CreateQuestionFormValues>({
@@ -17,13 +21,20 @@ function CreateQuestionDialog({ open, onClose }: CreateQuestionDialogProps) {
       content: "",
       hashtags: [],
     },
+
+    resolver: yupResolver(creatQuestionSchema),
   });
+
+  const dispatch = useAppDispatch();
 
   const { handleSubmit, watch } = methods;
   const hashtags = watch("hashtags");
 
   const onSubmit = (data: CreateQuestionFormValues) => {
-    console.log(data);
+    const { title, content, hashtags } = data;
+    const payload = { title, content, hashtags };
+
+    dispatch(createQuestionRequest(payload));
     onClose();
   };
 

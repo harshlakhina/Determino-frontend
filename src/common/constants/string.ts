@@ -780,6 +780,8 @@ export const STRINGS = {
       fetchCommentsFailed: "Failed to fetch comments",
       createCommentFailed: "Failed to create comment",
       pollVoteFailed: "Failed to vote on poll",
+
+      createQuestionFailed: "Failed to create Question",
     },
     relativeTime: {
       justNow: "Just now",
