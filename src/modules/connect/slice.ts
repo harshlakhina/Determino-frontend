@@ -60,6 +60,10 @@ const initialState: ConnectState = {
   createQuestionLoading: false,
   createQuestionData: null,
   createQuestionError: null,
+
+  getAllQuestionsLoading: false,
+  getAllQuestionsData: [],
+  getAllQuestionsError: null,
 };
 
 const connectSlice = createSlice({
@@ -495,27 +499,29 @@ const connectSlice = createSlice({
         answerCount: 0,
         hasAcceptedAnswer: false,
 
+        isPending: true,
+
         hashtags: (action.payload.hashtags ?? []).map((name, index) => ({
           id: `temp-hashtag-${Date.now()}-${index}`,
           name,
         })),
       };
 
-      state.questions.unshift(tempQuestion);
+      state.getAllQuestionsData.unshift(tempQuestion);
     },
 
     createQuestionSuccess: (state, action: PayloadAction<Questions>) => {
       state.createQuestionLoading = false;
-      state.createQuestionData = action.payload;
+      state.createQuestionError = null;
 
-      const tempQuestionIndex = state.questions.findIndex(
+      const tempQuestionIndex = state.getAllQuestionsData.findIndex(
         (question) => question.isPending,
       );
 
       if (tempQuestionIndex !== -1) {
-        state.questions[tempQuestionIndex] = action.payload;
+        state.getAllQuestionsData[tempQuestionIndex] = action.payload;
       } else {
-        state.questions.unshift(action.payload);
+        state.getAllQuestionsData.unshift(action.payload);
       }
     },
 
@@ -523,9 +529,23 @@ const connectSlice = createSlice({
       state.createQuestionLoading = false;
       state.createQuestionError = action.payload;
 
-      state.questions = state.questions.filter(
+      state.getAllQuestionsData = state.getAllQuestionsData.filter(
         (question) => question.isPending === false,
       );
+    },
+
+    getAllQuestionsRequest: (state) => {
+      state.getAllQuestionsLoading = true;
+      state.getAllQuestionsError = null;
+    },
+
+    getAllQuestionsSuccess: (state, action: PayloadAction<Questions[]>) => {
+      state.getAllQuestionsLoading = false;
+      state.getAllQuestionsData = action.payload;
+    },
+    getAllQuestionsFailure: (state, action: PayloadAction<string>) => {
+      state.getAllQuestionsLoading = false;
+      state.getAllQuestionsError = action.payload;
     },
   },
 });
@@ -593,5 +613,9 @@ export const {
   createQuestionSuccess,
   createQuestionRequest,
   createQuestionFailure,
+
+  getAllQuestionsRequest,
+  getAllQuestionsSuccess,
+  getAllQuestionsFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

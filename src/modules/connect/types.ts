@@ -236,6 +236,10 @@ export type ConnectState = {
   createQuestionLoading: boolean;
   createQuestionData: Questions | null;
   createQuestionError: string | null;
+
+  getAllQuestionsLoading: boolean;
+  getAllQuestionsData: Questions[];
+  getAllQuestionsError: string | null;
 };
 
 export interface PostCardProps {
@@ -426,4 +430,12 @@ export type CreateQuestionDialogFooterProps = {
 export type ConnectTabsProps = {
   activeMainTab: string;
   setActiveMainTab: (tab: string) => void;
+};
+
+export type QuestionCardProps = {
+  question: Questions;
+};
+
+export type PendingQuestionProps = {
+  name?: string;
 };

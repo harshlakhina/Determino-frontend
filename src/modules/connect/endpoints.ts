@@ -20,4 +20,5 @@ export const CONNECT_ENDPOINTS = {
 
   //questions
   createQuestion: "post/question",
+  getAllQuestions: "post/question",
 };
