@@ -1,37 +1,45 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Icon } from "@iconify/react";
 import { STRINGS } from "@/common/constants/string";
 import { filterTabsData, mainTabsData } from "../utils";
 import { PostList } from "../posts";
+import type { ConnectTabsProps } from "../types";
+import { QuestionsList } from "../quetions";
+import QuestionsHeader from "../quetions/questionsHeader";
 
-function ConnectTabs() {
-  const [activeMainTab, setActiveMainTab] = useState<string>(
-    mainTabsData[0]?.label || STRINGS.connect.tabs.posts,
-  );
+function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
   const [activeFilterTab, setActiveFilterTab] = useState<string>(
     filterTabsData[0]?.label || STRINGS.connect.filters.forYou,
   );
 
-  const renderActiveTabContent = () => {
+  const [isCreateQuestionOpen, setIsCreateQuestionOpen] = useState(false);
+
+  const handleCloseCreateQuestion = useCallback(() => {
+    setIsCreateQuestionOpen(false);
+  }, []);
+
+  const renderTabContent = () => {
     switch (activeMainTab) {
       case STRINGS.connect.tabs.posts:
         return <PostList />;
 
-      default:
+      case STRINGS.connect.tabs.questions:
         return (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-border-default bg-white p-12 text-center">
-            <p className="text-base font-semibold text-text-primary">
-              {activeMainTab}
-            </p>
-          </div>
+          <QuestionsList
+            isCreateQuestionOpen={isCreateQuestionOpen}
+            onCloseCreateQuestion={handleCloseCreateQuestion}
+          />
         );
+
+      default:
+        return null;
     }
   };
 
   return (
-    <section className="w-full">
+    <section className="w-full min-w-0">
       {/* Title */}
-      <div>
+      <div className="min-w-0">
         <h1 className="text-[32px] font-bold leading-tight text-text-primary sm:text-[30px]">
           {STRINGS.connect.title}
         </h1>
@@ -69,8 +77,17 @@ function ConnectTabs() {
         })}
       </div>
 
+      {/* Questions Header */}
+      {activeMainTab === STRINGS.connect.tabs.questions && (
+        <div className="mt-4 min-w-0">
+          <QuestionsHeader
+            onAskQuestion={() => setIsCreateQuestionOpen(true)}
+          />
+        </div>
+      )}
+
       {/* Filter Tabs */}
-      <div className="flex items-center gap-3 overflow-x-auto py-4">
+      <div className="flex min-w-0 items-center gap-3 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {filterTabsData.map((tab) => {
           const isActive = activeFilterTab === tab.label;
 
@@ -92,7 +109,7 @@ function ConnectTabs() {
       </div>
 
       {/* Tab Content */}
-      <div className="mt-2">{renderActiveTabContent()}</div>
+      <div className="mt-2 min-w-0">{renderTabContent()}</div>
     </section>
   );
 }

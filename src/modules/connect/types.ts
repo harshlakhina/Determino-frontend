@@ -59,6 +59,7 @@ export type PollOption = {
   voteCount: number;
   isSelected: boolean;
 };
+
 export type Poll = {
   id: string;
   options: PollOption[];
@@ -78,7 +79,6 @@ export type Post = {
   replyCount: number;
   hashtags: HashtagSuggestion[];
   poll?: Poll;
-
   isPending?: boolean;
 };
 
@@ -171,40 +171,31 @@ export type ConnectState = {
   loading: boolean;
   posts: Post[];
   error: string | null;
-
   page: number;
   limit: number;
   hasMore: boolean;
   loadMoreLoading: boolean;
-
   helpfulLoading: Record<string, boolean>;
   helpfulSuccess: Record<string, boolean>;
-
   createPostLoading: boolean;
   createPostData: Post | null;
   createPostError: string | null;
-
   uploadAttachmentLoading: Record<string, boolean>;
   uploadAttachmentData: UploadAttachmentResponse[];
   uploadAttachmentError: string | null;
-
   hashtagSuggestionLoading: boolean;
   hashtagSuggestions: HashtagSuggestion[];
   hashtagSuggestionError: string | null;
-
   getCommentsLoading: boolean;
   comments: PostComment[];
   getCommentsError: string | null;
-
   pageComments: number;
   commentsLimit: number;
   hasMoreComments: boolean;
   loadMoreCommentsLoading: boolean;
-
   createCommentLoading: boolean;
   createCommentData: PostComment | null;
   createCommentError: string | null;
-
   postPollVoteLoading: boolean;
   postPollVoteError: string | null;
 };
@@ -262,9 +253,11 @@ export interface Insight {
   isLike: boolean;
   likeCount: number;
 }
+
 export interface InsightItemProps {
   insight: Insight;
 }
+
 export interface InsightInputProps {
   postId: string;
 }
@@ -306,6 +299,7 @@ export interface PostActionsProps {
   onSave: () => void;
   helpfulLoading: boolean;
 }
+
 export interface PostContentProps {
   title: string;
   content: string;
@@ -317,6 +311,7 @@ export interface PostDocumentsProps {
   documents: AttachmentItem[];
   openLabel: string;
 }
+
 export interface PostImagesProps {
   images: AttachmentItem[];
   goToImageLabel: string;
@@ -350,3 +345,41 @@ export type CreatePostContentInputProps = {
 export interface HelpfulToastProps {
   onClose: () => void;
 }
+
+export type QuestionsHeaderProps = {
+  onAskQuestion?: () => void;
+};
+
+export type CreateQuestionFormValues = {
+  title: string;
+  content: string;
+  hashtags: string[];
+};
+
+export interface QuestionsListProps {
+  isCreateQuestionOpen: boolean;
+  onCloseCreateQuestion: () => void;
+}
+
+export type CreateQuestionDialogProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+export type CreateQuestionDialogHeaderProps = {
+  onClose: () => void;
+};
+
+export type QuestionsFormValues = {
+  search: string;
+};
+
+export type CreateQuestionDialogFooterProps = {
+  onClose: () => void;
+  loading?: boolean;
+};
+
+export type ConnectTabsProps = {
+  activeMainTab: string;
+  setActiveMainTab: (tab: string) => void;
+};

@@ -684,6 +684,22 @@ export const STRINGS = {
       newHashtag: "New hashtag",
       hashtagsHint: "Add hashtags to help people discover your post.",
     },
+    createQuestion: {
+      titleInputPlaceholder: "How do I approach Data Interpretation faster?",
+      detailInputPlaceholder:
+        "Share what you’ve tried, where you’re stuck, or any context that’ll help others answer better...",
+      createQuestionButton: "Post Question",
+      cancelButton: "Cancel",
+      addTags: "Add tags",
+      hashtagPlaceholder: "Add a hashtag...",
+      searchingHashtags: "Searching...",
+      suggestions: "Suggestions",
+      newHashtag: "New hashtag",
+      hashtagsHint: "Add hashtags to help people discover your post.",
+      searchPlaceholder: "Search questions...",
+      askQuestionButton: "Ask Question",
+    },
+
     emptyState: {
       title: "No posts yet",
       description:
