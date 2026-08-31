@@ -3,9 +3,12 @@ import { Icon } from "@iconify/react";
 import type { QuestionCardProps } from "../types";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { upvoteQuestionRequest, dislikeQuestionRequest } from "../slice";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "@/common/constants/routes";
 
 function QuestionCard({ question }: QuestionCardProps) {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const questionVoteLoading = useAppSelector(
     (state) => state.connect.questionVoteLoading[question.id] ?? false,
@@ -140,6 +143,7 @@ function QuestionCard({ question }: QuestionCardProps) {
 
         {/* Answer */}
         <button
+          onClick={() => navigate(ROUTES.connectQuestionDetail(question.id))}
           type="button"
           className="
             flex h-9 w-full shrink-0 items-center justify-center

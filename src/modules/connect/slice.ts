@@ -2,12 +2,14 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   ConnectState,
   CreatePostPayload,
+  CreateQuestionAnswerPayload,
   CreateQuestionPayload,
   HashtagSuggestion,
   Post,
   PostComment,
   PostPollVoteFailure,
   PostPollVotePayload,
+  QuestionAnswer,
   Questions,
   UploadAttachmentError,
   UploadAttachmentResponse,
@@ -66,6 +68,10 @@ const initialState: ConnectState = {
   getAllQuestionsError: null,
 
   questionVoteLoading: {},
+
+  createQuestionAnswerLoading: false,
+  createQuestionAnswerData: null,
+  createQuestionAnswerError: null,
 };
 
 const connectSlice = createSlice({
@@ -621,6 +627,27 @@ const connectSlice = createSlice({
       question.isUpvoted = true;
       question.upvoteCount += 1;
     },
+
+    createQuestionAnswerRequest: (
+      state,
+      _action: PayloadAction<CreateQuestionAnswerPayload>,
+    ) => {
+      state.createQuestionAnswerLoading = true;
+      state.createQuestionAnswerError = null;
+    },
+
+    createQuestionAnswerSuccess: (
+      state,
+      action: PayloadAction<QuestionAnswer>,
+    ) => {
+      state.createQuestionAnswerLoading = false;
+      state.createQuestionAnswerData = action.payload;
+    },
+
+    createQuestionAnswerFailure: (state, action: PayloadAction<string>) => {
+      state.createQuestionAnswerLoading = false;
+      state.createQuestionAnswerError = action.payload;
+    },
   },
 });
 
@@ -699,5 +726,9 @@ export const {
   dislikeQuestionRequest,
   dislikeQuestionSuccess,
   dislikeQuestionFailure,
+
+  createQuestionAnswerRequest,
+  createQuestionAnswerFailure,
+  createQuestionAnswerSuccess,
 } = connectSlice.actions;
 export default connectSlice.reducer;

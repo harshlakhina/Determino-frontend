@@ -10,6 +10,14 @@ export const ROUTES = {
   features: "/features",
   about: "/about",
   connect: "/connect",
+
+  // Used for navigation
+  connectQuestionDetail: (questionId: string) =>
+    `/connect/questions/${questionId}`,
+
+  // Used by React Router
+  connectQuestionDetailPattern: "/connect/questions/:questionId",
+
   progress: "/progress",
   profile: "/profile",
-};
+} as const;

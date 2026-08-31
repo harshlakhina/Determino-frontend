@@ -1,3 +1,17 @@
+export interface QuestionAnswerAuthor {
+  id: string;
+  name: string;
+}
+export interface QuestionAnswer {
+  id: string;
+  content: string;
+  isAccepted: boolean;
+  voteCount: number;
+  isVoted: boolean;
+  createdAt: string;
+  author: QuestionAnswerAuthor;
+}
+
 export type CreatePostAttachmentFile = {
   tempId: string;
   file: File;
@@ -242,6 +256,10 @@ export type ConnectState = {
   getAllQuestionsError: string | null;
 
   questionVoteLoading: Record<string, boolean>;
+
+  createQuestionAnswerLoading: boolean;
+  createQuestionAnswerData: QuestionAnswer | null;
+  createQuestionAnswerError: string | null;
 };
 
 export interface PostCardProps {
@@ -441,3 +459,12 @@ export type QuestionCardProps = {
 export type PendingQuestionProps = {
   name?: string;
 };
+
+export type QuestionAnswerFormValues = {
+  answer: string;
+};
+
+export interface CreateQuestionAnswerPayload {
+  questionId: string;
+  content: string;
+}

@@ -700,6 +700,33 @@ export const STRINGS = {
       askQuestionButton: "Ask Question",
     },
 
+    questionDetail: {
+      backToQuestions: "Back to Questions",
+
+      notFound: {
+        title: "Question not found",
+        description: "This question is not available.",
+      },
+
+      question: {
+        upvote: "Upvote",
+        upvoted: "Upvoted",
+        answer: "Answer",
+        answers: "Answers",
+        save: "Save",
+        saved: "Saved",
+        share: "Share",
+      },
+
+      answer: {
+        title: "Your Answer",
+        description: "Share your approach, explanation, or helpful tips.",
+        placeholder: "Share your approach or explanation...",
+        submit: "Question Answer",
+        loading: "Posting...",
+      },
+    },
+
     emptyState: {
       title: "No posts yet",
       description:
@@ -784,6 +811,7 @@ export const STRINGS = {
       createQuestionFailed: "Failed to create Question",
       fetchQuestionsFailed: "Failed to fetch Questions",
       upVoteFailed: "Up Vote API failed",
+      createQuestionAnswerFailed: "Failed to post answer",
     },
     relativeTime: {
       justNow: "Just now",
