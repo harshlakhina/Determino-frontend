@@ -260,6 +260,10 @@ export type ConnectState = {
   createQuestionAnswerLoading: boolean;
   createQuestionAnswerData: QuestionAnswer | null;
   createQuestionAnswerError: string | null;
+
+  getQuestionAnswersLoading: boolean;
+  getQuestionAnswersData: QuestionAnswer[];
+  getQuestionAnswersError: string | null;
 };
 
 export interface PostCardProps {

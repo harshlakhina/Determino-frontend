@@ -62,6 +62,7 @@ export const ICONS = {
   chartDuotone: "solar:chart-2-bold-duotone",
   userRoundedDuotone: "solar:user-rounded-bold-duotone",
   plus: "mdi:plus",
+  arrowUp: "akar-icons:arrow-up",
 
   // Features Landing
   accountGroup: "mdi:account-group",

@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import { FormProvider, useForm } from "react-hook-form";
+import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import LoadingButton from "@/common/components/loadingButton";
@@ -8,17 +9,25 @@ import RHFTextField from "@/common/form/rhfTextField";
 import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
-import { createQuestionAnswerRequest } from "../slice";
+import {
+  createQuestionAnswerRequest,
+  getQuestionAnswersRequest,
+} from "../slice";
 import { getRelativeTime } from "../utils";
 import type { QuestionAnswerFormValues } from "../types";
+import QuestionAnswerCard from "./questionAnswerCard";
 
 function QuestionDetailPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { questionId } = useParams();
 
-  const { getAllQuestionsData: questions, createQuestionAnswerLoading } =
-    useAppSelector((state) => state.connect);
+  const {
+    getAllQuestionsData: questions,
+    createQuestionAnswerLoading,
+    getQuestionAnswersData: questionAnswers,
+    getQuestionAnswersLoading,
+  } = useAppSelector((state) => state.connect);
 
   const question = questions.find((item) => item.id === questionId);
 
@@ -31,6 +40,12 @@ function QuestionDetailPage() {
   const { handleSubmit, watch } = methods;
 
   const answer = watch("answer");
+
+  useEffect(() => {
+    if (!questionId) return;
+
+    dispatch(getQuestionAnswersRequest(questionId));
+  }, [dispatch, questionId]);
 
   const handlePostAnswer = (data: QuestionAnswerFormValues) => {
     if (!questionId || !data.answer.trim()) return;
@@ -111,14 +126,12 @@ function QuestionDetailPage() {
               <div className="p-4 sm:p-5 lg:p-6">
                 {/* User */}
                 <div className="flex min-w-0 items-center gap-2.5">
-                  {/* Avatar */}
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-400 to-primary-600 sm:h-10 sm:w-10">
                     <span className="text-[10px] font-bold text-white sm:text-[11px]">
                       {initials}
                     </span>
                   </div>
 
-                  {/* User Info */}
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-center gap-1.5">
                       <h3 className="truncate text-[13px] font-semibold leading-4 text-text-primary sm:text-sm">
@@ -164,7 +177,6 @@ function QuestionDetailPage() {
 
                 {/* Actions */}
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  {/* Upvote */}
                   <button
                     type="button"
                     className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition-all active:scale-[0.98] sm:h-9 sm:px-3 sm:text-xs ${
@@ -190,7 +202,6 @@ function QuestionDetailPage() {
                     </span>
                   </button>
 
-                  {/* Answers */}
                   <div className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium text-text-secondary sm:h-9 sm:px-3 sm:text-xs">
                     <span>{question.answerCount ?? 0}</span>
 
@@ -201,7 +212,6 @@ function QuestionDetailPage() {
                     </span>
                   </div>
 
-                  {/* Share */}
                   <button
                     type="button"
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium text-text-secondary transition-all hover:bg-primary-50 hover:text-primary-600 active:scale-[0.98] sm:h-9 sm:px-3 sm:text-xs"
@@ -253,6 +263,39 @@ function QuestionDetailPage() {
                 </div>
               </form>
             </FormProvider>
+
+            {/* Answers */}
+            <section className="space-y-3 sm:space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-semibold text-text-primary sm:text-lg">
+                  {strings.question.answers}
+                </h2>
+
+                <span className="text-xs font-medium text-text-tertiary">
+                  {question.answerCount ?? 0}
+                </span>
+              </div>
+
+              {getQuestionAnswersLoading ? (
+                <div className="rounded-xl border border-border-default bg-white p-6 text-center">
+                  <p className="text-sm text-text-secondary">
+                    Loading answers...
+                  </p>
+                </div>
+              ) : questionAnswers.length > 0 ? (
+                questionAnswers.map((answer) => (
+                  <QuestionAnswerCard key={answer.id} answer={answer} />
+                ))
+              ) : (
+                <div className="rounded-xl border border-border-default bg-white p-6 text-center">
+                  <p className="text-sm text-text-secondary">No answers yet.</p>
+
+                  <p className="mt-1 text-xs text-text-tertiary">
+                    Be the first to answer this question.
+                  </p>
+                </div>
+              )}
+            </section>
           </div>
         </div>
       </main>

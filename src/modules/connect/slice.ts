@@ -72,6 +72,10 @@ const initialState: ConnectState = {
   createQuestionAnswerLoading: false,
   createQuestionAnswerData: null,
   createQuestionAnswerError: null,
+
+  getQuestionAnswersLoading: false,
+  getQuestionAnswersData: [],
+  getQuestionAnswersError: null,
 };
 
 const connectSlice = createSlice({
@@ -648,6 +652,24 @@ const connectSlice = createSlice({
       state.createQuestionAnswerLoading = false;
       state.createQuestionAnswerError = action.payload;
     },
+
+    getQuestionAnswersRequest: (state, _action: PayloadAction<string>) => {
+      state.getQuestionAnswersLoading = true;
+      state.getQuestionAnswersError = null;
+    },
+
+    getQuestionAnswersSuccess: (
+      state,
+      action: PayloadAction<QuestionAnswer[]>,
+    ) => {
+      state.getQuestionAnswersLoading = false;
+      state.getQuestionAnswersData = action.payload;
+    },
+
+    getQuestionAnswersFailure: (state, action: PayloadAction<string>) => {
+      state.getQuestionAnswersLoading = false;
+      state.getQuestionAnswersError = action.payload;
+    },
   },
 });
 
@@ -730,5 +752,9 @@ export const {
   createQuestionAnswerRequest,
   createQuestionAnswerFailure,
   createQuestionAnswerSuccess,
+
+  getQuestionAnswersRequest,
+  getQuestionAnswersSuccess,
+  getQuestionAnswersFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;
