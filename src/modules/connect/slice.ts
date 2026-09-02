@@ -369,6 +369,11 @@ const connectSlice = createSlice({
         isPending: true,
       };
 
+      const post = state.posts.find((post) => post.id === action.payload.id);
+      if (!post) return;
+
+      post.replyCount += 1;
+
       state.comments.unshift(tempComment);
     },
     createPostCommentSuccess: (state, action: PayloadAction<PostComment>) => {
@@ -388,6 +393,11 @@ const connectSlice = createSlice({
       state.createCommentError = action.payload;
 
       state.comments = state.comments.filter((comment) => !comment.isPending);
+
+      const post = state.posts.find((post) => post.id === action.payload);
+      if (!post) return;
+
+      post.replyCount = Math.max(0, post.replyCount - 1);
     },
     likeCommentRequest: (state, action: PayloadAction<string>) => {
       const comment = state.comments.find(

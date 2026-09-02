@@ -321,7 +321,7 @@ function* handleCreatePoseComment(
       error,
       STRINGS.connect.toast.createCommentFailed,
     );
-    yield put(createPostCommentFailure(errorMessage));
+    yield put(createPostCommentFailure(action.payload.id));
   }
 }
 
