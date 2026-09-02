@@ -634,8 +634,8 @@ export const STRINGS = {
     tabs: {
       posts: "Posts",
       questions: "Questions",
-      groups: "Groups",
-      studyRooms: "Study Rooms",
+      groups: "Study Groups",
+      challenges: "Challenges",
     },
     filters: {
       forYou: "For You",

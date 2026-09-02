@@ -96,6 +96,7 @@ export const ICONS = {
   usersGroup: "solar:users-group-rounded-bold",
   usersGroupLinear: "solar:users-group-rounded-linear",
   calendar: "solar:calendar-linear",
+  challengeTrophy: "bi:trophy",
   satellite: "solar:satellite-linear",
   send: "mdi:send",
 } as const;

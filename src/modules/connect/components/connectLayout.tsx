@@ -12,7 +12,7 @@ function ConnectLayout() {
   const isFullWidthTab =
     activeMainTab === STRINGS.connect.tabs.questions ||
     activeMainTab === STRINGS.connect.tabs.groups ||
-    activeMainTab === STRINGS.connect.tabs.studyRooms;
+    activeMainTab === STRINGS.connect.tabs.challenges;
 
   return (
     <div className="flex h-screen w-full flex-col overflow-hidden">

@@ -131,8 +131,8 @@ export const mainTabsData: MainTabItem[] = [
     icon: ICONS.usersGroupLinear,
   },
   {
-    label: STRINGS.connect.tabs.studyRooms,
-    icon: ICONS.calendar,
+    label: STRINGS.connect.tabs.challenges,
+    icon: ICONS.challengeTrophy,
   },
 ];
 
