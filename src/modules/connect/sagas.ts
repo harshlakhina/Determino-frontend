@@ -59,6 +59,12 @@ import {
   getQuestionAnswersRequest,
   getQuestionAnswersSuccess,
   getQuestionAnswersFailure,
+  answerVoteRequest,
+  answerVoteSuccess,
+  answerVoteFailure,
+  deleteAnswerVoteRequest,
+  deleteAnswerVoteSuccess,
+  deleteAnswerVoteFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -471,6 +477,33 @@ function* handleGetQuestionAnswers(
   }
 }
 
+function* handleQuestionAnswerVote(
+  action: ReturnType<typeof answerVoteRequest>,
+): SagaIterator {
+  const answerId = action.payload;
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.voteQuestionAnswer(answerId));
+    yield put(answerVoteSuccess(answerId));
+  } catch (error: unknown) {
+    yield put(answerVoteFailure(answerId));
+  }
+}
+
+function* handleDeleteQuestionAnswerVote(
+  action: ReturnType<typeof deleteAnswerVoteRequest>,
+): SagaIterator {
+  const answerId = action.payload;
+  try {
+    yield call(
+      api.delete,
+      CONNECT_ENDPOINTS.deleteVoteQuestionAnswer(answerId),
+    );
+    yield put(deleteAnswerVoteSuccess(answerId));
+  } catch (error: unknown) {
+    yield put(deleteAnswerVoteFailure(answerId));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -498,6 +531,11 @@ export function* connectSaga() {
     handleCreateQuestionsAnswer,
   );
   yield takeLatest(getQuestionAnswersRequest.type, handleGetQuestionAnswers);
+  yield takeLatest(answerVoteRequest.type, handleQuestionAnswerVote);
+  yield takeLatest(
+    deleteAnswerVoteRequest.type,
+    handleDeleteQuestionAnswerVote,
+  );
 }
 
 export default connectSaga;

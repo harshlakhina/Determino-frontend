@@ -68,6 +68,7 @@ const initialState: ConnectState = {
   getAllQuestionsError: null,
 
   questionVoteLoading: {},
+  answerVoteLoading: {},
 
   createQuestionAnswerLoading: false,
   createQuestionAnswerData: null,
@@ -631,6 +632,72 @@ const connectSlice = createSlice({
       question.isUpvoted = true;
       question.upvoteCount += 1;
     },
+    answerVoteRequest: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = true;
+
+      const answer = state.getQuestionAnswersData.find(
+        (answer) => answer.id === answerId,
+      );
+
+      if (!answer) return;
+
+      // Optimistic UI
+      answer.isVoted = true;
+      answer.voteCount += 1;
+    },
+
+    answerVoteSuccess: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = false;
+    },
+
+    answerVoteFailure: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = false;
+
+      const answer = state.getQuestionAnswersData.find(
+        (answer) => answer.id === answerId,
+      );
+      if (!answer) return;
+
+      answer.isVoted = false;
+      answer.voteCount = Math.max(0, answer.voteCount - 1);
+    },
+
+    deleteAnswerVoteRequest: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = true;
+
+      const answer = state.getQuestionAnswersData.find(
+        (answer) => answer.id === answerId,
+      );
+
+      if (!answer) return;
+
+      // Optimistic UI
+      answer.isVoted = false;
+      answer.voteCount = Math.max(0, answer.voteCount - 1);
+    },
+
+    deleteAnswerVoteSuccess: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = false;
+    },
+
+    deleteAnswerVoteFailure: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = false;
+
+      const answer = state.getQuestionAnswersData.find(
+        (answer) => answer.id === answerId,
+      );
+
+      if (!answer) return;
+
+      answer.isVoted = true;
+      answer.voteCount += 1;
+    },
 
     createQuestionAnswerRequest: (
       state,
@@ -756,5 +823,12 @@ export const {
   getQuestionAnswersRequest,
   getQuestionAnswersSuccess,
   getQuestionAnswersFailure,
+
+  answerVoteRequest,
+  answerVoteSuccess,
+  answerVoteFailure,
+  deleteAnswerVoteRequest,
+  deleteAnswerVoteSuccess,
+  deleteAnswerVoteFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

@@ -25,4 +25,8 @@ export const CONNECT_ENDPOINTS = {
     `post/question/${questionId}/answer`,
   getQuestionAnswers: (questionId: string) =>
     `post/question/${questionId}/answer`,
+
+  voteQuestionAnswer: (answerId: string) => `post/answer/${answerId}/vote`,
+  deleteVoteQuestionAnswer: (answerId: string) =>
+    `post/answer/${answerId}/vote`,
 };

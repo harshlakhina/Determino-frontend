@@ -3,14 +3,19 @@ import { Icon } from "@iconify/react";
 import { ICONS } from "@/common/constants/icons";
 import type { QuestionAnswer } from "../types";
 import { getRelativeTime } from "../utils";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { answerVoteRequest, deleteAnswerVoteRequest } from "../slice";
 
 interface QuestionAnswerCardProps {
   answer: QuestionAnswer;
 }
 
 function QuestionAnswerCard({ answer }: QuestionAnswerCardProps) {
+  const dispatch = useAppDispatch();
   const authorName = answer.author?.name || "Unknown User";
-
+  const answerVoteLoading = useAppSelector(
+    (state) => state.connect.answerVoteLoading[answer.id],
+  );
   const initials =
     authorName
       .split(" ")
@@ -20,12 +25,14 @@ function QuestionAnswerCard({ answer }: QuestionAnswerCardProps) {
       .join("")
       .toUpperCase() || "U";
 
-  // TODO: Integrate vote API here later
   const handleVote = () => {
-    console.log("Vote clicked:", answer.id);
+    if (answer.isVoted) {
+      dispatch(deleteAnswerVoteRequest(answer.id));
+    } else {
+      dispatch(answerVoteRequest(answer.id));
+    }
   };
 
-  // TODO: Integrate accept API here later
   const handleAccept = () => {
     console.log("Accept clicked:", answer.id);
   };
@@ -45,6 +52,7 @@ function QuestionAnswerCard({ answer }: QuestionAnswerCardProps) {
             type="button"
             aria-label="Upvote"
             onClick={handleVote}
+            disabled={answerVoteLoading}
             className={`
               flex h-9 w-9 items-center justify-center
               rounded-lg border transition-all

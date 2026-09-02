@@ -256,6 +256,7 @@ export type ConnectState = {
   getAllQuestionsError: string | null;
 
   questionVoteLoading: Record<string, boolean>;
+  answerVoteLoading: Record<string, boolean>;
 
   createQuestionAnswerLoading: boolean;
   createQuestionAnswerData: QuestionAnswer | null;
