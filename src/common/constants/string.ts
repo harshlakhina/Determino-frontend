@@ -722,7 +722,7 @@ export const STRINGS = {
         title: "Your Answer",
         description: "Share your approach, explanation, or helpful tips.",
         placeholder: "Share your approach or explanation...",
-        submit: "Question Answer",
+        submit: "Post Answer",
         loading: "Posting...",
       },
     },
