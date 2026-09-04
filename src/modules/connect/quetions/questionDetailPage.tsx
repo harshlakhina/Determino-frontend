@@ -16,6 +16,7 @@ import {
 import { getRelativeTime } from "../utils";
 import type { QuestionAnswerFormValues } from "../types";
 import QuestionAnswerCard from "./questionAnswerCard";
+import PendingQuestionAnswerCard from "./pendingQuestionAnswerCard";
 
 function QuestionDetailPage() {
   const navigate = useNavigate();
@@ -38,7 +39,7 @@ function QuestionDetailPage() {
     },
   });
 
-  const { handleSubmit, watch } = methods;
+  const { handleSubmit, watch, setValue } = methods;
 
   const answer = watch("answer");
 
@@ -51,6 +52,7 @@ function QuestionDetailPage() {
   const handlePostAnswer = (data: QuestionAnswerFormValues) => {
     if (!questionId || !data.answer.trim()) return;
 
+    setValue("answer", "");
     dispatch(
       createQuestionAnswerRequest({
         questionId,
@@ -186,6 +188,7 @@ function QuestionDetailPage() {
                         : "border-border-default text-text-secondary hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700"
                     }`}
                   >
+                    <Icon icon="mdi:arrow-up" />
                     <span>
                       {question.isUpvoted
                         ? strings.question.upvoted
@@ -204,6 +207,8 @@ function QuestionDetailPage() {
                   </button>
 
                   <div className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium text-text-secondary sm:h-9 sm:px-3 sm:text-xs">
+                    <Icon icon="mdi:check" className="text-[17px]" />
+
                     <span>{question.answerCount ?? 0}</span>
 
                     <span>
@@ -284,13 +289,17 @@ function QuestionDetailPage() {
                   </p>
                 </div>
               ) : questionAnswers.length > 0 ? (
-                questionAnswers.map((answer) => (
-                  <QuestionAnswerCard
-                    key={answer.id}
-                    answer={answer}
-                    canAccept={question.author?.id === loggedInUser?.user.id}
-                  />
-                ))
+                questionAnswers.map((answer) =>
+                  answer.isPending ? (
+                    <PendingQuestionAnswerCard content={answer.content} />
+                  ) : (
+                    <QuestionAnswerCard
+                      key={answer.id}
+                      answer={answer}
+                      canAccept={question.author?.id === loggedInUser?.user.id}
+                    />
+                  ),
+                )
               ) : (
                 <div className="rounded-xl border border-border-default bg-white p-6 text-center">
                   <p className="text-sm text-text-secondary">No answers yet.</p>

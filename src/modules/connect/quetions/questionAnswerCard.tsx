@@ -128,7 +128,7 @@ function QuestionAnswerCard({ answer, canAccept }: QuestionAnswerCardProps) {
           </div>
 
           {/* Content */}
-          <p className="mt-3 whitespace-pre-wrap text-sm leading-5 text-text-primary">
+          <p className="mt-3 whitespace-pre-wrap text-sm leading-5 text-text-secondary">
             {answer.content}
           </p>
         </div>

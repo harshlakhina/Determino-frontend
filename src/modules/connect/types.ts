@@ -10,6 +10,7 @@ export interface QuestionAnswer {
   isVoted: boolean;
   createdAt: string;
   author: QuestionAnswerAuthor;
+  isPending?: boolean;
 }
 
 export type CreatePostAttachmentFile = {

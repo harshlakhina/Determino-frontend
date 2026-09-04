@@ -713,10 +713,26 @@ const connectSlice = createSlice({
 
     createQuestionAnswerRequest: (
       state,
-      _action: PayloadAction<CreateQuestionAnswerPayload>,
+      action: PayloadAction<CreateQuestionAnswerPayload>,
     ) => {
       state.createQuestionAnswerLoading = true;
       state.createQuestionAnswerError = null;
+
+      const tempAnswer: QuestionAnswer = {
+        id: `temp-${Date.now()}`,
+        content: action.payload.content,
+        createdAt: new Date().toISOString(),
+        author: {
+          id: "temp-user",
+          name: "You",
+        },
+        isAccepted: false,
+        voteCount: 0,
+        isVoted: false,
+        isPending: true,
+      };
+
+      state.getQuestionAnswersData.unshift(tempAnswer);
     },
 
     createQuestionAnswerSuccess: (
@@ -725,13 +741,24 @@ const connectSlice = createSlice({
     ) => {
       state.createQuestionAnswerLoading = false;
       state.createQuestionAnswerData = action.payload;
+
+      const tempAnswerIdx = state.getQuestionAnswersData.findIndex(
+        (answer) => answer.isPending,
+      );
+
+      if (tempAnswerIdx !== -1) {
+        state.getQuestionAnswersData[tempAnswerIdx] = action.payload;
+      }
     },
 
     createQuestionAnswerFailure: (state, action: PayloadAction<string>) => {
       state.createQuestionAnswerLoading = false;
       state.createQuestionAnswerError = action.payload;
-    },
 
+      state.getQuestionAnswersData = state.getQuestionAnswersData.filter(
+        (answer) => !answer.isPending,
+      );
+    },
     getQuestionAnswersRequest: (state, _action: PayloadAction<string>) => {
       state.getQuestionAnswersLoading = true;
       state.getQuestionAnswersError = null;

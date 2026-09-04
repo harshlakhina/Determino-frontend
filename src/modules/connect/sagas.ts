@@ -448,7 +448,7 @@ function* handleCreateQuestionsAnswer(
       },
     );
 
-    yield put(createQuestionAnswerSuccess(response.data));
+    yield put(createQuestionAnswerSuccess(response.data.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
