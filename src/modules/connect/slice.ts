@@ -732,7 +732,18 @@ const connectSlice = createSlice({
         isPending: true,
       };
 
+      // Add pending answer immediately
       state.getQuestionAnswersData.unshift(tempAnswer);
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === action.payload.questionId,
+      );
+
+      if (!question) {
+        return;
+      }
+
+      question.answerCount += 1;
     },
 
     createQuestionAnswerSuccess: (
@@ -758,6 +769,14 @@ const connectSlice = createSlice({
       state.getQuestionAnswersData = state.getQuestionAnswersData.filter(
         (answer) => !answer.isPending,
       );
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === action.payload,
+      );
+
+      if (question) {
+        question.answerCount = Math.max(0, question.answerCount - 1);
+      }
     },
     getQuestionAnswersRequest: (state, _action: PayloadAction<string>) => {
       state.getQuestionAnswersLoading = true;

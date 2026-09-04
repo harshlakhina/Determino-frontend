@@ -450,12 +450,7 @@ function* handleCreateQuestionsAnswer(
 
     yield put(createQuestionAnswerSuccess(response.data.data));
   } catch (error: unknown) {
-    const errorMessage = getApiErrorMessage(
-      error,
-      STRINGS.connect.toast.createQuestionAnswerFailed,
-    );
-
-    yield put(createQuestionAnswerFailure(errorMessage));
+    yield put(createQuestionAnswerFailure(action.payload.questionId));
   }
 }
 
