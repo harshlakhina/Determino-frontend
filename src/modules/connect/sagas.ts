@@ -65,6 +65,9 @@ import {
   deleteAnswerVoteRequest,
   deleteAnswerVoteSuccess,
   deleteAnswerVoteFailure,
+  acceptAnswerRequest,
+  acceptAnswerFailure,
+  acceptAnswerSuccess,
 } from "./slice";
 
 import api from "@/services/api";
@@ -504,6 +507,19 @@ function* handleDeleteQuestionAnswerVote(
   }
 }
 
+function* handleAcceptAnswer(
+  action: ReturnType<typeof acceptAnswerRequest>,
+): SagaIterator {
+  try {
+    const answerId = action.payload;
+
+    yield call(api.post, CONNECT_ENDPOINTS.acceptAnswer(answerId));
+    yield put(acceptAnswerSuccess());
+  } catch (error: unknown) {
+    yield put(acceptAnswerFailure());
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -536,6 +552,8 @@ export function* connectSaga() {
     deleteAnswerVoteRequest.type,
     handleDeleteQuestionAnswerVote,
   );
+
+  yield takeLatest(acceptAnswerRequest.type, handleAcceptAnswer);
 }
 
 export default connectSaga;

@@ -265,6 +265,9 @@ export type ConnectState = {
   getQuestionAnswersLoading: boolean;
   getQuestionAnswersData: QuestionAnswer[];
   getQuestionAnswersError: string | null;
+  previousQuestionAnswers: QuestionAnswer[] | null;
+
+  acceptAnswerLoading: boolean;
 };
 
 export interface PostCardProps {

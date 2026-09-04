@@ -4,18 +4,30 @@ import { ICONS } from "@/common/constants/icons";
 import type { QuestionAnswer } from "../types";
 import { getRelativeTime } from "../utils";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
-import { answerVoteRequest, deleteAnswerVoteRequest } from "../slice";
+import {
+  acceptAnswerRequest,
+  answerVoteRequest,
+  deleteAnswerVoteRequest,
+  optimisticAcceptAnswer,
+} from "../slice";
 
 interface QuestionAnswerCardProps {
   answer: QuestionAnswer;
+  canAccept: boolean;
 }
 
-function QuestionAnswerCard({ answer }: QuestionAnswerCardProps) {
+function QuestionAnswerCard({ answer, canAccept }: QuestionAnswerCardProps) {
   const dispatch = useAppDispatch();
   const authorName = answer.author?.name || "Unknown User";
+
   const answerVoteLoading = useAppSelector(
     (state) => state.connect.answerVoteLoading[answer.id],
   );
+
+  const acceptAnswerLoading = useAppSelector(
+    (state) => state.connect.acceptAnswerLoading,
+  );
+
   const initials =
     authorName
       .split(" ")
@@ -34,14 +46,15 @@ function QuestionAnswerCard({ answer }: QuestionAnswerCardProps) {
   };
 
   const handleAccept = () => {
-    console.log("Accept clicked:", answer.id);
+    dispatch(optimisticAcceptAnswer(answer.id));
+    dispatch(acceptAnswerRequest(answer.id));
   };
 
   return (
     <article
       className={`rounded-xl border bg-white p-3 shadow-sm transition-colors sm:p-4 ${
         answer.isAccepted
-          ? "border-primary-500 bg-primary-50/20"
+          ? "border-success-500 bg-success-50/30"
           : "border-border-default"
       }`}
     >
@@ -56,7 +69,7 @@ function QuestionAnswerCard({ answer }: QuestionAnswerCardProps) {
             className={`
               flex h-9 w-9 items-center justify-center
               rounded-lg border transition-all
-              active:scale-95
+              active:scale-95 
               ${
                 answer.isVoted
                   ? "border-primary-600 bg-primary-600 text-white hover:bg-primary-700"
@@ -102,15 +115,16 @@ function QuestionAnswerCard({ answer }: QuestionAnswerCardProps) {
                 <Icon icon={ICONS.check} className="h-3 w-3" />
                 Accepted
               </span>
-            ) : (
+            ) : canAccept ? (
               <button
                 type="button"
                 onClick={handleAccept}
+                disabled={acceptAnswerLoading}
                 className="inline-flex shrink-0 items-center rounded-md border border-border-default px-2.5 py-1 text-[11px] font-medium text-text-secondary transition-colors hover:border-primary-500 hover:bg-primary-50 hover:text-primary-600"
               >
                 Mark as accepted
               </button>
-            )}
+            ) : null}
           </div>
 
           {/* Content */}

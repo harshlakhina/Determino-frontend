@@ -21,6 +21,7 @@ function QuestionDetailPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { questionId } = useParams();
+  const loggedInUser = useAppSelector((state) => state.auth.user);
 
   const {
     getAllQuestionsData: questions,
@@ -284,7 +285,11 @@ function QuestionDetailPage() {
                 </div>
               ) : questionAnswers.length > 0 ? (
                 questionAnswers.map((answer) => (
-                  <QuestionAnswerCard key={answer.id} answer={answer} />
+                  <QuestionAnswerCard
+                    key={answer.id}
+                    answer={answer}
+                    canAccept={question.author?.id === loggedInUser?.user.id}
+                  />
                 ))
               ) : (
                 <div className="rounded-xl border border-border-default bg-white p-6 text-center">

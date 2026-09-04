@@ -77,6 +77,8 @@ const initialState: ConnectState = {
   getQuestionAnswersLoading: false,
   getQuestionAnswersData: [],
   getQuestionAnswersError: null,
+  previousQuestionAnswers: null,
+  acceptAnswerLoading: false,
 };
 
 const connectSlice = createSlice({
@@ -747,6 +749,32 @@ const connectSlice = createSlice({
       state.getQuestionAnswersLoading = false;
       state.getQuestionAnswersError = action.payload;
     },
+
+    optimisticAcceptAnswer: (state, action: PayloadAction<string>) => {
+      state.previousQuestionAnswers = state.getQuestionAnswersData;
+
+      state.getQuestionAnswersData = state.getQuestionAnswersData.map(
+        (answer) => ({
+          ...answer,
+          isAccepted: answer.id === action.payload,
+        }),
+      );
+    },
+
+    acceptAnswerRequest: (state, _action: PayloadAction<string>) => {
+      state.acceptAnswerLoading = true;
+    },
+    acceptAnswerSuccess: (state) => {
+      state.acceptAnswerLoading = false;
+      state.previousQuestionAnswers = null;
+    },
+    acceptAnswerFailure: (state) => {
+      if (state.previousQuestionAnswers) {
+        state.getQuestionAnswersData = state.previousQuestionAnswers;
+        state.previousQuestionAnswers = null;
+      }
+      state.acceptAnswerLoading = false;
+    },
   },
 });
 
@@ -840,5 +868,10 @@ export const {
   deleteAnswerVoteRequest,
   deleteAnswerVoteSuccess,
   deleteAnswerVoteFailure,
+
+  optimisticAcceptAnswer,
+  acceptAnswerRequest,
+  acceptAnswerSuccess,
+  acceptAnswerFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

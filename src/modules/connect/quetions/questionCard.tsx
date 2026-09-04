@@ -26,7 +26,10 @@ function QuestionCard({ question }: QuestionCardProps) {
   };
 
   return (
-    <article className="w-full min-w-0 rounded-2xl border border-border-default bg-white p-4 shadow-sm sm:p-5">
+    <article
+      className="w-full min-w-0 rounded-2xl border border-border-default bg-white p-4 shadow-sm transition-all duration-200 hover:cursor-pointer hover:border-primary-400  sm:p-5"
+      onClick={() => navigate(ROUTES.connectQuestionDetail(question.id))}
+    >
       {/* User */}
       <div className="flex min-w-0 items-center gap-3">
         {/* Avatar */}
@@ -156,7 +159,11 @@ function QuestionCard({ question }: QuestionCardProps) {
         >
           <Icon icon="mdi:pencil-outline" className="text-[15px]" />
 
-          <span>Answer</span>
+          {question.answerCount !== 0 ? (
+            <span>Answer</span>
+          ) : (
+            <span>Be first to answer</span>
+          )}
         </button>
       </div>
     </article>
