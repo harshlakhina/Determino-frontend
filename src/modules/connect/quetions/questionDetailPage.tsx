@@ -11,7 +11,9 @@ import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
 import {
   createQuestionAnswerRequest,
+  dislikeQuestionRequest,
   getQuestionAnswersRequest,
+  upvoteQuestionRequest,
 } from "../slice";
 import { getRelativeTime } from "../utils";
 import type { QuestionAnswerFormValues } from "../types";
@@ -32,6 +34,10 @@ function QuestionDetailPage() {
   } = useAppSelector((state) => state.connect);
 
   const question = questions.find((item) => item.id === questionId);
+  if (!question) return;
+  const questionVoteLoading = useAppSelector(
+    (state) => state.connect.questionVoteLoading[question?.id] ?? false,
+  );
 
   const methods = useForm<QuestionAnswerFormValues>({
     defaultValues: {
@@ -59,6 +65,16 @@ function QuestionDetailPage() {
         content: data.answer.trim(),
       }),
     );
+  };
+  const handleUpvote = () => {
+    if (questionVoteLoading) return;
+
+    if (question.isUpvoted) {
+      dispatch(dislikeQuestionRequest(question.id));
+      return;
+    }
+
+    dispatch(upvoteQuestionRequest(question.id));
   };
 
   const strings = STRINGS.connect.questionDetail;
@@ -181,6 +197,8 @@ function QuestionDetailPage() {
                 {/* Actions */}
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <button
+                    disabled={questionVoteLoading}
+                    onClick={handleUpvote}
                     type="button"
                     className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition-all active:scale-[0.98] sm:h-9 sm:px-3 sm:text-xs ${
                       question.isUpvoted

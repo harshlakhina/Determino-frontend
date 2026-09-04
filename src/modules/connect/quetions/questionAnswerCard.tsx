@@ -54,7 +54,7 @@ function QuestionAnswerCard({ answer, canAccept }: QuestionAnswerCardProps) {
     <article
       className={`rounded-xl border bg-white p-3 shadow-sm transition-colors sm:p-4 ${
         answer.isAccepted
-          ? "border-success-500 bg-success-50/30"
+          ? "border-success-500 bg-success-75"
           : "border-border-default"
       }`}
     >
