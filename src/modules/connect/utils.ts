@@ -140,6 +140,11 @@ export const createGroupSchema: yup.ObjectSchema<CreateGroupFormValues> =
         (value) => !!value?.trim(),
       )
       .max(300, STRINGS.connect.validation.groupDescriptionMax),
+
+    color: yup
+      .string()
+      .oneOf(["PURPLE", "GREEN", "CORAL", "AMBER", "BLUE"])
+      .required(),
   });
 
 export const mainTabsData: MainTabItem[] = [

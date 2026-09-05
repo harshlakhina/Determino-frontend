@@ -6,6 +6,8 @@ export interface PaginationState {
   loadMoreLoading: boolean;
 }
 
+export type GroupColor = "PURPLE" | "GREEN" | "CORAL" | "AMBER" | "BLUE";
+
 export interface CreateGroupPayload {
   name: string;
   description?: string;
@@ -15,6 +17,7 @@ export interface Group {
   id: string;
   name: string;
   description: string;
+  color: GroupColor;
   createdAt: string;
   memberCount: number;
   isJoined: boolean;
@@ -547,6 +550,7 @@ export interface CreateGroupDialogProps {
 export interface CreateGroupFormValues {
   name: string;
   description: string;
+  color: GroupColor;
 }
 
 export interface CreateGroupDialogHeaderProps {

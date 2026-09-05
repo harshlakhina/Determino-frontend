@@ -14,12 +14,21 @@ import CreateGroupDialogHeader from "./createGroupDialogHeader";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { createGroupRequest } from "../slice";
 
+const GROUP_COLORS = [
+  { value: "PURPLE", bg: "#6658E8" },
+  { value: "GREEN", bg: "#4FC487" },
+  { value: "CORAL", bg: "#F05F5F" },
+  { value: "AMBER", bg: "#F2B24F" },
+  { value: "BLUE", bg: "#4C9BE8" },
+] as const;
+
 function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
   const dispatch = useAppDispatch();
   const methods = useForm<CreateGroupFormValues>({
     defaultValues: {
       name: "",
       description: "",
+      color: "PURPLE",
     },
     resolver: yupResolver(createGroupSchema),
   });
@@ -28,6 +37,7 @@ function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
 
   const { handleSubmit, watch, setValue } = methods;
   const groupName = watch("name");
+  const selectedColor = watch("color");
   const { createGroups } = STRINGS.connect;
 
   const onSubmit = (data: CreateGroupFormValues) => {
@@ -35,6 +45,7 @@ function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
 
     setValue("description", "");
     setValue("name", "");
+    setValue("color", "PURPLE");
     onClose();
   };
 
@@ -48,6 +59,28 @@ function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
           <CreateGroupDialogHeader onClose={onClose} />
 
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6">
+            <div className="mb-4">
+              <p className="mb-2 text-center text-[13px] text-[#9A9DAF]">
+                Pick a color for your group
+              </p>
+
+              <div className="flex justify-center gap-2.5">
+                {GROUP_COLORS.map((color) => (
+                  <button
+                    key={color.value}
+                    type="button"
+                    onClick={() => setValue("color", color.value)}
+                    className={`h-[44px] w-[44px] rounded-[12px] border-[3px] transition-all ${
+                      selectedColor === color.value
+                        ? "border-[#242424]"
+                        : "border-transparent"
+                    }`}
+                    style={{ backgroundColor: color.bg }}
+                  />
+                ))}
+              </div>
+            </div>
+
             <div>
               <h2 className="mb-1.5 text-[13px] font-bold text-[#686C7E]">
                 {createGroups.nameLabel}
