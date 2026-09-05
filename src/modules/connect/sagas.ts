@@ -68,6 +68,9 @@ import {
   acceptAnswerRequest,
   acceptAnswerFailure,
   acceptAnswerSuccess,
+  loadMoreQuestionsRequest,
+  loadMoreQuestionsSuccess,
+  loadMoreQuestionsFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -412,6 +415,30 @@ function* handleGetAllQuestions(): SagaIterator {
     yield put(getAllQuestionsFailure(errorMessage));
   }
 }
+
+function* handleLoadMoreQuestions(
+  action: ReturnType<typeof loadMoreQuestionsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllQuestions, {
+      params: {
+        page: action.payload.page,
+        limit: action.payload.limit,
+      },
+    });
+
+    yield put(loadMoreQuestionsSuccess(response.data.data.questions));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchQuestionsFailed,
+    );
+
+    yield put(loadMoreQuestionsFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
 function* handleUpvoteQuestion(
   action: ReturnType<typeof upvoteQuestionRequest>,
 ): SagaIterator {
@@ -535,6 +562,7 @@ export function* connectSaga() {
   //Question
   yield takeLatest(createQuestionRequest.type, handleCreateQuestions);
   yield takeLatest(getAllQuestionsRequest.type, handleGetAllQuestions);
+  yield takeLatest(loadMoreQuestionsRequest.type, handleLoadMoreQuestions);
   yield takeLatest(upvoteQuestionRequest.type, handleUpvoteQuestion);
   yield takeLatest(dislikeQuestionRequest.type, handleDislikeQuestion);
   yield takeLatest(

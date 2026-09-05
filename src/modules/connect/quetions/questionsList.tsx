@@ -1,4 +1,4 @@
-import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { useAppSelector } from "@/common/hooks/reduxHooks";
 
 import QuestionCard from "./questionCard";
 import CreateQuestionDialog from "./createQuestionDialog";
@@ -6,21 +6,14 @@ import PendingQuestion from "./pendingQuestion";
 import EmptyQuestionState from "./emptyQuestionState";
 import QuestionListSkeleton from "../skeleton/questionListSkeleton";
 import type { QuestionsListProps } from "../types";
-import { useEffect } from "react";
-import { getAllQuestionsRequest } from "../slice";
 
 const QuestionsList = ({
   isCreateQuestionOpen,
   onCloseCreateQuestion,
 }: QuestionsListProps) => {
-  const dispatch = useAppDispatch();
   const { getAllQuestionsData, getAllQuestionsLoading } = useAppSelector(
     (state) => state.connect,
   );
-
-  useEffect(() => {
-    dispatch(getAllQuestionsRequest());
-  }, []);
 
   return (
     <>
