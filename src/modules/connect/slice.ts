@@ -932,6 +932,7 @@ const connectSlice = createSlice({
         myRole: "ADMIN",
         conversationId: "",
         isPending: true,
+        color: action.payload.color,
       };
 
       // Add pending group immediately

@@ -64,6 +64,10 @@ export const ICONS = {
   plus: "mdi:plus",
   arrowUp: "akar-icons:arrow-up",
   info: "mdi:information-outline",
+  users: "ci:users-group",
+
+  bellOff: "solar:bell-off-linear",
+  logout: "solar:logout-2-linear",
 
   // Features Landing
   accountGroup: "mdi:account-group",

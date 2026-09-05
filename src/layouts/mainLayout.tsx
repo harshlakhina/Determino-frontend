@@ -6,7 +6,9 @@ function MainLayout() {
   const { pathname } = useLocation();
 
   const hideBottomNav =
-    pathname === ROUTES.focusSetup || pathname.startsWith("/connect/questions/");
+    pathname === ROUTES.focusSetup ||
+    pathname.startsWith("/connect/questions/") ||
+    pathname.startsWith("/connect/groups/");
 
   return (
     <div className="min-h-dvh bg-background-secondary">

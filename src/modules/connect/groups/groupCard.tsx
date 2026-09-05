@@ -5,6 +5,7 @@ import type { GroupCardProps } from "../types";
 import { joinGroupRequest } from "../slice";
 import { Icon } from "@iconify/react";
 import { ICONS } from "@/common/constants/icons";
+import { useNavigate } from "react-router-dom";
 
 const GROUP_COLOR_MAP = {
   PURPLE: "#6658E8",
@@ -17,6 +18,7 @@ const GROUP_COLOR_MAP = {
 function GroupCard({ group }: GroupCardProps) {
   const { groups } = STRINGS.connect;
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const isJoining = useAppSelector(
     (state) => state.connect.joinGroupLoading[group.id] ?? false,
@@ -38,8 +40,13 @@ function GroupCard({ group }: GroupCardProps) {
     dispatch(joinGroupRequest(group.id));
   }
 
+  function handleOpenGroup() {
+    navigate(`/connect/groups/${group.id}`);
+  }
+
   return (
     <div
+      onClick={group.isJoined ? handleOpenGroup : undefined}
       className={`flex min-h-[180px] flex-col rounded-[16px] border border-neutral-400 bg-white p-4 transition-colors duration-200 hover:border-primary-400 ${
         group.isJoined ? "cursor-pointer" : ""
       }`}
@@ -120,6 +127,7 @@ function GroupCard({ group }: GroupCardProps) {
         {group.isJoined ? (
           <button
             type="button"
+            onClick={handleOpenGroup}
             className="rounded-[10px] bg-primary-500 px-5 py-2 text-[13px] font-semibold text-white"
           >
             {groups.openGroup}

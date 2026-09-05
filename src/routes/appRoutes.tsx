@@ -16,6 +16,7 @@ import { Connect } from "@/modules/connect";
 import { Progress } from "@/modules/progress";
 import { Profile } from "@/modules/profile";
 import QuestionDetailPage from "@/modules/connect/quetions/questionDetailPage";
+import GroupChatPage from "@/modules/connect/groups/groupChatPage";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -76,6 +77,10 @@ const router = createBrowserRouter([
           {
             path: ROUTES.connectQuestionDetailPattern,
             element: <QuestionDetailPage />,
+          },
+          {
+            path: ROUTES.connectGroupPattern,
+            element: <GroupChatPage />,
           },
           {
             path: ROUTES.progress,

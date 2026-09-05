@@ -11,6 +11,7 @@ export type GroupColor = "PURPLE" | "GREEN" | "CORAL" | "AMBER" | "BLUE";
 export interface CreateGroupPayload {
   name: string;
   description?: string;
+  color: GroupColor;
 }
 
 export interface Group {
