@@ -1,49 +1,49 @@
-import GroupCard from "./groupCard";
+import { Icon } from "@iconify/react";
 
-const GROUPS = [
-  {
-    name: "SSC CGL Warriors",
-    initials: "SC",
-    members: "12.4K",
-    online: 42,
-    description:
-      "Daily doubt-solving, PYQ discussions, and accountability for SSC CGL aspirants.",
-    isAdmin: true,
-    action: "chat" as const,
-    avatarColor: "bg-primary-500",
-    memberColors: ["bg-primary-400", "bg-orange-400", "bg-emerald-500"],
-  },
-  {
-    name: "UPSC 2027 Aspirants",
-    initials: "UP",
-    members: "8.7K",
-    online: 18,
-    description:
-      "Strategy sharing, current affairs discussion, and prelims-mains prep together.",
-    action: "join" as const,
-    avatarColor: "bg-emerald-500",
-    memberColors: ["bg-primary-400", "bg-amber-400", "bg-primary-400"],
-  },
-  {
-    name: "Banking Prep",
-    initials: "BP",
-    members: "6.1K",
-    online: 9,
-    description:
-      "IBPS, SBI PO/Clerk prep — reasoning tricks, quant shortcuts, mock discussions.",
-    action: "join" as const,
-    avatarColor: "bg-orange-400",
-    memberColors: ["bg-orange-400"],
-  },
-];
+import { ICONS } from "@/common/constants/icons";
+import { useAppSelector } from "@/common/hooks/reduxHooks";
+
+import GroupCard from "./groupCard";
+import GroupListSkeleton from "../skeleton/groupListSkeleton";
+import PendingGroup from "./pendingGroup";
+import EmptyGroupsState from "./emptyGroupsState";
 
 function GroupsGrid() {
+  const { getGroupsData, groupsPagination } = useAppSelector(
+    (state) => state.connect,
+  );
+
+  const { loading, loadMoreLoading } = groupsPagination;
+
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      {GROUPS.map((group) => (
-        <GroupCard key={group.name} {...group} />
-      ))}
-    </div>
+    <>
+      {getGroupsData.length === 0 ? (
+        loading ? (
+          <GroupListSkeleton />
+        ) : (
+          <EmptyGroupsState />
+        )
+      ) : (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {getGroupsData.map((group) =>
+            group.isPending ? (
+              <PendingGroup key={group.id} />
+            ) : (
+              <GroupCard key={group.id} group={group} />
+            ),
+          )}
+        </div>
+      )}
+
+      {loadMoreLoading && (
+        <div className="flex w-full items-center justify-center py-4">
+          <Icon
+            icon={ICONS.loading}
+            className="h-6 w-6 animate-spin text-text-primary"
+          />
+        </div>
+      )}
+    </>
   );
 }
 

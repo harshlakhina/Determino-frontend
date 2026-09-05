@@ -9,7 +9,6 @@ function GroupsList({
   onCloseCreateGroups,
 }: GroupListProps) {
   const [activeTab, setActiveTab] = useState<GroupTab>("my-groups");
-
   return (
     <>
       <section className="w-full">

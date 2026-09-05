@@ -99,6 +99,13 @@ const initialState: ConnectState = {
 
   //groups
   getGroupsData: [],
+  groupsPagination: {
+    page: 1,
+    limit: 10,
+    loading: false,
+    loadMoreLoading: false,
+    hasMore: true,
+  },
   getGroupsLoading: false,
   getGroupsError: null,
 
@@ -892,6 +899,21 @@ const connectSlice = createSlice({
       state.acceptAnswerLoading = false;
     },
 
+    getAllGroupsRequest: (state) => {
+      state.groupsPagination.loading = true;
+      state.getGroupsError = null;
+    },
+
+    getAllGroupsSuccess: (state, action: PayloadAction<Group[]>) => {
+      state.getGroupsData = action.payload;
+      state.groupsPagination.loading = false;
+    },
+
+    getAllGroupsFailure: (state, action: PayloadAction<string>) => {
+      state.groupsPagination.loading = false;
+      state.getGroupsError = action.payload;
+    },
+
     createGroupRequest: (state, action: PayloadAction<CreateGroupPayload>) => {
       state.createGroupLoading = true;
       state.createGroupError = null;
@@ -1036,6 +1058,10 @@ export const {
   acceptAnswerRequest,
   acceptAnswerSuccess,
   acceptAnswerFailure,
+
+  getAllGroupsRequest,
+  getAllGroupsFailure,
+  getAllGroupsSuccess,
 
   createGroupRequest,
   createGroupSuccess,

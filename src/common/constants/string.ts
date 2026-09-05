@@ -717,6 +717,10 @@ export const STRINGS = {
       searchPlaceholder: "Search Groups...",
       createGroupBtn: "Create Group",
       createGroupLoading: "Creating...",
+
+      emptyTitle: "No groups yet",
+      emptyDescription:
+        "Join a study group to learn with other aspirants, share doubts, and stay accountable.",
     },
 
     questionDetail: {
@@ -839,6 +843,7 @@ export const STRINGS = {
       fetchQuestionAnswersFailed: "Failed to fetch answers.",
 
       createGroupFailed: "Failed to create group. Please try again.",
+      fetchGroupsFailed: "Failed to fetch Study Groups",
     },
     relativeTime: {
       justNow: "Just now",

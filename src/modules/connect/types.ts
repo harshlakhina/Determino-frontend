@@ -299,6 +299,7 @@ export type ConnectState = {
   getGroupsError: string | null;
 
   createGroupLoading: boolean;
+  groupsPagination: PaginationState;
   createGroupData: Group | null;
   createGroupError: string | null;
 };
@@ -552,5 +553,9 @@ export interface CreateGroupDialogHeaderProps {
 export interface CreateGroupDialogFooterProps {
   onClose: () => void;
   disabled?: boolean;
-  loading:boolean
+  loading: boolean;
+}
+
+export interface GroupCardProps {
+  group: Group;
 }

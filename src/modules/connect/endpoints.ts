@@ -34,4 +34,5 @@ export const CONNECT_ENDPOINTS = {
 
   //groups
   createGroup: "group",
+  getAllGroups: "group",
 };

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import { STRINGS } from "@/common/constants/string";
 import {
+  getAllGroupsRequest,
   getAllPostsRequest,
   getAllQuestionsRequest,
   loadMorePostsRequest,
@@ -26,6 +27,10 @@ function Connect() {
 
     if (activeMainTab === STRINGS.connect.tabs.questions) {
       dispatch(getAllQuestionsRequest());
+    }
+
+    if (activeMainTab === STRINGS.connect.tabs.groups) {
+      dispatch(getAllGroupsRequest());
     }
   }, [dispatch, activeMainTab]);
 
