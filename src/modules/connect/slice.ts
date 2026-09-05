@@ -18,13 +18,18 @@ import type {
 
 const initialState: ConnectState = {
   loading: false,
-  posts: [],
-  error: null,
 
-  page: 1,
-  limit: 10,
-  hasMore: true,
-  loadMoreLoading: false,
+  posts: [],
+
+  postsPagination: {
+    page: 1,
+    limit: 10,
+    hasMore: true,
+    loading: false,
+    loadMoreLoading: false,
+  },
+
+  error: null,
 
   helpfulLoading: {},
   helpfulSuccess: {},
@@ -41,10 +46,10 @@ const initialState: ConnectState = {
   hashtagSuggestions: [],
   hashtagSuggestionError: null,
 
+  // Comments
   getCommentsLoading: false,
   comments: [],
   getCommentsError: null,
-
   pageComments: 1,
   commentsLimit: 10,
   hasMoreComments: true,
@@ -57,8 +62,16 @@ const initialState: ConnectState = {
   postPollVoteLoading: false,
   postPollVoteError: null,
 
-  //Questions
+  // Questions
   questions: [],
+  questionsPagination: {
+    page: 1,
+    limit: 10,
+    hasMore: true,
+    loading: false,
+    loadMoreLoading: false,
+  },
+
   createQuestionLoading: false,
   createQuestionData: null,
   createQuestionError: null,
@@ -77,7 +90,9 @@ const initialState: ConnectState = {
   getQuestionAnswersLoading: false,
   getQuestionAnswersData: [],
   getQuestionAnswersError: null,
+
   previousQuestionAnswers: null,
+
   acceptAnswerLoading: false,
 };
 
@@ -88,19 +103,22 @@ const connectSlice = createSlice({
 
   reducers: {
     getAllPostsRequest: (state) => {
-      state.loading = true;
+      state.postsPagination.loading = true;
       state.error = null;
     },
 
     allPostsSuccess: (state, action: PayloadAction<Post[]>) => {
-      state.loading = false;
       state.posts = action.payload;
-      state.page = 1;
-      state.hasMore = action.payload.length === state.limit;
+
+      state.postsPagination.loading = false;
+      state.postsPagination.page = 1;
+
+      state.postsPagination.hasMore =
+        action.payload.length === state.postsPagination.limit;
     },
 
     allPostsFailure: (state, action: PayloadAction<string>) => {
-      state.loading = false;
+      state.postsPagination.loading = false;
       state.error = action.payload;
     },
 
@@ -108,18 +126,22 @@ const connectSlice = createSlice({
       state,
       _action: PayloadAction<{ page: number; limit: number }>,
     ) => {
-      state.loadMoreLoading = true;
+      state.postsPagination.loadMoreLoading = true;
     },
 
     loadMorePostsSuccess: (state, action: PayloadAction<Post[]>) => {
-      state.loadMoreLoading = false;
+      state.postsPagination.loadMoreLoading = false;
+
       state.posts = [...state.posts, ...action.payload];
-      state.page += 1;
-      state.hasMore = action.payload.length === state.limit;
+
+      state.postsPagination.page += 1;
+
+      state.postsPagination.hasMore =
+        action.payload.length === state.postsPagination.limit;
     },
 
     loadMorePostsFailure: (state, action: PayloadAction<string>) => {
-      state.loadMoreLoading = false;
+      state.postsPagination.loadMoreLoading = false;
       state.error = action.payload;
     },
 
@@ -562,14 +584,51 @@ const connectSlice = createSlice({
     getAllQuestionsRequest: (state) => {
       state.getAllQuestionsLoading = true;
       state.getAllQuestionsError = null;
+
+      state.questionsPagination.loading = true;
     },
 
     getAllQuestionsSuccess: (state, action: PayloadAction<Questions[]>) => {
       state.getAllQuestionsLoading = false;
       state.getAllQuestionsData = action.payload;
+
+      state.questionsPagination.loading = false;
+      state.questionsPagination.page = 1;
+
+      state.questionsPagination.hasMore =
+        action.payload.length === state.questionsPagination.limit;
     },
+
     getAllQuestionsFailure: (state, action: PayloadAction<string>) => {
       state.getAllQuestionsLoading = false;
+      state.getAllQuestionsError = action.payload;
+
+      state.questionsPagination.loading = false;
+    },
+
+    loadMoreQuestionsRequest: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number }>,
+    ) => {
+      state.questionsPagination.loadMoreLoading = true;
+    },
+
+    loadMoreQuestionsSuccess: (state, action: PayloadAction<Questions[]>) => {
+      state.questionsPagination.loadMoreLoading = false;
+
+      state.getAllQuestionsData = [
+        ...state.getAllQuestionsData,
+        ...action.payload,
+      ];
+
+      state.questionsPagination.page += 1;
+
+      state.questionsPagination.hasMore =
+        action.payload.length === state.questionsPagination.limit;
+    },
+
+    loadMoreQuestionsFailure: (state, action: PayloadAction<string>) => {
+      state.questionsPagination.loadMoreLoading = false;
       state.getAllQuestionsError = action.payload;
     },
 
@@ -891,6 +950,10 @@ export const {
   getAllQuestionsRequest,
   getAllQuestionsSuccess,
   getAllQuestionsFailure,
+
+  loadMoreQuestionsRequest,
+  loadMoreQuestionsSuccess,
+  loadMoreQuestionsFailure,
 
   upvoteQuestionRequest,
   upvoteQuestionSuccess,

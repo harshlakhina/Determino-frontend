@@ -1,4 +1,4 @@
-import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { useAppSelector } from "@/common/hooks/reduxHooks";
 
 import QuestionCard from "./questionCard";
 import CreateQuestionDialog from "./createQuestionDialog";
@@ -6,26 +6,22 @@ import PendingQuestion from "./pendingQuestion";
 import EmptyQuestionState from "./emptyQuestionState";
 import QuestionListSkeleton from "../skeleton/questionListSkeleton";
 import type { QuestionsListProps } from "../types";
-import { useEffect } from "react";
-import { getAllQuestionsRequest } from "../slice";
+import { Icon } from "@iconify/react";
+import { ICONS } from "@/common/constants/icons";
 
 const QuestionsList = ({
   isCreateQuestionOpen,
   onCloseCreateQuestion,
 }: QuestionsListProps) => {
-  const dispatch = useAppDispatch();
-  const { getAllQuestionsData, getAllQuestionsLoading } = useAppSelector(
+  const { getAllQuestionsData, questionsPagination } = useAppSelector(
     (state) => state.connect,
   );
-
-  useEffect(() => {
-    dispatch(getAllQuestionsRequest());
-  }, []);
+  const { loading, loadMoreLoading } = questionsPagination;
 
   return (
     <>
       <div className="w-full min-w-0 space-y-4">
-        {getAllQuestionsLoading ? (
+        {loading ? (
           <QuestionListSkeleton />
         ) : getAllQuestionsData.length === 0 ? (
           <EmptyQuestionState />
@@ -37,6 +33,15 @@ const QuestionsList = ({
               <QuestionCard key={question.id} question={question} />
             ),
           )
+        )}
+
+        {loadMoreLoading && (
+          <div className="flex w-full items-center justify-center">
+            <Icon
+              icon={ICONS.loading}
+              className="h-6 w-6 animate-spin text-text-primary"
+            />
+          </div>
         )}
       </div>
 

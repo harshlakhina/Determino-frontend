@@ -1,3 +1,10 @@
+export interface PaginationState {
+  page: number;
+  limit: number;
+  hasMore: boolean;
+  loading: boolean;
+  loadMoreLoading: boolean;
+}
 export interface QuestionAnswerAuthor {
   id: string;
   name: string;
@@ -219,10 +226,8 @@ export type ConnectState = {
   posts: Post[];
   questions: Questions[];
   error: string | null;
-  page: number;
-  limit: number;
-  hasMore: boolean;
-  loadMoreLoading: boolean;
+  postsPagination: PaginationState;
+
   helpfulLoading: Record<string, boolean>;
   helpfulSuccess: Record<string, boolean>;
   createPostLoading: boolean;
@@ -255,6 +260,7 @@ export type ConnectState = {
   getAllQuestionsLoading: boolean;
   getAllQuestionsData: Questions[];
   getAllQuestionsError: string | null;
+  questionsPagination: PaginationState;
 
   questionVoteLoading: Record<string, boolean>;
   answerVoteLoading: Record<string, boolean>;
@@ -476,4 +482,9 @@ export type QuestionAnswerFormValues = {
 export interface CreateQuestionAnswerPayload {
   questionId: string;
   content: string;
+}
+
+export interface ConnectLayoutProps {
+  activeMainTab: string;
+  setActiveMainTab: (tab: string) => void;
 }

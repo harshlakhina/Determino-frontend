@@ -1,14 +1,13 @@
-import { useState } from "react";
+import type { ConnectLayoutProps } from "../types";
 import ConnectHeader from "./connectHeader";
 import ConnectTabs from "./connectTabs";
 import { StudyGroups, ActiveStudyRooms, TrendingTopics } from "./sidebar";
 import { STRINGS } from "@/common/constants/string";
 
-function ConnectLayout() {
-  const [activeMainTab, setActiveMainTab] = useState<string>(
-    STRINGS.connect.tabs.posts,
-  );
-
+function ConnectLayout({
+  activeMainTab,
+  setActiveMainTab,
+}: ConnectLayoutProps) {
   const isFullWidthTab =
     activeMainTab === STRINGS.connect.tabs.questions ||
     activeMainTab === STRINGS.connect.tabs.groups ||

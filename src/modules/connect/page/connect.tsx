@@ -1,35 +1,83 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
-import { getAllPostsRequest, loadMorePostsRequest } from "../slice";
+import { STRINGS } from "@/common/constants/string";
+import {
+  getAllPostsRequest,
+  getAllQuestionsRequest,
+  loadMorePostsRequest,
+  loadMoreQuestionsRequest,
+} from "../slice";
 import { store } from "@/store/store";
 import ConnectLayout from "../components/connectLayout";
+
 function Connect() {
   const dispatch = useAppDispatch();
 
-  useEffect(() => {
-    dispatch(getAllPostsRequest());
-  }, [dispatch]);
+  const [activeMainTab, setActiveMainTab] = useState<string>(
+    STRINGS.connect.tabs.posts,
+  );
 
+  // Initial API call based on active tab
+  useEffect(() => {
+    if (activeMainTab === STRINGS.connect.tabs.posts) {
+      dispatch(getAllPostsRequest());
+      return;
+    }
+
+    if (activeMainTab === STRINGS.connect.tabs.questions) {
+      dispatch(getAllQuestionsRequest());
+    }
+  }, [dispatch, activeMainTab]);
+
+  // Infinite scroll
   useEffect(() => {
     const scrollContainer = document.getElementById("connect-feed-scroll");
+
     if (!scrollContainer) return;
 
     const handleScroll = () => {
-      const { page, limit, hasMore, loadMoreLoading, loading } =
-        store.getState().connect;
+      const state = store.getState().connect;
 
-      const scrollTop = scrollContainer.scrollTop;
-      const clientHeight = scrollContainer.clientHeight;
-      const scrollHeight = scrollContainer.scrollHeight;
+      const { scrollTop, clientHeight, scrollHeight } = scrollContainer;
 
       const threshold = 250;
+
       const reachedBottom =
         scrollTop + clientHeight >= scrollHeight - threshold;
 
       if (!reachedBottom) return;
-      if (loading || loadMoreLoading || !hasMore) return;
 
-      dispatch(loadMorePostsRequest({ page: page + 1, limit }));
+      // Posts pagination
+      if (activeMainTab === STRINGS.connect.tabs.posts) {
+        const { page, limit, hasMore, loading, loadMoreLoading } =
+          state.postsPagination;
+
+        if (loading || loadMoreLoading || !hasMore) return;
+
+        dispatch(
+          loadMorePostsRequest({
+            page: page + 1,
+            limit,
+          }),
+        );
+
+        return;
+      }
+
+      // Questions pagination
+      if (activeMainTab === STRINGS.connect.tabs.questions) {
+        const { page, limit, hasMore, loading, loadMoreLoading } =
+          state.questionsPagination;
+
+        if (loading || loadMoreLoading || !hasMore) return;
+
+        dispatch(
+          loadMoreQuestionsRequest({
+            page: page + 1,
+            limit,
+          }),
+        );
+      }
     };
 
     scrollContainer.addEventListener("scroll", handleScroll);
@@ -37,9 +85,14 @@ function Connect() {
     return () => {
       scrollContainer.removeEventListener("scroll", handleScroll);
     };
-  }, [dispatch]);
+  }, [dispatch, activeMainTab]);
 
-  return <ConnectLayout />;
+  return (
+    <ConnectLayout
+      activeMainTab={activeMainTab}
+      setActiveMainTab={setActiveMainTab}
+    />
+  );
 }
 
 export default Connect;
