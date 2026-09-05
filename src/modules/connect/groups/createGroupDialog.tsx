@@ -11,8 +11,11 @@ import type { CreateGroupDialogProps, CreateGroupFormValues } from "../types";
 import { createGroupSchema } from "../utils";
 import CreateGroupDialogFooter from "./createGroupDialogFooter";
 import CreateGroupDialogHeader from "./createGroupDialogHeader";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { createGroupRequest } from "../slice";
 
 function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
+  const dispatch = useAppDispatch();
   const methods = useForm<CreateGroupFormValues>({
     defaultValues: {
       name: "",
@@ -21,12 +24,17 @@ function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
     resolver: yupResolver(createGroupSchema),
   });
 
-  const { handleSubmit, watch } = methods;
+  const { createGroupLoading } = useAppSelector((state) => state.connect);
+
+  const { handleSubmit, watch, setValue } = methods;
   const groupName = watch("name");
   const { createGroups } = STRINGS.connect;
 
   const onSubmit = (data: CreateGroupFormValues) => {
-    console.log("Create group:", data);
+    dispatch(createGroupRequest(data));
+
+    setValue("description", "");
+    setValue("name", "");
     onClose();
   };
 
@@ -82,6 +90,7 @@ function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
           <CreateGroupDialogFooter
             onClose={onClose}
             disabled={!groupName?.trim()}
+            loading={createGroupLoading}
           />
         </form>
       </FormProvider>

@@ -5,6 +5,23 @@ export interface PaginationState {
   loading: boolean;
   loadMoreLoading: boolean;
 }
+
+export interface CreateGroupPayload {
+  name: string;
+  description?: string;
+}
+
+export interface Group {
+  id: string;
+  name: string;
+  description: string;
+  createdAt: string;
+  memberCount: number;
+  isJoined: boolean;
+  myRole: "ADMIN" | "MEMBER";
+  conversationId?: string;
+  isPending?: boolean;
+}
 export interface QuestionAnswerAuthor {
   id: string;
   name: string;
@@ -275,6 +292,15 @@ export type ConnectState = {
   previousQuestionAnswers: QuestionAnswer[] | null;
 
   acceptAnswerLoading: boolean;
+
+  //groups
+  getGroupsData: Group[];
+  getGroupsLoading: boolean;
+  getGroupsError: string | null;
+
+  createGroupLoading: boolean;
+  createGroupData: Group | null;
+  createGroupError: string | null;
 };
 
 export interface PostCardProps {
@@ -526,4 +552,5 @@ export interface CreateGroupDialogHeaderProps {
 export interface CreateGroupDialogFooterProps {
   onClose: () => void;
   disabled?: boolean;
+  loading:boolean
 }

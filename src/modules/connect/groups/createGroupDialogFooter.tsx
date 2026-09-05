@@ -5,6 +5,7 @@ import type { CreateGroupDialogFooterProps } from "../types";
 function CreateGroupDialogFooter({
   onClose,
   disabled = false,
+  loading,
 }: CreateGroupDialogFooterProps) {
   const { createGroups } = STRINGS.connect;
 
@@ -20,7 +21,9 @@ function CreateGroupDialogFooter({
 
       <LoadingButton
         type="submit"
-        disabled={disabled}
+        disabled={disabled || loading}
+        loadingText={createGroups.createGroupLoading}
+        loading={loading}
         fullWidth={false}
         className="!h-9 !w-auto !rounded-[10px] !px-5 !text-[14px]"
       >

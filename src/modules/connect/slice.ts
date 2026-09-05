@@ -1,9 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   ConnectState,
+  CreateGroupPayload,
   CreatePostPayload,
   CreateQuestionAnswerPayload,
   CreateQuestionPayload,
+  Group,
   HashtagSuggestion,
   Post,
   PostComment,
@@ -94,6 +96,15 @@ const initialState: ConnectState = {
   previousQuestionAnswers: null,
 
   acceptAnswerLoading: false,
+
+  //groups
+  getGroupsData: [],
+  getGroupsLoading: false,
+  getGroupsError: null,
+
+  createGroupLoading: false,
+  createGroupData: null,
+  createGroupError: null,
 };
 
 const connectSlice = createSlice({
@@ -880,6 +891,49 @@ const connectSlice = createSlice({
       }
       state.acceptAnswerLoading = false;
     },
+
+    createGroupRequest: (state, action: PayloadAction<CreateGroupPayload>) => {
+      state.createGroupLoading = true;
+      state.createGroupError = null;
+
+      const tempGroup: Group = {
+        id: `temp-${Date.now()}`,
+        name: action.payload.name,
+        description: action.payload.description || "",
+        createdAt: new Date().toISOString(),
+        memberCount: 1,
+        isJoined: true,
+        myRole: "ADMIN",
+        conversationId: "",
+        isPending: true,
+      };
+
+      // Add pending group immediately
+      state.getGroupsData.unshift(tempGroup);
+    },
+
+    createGroupSuccess: (state, action: PayloadAction<Group>) => {
+      state.createGroupLoading = false;
+      state.createGroupData = action.payload;
+
+      const tempGroupIdx = state.getGroupsData.findIndex(
+        (group) => group.isPending,
+      );
+
+      if (tempGroupIdx !== -1) {
+        state.getGroupsData[tempGroupIdx] = action.payload;
+      }
+    },
+
+    createGroupFailure: (state, action: PayloadAction<string>) => {
+      state.createGroupLoading = false;
+      state.createGroupError = action.payload;
+
+      // Remove pending group
+      state.getGroupsData = state.getGroupsData.filter(
+        (group) => !group.isPending,
+      );
+    },
   },
 });
 
@@ -982,5 +1036,9 @@ export const {
   acceptAnswerRequest,
   acceptAnswerSuccess,
   acceptAnswerFailure,
+
+  createGroupRequest,
+  createGroupSuccess,
+  createGroupFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

@@ -71,6 +71,9 @@ import {
   loadMoreQuestionsRequest,
   loadMoreQuestionsSuccess,
   loadMoreQuestionsFailure,
+  createGroupRequest,
+  createGroupSuccess,
+  createGroupFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -542,6 +545,27 @@ function* handleAcceptAnswer(
   }
 }
 
+function* handleCreateGroup(
+  action: ReturnType<typeof createGroupRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.createGroup,
+      action.payload,
+    );
+
+    yield put(createGroupSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.createGroupFailed,
+    );
+
+    yield put(createGroupFailure(errorMessage));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -577,6 +601,8 @@ export function* connectSaga() {
   );
 
   yield takeLatest(acceptAnswerRequest.type, handleAcceptAnswer);
+
+  yield takeLatest(createGroupRequest.type, handleCreateGroup);
 }
 
 export default connectSaga;

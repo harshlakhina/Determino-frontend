@@ -716,6 +716,7 @@ export const STRINGS = {
 
       searchPlaceholder: "Search Groups...",
       createGroupBtn: "Create Group",
+      createGroupLoading: "Creating...",
     },
 
     questionDetail: {
@@ -836,6 +837,8 @@ export const STRINGS = {
       upVoteFailed: "Up Vote API failed",
       createQuestionAnswerFailed: "Failed to post answer",
       fetchQuestionAnswersFailed: "Failed to fetch answers.",
+
+      createGroupFailed: "Failed to create group. Please try again.",
     },
     relativeTime: {
       justNow: "Just now",

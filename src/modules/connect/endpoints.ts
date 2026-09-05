@@ -31,4 +31,7 @@ export const CONNECT_ENDPOINTS = {
     `post/answer/${answerId}/vote`,
 
   acceptAnswer: (answerId: string) => `post/answer/${answerId}/accept`,
+
+  //groups
+  createGroup: "group",
 };
