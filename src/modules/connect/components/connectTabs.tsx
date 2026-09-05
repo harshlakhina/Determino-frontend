@@ -21,6 +21,10 @@ function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
     setIsCreateQuestionOpen(false);
   }, []);
 
+  const handleCloseCreateGroups = useCallback(() => {
+    setIsCreateGroupOpen(false);
+  }, []);
+
   const renderTabContent = () => {
     switch (activeMainTab) {
       case STRINGS.connect.tabs.posts:
@@ -35,7 +39,7 @@ function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
         );
 
       case STRINGS.connect.tabs.groups:
-        return <GroupsList isCreateGroupOpen={isCreateGroupOpen} />;
+        return <GroupsList isCreateGroupOpen={isCreateGroupOpen} onCloseCreateGroups={handleCloseCreateGroups} />;
 
       default:
         return null;

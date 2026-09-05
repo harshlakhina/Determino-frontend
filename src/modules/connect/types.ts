@@ -499,6 +499,7 @@ export type GroupsHeaderProps = {
 
 export type GroupListProps = {
   isCreateGroupOpen: boolean;
+  onCloseCreateGroups: () => void;
 };
 
 export type GroupTab = "my-groups" | "discover" | "trending";
@@ -506,4 +507,23 @@ export type GroupTab = "my-groups" | "discover" | "trending";
 export interface GroupsTabsProps {
   activeTab: GroupTab;
   onTabChange: (tab: GroupTab) => void;
+}
+
+export interface CreateGroupDialogProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export interface CreateGroupFormValues {
+  name: string;
+  description: string;
+}
+
+export interface CreateGroupDialogHeaderProps {
+  onClose: () => void;
+}
+
+export interface CreateGroupDialogFooterProps {
+  onClose: () => void;
+  disabled?: boolean;
 }

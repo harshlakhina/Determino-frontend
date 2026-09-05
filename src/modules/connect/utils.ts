@@ -2,6 +2,7 @@ import * as yup from "yup";
 import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
 import type {
+  CreateGroupFormValues,
   CreatePostFormValues,
   CreateQuestionPayload,
   FilterTabItem,
@@ -115,6 +116,30 @@ export const creatQuestionSchema: yup.ObjectSchema<CreateQuestionPayload> =
       .max(500, STRINGS.connect.validation.contentMax),
 
     hashtags: yup.array().of(yup.string().required()).default([]),
+  });
+
+export const createGroupSchema: yup.ObjectSchema<CreateGroupFormValues> =
+  yup.object({
+    name: yup
+      .string()
+      .required(STRINGS.connect.validation.groupNameRequired)
+      .test(
+        "not-empty",
+        STRINGS.connect.validation.groupNameRequired,
+        (value) => !!value?.trim(),
+      )
+      .min(3, STRINGS.connect.validation.groupNameMin)
+      .max(80, STRINGS.connect.validation.groupNameMax),
+
+    description: yup
+      .string()
+      .required(STRINGS.connect.validation.groupDescriptionRequired)
+      .test(
+        "not-empty",
+        STRINGS.connect.validation.groupDescriptionRequired,
+        (value) => !!value?.trim(),
+      )
+      .max(300, STRINGS.connect.validation.groupDescriptionMax),
   });
 
 export const mainTabsData: MainTabItem[] = [

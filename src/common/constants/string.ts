@@ -701,6 +701,19 @@ export const STRINGS = {
     },
 
     createGroups: {
+      titleInputPlaceholder: "Start a Study Group",
+
+      nameLabel: "Group Name",
+      namePlaceholder: "e.g. SSC CGL Warriors",
+
+      descriptionLabel: "What's this group about?",
+      optionalLabel: "(optional)",
+      descriptionPlaceholder:
+        "Tell aspirants what they'll get from joining — daily practice, doubt-solving, accountability...",
+
+      adminInfo:
+        "You'll automatically become the group's first admin — you can promote others to help manage it anytime.",
+
       searchPlaceholder: "Search Groups...",
       createGroupBtn: "Create Group",
     },
@@ -801,6 +814,11 @@ export const STRINGS = {
       contentMax: "Post cannot exceed 500 characters.",
       urlRequired: "URL is required",
       urlInvalid: "Please enter a valid URL",
+      groupNameRequired: "Group name is required",
+      groupNameMin: "Group name must be at least 3 characters",
+      groupNameMax: "Group name must be less than 80 characters",
+      groupDescriptionMax: "Description must be less than 300 characters",
+      groupDescriptionRequired: "Group description is required",
     },
     toast: {
       fetchPostsFailed: "Failed to fetch posts",

@@ -63,6 +63,7 @@ export const ICONS = {
   userRoundedDuotone: "solar:user-rounded-bold-duotone",
   plus: "mdi:plus",
   arrowUp: "akar-icons:arrow-up",
+  info: "mdi:information-outline",
 
   // Features Landing
   accountGroup: "mdi:account-group",

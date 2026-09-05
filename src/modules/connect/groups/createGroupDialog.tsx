@@ -1,0 +1,92 @@
+import { yupResolver } from "@hookform/resolvers/yup";
+import { Icon } from "@iconify/react";
+import { FormProvider, useForm } from "react-hook-form";
+
+import Dialog from "@/common/components/dialog";
+import RHFTextField from "@/common/form/rhfTextField";
+import { ICONS } from "@/common/constants/icons";
+import { STRINGS } from "@/common/constants/string";
+
+import type { CreateGroupDialogProps, CreateGroupFormValues } from "../types";
+import { createGroupSchema } from "../utils";
+import CreateGroupDialogFooter from "./createGroupDialogFooter";
+import CreateGroupDialogHeader from "./createGroupDialogHeader";
+
+function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
+  const methods = useForm<CreateGroupFormValues>({
+    defaultValues: {
+      name: "",
+      description: "",
+    },
+    resolver: yupResolver(createGroupSchema),
+  });
+
+  const { handleSubmit, watch } = methods;
+  const groupName = watch("name");
+  const { createGroups } = STRINGS.connect;
+
+  const onSubmit = (data: CreateGroupFormValues) => {
+    console.log("Create group:", data);
+    onClose();
+  };
+
+  return (
+    <Dialog open={open} onClose={onClose}>
+      <FormProvider {...methods}>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex max-h-[85vh] w-full max-w-[680px] flex-col overflow-hidden rounded-[20px] bg-white"
+        >
+          <CreateGroupDialogHeader onClose={onClose} />
+
+          <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6">
+            <div>
+              <h2 className="mb-1.5 text-[13px] font-bold text-[#686C7E]">
+                {createGroups.nameLabel}
+              </h2>
+              <RHFTextField
+                name="name"
+                placeholder={createGroups.namePlaceholder}
+                className="!h-[48px] rounded-[12px] border border-primary-600 bg-white px-3.5 text-[15px] shadow-none ring-0 placeholder:text-[#777] focus:ring-0"
+              />
+            </div>
+
+            <div className="mt-4">
+              <h2 className="mb-1.5 text-[13px] font-bold text-[#686C7E]">
+                {createGroups.descriptionLabel}{" "}
+                <span className="font-normal">
+                  {createGroups.optionalLabel}
+                </span>
+              </h2>
+
+              <RHFTextField
+                name="description"
+                multiline
+                placeholder={createGroups.descriptionPlaceholder}
+                className="!h-[82px] !min-h-[82px] resize-none rounded-[12px] border border-neutral-200 bg-white p-3.5 text-[14px] font-normal leading-5 shadow-none ring-0 placeholder:text-[#777] focus:border-primary-600 focus:ring-0"
+              />
+            </div>
+
+            <div className="mt-3 flex items-start gap-2 rounded-[14px] bg-[#F1EFFF] px-3.5 py-2">
+              <Icon
+                icon={ICONS.info}
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#5146E5]"
+              />
+
+              <p className="text-[13px] leading-5 text-[#5146E5]">
+                {createGroups.adminInfo}
+              </p>
+            </div>
+          </div>
+
+          <CreateGroupDialogFooter
+            onClose={onClose}
+            disabled={!groupName?.trim()}
+          />
+        </form>
+      </FormProvider>
+    </Dialog>
+  );
+}
+
+export default CreateGroupDialog;
