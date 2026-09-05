@@ -297,9 +297,12 @@ export type ConnectState = {
   getGroupsData: Group[];
   getGroupsLoading: boolean;
   getGroupsError: string | null;
+  groupsPagination: PaginationState;
+
+  joinGroupLoading: Record<string, boolean>;
+  joinGroupError: Record<string, string | null>;
 
   createGroupLoading: boolean;
-  groupsPagination: PaginationState;
   createGroupData: Group | null;
   createGroupError: string | null;
 };

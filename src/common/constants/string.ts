@@ -761,6 +761,14 @@ export const STRINGS = {
       activeNow: "Active now",
       join: "Join",
     },
+    groups: {
+      admin: "Admin",
+      member: "member",
+      members: "members",
+      openGroup: "Open Group",
+      joining: "Joining...",
+      join: "Join",
+    },
     trendingTopics: {
       title: "Trending Topics",
       viewAll: "View All",
@@ -844,6 +852,7 @@ export const STRINGS = {
 
       createGroupFailed: "Failed to create group. Please try again.",
       fetchGroupsFailed: "Failed to fetch Study Groups",
+      failedJoinGroup: "Failed to join group",
     },
     relativeTime: {
       justNow: "Just now",

@@ -1,6 +1,15 @@
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import type { GroupCardProps } from "../types";
+import { joinGroupRequest } from "../slice";
+import { STRINGS } from "@/common/constants/string";
 
 function GroupCard({ group }: GroupCardProps) {
+  const { groups } = STRINGS.connect;
+  const dispatch = useAppDispatch();
+  const isJoining = useAppSelector(
+    (state) => state.connect.joinGroupLoading[group.id] ?? false,
+  );
+
   const initials = group.name
     .split(" ")
     .map((word) => word[0])
@@ -9,7 +18,9 @@ function GroupCard({ group }: GroupCardProps) {
     .toUpperCase();
 
   const isAdmin = group.myRole === "ADMIN";
-
+  function handleJoinGroup() {
+    dispatch(joinGroupRequest(group.id));
+  }
   return (
     <div className="rounded-[16px] border border-neutral-200 bg-white p-4">
       <div className="flex items-start gap-3">
@@ -25,13 +36,14 @@ function GroupCard({ group }: GroupCardProps) {
 
             {isAdmin && (
               <span className="shrink-0 text-[11px] font-semibold text-primary-600">
-                Admin
+                {groups.admin}
               </span>
             )}
           </div>
 
           <p className="mt-1 text-[12px] text-text-secondary">
-            {group.memberCount} {group.memberCount === 1 ? "member" : "members"}
+            {group.memberCount}{" "}
+            {group.memberCount === 1 ? groups.member : groups.members}
           </p>
         </div>
       </div>
@@ -48,14 +60,16 @@ function GroupCard({ group }: GroupCardProps) {
             type="button"
             className="w-full rounded-[10px] bg-primary-500 px-4 py-2 text-[13px] font-semibold text-white"
           >
-            Open Group
+            {groups.openGroup}
           </button>
         ) : (
           <button
             type="button"
-            className="w-full rounded-[10px] border border-primary-500 px-4 py-2 text-[13px] font-semibold text-primary-500"
+            onClick={handleJoinGroup}
+            disabled={isJoining}
+            className="w-full rounded-[10px] border border-primary-500 px-4 py-2 text-[13px] font-semibold text-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Join Group
+            {isJoining ? groups.joining : groups.join}
           </button>
         )}
       </div>

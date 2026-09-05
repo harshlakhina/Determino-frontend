@@ -35,4 +35,5 @@ export const CONNECT_ENDPOINTS = {
   //groups
   createGroup: "group",
   getAllGroups: "group",
+  joinGroup: (groupId: string) => `group/${groupId}/join`,
 };

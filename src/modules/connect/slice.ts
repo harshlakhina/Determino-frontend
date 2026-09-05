@@ -109,6 +109,10 @@ const initialState: ConnectState = {
   getGroupsLoading: false,
   getGroupsError: null,
 
+  // Join Group
+  joinGroupLoading: {},
+  joinGroupError: {},
+
   createGroupLoading: false,
   createGroupData: null,
   createGroupError: null,
@@ -956,6 +960,41 @@ const connectSlice = createSlice({
         (group) => !group.isPending,
       );
     },
+
+    joinGroupRequest: (state, action: PayloadAction<string>) => {
+      const groupId = action.payload;
+
+      state.joinGroupLoading[groupId] = true;
+      state.joinGroupError[groupId] = null;
+
+      const group = state.getGroupsData.find((group) => group.id === groupId);
+
+      if (!group) return;
+
+      group.isJoined = true;
+      group.myRole = "MEMBER";
+      group.memberCount += 1;
+    },
+
+    joinGroupSuccess: (state, action: PayloadAction<string>) => {
+      const groupId = action.payload;
+
+      state.joinGroupLoading[groupId] = false;
+      state.joinGroupError[groupId] = null;
+    },
+
+    joinGroupFailure: (
+      state,
+      action: PayloadAction<{
+        groupId: string;
+        error: string;
+      }>,
+    ) => {
+      const { groupId, error } = action.payload;
+
+      state.joinGroupLoading[groupId] = false;
+      state.joinGroupError[groupId] = error;
+    },
   },
 });
 
@@ -1066,5 +1105,9 @@ export const {
   createGroupRequest,
   createGroupSuccess,
   createGroupFailure,
+
+  joinGroupRequest,
+  joinGroupSuccess,
+  joinGroupFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;
