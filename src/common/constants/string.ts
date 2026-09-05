@@ -700,6 +700,11 @@ export const STRINGS = {
       askQuestionButton: "Ask Question",
     },
 
+    createGroups: {
+      searchPlaceholder: "Search Groups...",
+      createGroupBtn: "Create Group",
+    },
+
     questionDetail: {
       backToQuestions: "Back to Questions",
 

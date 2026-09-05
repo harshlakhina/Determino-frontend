@@ -488,3 +488,22 @@ export interface ConnectLayoutProps {
   activeMainTab: string;
   setActiveMainTab: (tab: string) => void;
 }
+
+export type GroupsFormValues = {
+  search: string;
+};
+
+export type GroupsHeaderProps = {
+  onCreateGroup: () => void;
+};
+
+export type GroupListProps = {
+  isCreateGroupOpen: boolean;
+};
+
+export type GroupTab = "my-groups" | "discover" | "trending";
+
+export interface GroupsTabsProps {
+  activeTab: GroupTab;
+  onTabChange: (tab: GroupTab) => void;
+}

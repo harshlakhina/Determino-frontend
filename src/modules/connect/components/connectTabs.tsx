@@ -6,6 +6,8 @@ import { PostList } from "../posts";
 import type { ConnectTabsProps } from "../types";
 import { QuestionsList } from "../quetions";
 import QuestionsHeader from "../quetions/questionsHeader";
+import GroupsList from "../groups/groupsList";
+import GroupsHeader from "../groups/groupsHeader";
 
 function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
   const [activeFilterTab, setActiveFilterTab] = useState<string>(
@@ -13,6 +15,7 @@ function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
   );
 
   const [isCreateQuestionOpen, setIsCreateQuestionOpen] = useState(false);
+  const [isCreateGroupOpen, setIsCreateGroupOpen] = useState(false);
 
   const handleCloseCreateQuestion = useCallback(() => {
     setIsCreateQuestionOpen(false);
@@ -30,6 +33,9 @@ function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
             onCloseCreateQuestion={handleCloseCreateQuestion}
           />
         );
+
+      case STRINGS.connect.tabs.groups:
+        return <GroupsList isCreateGroupOpen={isCreateGroupOpen} />;
 
       default:
         return null;
@@ -87,26 +93,34 @@ function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
       )}
 
       {/* Filter Tabs */}
-      <div className="flex min-w-0 items-center gap-3 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {filterTabsData.map((tab) => {
-          const isActive = activeFilterTab === tab.label;
+      {activeMainTab === STRINGS.connect.tabs.posts && (
+        <div className="flex min-w-0 items-center gap-3 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {filterTabsData.map((tab) => {
+            const isActive = activeFilterTab === tab.label;
 
-          return (
-            <button
-              key={tab.label}
-              type="button"
-              onClick={() => setActiveFilterTab(tab.label)}
-              className={`shrink-0 rounded-full px-5 py-2 text-[13px] font-semibold transition-colors ${
-                isActive
-                  ? "bg-primary-600 text-white"
-                  : "border border-border-default bg-white text-text-secondary hover:border-primary-600 hover:text-primary-600"
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
+            return (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => setActiveFilterTab(tab.label)}
+                className={`shrink-0 rounded-full px-5 py-2 text-[13px] font-semibold transition-colors ${
+                  isActive
+                    ? "bg-primary-600 text-white"
+                    : "border border-border-default bg-white text-text-secondary hover:border-primary-600 hover:text-primary-600"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {activeMainTab === STRINGS.connect.tabs.groups && (
+        <div className="mt-4 min-w-0">
+          <GroupsHeader onCreateGroup={() => setIsCreateGroupOpen(true)} />
+        </div>
+      )}
 
       {/* Tab Content */}
       <div className="mt-2 min-w-0">{renderTabContent()}</div>
