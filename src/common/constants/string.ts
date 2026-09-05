@@ -634,8 +634,8 @@ export const STRINGS = {
     tabs: {
       posts: "Posts",
       questions: "Questions",
-      groups: "Groups",
-      studyRooms: "Study Rooms",
+      groups: "Study Groups",
+      challenges: "Challenges",
     },
     filters: {
       forYou: "For You",
@@ -684,6 +684,49 @@ export const STRINGS = {
       newHashtag: "New hashtag",
       hashtagsHint: "Add hashtags to help people discover your post.",
     },
+    createQuestion: {
+      titleInputPlaceholder: "How do I approach Data Interpretation faster?",
+      detailInputPlaceholder:
+        "Share what you’ve tried, where you’re stuck, or any context that’ll help others answer better...",
+      createQuestionButton: "Post Question",
+      cancelButton: "Cancel",
+      addTags: "Add tags",
+      hashtagPlaceholder: "Add a hashtag...",
+      searchingHashtags: "Searching...",
+      suggestions: "Suggestions",
+      newHashtag: "New hashtag",
+      hashtagsHint: "Add hashtags to help people discover your post.",
+      searchPlaceholder: "Search questions...",
+      askQuestionButton: "Ask Question",
+    },
+
+    questionDetail: {
+      backToQuestions: "Back to Questions",
+
+      notFound: {
+        title: "Question not found",
+        description: "This question is not available.",
+      },
+
+      question: {
+        upvote: "Upvote",
+        upvoted: "Upvoted",
+        answer: "Answer",
+        answers: "Answers",
+        save: "Save",
+        saved: "Saved",
+        share: "Share",
+      },
+
+      answer: {
+        title: "Your Answer",
+        description: "Share your approach, explanation, or helpful tips.",
+        placeholder: "Share your approach or explanation...",
+        submit: "Post Answer",
+        loading: "Posting...",
+      },
+    },
+
     emptyState: {
       title: "No posts yet",
       description:
@@ -764,6 +807,12 @@ export const STRINGS = {
       fetchCommentsFailed: "Failed to fetch comments",
       createCommentFailed: "Failed to create comment",
       pollVoteFailed: "Failed to vote on poll",
+
+      createQuestionFailed: "Failed to create Question",
+      fetchQuestionsFailed: "Failed to fetch Questions",
+      upVoteFailed: "Up Vote API failed",
+      createQuestionAnswerFailed: "Failed to post answer",
+      fetchQuestionAnswersFailed: "Failed to fetch answers.",
     },
     relativeTime: {
       justNow: "Just now",

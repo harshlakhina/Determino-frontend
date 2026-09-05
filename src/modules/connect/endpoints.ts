@@ -17,4 +17,18 @@ export const CONNECT_ENDPOINTS = {
 
   commentLike: (commentId: string) => `post/comment/${commentId}/like`,
   deleteCommentLike: (commentId: string) => `post/comment/${commentId}/like`,
+
+  //questions
+  createQuestion: "post/question",
+  getAllQuestions: "post/question",
+  createQuestionAnswer: (questionId: string) =>
+    `post/question/${questionId}/answer`,
+  getQuestionAnswers: (questionId: string) =>
+    `post/question/${questionId}/answer`,
+
+  voteQuestionAnswer: (answerId: string) => `post/answer/${answerId}/vote`,
+  deleteVoteQuestionAnswer: (answerId: string) =>
+    `post/answer/${answerId}/vote`,
+
+  acceptAnswer: (answerId: string) => `post/answer/${answerId}/accept`,
 };

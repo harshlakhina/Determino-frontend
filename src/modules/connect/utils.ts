@@ -3,6 +3,7 @@ import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
 import type {
   CreatePostFormValues,
+  CreateQuestionPayload,
   FilterTabItem,
   MainTabItem,
   StudyGroupItem,
@@ -90,6 +91,32 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
     pollOptions: yup.array().of(yup.string().defined()).default([]),
   });
 
+export const creatQuestionSchema: yup.ObjectSchema<CreateQuestionPayload> =
+  yup.object({
+    title: yup
+      .string()
+      .required(STRINGS.connect.validation.titleRequired)
+      .test(
+        "not-empty",
+        STRINGS.connect.validation.titleRequired,
+        (value) => !!value?.trim(),
+      )
+      .min(10, STRINGS.connect.validation.titleMin)
+      .max(100, STRINGS.connect.validation.titleMax),
+
+    content: yup
+      .string()
+      .required(STRINGS.connect.validation.contentRequired)
+      .test(
+        "not-empty",
+        STRINGS.connect.validation.contentRequired,
+        (value) => !!value?.trim(),
+      )
+      .max(500, STRINGS.connect.validation.contentMax),
+
+    hashtags: yup.array().of(yup.string().required()).default([]),
+  });
+
 export const mainTabsData: MainTabItem[] = [
   {
     label: STRINGS.connect.tabs.posts,
@@ -104,8 +131,8 @@ export const mainTabsData: MainTabItem[] = [
     icon: ICONS.usersGroupLinear,
   },
   {
-    label: STRINGS.connect.tabs.studyRooms,
-    icon: ICONS.calendar,
+    label: STRINGS.connect.tabs.challenges,
+    icon: ICONS.challengeTrophy,
   },
 ];
 

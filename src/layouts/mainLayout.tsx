@@ -5,9 +5,8 @@ import { ROUTES } from "@/common/constants/routes";
 function MainLayout() {
   const { pathname } = useLocation();
 
-  const hideBottomNavRoutes = [ROUTES.focusSetup];
-
-  const hideBottomNav = hideBottomNavRoutes.includes(pathname);
+  const hideBottomNav =
+    pathname === ROUTES.focusSetup || pathname.startsWith("/connect/questions/");
 
   return (
     <div className="min-h-dvh bg-background-secondary">

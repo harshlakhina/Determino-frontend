@@ -2,11 +2,15 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   ConnectState,
   CreatePostPayload,
+  CreateQuestionAnswerPayload,
+  CreateQuestionPayload,
   HashtagSuggestion,
   Post,
   PostComment,
   PostPollVoteFailure,
   PostPollVotePayload,
+  QuestionAnswer,
+  Questions,
   UploadAttachmentError,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
@@ -14,13 +18,18 @@ import type {
 
 const initialState: ConnectState = {
   loading: false,
-  posts: [],
-  error: null,
 
-  page: 1,
-  limit: 10,
-  hasMore: true,
-  loadMoreLoading: false,
+  posts: [],
+
+  postsPagination: {
+    page: 1,
+    limit: 10,
+    hasMore: true,
+    loading: false,
+    loadMoreLoading: false,
+  },
+
+  error: null,
 
   helpfulLoading: {},
   helpfulSuccess: {},
@@ -37,10 +46,10 @@ const initialState: ConnectState = {
   hashtagSuggestions: [],
   hashtagSuggestionError: null,
 
+  // Comments
   getCommentsLoading: false,
   comments: [],
   getCommentsError: null,
-
   pageComments: 1,
   commentsLimit: 10,
   hasMoreComments: true,
@@ -52,6 +61,39 @@ const initialState: ConnectState = {
 
   postPollVoteLoading: false,
   postPollVoteError: null,
+
+  // Questions
+  questions: [],
+  questionsPagination: {
+    page: 1,
+    limit: 10,
+    hasMore: true,
+    loading: false,
+    loadMoreLoading: false,
+  },
+
+  createQuestionLoading: false,
+  createQuestionData: null,
+  createQuestionError: null,
+
+  getAllQuestionsLoading: false,
+  getAllQuestionsData: [],
+  getAllQuestionsError: null,
+
+  questionVoteLoading: {},
+  answerVoteLoading: {},
+
+  createQuestionAnswerLoading: false,
+  createQuestionAnswerData: null,
+  createQuestionAnswerError: null,
+
+  getQuestionAnswersLoading: false,
+  getQuestionAnswersData: [],
+  getQuestionAnswersError: null,
+
+  previousQuestionAnswers: null,
+
+  acceptAnswerLoading: false,
 };
 
 const connectSlice = createSlice({
@@ -61,19 +103,22 @@ const connectSlice = createSlice({
 
   reducers: {
     getAllPostsRequest: (state) => {
-      state.loading = true;
+      state.postsPagination.loading = true;
       state.error = null;
     },
 
     allPostsSuccess: (state, action: PayloadAction<Post[]>) => {
-      state.loading = false;
       state.posts = action.payload;
-      state.page = 1;
-      state.hasMore = action.payload.length === state.limit;
+
+      state.postsPagination.loading = false;
+      state.postsPagination.page = 1;
+
+      state.postsPagination.hasMore =
+        action.payload.length === state.postsPagination.limit;
     },
 
     allPostsFailure: (state, action: PayloadAction<string>) => {
-      state.loading = false;
+      state.postsPagination.loading = false;
       state.error = action.payload;
     },
 
@@ -81,18 +126,22 @@ const connectSlice = createSlice({
       state,
       _action: PayloadAction<{ page: number; limit: number }>,
     ) => {
-      state.loadMoreLoading = true;
+      state.postsPagination.loadMoreLoading = true;
     },
 
     loadMorePostsSuccess: (state, action: PayloadAction<Post[]>) => {
-      state.loadMoreLoading = false;
+      state.postsPagination.loadMoreLoading = false;
+
       state.posts = [...state.posts, ...action.payload];
-      state.page += 1;
-      state.hasMore = action.payload.length === state.limit;
+
+      state.postsPagination.page += 1;
+
+      state.postsPagination.hasMore =
+        action.payload.length === state.postsPagination.limit;
     },
 
     loadMorePostsFailure: (state, action: PayloadAction<string>) => {
-      state.loadMoreLoading = false;
+      state.postsPagination.loadMoreLoading = false;
       state.error = action.payload;
     },
 
@@ -344,6 +393,11 @@ const connectSlice = createSlice({
         isPending: true,
       };
 
+      const post = state.posts.find((post) => post.id === action.payload.id);
+      if (!post) return;
+
+      post.replyCount += 1;
+
       state.comments.unshift(tempComment);
     },
     createPostCommentSuccess: (state, action: PayloadAction<PostComment>) => {
@@ -363,6 +417,11 @@ const connectSlice = createSlice({
       state.createCommentError = action.payload;
 
       state.comments = state.comments.filter((comment) => !comment.isPending);
+
+      const post = state.posts.find((post) => post.id === action.payload);
+      if (!post) return;
+
+      post.replyCount = Math.max(0, post.replyCount - 1);
     },
     likeCommentRequest: (state, action: PayloadAction<string>) => {
       const comment = state.comments.find(
@@ -459,6 +518,368 @@ const connectSlice = createSlice({
       state.postPollVoteLoading = false;
       state.postPollVoteError = error;
     },
+
+    //Questions
+    createQuestionRequest: (
+      state,
+      action: PayloadAction<CreateQuestionPayload>,
+    ) => {
+      state.createQuestionLoading = true;
+      state.createQuestionError = null;
+
+      const tempQuestion: Questions = {
+        id: `temp-${Date.now()}`,
+        title: action.payload.title,
+        content: action.payload.content,
+        type: "QUESTION",
+        createdAt: new Date().toISOString(),
+
+        author: {
+          id: "temp-user",
+          name: "You",
+          exam: "",
+        },
+
+        upvoteCount: 0,
+        isUpvoted: false,
+        isSaved: false,
+        answerCount: 0,
+        hasAcceptedAnswer: false,
+
+        isPending: true,
+
+        hashtags: (action.payload.hashtags ?? []).map((name, index) => ({
+          id: `temp-hashtag-${Date.now()}-${index}`,
+          name,
+        })),
+      };
+
+      state.getAllQuestionsData.unshift(tempQuestion);
+    },
+
+    createQuestionSuccess: (state, action: PayloadAction<Questions>) => {
+      state.createQuestionLoading = false;
+      state.createQuestionError = null;
+
+      const tempQuestionIndex = state.getAllQuestionsData.findIndex(
+        (question) => question.isPending,
+      );
+
+      if (tempQuestionIndex !== -1) {
+        state.getAllQuestionsData[tempQuestionIndex] = action.payload;
+      } else {
+        state.getAllQuestionsData.unshift(action.payload);
+      }
+    },
+
+    createQuestionFailure: (state, action: PayloadAction<string>) => {
+      state.createQuestionLoading = false;
+      state.createQuestionError = action.payload;
+
+      state.getAllQuestionsData = state.getAllQuestionsData.filter(
+        (question) => question.isPending === false,
+      );
+    },
+
+    getAllQuestionsRequest: (state) => {
+      state.getAllQuestionsLoading = true;
+      state.getAllQuestionsError = null;
+
+      state.questionsPagination.loading = true;
+    },
+
+    getAllQuestionsSuccess: (state, action: PayloadAction<Questions[]>) => {
+      state.getAllQuestionsLoading = false;
+      state.getAllQuestionsData = action.payload;
+
+      state.questionsPagination.loading = false;
+      state.questionsPagination.page = 1;
+
+      state.questionsPagination.hasMore =
+        action.payload.length === state.questionsPagination.limit;
+    },
+
+    getAllQuestionsFailure: (state, action: PayloadAction<string>) => {
+      state.getAllQuestionsLoading = false;
+      state.getAllQuestionsError = action.payload;
+
+      state.questionsPagination.loading = false;
+    },
+
+    loadMoreQuestionsRequest: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number }>,
+    ) => {
+      state.questionsPagination.loadMoreLoading = true;
+    },
+
+    loadMoreQuestionsSuccess: (state, action: PayloadAction<Questions[]>) => {
+      state.questionsPagination.loadMoreLoading = false;
+
+      state.getAllQuestionsData = [
+        ...state.getAllQuestionsData,
+        ...action.payload,
+      ];
+
+      state.questionsPagination.page += 1;
+
+      state.questionsPagination.hasMore =
+        action.payload.length === state.questionsPagination.limit;
+    },
+
+    loadMoreQuestionsFailure: (state, action: PayloadAction<string>) => {
+      state.questionsPagination.loadMoreLoading = false;
+      state.getAllQuestionsError = action.payload;
+    },
+
+    upvoteQuestionRequest: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = true;
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === questionId,
+      );
+
+      if (!question) return;
+
+      question.isUpvoted = true;
+      question.upvoteCount += 1;
+    },
+
+    upvoteQuestionSuccess: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = false;
+    },
+
+    upvoteQuestionFailure: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = false;
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === questionId,
+      );
+
+      if (!question) return;
+
+      question.isUpvoted = false;
+      question.upvoteCount = Math.max(0, question.upvoteCount - 1);
+    },
+
+    dislikeQuestionRequest: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = true;
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === questionId,
+      );
+
+      if (!question) return;
+
+      question.isUpvoted = false;
+      question.upvoteCount = Math.max(0, question.upvoteCount - 1);
+    },
+
+    dislikeQuestionSuccess: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = false;
+    },
+
+    dislikeQuestionFailure: (state, action: PayloadAction<string>) => {
+      const questionId = action.payload;
+
+      state.questionVoteLoading[questionId] = false;
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === questionId,
+      );
+
+      if (!question) return;
+
+      question.isUpvoted = true;
+      question.upvoteCount += 1;
+    },
+    answerVoteRequest: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = true;
+
+      const answer = state.getQuestionAnswersData.find(
+        (answer) => answer.id === answerId,
+      );
+
+      if (!answer) return;
+
+      // Optimistic UI
+      answer.isVoted = true;
+      answer.voteCount += 1;
+    },
+
+    answerVoteSuccess: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = false;
+    },
+
+    answerVoteFailure: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = false;
+
+      const answer = state.getQuestionAnswersData.find(
+        (answer) => answer.id === answerId,
+      );
+      if (!answer) return;
+
+      answer.isVoted = false;
+      answer.voteCount = Math.max(0, answer.voteCount - 1);
+    },
+
+    deleteAnswerVoteRequest: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = true;
+
+      const answer = state.getQuestionAnswersData.find(
+        (answer) => answer.id === answerId,
+      );
+
+      if (!answer) return;
+
+      // Optimistic UI
+      answer.isVoted = false;
+      answer.voteCount = Math.max(0, answer.voteCount - 1);
+    },
+
+    deleteAnswerVoteSuccess: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = false;
+    },
+
+    deleteAnswerVoteFailure: (state, action: PayloadAction<string>) => {
+      const answerId = action.payload;
+      state.answerVoteLoading[answerId] = false;
+
+      const answer = state.getQuestionAnswersData.find(
+        (answer) => answer.id === answerId,
+      );
+
+      if (!answer) return;
+
+      answer.isVoted = true;
+      answer.voteCount += 1;
+    },
+
+    createQuestionAnswerRequest: (
+      state,
+      action: PayloadAction<CreateQuestionAnswerPayload>,
+    ) => {
+      state.createQuestionAnswerLoading = true;
+      state.createQuestionAnswerError = null;
+
+      const tempAnswer: QuestionAnswer = {
+        id: `temp-${Date.now()}`,
+        content: action.payload.content,
+        createdAt: new Date().toISOString(),
+        author: {
+          id: "temp-user",
+          name: "You",
+        },
+        isAccepted: false,
+        voteCount: 0,
+        isVoted: false,
+        isPending: true,
+      };
+
+      // Add pending answer immediately
+      state.getQuestionAnswersData.unshift(tempAnswer);
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === action.payload.questionId,
+      );
+
+      if (!question) {
+        return;
+      }
+
+      question.answerCount += 1;
+    },
+
+    createQuestionAnswerSuccess: (
+      state,
+      action: PayloadAction<QuestionAnswer>,
+    ) => {
+      state.createQuestionAnswerLoading = false;
+      state.createQuestionAnswerData = action.payload;
+
+      const tempAnswerIdx = state.getQuestionAnswersData.findIndex(
+        (answer) => answer.isPending,
+      );
+
+      if (tempAnswerIdx !== -1) {
+        state.getQuestionAnswersData[tempAnswerIdx] = action.payload;
+      }
+    },
+
+    createQuestionAnswerFailure: (state, action: PayloadAction<string>) => {
+      state.createQuestionAnswerLoading = false;
+      state.createQuestionAnswerError = action.payload;
+
+      state.getQuestionAnswersData = state.getQuestionAnswersData.filter(
+        (answer) => !answer.isPending,
+      );
+
+      const question = state.getAllQuestionsData.find(
+        (question) => question.id === action.payload,
+      );
+
+      if (question) {
+        question.answerCount = Math.max(0, question.answerCount - 1);
+      }
+    },
+    getQuestionAnswersRequest: (state, _action: PayloadAction<string>) => {
+      state.getQuestionAnswersLoading = true;
+      state.getQuestionAnswersError = null;
+    },
+
+    getQuestionAnswersSuccess: (
+      state,
+      action: PayloadAction<QuestionAnswer[]>,
+    ) => {
+      state.getQuestionAnswersLoading = false;
+      state.getQuestionAnswersData = action.payload;
+    },
+
+    getQuestionAnswersFailure: (state, action: PayloadAction<string>) => {
+      state.getQuestionAnswersLoading = false;
+      state.getQuestionAnswersError = action.payload;
+    },
+
+    optimisticAcceptAnswer: (state, action: PayloadAction<string>) => {
+      state.previousQuestionAnswers = state.getQuestionAnswersData;
+
+      state.getQuestionAnswersData = state.getQuestionAnswersData.map(
+        (answer) => ({
+          ...answer,
+          isAccepted: answer.id === action.payload,
+        }),
+      );
+    },
+
+    acceptAnswerRequest: (state, _action: PayloadAction<string>) => {
+      state.acceptAnswerLoading = true;
+    },
+    acceptAnswerSuccess: (state) => {
+      state.acceptAnswerLoading = false;
+      state.previousQuestionAnswers = null;
+    },
+    acceptAnswerFailure: (state) => {
+      if (state.previousQuestionAnswers) {
+        state.getQuestionAnswersData = state.previousQuestionAnswers;
+        state.previousQuestionAnswers = null;
+      }
+      state.acceptAnswerLoading = false;
+    },
   },
 });
 
@@ -520,5 +941,46 @@ export const {
   postPollVoteRequest,
   postPollVoteSuccess,
   postPollVoteFailure,
+
+  //Questions
+  createQuestionSuccess,
+  createQuestionRequest,
+  createQuestionFailure,
+
+  getAllQuestionsRequest,
+  getAllQuestionsSuccess,
+  getAllQuestionsFailure,
+
+  loadMoreQuestionsRequest,
+  loadMoreQuestionsSuccess,
+  loadMoreQuestionsFailure,
+
+  upvoteQuestionRequest,
+  upvoteQuestionSuccess,
+  upvoteQuestionFailure,
+
+  dislikeQuestionRequest,
+  dislikeQuestionSuccess,
+  dislikeQuestionFailure,
+
+  createQuestionAnswerRequest,
+  createQuestionAnswerFailure,
+  createQuestionAnswerSuccess,
+
+  getQuestionAnswersRequest,
+  getQuestionAnswersSuccess,
+  getQuestionAnswersFailure,
+
+  answerVoteRequest,
+  answerVoteSuccess,
+  answerVoteFailure,
+  deleteAnswerVoteRequest,
+  deleteAnswerVoteSuccess,
+  deleteAnswerVoteFailure,
+
+  optimisticAcceptAnswer,
+  acceptAnswerRequest,
+  acceptAnswerSuccess,
+  acceptAnswerFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

@@ -13,9 +13,9 @@ import { ICONS } from "@/common/constants/icons";
 const PostList = () => {
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
 
-  const { posts, loading, loadMoreLoading } = useAppSelector(
-    (state) => state.connect,
-  );
+  const { posts, postsPagination } = useAppSelector((state) => state.connect);
+
+  const { loading, loadMoreLoading } = postsPagination;
 
   const handleOpenCreatePost = () => {
     setIsCreatePostOpen(true);

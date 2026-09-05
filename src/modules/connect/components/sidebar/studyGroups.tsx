@@ -1,7 +1,7 @@
 import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
 import { Icon } from "@iconify/react";
-import { studyGroupsData } from "../utils";
+import { studyGroupsData } from "../../utils";
 
 function StudyGroups() {
   const { studyGroups } = STRINGS.connect;

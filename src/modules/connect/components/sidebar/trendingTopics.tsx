@@ -1,5 +1,5 @@
 import { STRINGS } from "@/common/constants/string";
-import { trendingTopicsData } from "../utils";
+import { trendingTopicsData } from "../../utils";
 
 function TrendingTopics() {
   const { trendingTopics } = STRINGS.connect;

@@ -41,6 +41,36 @@ import {
   loadMoreCommentsSuccess,
   loadMoreCommentsRequest,
   loadMoreCommentsFailure,
+  createQuestionRequest,
+  createQuestionSuccess,
+  createQuestionFailure,
+  getAllQuestionsRequest,
+  getAllQuestionsFailure,
+  getAllQuestionsSuccess,
+  upvoteQuestionRequest,
+  upvoteQuestionFailure,
+  upvoteQuestionSuccess,
+  dislikeQuestionFailure,
+  dislikeQuestionRequest,
+  dislikeQuestionSuccess,
+  createQuestionAnswerRequest,
+  createQuestionAnswerSuccess,
+  createQuestionAnswerFailure,
+  getQuestionAnswersRequest,
+  getQuestionAnswersSuccess,
+  getQuestionAnswersFailure,
+  answerVoteRequest,
+  answerVoteSuccess,
+  answerVoteFailure,
+  deleteAnswerVoteRequest,
+  deleteAnswerVoteSuccess,
+  deleteAnswerVoteFailure,
+  acceptAnswerRequest,
+  acceptAnswerFailure,
+  acceptAnswerSuccess,
+  loadMoreQuestionsRequest,
+  loadMoreQuestionsSuccess,
+  loadMoreQuestionsFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -297,7 +327,7 @@ function* handleCreatePoseComment(
       error,
       STRINGS.connect.toast.createCommentFailed,
     );
-    yield put(createPostCommentFailure(errorMessage));
+    yield put(createPostCommentFailure(action.payload.id));
   }
 }
 
@@ -349,6 +379,169 @@ function* handlePostPollVote(
   }
 }
 
+function* handleCreateQuestions(
+  action: PayloadAction<CreatePostPayload>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.createQuestion,
+      action.payload,
+    );
+
+    yield put(createQuestionSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.createQuestionFailed,
+    );
+    yield put(createQuestionFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleGetAllQuestions(): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllQuestions, {
+      params: { page: 1, limit: 10 },
+    });
+
+    yield put(getAllQuestionsSuccess(response.data.data.questions));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchQuestionsFailed,
+    );
+    yield put(getAllQuestionsFailure(errorMessage));
+  }
+}
+
+function* handleLoadMoreQuestions(
+  action: ReturnType<typeof loadMoreQuestionsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllQuestions, {
+      params: {
+        page: action.payload.page,
+        limit: action.payload.limit,
+      },
+    });
+
+    yield put(loadMoreQuestionsSuccess(response.data.data.questions));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchQuestionsFailed,
+    );
+
+    yield put(loadMoreQuestionsFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleUpvoteQuestion(
+  action: ReturnType<typeof upvoteQuestionRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.postHelpful(action.payload), {});
+
+    yield put(upvoteQuestionSuccess(action.payload));
+  } catch (error: unknown) {
+    yield put(upvoteQuestionFailure(action.payload));
+  }
+}
+
+function* handleDislikeQuestion(
+  action: ReturnType<typeof dislikeQuestionRequest>,
+): SagaIterator {
+  try {
+    yield call(api.delete, CONNECT_ENDPOINTS.deleteHelpful(action.payload));
+
+    yield put(dislikeQuestionSuccess(action.payload));
+  } catch (error: unknown) {
+    yield put(dislikeQuestionFailure(action.payload));
+  }
+}
+
+function* handleCreateQuestionsAnswer(
+  action: ReturnType<typeof createQuestionAnswerRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.createQuestionAnswer(action.payload.questionId),
+      {
+        content: action.payload.content,
+      },
+    );
+
+    yield put(createQuestionAnswerSuccess(response.data.data));
+  } catch (error: unknown) {
+    yield put(createQuestionAnswerFailure(action.payload.questionId));
+  }
+}
+
+function* handleGetQuestionAnswers(
+  action: ReturnType<typeof getQuestionAnswersRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getQuestionAnswers(action.payload),
+    );
+
+    yield put(getQuestionAnswersSuccess(response.data.data.answers));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchQuestionAnswersFailed,
+    );
+
+    yield put(getQuestionAnswersFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleQuestionAnswerVote(
+  action: ReturnType<typeof answerVoteRequest>,
+): SagaIterator {
+  const answerId = action.payload;
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.voteQuestionAnswer(answerId));
+    yield put(answerVoteSuccess(answerId));
+  } catch (error: unknown) {
+    yield put(answerVoteFailure(answerId));
+  }
+}
+
+function* handleDeleteQuestionAnswerVote(
+  action: ReturnType<typeof deleteAnswerVoteRequest>,
+): SagaIterator {
+  const answerId = action.payload;
+  try {
+    yield call(
+      api.delete,
+      CONNECT_ENDPOINTS.deleteVoteQuestionAnswer(answerId),
+    );
+    yield put(deleteAnswerVoteSuccess(answerId));
+  } catch (error: unknown) {
+    yield put(deleteAnswerVoteFailure(answerId));
+  }
+}
+
+function* handleAcceptAnswer(
+  action: ReturnType<typeof acceptAnswerRequest>,
+): SagaIterator {
+  try {
+    const answerId = action.payload;
+
+    yield call(api.post, CONNECT_ENDPOINTS.acceptAnswer(answerId));
+    yield put(acceptAnswerSuccess());
+  } catch (error: unknown) {
+    yield put(acceptAnswerFailure());
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -365,6 +558,25 @@ export function* connectSaga() {
   yield takeLatest(createPostRequest.type, handleCreatePost);
   yield takeLatest(hashtagSuggestionRequest.type, handleHashtagSuggestion);
   yield takeLatest(postPollVoteRequest.type, handlePostPollVote);
+
+  //Question
+  yield takeLatest(createQuestionRequest.type, handleCreateQuestions);
+  yield takeLatest(getAllQuestionsRequest.type, handleGetAllQuestions);
+  yield takeLatest(loadMoreQuestionsRequest.type, handleLoadMoreQuestions);
+  yield takeLatest(upvoteQuestionRequest.type, handleUpvoteQuestion);
+  yield takeLatest(dislikeQuestionRequest.type, handleDislikeQuestion);
+  yield takeLatest(
+    createQuestionAnswerRequest.type,
+    handleCreateQuestionsAnswer,
+  );
+  yield takeLatest(getQuestionAnswersRequest.type, handleGetQuestionAnswers);
+  yield takeLatest(answerVoteRequest.type, handleQuestionAnswerVote);
+  yield takeLatest(
+    deleteAnswerVoteRequest.type,
+    handleDeleteQuestionAnswerVote,
+  );
+
+  yield takeLatest(acceptAnswerRequest.type, handleAcceptAnswer);
 }
 
 export default connectSaga;

@@ -18,12 +18,7 @@ function CreatePostContentInput({ content }: CreatePostContentInputProps) {
         placeholder={STRINGS.connect.createPost.inputPlaceholder}
       />
 
-      <div className="flex h-[38px] items-end justify-between border-b border-border-default pb-[8px]">
-        <div className="flex items-center gap-[5px] text-[12px] text-text-tertiary">
-          <span className="h-[5px] w-[5px] rounded-full bg-text-tertiary" />
-          <span>{STRINGS.connect.createPost.draftSaved}</span>
-        </div>
-
+      <div className="flex h-[38px] items-end justify-end border-b border-border-default pb-[8px]">
         <span className="text-[12px] font-medium text-text-tertiary">
           {content.length} / 500
         </span>

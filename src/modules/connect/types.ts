@@ -1,3 +1,25 @@
+export interface PaginationState {
+  page: number;
+  limit: number;
+  hasMore: boolean;
+  loading: boolean;
+  loadMoreLoading: boolean;
+}
+export interface QuestionAnswerAuthor {
+  id: string;
+  name: string;
+}
+export interface QuestionAnswer {
+  id: string;
+  content: string;
+  isAccepted: boolean;
+  voteCount: number;
+  isVoted: boolean;
+  createdAt: string;
+  author: QuestionAnswerAuthor;
+  isPending?: boolean;
+}
+
 export type CreatePostAttachmentFile = {
   tempId: string;
   file: File;
@@ -59,6 +81,7 @@ export type PollOption = {
   voteCount: number;
   isSelected: boolean;
 };
+
 export type Poll = {
   id: string;
   options: PollOption[];
@@ -78,7 +101,6 @@ export type Post = {
   replyCount: number;
   hashtags: HashtagSuggestion[];
   poll?: Poll;
-
   isPending?: boolean;
 };
 
@@ -167,46 +189,92 @@ export interface PostComment {
   isPending?: boolean;
 }
 
+export interface QuestionAuthor {
+  id: string;
+  name: string;
+  exam: string;
+}
+
+export interface QuestionHashtag {
+  id: string;
+  name: string;
+}
+
+export interface Questions {
+  id: string;
+  title: string;
+  content: string;
+  type: "QUESTION";
+  createdAt: string;
+
+  author: QuestionAuthor;
+
+  upvoteCount: number;
+  isUpvoted: boolean;
+  isSaved: boolean;
+
+  answerCount: number;
+  hasAcceptedAnswer: boolean;
+
+  hashtags?: QuestionHashtag[];
+
+  isPending?: boolean;
+}
+
 export type ConnectState = {
   loading: boolean;
   posts: Post[];
+  questions: Questions[];
   error: string | null;
-
-  page: number;
-  limit: number;
-  hasMore: boolean;
-  loadMoreLoading: boolean;
+  postsPagination: PaginationState;
 
   helpfulLoading: Record<string, boolean>;
   helpfulSuccess: Record<string, boolean>;
-
   createPostLoading: boolean;
   createPostData: Post | null;
   createPostError: string | null;
-
   uploadAttachmentLoading: Record<string, boolean>;
   uploadAttachmentData: UploadAttachmentResponse[];
   uploadAttachmentError: string | null;
-
   hashtagSuggestionLoading: boolean;
   hashtagSuggestions: HashtagSuggestion[];
   hashtagSuggestionError: string | null;
-
   getCommentsLoading: boolean;
   comments: PostComment[];
   getCommentsError: string | null;
-
   pageComments: number;
   commentsLimit: number;
   hasMoreComments: boolean;
   loadMoreCommentsLoading: boolean;
-
   createCommentLoading: boolean;
   createCommentData: PostComment | null;
   createCommentError: string | null;
-
   postPollVoteLoading: boolean;
   postPollVoteError: string | null;
+
+  //Questions
+  createQuestionLoading: boolean;
+  createQuestionData: Questions | null;
+  createQuestionError: string | null;
+
+  getAllQuestionsLoading: boolean;
+  getAllQuestionsData: Questions[];
+  getAllQuestionsError: string | null;
+  questionsPagination: PaginationState;
+
+  questionVoteLoading: Record<string, boolean>;
+  answerVoteLoading: Record<string, boolean>;
+
+  createQuestionAnswerLoading: boolean;
+  createQuestionAnswerData: QuestionAnswer | null;
+  createQuestionAnswerError: string | null;
+
+  getQuestionAnswersLoading: boolean;
+  getQuestionAnswersData: QuestionAnswer[];
+  getQuestionAnswersError: string | null;
+  previousQuestionAnswers: QuestionAnswer[] | null;
+
+  acceptAnswerLoading: boolean;
 };
 
 export interface PostCardProps {
@@ -262,9 +330,11 @@ export interface Insight {
   isLike: boolean;
   likeCount: number;
 }
+
 export interface InsightItemProps {
   insight: Insight;
 }
+
 export interface InsightInputProps {
   postId: string;
 }
@@ -306,6 +376,7 @@ export interface PostActionsProps {
   onSave: () => void;
   helpfulLoading: boolean;
 }
+
 export interface PostContentProps {
   title: string;
   content: string;
@@ -317,6 +388,7 @@ export interface PostDocumentsProps {
   documents: AttachmentItem[];
   openLabel: string;
 }
+
 export interface PostImagesProps {
   images: AttachmentItem[];
   goToImageLabel: string;
@@ -349,4 +421,70 @@ export type CreatePostContentInputProps = {
 
 export interface HelpfulToastProps {
   onClose: () => void;
+}
+
+export type QuestionsHeaderProps = {
+  onAskQuestion?: () => void;
+};
+
+export type CreateQuestionFormValues = {
+  title: string;
+  content: string;
+  hashtags: string[];
+};
+
+export type CreateQuestionPayload = {
+  title: string;
+  content: string;
+  hashtags: string[];
+};
+
+export interface QuestionsListProps {
+  isCreateQuestionOpen: boolean;
+  onCloseCreateQuestion: () => void;
+}
+
+export type CreateQuestionDialogProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+export type CreateQuestionDialogHeaderProps = {
+  onClose: () => void;
+};
+
+export type QuestionsFormValues = {
+  search: string;
+};
+
+export type CreateQuestionDialogFooterProps = {
+  onClose: () => void;
+  loading?: boolean;
+};
+
+export type ConnectTabsProps = {
+  activeMainTab: string;
+  setActiveMainTab: (tab: string) => void;
+};
+
+export type QuestionCardProps = {
+  question: Questions;
+};
+
+export type PendingQuestionProps = {
+  name?: string;
+};
+
+export type QuestionAnswerFormValues = {
+  answer: string;
+};
+
+export interface CreateQuestionAnswerPayload {
+  questionId: string;
+  content: string;
+}
+
+export interface ConnectLayoutProps {
+  activeMainTab: string;
+  setActiveMainTab: (tab: string) => void;
 }

@@ -1,7 +1,7 @@
 import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
 import { Icon } from "@iconify/react";
-import { studyRoomsData } from "../utils";
+import { studyRoomsData } from "../../utils";
 
 function ActiveStudyRooms() {
   return (

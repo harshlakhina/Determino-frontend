@@ -62,6 +62,7 @@ export const ICONS = {
   chartDuotone: "solar:chart-2-bold-duotone",
   userRoundedDuotone: "solar:user-rounded-bold-duotone",
   plus: "mdi:plus",
+  arrowUp: "akar-icons:arrow-up",
 
   // Features Landing
   accountGroup: "mdi:account-group",
@@ -95,6 +96,7 @@ export const ICONS = {
   usersGroup: "solar:users-group-rounded-bold",
   usersGroupLinear: "solar:users-group-rounded-linear",
   calendar: "solar:calendar-linear",
+  challengeTrophy: "bi:trophy",
   satellite: "solar:satellite-linear",
   send: "mdi:send",
 } as const;
