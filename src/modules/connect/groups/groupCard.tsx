@@ -40,7 +40,7 @@ function GroupCard({ group }: GroupCardProps) {
 
   return (
     <div
-      className={`rounded-[16px] border border-neutral-400 bg-white p-4 transition-colors duration-200 hover:border-primary-400 ${
+      className={`flex min-h-[180px] flex-col rounded-[16px] border border-neutral-400 bg-white p-4 transition-colors duration-200 hover:border-primary-400 ${
         group.isJoined ? "cursor-pointer" : ""
       }`}
     >
@@ -83,7 +83,7 @@ function GroupCard({ group }: GroupCardProps) {
       )}
 
       {/* Bottom */}
-      <div className="mt-4 flex items-center justify-between gap-3">
+      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
         {/* Member Circles */}
         <div className="flex items-center">
           <div
@@ -129,7 +129,7 @@ function GroupCard({ group }: GroupCardProps) {
             type="button"
             onClick={handleJoinGroup}
             disabled={isJoining}
-            className="flex min-w-[90px] items-center justify-center gap-2 rounded-[10px] bg-primary-500 px-5 py-2 text-[13px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
+            className="flex h-9 min-w-[90px] items-center justify-center gap-2 rounded-[10px] border border-primary-500 bg-white px-5 text-[15px] font-semibold text-primary-500 transition-colors hover:bg-primary-50 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isJoining ? (
               <>
