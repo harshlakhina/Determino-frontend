@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { socket } from "@/common/socket/socket";
@@ -7,11 +7,17 @@ import { socket } from "@/common/socket/socket";
 import GroupChatHeader from "./groupChatHeader";
 import ChatInput from "./chatInput";
 
-import { getAllChatMessagesRequest } from "../slice";
+import { addOptimisticChatMessage, getAllChatMessagesRequest } from "../slice";
 import ChatMessages from "./chatMessages";
+import type { ChatMessage } from "../types";
 
 function GroupChatPage() {
   const { groupId } = useParams<{ groupId: string }>();
+
+  const [typingUsers, setTypingUsers] = useState<
+    { userId: string; name: string }[]
+  >([]);
+
   const dispatch = useAppDispatch();
 
   const group = useAppSelector((state) =>
@@ -29,13 +35,18 @@ function GroupChatPage() {
   const conversationId = group?.conversationId;
 
   const joinConversation = () => {
-    if (!conversationId) return;
+    if (!conversationId) {
+      return;
+    }
 
     socket.emit("joinConversation", conversationId);
   };
 
+  // Socket connection
   useEffect(() => {
-    if (!groupId || !accessToken || !conversationId) return;
+    if (!groupId || !accessToken || !conversationId) {
+      return;
+    }
 
     socket.auth = {
       token: accessToken,
@@ -50,8 +61,11 @@ function GroupChatPage() {
     };
   }, [groupId, accessToken, conversationId]);
 
+  // Get previous messages
   useEffect(() => {
-    if (!conversationId) return;
+    if (!conversationId) {
+      return;
+    }
 
     dispatch(
       getAllChatMessagesRequest({
@@ -61,6 +75,58 @@ function GroupChatPage() {
       }),
     );
   }, [conversationId, dispatch]);
+
+  // Receive new messages
+  useEffect(() => {
+    const handleNewMessage = (message: ChatMessage) => {
+      console.log("NEW MESSAGE:", message);
+
+      dispatch(addOptimisticChatMessage(message));
+    };
+
+    socket.on("newMessage", handleNewMessage);
+
+    return () => {
+      socket.off("newMessage", handleNewMessage);
+    };
+  }, [dispatch]);
+
+  // User started typing
+  useEffect(() => {
+    const handleUserTyping = (data: { userId: string; name: string }) => {
+      setTypingUsers((users) => {
+        if (users.some((user) => user.userId === data.userId)) {
+          return users;
+        }
+
+        return [...users, data];
+      });
+    };
+
+    socket.on("userTyping", handleUserTyping);
+
+    return () => {
+      socket.off("userTyping", handleUserTyping);
+    };
+  }, []);
+
+  // User stopped typing
+  useEffect(() => {
+    const handleUserStoppedTyping = (data: {
+      userId: string;
+      name: string;
+    }) => {
+      setTypingUsers((users) =>
+        users.filter((user) => user.userId !== data.userId),
+      );
+    };
+
+    socket.on("userStoppedTyping", handleUserStoppedTyping);
+
+    return () => {
+      socket.off("userStoppedTyping", handleUserStoppedTyping);
+    };
+  }, []);
 
   return (
     <div className="flex h-screen min-h-0 flex-col overflow-hidden bg-white">
@@ -73,6 +139,13 @@ function GroupChatPage() {
             currentUserId={currentUserId}
             isLoading={getAllChatMessagesLoading}
           />
+
+          {typingUsers.length > 0 && (
+            <div className="px-4 py-1 text-xs text-gray-500">
+              {typingUsers.map((user) => user.name).join(", ")}{" "}
+              {typingUsers.length === 1 ? "is" : "are"} typing...
+            </div>
+          )}
 
           <ChatInput conversationId={conversationId} />
         </div>
