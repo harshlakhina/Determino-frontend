@@ -80,6 +80,9 @@ import {
   joinGroupRequest,
   joinGroupFailure,
   joinGroupSuccess,
+  getAllChatMessagesRequest,
+  getAllChatMessagesSuccess,
+  getAllChatMessagesFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -606,6 +609,31 @@ function* handleJoinGroup(
   }
 }
 
+function* handleGetAllChatMessages(
+  action: ReturnType<typeof getAllChatMessagesRequest>,
+): SagaIterator {
+  try {
+    const { conversationId, limit } = action.payload;
+
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllChatMessages(conversationId),
+      {
+        params: {
+          limit,
+        },
+      },
+    );
+
+    yield put(getAllChatMessagesSuccess(response.data.data.messages));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Failed to fetch chat messages",
+    );
+    yield put(getAllChatMessagesFailure(errorMessage));
+  }
+}
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -645,6 +673,7 @@ export function* connectSaga() {
   yield takeLatest(createGroupRequest.type, handleCreateGroup);
   yield takeLatest(getAllGroupsRequest.type, handleGetAllGroups);
   yield takeLatest(joinGroupRequest.type, handleJoinGroup);
+  yield takeLatest(getAllChatMessagesRequest.type, handleGetAllChatMessages);
 }
 
 export default connectSaga;

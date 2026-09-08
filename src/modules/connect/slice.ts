@@ -1,5 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
+  ChatMessage,
+  ChatMessageStatus,
   ConnectState,
   CreateGroupPayload,
   CreatePostPayload,
@@ -116,6 +118,10 @@ const initialState: ConnectState = {
   createGroupLoading: false,
   createGroupData: null,
   createGroupError: null,
+
+  getAllChatMessagesLoading: false,
+  getAllChatMessagesData: [],
+  getAllChatMessagesError: null,
 };
 
 const connectSlice = createSlice({
@@ -1004,6 +1010,52 @@ const connectSlice = createSlice({
       group.myRole = "ADMIN";
       group.memberCount -= 1;
     },
+
+    getAllChatMessagesRequest: (
+      state,
+      _action: PayloadAction<{
+        conversationId: string;
+        limit: number;
+        before: string;
+      }>,
+    ) => {
+      state.getAllChatMessagesLoading = true;
+      state.getAllChatMessagesError = null;
+    },
+
+    getAllChatMessagesSuccess: (
+      state,
+      action: PayloadAction<ChatMessage[]>,
+    ) => {
+      state.getAllChatMessagesLoading = false;
+      state.getAllChatMessagesData = action.payload;
+      state.getAllChatMessagesError = null;
+    },
+
+    getAllChatMessagesFailure: (state, action: PayloadAction<string>) => {
+      state.getAllChatMessagesLoading = false;
+      state.getAllChatMessagesError = action.payload;
+    },
+
+    addOptimisticChatMessage: (state, action: PayloadAction<ChatMessage>) => {
+      state.getAllChatMessagesData.push(action.payload);
+    },
+
+    updateChatMessageStatus: (
+      state,
+      action: PayloadAction<{
+        messageId: string;
+        status: ChatMessageStatus;
+      }>,
+    ) => {
+      const message = state.getAllChatMessagesData.find(
+        (item) => item.id === action.payload.messageId,
+      );
+
+      if (message) {
+        message.status = action.payload.status;
+      }
+    },
   },
 });
 
@@ -1118,5 +1170,12 @@ export const {
   joinGroupRequest,
   joinGroupSuccess,
   joinGroupFailure,
+
+  getAllChatMessagesRequest,
+  getAllChatMessagesSuccess,
+  getAllChatMessagesFailure,
+
+  addOptimisticChatMessage,
+  updateChatMessageStatus,
 } = connectSlice.actions;
 export default connectSlice.reducer;

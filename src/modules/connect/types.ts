@@ -221,6 +221,22 @@ export interface QuestionHashtag {
   name: string;
 }
 
+export type ChatMessageStatus = "sending" | "sent" | "failed";
+
+export type ChatMessage = {
+  id: string;
+  content: string;
+  isDeleted: boolean;
+  createdAt: string;
+
+  sender: {
+    id: string;
+    name: string;
+  };
+
+  status?: ChatMessageStatus;
+  clientMessageId?: string;
+};
 export interface Questions {
   id: string;
   title: string;
@@ -309,6 +325,10 @@ export type ConnectState = {
   createGroupLoading: boolean;
   createGroupData: Group | null;
   createGroupError: string | null;
+
+  getAllChatMessagesLoading: boolean;
+  getAllChatMessagesData: ChatMessage[];
+  getAllChatMessagesError: string | null;
 };
 
 export interface PostCardProps {
@@ -566,4 +586,23 @@ export interface CreateGroupDialogFooterProps {
 
 export interface GroupCardProps {
   group: Group;
+}
+
+export interface ChatInputProps {
+  conversationId: string | undefined;
+}
+
+export interface ChatFormValues {
+  content: string;
+}
+
+export interface ChatMessagesProps {
+  messages: ChatMessage[];
+  currentUserId?: string;
+  isLoading: boolean;
+}
+
+export interface ChatMessageProps {
+  message: ChatMessage;
+  isOwn: boolean;
 }

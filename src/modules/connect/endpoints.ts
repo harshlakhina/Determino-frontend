@@ -36,4 +36,7 @@ export const CONNECT_ENDPOINTS = {
   createGroup: "group",
   getAllGroups: "group",
   joinGroup: (groupId: string) => `group/${groupId}/join`,
+
+  getAllChatMessages: (conversationId: string) =>
+    `chat/${conversationId}/message`,
 };
