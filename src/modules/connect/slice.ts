@@ -995,6 +995,14 @@ const connectSlice = createSlice({
 
       state.joinGroupLoading[groupId] = false;
       state.joinGroupError[groupId] = error;
+
+      const group = state.getGroupsData.find((g) => g.id === groupId);
+
+      if (!group) return;
+
+      group.isJoined = false;
+      group.myRole = "ADMIN";
+      group.memberCount -= 1;
     },
   },
 });
