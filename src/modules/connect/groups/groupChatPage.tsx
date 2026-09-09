@@ -1,14 +1,21 @@
-import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { socket } from "@/common/socket/socket";
 
 import GroupChatHeader from "./groupChatHeader";
 import ChatInput from "./chatInput";
-
-import { addOptimisticChatMessage, getAllChatMessagesRequest } from "../slice";
 import ChatMessages from "./chatMessages";
+import GroupOnlineMembers from "./groupOnlineMembers";
+
+import {
+  addOptimisticChatMessage,
+  getAllChatMessagesRequest,
+  rollbackDeleteChatMessage,
+  markChatMessageDeleted,
+} from "../slice";
+
 import type { ChatMessage } from "../types";
 
 function GroupChatPage() {
@@ -35,37 +42,35 @@ function GroupChatPage() {
   const conversationId = group?.conversationId;
 
   const joinConversation = () => {
-    if (!conversationId) {
-      return;
-    }
+    if (!conversationId) return;
 
     socket.emit("joinConversation", conversationId);
   };
 
   // Socket connection
   useEffect(() => {
-    if (!groupId || !accessToken || !conversationId) {
-      return;
-    }
+    if (!groupId || !accessToken || !conversationId) return;
 
     socket.auth = {
       token: accessToken,
     };
 
-    socket.once("connect", joinConversation);
-    socket.connect();
+    if (socket.connected) {
+      joinConversation();
+    } else {
+      socket.once("connect", joinConversation);
+      socket.connect();
+    }
 
     return () => {
-      console.log("GROUP CHAT CLEANUP");
+      socket.off("connect", joinConversation);
       socket.disconnect();
     };
   }, [groupId, accessToken, conversationId]);
 
-  // Get previous messages
+  // Previous messages
   useEffect(() => {
-    if (!conversationId) {
-      return;
-    }
+    if (!conversationId) return;
 
     dispatch(
       getAllChatMessagesRequest({
@@ -76,11 +81,9 @@ function GroupChatPage() {
     );
   }, [conversationId, dispatch]);
 
-  // Receive new messages
+  // New message
   useEffect(() => {
     const handleNewMessage = (message: ChatMessage) => {
-      console.log("NEW MESSAGE:", message);
-
       dispatch(addOptimisticChatMessage(message));
     };
 
@@ -91,7 +94,7 @@ function GroupChatPage() {
     };
   }, [dispatch]);
 
-  // User started typing
+  // Typing
   useEffect(() => {
     const handleUserTyping = (data: { userId: string; name: string }) => {
       setTypingUsers((users) => {
@@ -110,7 +113,7 @@ function GroupChatPage() {
     };
   }, []);
 
-  // User stopped typing
+  // Stop typing
   useEffect(() => {
     const handleUserStoppedTyping = (data: {
       userId: string;
@@ -128,28 +131,81 @@ function GroupChatPage() {
     };
   }, []);
 
+  // Delete error
+  useEffect(() => {
+    const handleDeleteMessageError = (error: { messageId?: string }) => {
+      if (!error.messageId) return;
+
+      dispatch(rollbackDeleteChatMessage(error.messageId));
+    };
+
+    socket.on("deleteMessageError", handleDeleteMessageError);
+
+    return () => {
+      socket.off("deleteMessageError", handleDeleteMessageError);
+    };
+  }, [dispatch]);
+
+  // Message deleted
+  useEffect(() => {
+    const handleMessageDeleted = (data: { id: string; isDeleted: boolean }) => {
+      dispatch(markChatMessageDeleted(data.id));
+    };
+
+    socket.on("messageDeleted", handleMessageDeleted);
+
+    return () => {
+      socket.off("messageDeleted", handleMessageDeleted);
+    };
+  }, [dispatch]);
+
   return (
-    <div className="flex h-screen min-h-0 flex-col overflow-hidden bg-white">
-      <GroupChatHeader group={group} />
+    <div className="flex h-[100dvh] min-h-0 w-full overflow-hidden bg-[#f8f8fb]">
+      {/* Chat */}
+      <section className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Header */}
+        <GroupChatHeader group={group} />
 
-      <main className="min-h-0 flex-1 overflow-hidden">
-        <div className="flex h-full min-h-0 flex-col">
-          <ChatMessages
-            messages={getAllChatMessagesData}
-            currentUserId={currentUserId}
-            isLoading={getAllChatMessagesLoading}
-          />
+        {/* Content */}
+        <main className="min-h-0 flex-1 overflow-hidden">
+          <div className="flex h-full min-h-0 flex-col">
+            <ChatMessages
+              messages={getAllChatMessagesData}
+              currentUserId={currentUserId}
+              isLoading={getAllChatMessagesLoading}
+              conversationId={conversationId}
+            />
 
-          {typingUsers.length > 0 && (
-            <div className="px-4 py-1 text-xs text-gray-500">
-              {typingUsers.map((user) => user.name).join(", ")}{" "}
-              {typingUsers.length === 1 ? "is" : "are"} typing...
+            {/* Typing */}
+            <div
+              className={`shrink-0 overflow-hidden transition-all duration-200 ${
+                typingUsers.length ? "max-h-8 opacity-100" : "max-h-0 opacity-0"
+              }`}
+            >
+              <div className="px-3 pb-1.5 sm:px-5">
+                <div className="flex items-center gap-1.5 text-[9px] text-gray-400">
+                  <span className="flex items-center gap-0.5">
+                    <span className="h-1 w-1 animate-bounce rounded-full bg-gray-400 [animation-delay:-0.3s]" />
+                    <span className="h-1 w-1 animate-bounce rounded-full bg-gray-400 [animation-delay:-0.15s]" />
+                    <span className="h-1 w-1 animate-bounce rounded-full bg-gray-400" />
+                  </span>
+
+                  <span>
+                    {typingUsers.map((user) => user.name).join(", ")}{" "}
+                    {typingUsers.length === 1 ? "is" : "are"} typing
+                  </span>
+                </div>
+              </div>
             </div>
-          )}
 
-          <ChatInput conversationId={conversationId} />
-        </div>
-      </main>
+            {/* Input */}
+            <ChatInput conversationId={conversationId} />
+          </div>
+        </main>
+      </section>
+
+      {/* Desktop sidebar */}
+      <GroupOnlineMembers />
     </div>
   );
 }

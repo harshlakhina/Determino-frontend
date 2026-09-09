@@ -222,6 +222,7 @@ export interface QuestionHashtag {
 }
 
 export type ChatMessageStatus = "sending" | "sent" | "failed";
+export type ChatMessageDeleteStatus = "deleting" | "deleted";
 
 export type ChatMessage = {
   id: string;
@@ -236,6 +237,8 @@ export type ChatMessage = {
 
   status?: ChatMessageStatus;
   clientMessageId?: string;
+  deleteStatus?: ChatMessageDeleteStatus;
+  conversationId:string
 };
 export interface Questions {
   id: string;
@@ -600,9 +603,11 @@ export interface ChatMessagesProps {
   messages: ChatMessage[];
   currentUserId?: string;
   isLoading: boolean;
+  conversationId?:string
 }
 
 export interface ChatMessageProps {
   message: ChatMessage;
   isOwn: boolean;
+  conversationId?:string
 }

@@ -1,15 +1,20 @@
 import { useEffect, useRef } from "react";
+
 import type { ChatMessagesProps } from "../types";
 import ChatMessage from "./chatMessage";
 import ChatEmptyState from "./chatMessageEmptyState";
+
 function ChatMessages({
   messages,
   currentUserId,
   isLoading,
+  conversationId,
 }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!messages?.length) return;
+
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "end",
@@ -18,25 +23,29 @@ function ChatMessages({
 
   if (isLoading) {
     return (
-      <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
-        {[1, 2, 3, 4].map((item) => (
-          <div
-            key={item}
-            className={`flex ${
-              item % 2 === 0 ? "justify-end" : "items-end gap-2"
-            }`}
-          >
-            {item % 2 !== 0 && (
-              <div className="h-8 w-8 shrink-0 animate-pulse rounded-[8px] bg-gray-200" />
-            )}
-
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5">
+        <div className="mx-auto flex w-full max-w-4xl flex-col gap-3">
+          {[1, 2, 3, 4].map((item) => (
             <div
-              className={`h-14 animate-pulse rounded-[14px] bg-gray-100 ${
-                item % 2 === 0 ? "w-[55%]" : "w-[45%]"
+              key={item}
+              className={`flex ${
+                item % 2 === 0 ? "justify-end" : "items-end gap-1.5"
               }`}
-            />
-          </div>
-        ))}
+            >
+              {item % 2 !== 0 && (
+                <div className="h-7 w-7 shrink-0 animate-pulse rounded-full bg-gray-200" />
+              )}
+
+              <div
+                className={`animate-pulse rounded-xl bg-gray-200 ${
+                  item % 2 === 0
+                    ? "h-10 w-[50%] sm:w-[38%]"
+                    : "h-11 w-[58%] sm:w-[43%]"
+                }`}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -46,16 +55,19 @@ function ChatMessages({
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
-      {messages.map((message) => (
-        <ChatMessage
-          key={message.id}
-          message={message}
-          isOwn={message.sender.id === currentUserId}
-        />
-      ))}
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-2.5 px-2.5 py-4 sm:px-5 sm:py-5">
+        {messages.map((message) => (
+          <ChatMessage
+            key={message.id}
+            message={message}
+            isOwn={message.sender.id === currentUserId}
+            conversationId={conversationId}
+          />
+        ))}
 
-      <div ref={messagesEndRef} />
+        <div ref={messagesEndRef} className="h-px shrink-0" />
+      </div>
     </div>
   );
 }

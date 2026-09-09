@@ -1056,6 +1056,60 @@ const connectSlice = createSlice({
         message.status = action.payload.status;
       }
     },
+    replaceOptimisticMessage: (
+      state,
+      action: PayloadAction<{
+        temporaryMessageId: string;
+        realMessageId: string;
+      }>,
+    ) => {
+      const message = state.getAllChatMessagesData.find(
+        (item) => item.id === action.payload.temporaryMessageId,
+      );
+
+      if (!message) {
+        return;
+      }
+
+      message.id = action.payload.realMessageId;
+      message.status = "sent";
+    },
+
+    optimisticDeleteChatMessage: (state, action: PayloadAction<string>) => {
+      const message = state.getAllChatMessagesData.find(
+        (message) => message.id === action.payload,
+      );
+
+      if (!message) {
+        return;
+      }
+
+      message.deleteStatus = "deleting";
+    },
+
+    rollbackDeleteChatMessage: (state, action: PayloadAction<string>) => {
+      const message = state.getAllChatMessagesData.find(
+        (message) => message.id === action.payload,
+      );
+
+      if (!message) {
+        return;
+      }
+
+      message.deleteStatus = undefined;
+    },
+    markChatMessageDeleted: (state, action: PayloadAction<string>) => {
+      const message = state.getAllChatMessagesData.find(
+        (message) => message.id === action.payload,
+      );
+
+      if (!message) {
+        return;
+      }
+
+      message.isDeleted = true;
+      message.deleteStatus = "deleted";
+    },
   },
 });
 
@@ -1177,5 +1231,10 @@ export const {
 
   addOptimisticChatMessage,
   updateChatMessageStatus,
+  replaceOptimisticMessage,
+
+  optimisticDeleteChatMessage,
+  rollbackDeleteChatMessage,
+  markChatMessageDeleted
 } = connectSlice.actions;
 export default connectSlice.reducer;
