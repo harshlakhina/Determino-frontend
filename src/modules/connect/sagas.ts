@@ -83,6 +83,9 @@ import {
   getAllChatMessagesRequest,
   getAllChatMessagesSuccess,
   getAllChatMessagesFailure,
+  loadMoreChatMessagesRequest,
+  loadMoreChatMessagesSuccess,
+  loadMoreChatMessagesFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -634,6 +637,36 @@ function* handleGetAllChatMessages(
     yield put(getAllChatMessagesFailure(errorMessage));
   }
 }
+
+function* handleLoadMoreChatMessages(
+  action: ReturnType<typeof loadMoreChatMessagesRequest>,
+): SagaIterator {
+  try {
+    const { conversationId, limit, before } = action.payload;
+
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllChatMessages(conversationId),
+      {
+        params: {
+          limit,
+          before,
+        },
+      },
+    );
+
+    yield put(
+      loadMoreChatMessagesSuccess({
+        messages: response.data.data.messages,
+        hasMore: response.data.data.hasMore,
+      }),
+    );
+  } catch (error) {
+    console.error("LOAD MORE CHAT MESSAGES ERROR:", error);
+
+    yield put(loadMoreChatMessagesFailure());
+  }
+}
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -674,6 +707,7 @@ export function* connectSaga() {
   yield takeLatest(getAllGroupsRequest.type, handleGetAllGroups);
   yield takeLatest(joinGroupRequest.type, handleJoinGroup);
   yield takeLatest(getAllChatMessagesRequest.type, handleGetAllChatMessages);
+  yield takeEvery(loadMoreChatMessagesRequest.type, handleLoadMoreChatMessages);
 }
 
 export default connectSaga;

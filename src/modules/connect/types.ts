@@ -238,7 +238,7 @@ export type ChatMessage = {
   status?: ChatMessageStatus;
   clientMessageId?: string;
   deleteStatus?: ChatMessageDeleteStatus;
-  conversationId:string
+  conversationId: string;
 };
 export interface Questions {
   id: string;
@@ -332,6 +332,9 @@ export type ConnectState = {
   getAllChatMessagesLoading: boolean;
   getAllChatMessagesData: ChatMessage[];
   getAllChatMessagesError: string | null;
+
+  hasMoreChatMessages: boolean;
+  getMoreChatMessagesLoading: boolean;
 };
 
 export interface PostCardProps {
@@ -603,11 +606,13 @@ export interface ChatMessagesProps {
   messages: ChatMessage[];
   currentUserId?: string;
   isLoading: boolean;
-  conversationId?:string
+  conversationId?: string;
+  hasMoreChatMessages: boolean;
+  getMoreChatMessagesLoading: boolean;
 }
 
 export interface ChatMessageProps {
   message: ChatMessage;
   isOwn: boolean;
-  conversationId?:string
+  conversationId?: string;
 }

@@ -122,6 +122,9 @@ const initialState: ConnectState = {
   getAllChatMessagesLoading: false,
   getAllChatMessagesData: [],
   getAllChatMessagesError: null,
+
+  hasMoreChatMessages: true,
+  getMoreChatMessagesLoading: false,
 };
 
 const connectSlice = createSlice({
@@ -1037,6 +1040,35 @@ const connectSlice = createSlice({
       state.getAllChatMessagesError = action.payload;
     },
 
+    loadMoreChatMessagesRequest: (
+      state,
+      _action: PayloadAction<{
+        conversationId: string;
+        limit: number;
+        before: string;
+      }>,
+    ) => {
+      state.getMoreChatMessagesLoading = true;
+    },
+
+    loadMoreChatMessagesSuccess: (
+      state,
+      action: PayloadAction<{
+        messages: ChatMessage[];
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.getAllChatMessagesData = [
+        ...action.payload.messages,
+        ...state.getAllChatMessagesData,
+      ];
+
+      state.hasMoreChatMessages = action.payload.hasMore;
+      state.getMoreChatMessagesLoading = false;
+    },
+    loadMoreChatMessagesFailure: (state) => {
+      state.getMoreChatMessagesLoading = false;
+    },
     addOptimisticChatMessage: (state, action: PayloadAction<ChatMessage>) => {
       state.getAllChatMessagesData.push(action.payload);
     },
@@ -1229,12 +1261,16 @@ export const {
   getAllChatMessagesSuccess,
   getAllChatMessagesFailure,
 
+  loadMoreChatMessagesRequest,
+  loadMoreChatMessagesSuccess,
+  loadMoreChatMessagesFailure,
+
   addOptimisticChatMessage,
   updateChatMessageStatus,
   replaceOptimisticMessage,
 
   optimisticDeleteChatMessage,
   rollbackDeleteChatMessage,
-  markChatMessageDeleted
+  markChatMessageDeleted,
 } = connectSlice.actions;
 export default connectSlice.reducer;

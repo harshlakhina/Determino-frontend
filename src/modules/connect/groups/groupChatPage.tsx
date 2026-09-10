@@ -35,9 +35,12 @@ function GroupChatPage() {
 
   const currentUserId = useAppSelector((state) => state.auth.user?.user.id);
 
-  const { getAllChatMessagesData, getAllChatMessagesLoading } = useAppSelector(
-    (state) => state.connect,
-  );
+  const {
+    getAllChatMessagesData,
+    getAllChatMessagesLoading,
+    hasMoreChatMessages,
+    getMoreChatMessagesLoading,
+  } = useAppSelector((state) => state.connect);
 
   const conversationId = group?.conversationId;
 
@@ -174,6 +177,8 @@ function GroupChatPage() {
               currentUserId={currentUserId}
               isLoading={getAllChatMessagesLoading}
               conversationId={conversationId}
+              hasMoreChatMessages={hasMoreChatMessages}
+              getMoreChatMessagesLoading={getMoreChatMessagesLoading}
             />
 
             {/* Typing */}
