@@ -79,7 +79,6 @@ function QuestionsHeader({ onAskQuestion }: QuestionsHeaderProps) {
               sm:w-auto
             "
           >
-            <span className="text-[15px]">✏️</span>
             <span>{createQuestion.askQuestionButton}</span>{" "}
           </button>
         </div>

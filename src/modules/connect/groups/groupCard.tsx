@@ -6,6 +6,7 @@ import { joinGroupRequest } from "../slice";
 import { Icon } from "@iconify/react";
 import { ICONS } from "@/common/constants/icons";
 import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 
 const GROUP_COLOR_MAP = {
   PURPLE: "#6658E8",
@@ -16,6 +17,8 @@ const GROUP_COLOR_MAP = {
 } as const;
 
 function GroupCard({ group }: GroupCardProps) {
+  const [showJoinAnimation, setShowJoinAnimation] = useState(false);
+  const wasJoined = useRef(group.isJoined);
   const { groups } = STRINGS.connect;
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -44,11 +47,31 @@ function GroupCard({ group }: GroupCardProps) {
     navigate(`/connect/groups/${group.id}`);
   }
 
+  useEffect(() => {
+    const justJoined = !wasJoined.current && group.isJoined;
+
+    if (justJoined) {
+      setShowJoinAnimation(true);
+
+      const timer = setTimeout(() => {
+        setShowJoinAnimation(false);
+      }, 1000);
+
+      return () => clearTimeout(timer);
+    }
+
+    wasJoined.current = group.isJoined;
+  }, [group.isJoined]);
+
   return (
     <div
       onClick={group.isJoined ? handleOpenGroup : undefined}
-      className={`flex min-h-[180px] flex-col rounded-[16px] border border-neutral-400 bg-white p-4 transition-colors duration-200 hover:border-primary-400 ${
+      className={`relative flex min-h-[180px] flex-col rounded-[16px] border border-neutral-400 bg-white p-4 transition-all duration-200 hover:border-primary-400 ${
         group.isJoined ? "cursor-pointer" : ""
+      } ${
+        showJoinAnimation
+          ? "animate-pulse border-primary-500 ring-2 ring-primary-200"
+          : ""
       }`}
     >
       {/* Header */}
@@ -75,10 +98,17 @@ function GroupCard({ group }: GroupCardProps) {
             )}
           </div>
 
-          <p className="mt-1 text-[12px] text-text-secondary">
-            {group.memberCount}{" "}
-            {group.memberCount === 1 ? groups.member : groups.members}
-          </p>
+          <div className="flex gap-2 items-center">
+            <p className="mt-1 text-[12px] text-text-secondary">
+              {group.memberCount}{" "}
+              {group.memberCount === 1 ? groups.member : groups.members}
+            </p>
+            {showJoinAnimation && (
+              <span className="pointer-events-none animate-bounce text-[14px] font-bold text-primary-500">
+                +You
+              </span>
+            )}
+          </div>
         </div>
       </div>
 

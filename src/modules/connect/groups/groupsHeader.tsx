@@ -44,7 +44,6 @@ function GroupsHeader({ onCreateGroup }: GroupsHeaderProps) {
               sm:w-auto
             "
           >
-            <span className="text-[15px]">✏️</span>
             <span>{createGroups.createGroupBtn}</span>{" "}
           </button>
         </div>
