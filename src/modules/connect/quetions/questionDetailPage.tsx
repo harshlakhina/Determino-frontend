@@ -121,7 +121,7 @@ function QuestionDetailPage() {
         <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center px-3 sm:px-5 lg:px-6">
           <button
             type="button"
-            onClick={() => navigate("/connect")}
+            onClick={() => navigate("/connect?tab=Questions")}
             className="group inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-text-primary transition-colors hover:bg-primary-50 hover:text-primary-600 sm:gap-2 sm:px-2.5"
           >
             <Icon

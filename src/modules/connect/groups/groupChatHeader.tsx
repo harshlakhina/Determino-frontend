@@ -43,7 +43,7 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
       {/* Back */}
       <button
         type="button"
-        onClick={() => navigate("/connect")}
+        onClick={() => navigate("/connect?tab=Study Groups")}
         aria-label="Go back"
         className="mr-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gray-50 text-gray-600 transition hover:bg-gray-100 active:scale-95 sm:h-9 sm:w-9"
       >
