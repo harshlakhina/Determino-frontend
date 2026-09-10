@@ -43,9 +43,15 @@ export type ModalProps = {
   onCancel: () => void;
 };
 
-
 export type DialogProps = {
   open: boolean;
   onClose: () => void;
   children: ReactNode;
 };
+
+export interface CaughtUpProps {
+  title: string;
+  description: string;
+  icon?: string;
+  className?: string;
+}

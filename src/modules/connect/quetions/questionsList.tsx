@@ -8,6 +8,7 @@ import QuestionListSkeleton from "../skeleton/questionListSkeleton";
 import type { QuestionsListProps } from "../types";
 import { Icon } from "@iconify/react";
 import { ICONS } from "@/common/constants/icons";
+import CaughtUp from "@/common/components/caughtUp";
 
 const QuestionsList = ({
   isCreateQuestionOpen,
@@ -16,7 +17,7 @@ const QuestionsList = ({
   const { getAllQuestionsData, questionsPagination } = useAppSelector(
     (state) => state.connect,
   );
-  const { loading, loadMoreLoading } = questionsPagination;
+  const { loading, loadMoreLoading, hasMore } = questionsPagination;
 
   return (
     <>
@@ -42,6 +43,12 @@ const QuestionsList = ({
               className="h-6 w-6 animate-spin text-text-primary"
             />
           </div>
+        )}
+        {!hasMore && (
+          <CaughtUp
+            title="You're all caught up"
+            description="You've reached the end of the Questions."
+          />
         )}
       </div>
 
