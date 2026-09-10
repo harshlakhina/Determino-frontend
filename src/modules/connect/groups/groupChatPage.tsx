@@ -14,9 +14,11 @@ import {
   getAllChatMessagesRequest,
   rollbackDeleteChatMessage,
   markChatMessageDeleted,
+  groupChatDetailRequest,
 } from "../slice";
 
 import type { ChatMessage } from "../types";
+import GroupChatSkeleton from "../skeleton/groupChatSkeleton";
 
 function GroupChatPage() {
   const { groupId } = useParams<{ groupId: string }>();
@@ -27,35 +29,55 @@ function GroupChatPage() {
 
   const dispatch = useAppDispatch();
 
-  const group = useAppSelector((state) =>
-    state.connect.getGroupsData.find((item) => item.id === groupId),
-  );
+  const group = useAppSelector((state) => state.connect.groupChatDetailData);
 
   const accessToken = useAppSelector((state) => state.auth.user?.accessToken);
 
   const currentUserId = useAppSelector((state) => state.auth.user?.user.id);
+  const groupChatDetailLoading = useAppSelector(
+    (state) => state.connect.groupChatDetailLoading,
+  );
 
   const {
     getAllChatMessagesData,
     getAllChatMessagesLoading,
     hasMoreChatMessages,
     getMoreChatMessagesLoading,
+    groupChatDetailData,
   } = useAppSelector((state) => state.connect);
 
-  const conversationId = group?.conversationId;
+  const conversationId = groupChatDetailData?.conversationId;
 
-  const joinConversation = () => {
+  // Get group chat detail
+  useEffect(() => {
+    if (!groupId) return;
+
+    dispatch(groupChatDetailRequest(groupId));
+  }, [groupId, dispatch]);
+
+  // Get messages after conversationId is available
+  useEffect(() => {
     if (!conversationId) return;
 
-    socket.emit("joinConversation", conversationId);
-  };
+    dispatch(
+      getAllChatMessagesRequest({
+        conversationId,
+        limit: 30,
+        before: "",
+      }),
+    );
+  }, [conversationId, dispatch]);
 
   // Socket connection
   useEffect(() => {
-    if (!groupId || !accessToken || !conversationId) return;
+    if (!conversationId || !accessToken) return;
 
     socket.auth = {
       token: accessToken,
+    };
+
+    const joinConversation = () => {
+      socket.emit("joinConversation", conversationId);
     };
 
     if (socket.connected) {
@@ -69,20 +91,7 @@ function GroupChatPage() {
       socket.off("connect", joinConversation);
       socket.disconnect();
     };
-  }, [groupId, accessToken, conversationId]);
-
-  // Previous messages
-  useEffect(() => {
-    if (!conversationId) return;
-
-    dispatch(
-      getAllChatMessagesRequest({
-        conversationId,
-        limit: 30,
-        before: "",
-      }),
-    );
-  }, [conversationId, dispatch]);
+  }, [conversationId, accessToken]);
 
   // New message
   useEffect(() => {
@@ -162,14 +171,15 @@ function GroupChatPage() {
     };
   }, [dispatch]);
 
+  if (groupChatDetailLoading) {
+    return <GroupChatSkeleton />;
+  }
+
   return (
     <div className="flex h-[100dvh] min-h-0 w-full overflow-hidden bg-[#f8f8fb]">
-      {/* Chat */}
       <section className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Header */}
         <GroupChatHeader group={group} />
 
-        {/* Content */}
         <main className="min-h-0 flex-1 overflow-hidden">
           <div className="flex h-full min-h-0 flex-col">
             <ChatMessages
@@ -203,13 +213,11 @@ function GroupChatPage() {
               </div>
             </div>
 
-            {/* Input */}
             <ChatInput conversationId={conversationId} />
           </div>
         </main>
       </section>
 
-      {/* Desktop sidebar */}
       <GroupOnlineMembers />
     </div>
   );

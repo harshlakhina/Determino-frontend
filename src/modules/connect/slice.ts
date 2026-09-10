@@ -119,6 +119,10 @@ const initialState: ConnectState = {
   createGroupData: null,
   createGroupError: null,
 
+  groupChatDetailLoading: false,
+  groupChatDetailData: undefined,
+  groupChatDetailError: null,
+
   getAllChatMessagesLoading: false,
   getAllChatMessagesData: [],
   getAllChatMessagesError: null,
@@ -1014,6 +1018,21 @@ const connectSlice = createSlice({
       group.memberCount -= 1;
     },
 
+    groupChatDetailRequest: (state, _action: PayloadAction<string>) => {
+      state.groupChatDetailLoading = true;
+      state.groupChatDetailError = null;
+    },
+
+    groupChatDetailSuccess: (state, action: PayloadAction<ChatMessage>) => {
+      state.groupChatDetailLoading = false;
+      state.groupChatDetailData = action.payload;
+      state.groupChatDetailError = null;
+    },
+    groupChatDetailFailure: (state, action: PayloadAction<string>) => {
+      state.groupChatDetailLoading = false;
+      state.groupChatDetailError = action.payload;
+    },
+
     getAllChatMessagesRequest: (
       state,
       _action: PayloadAction<{
@@ -1256,6 +1275,10 @@ export const {
   joinGroupRequest,
   joinGroupSuccess,
   joinGroupFailure,
+
+  groupChatDetailRequest,
+  groupChatDetailSuccess,
+  groupChatDetailFailure,
 
   getAllChatMessagesRequest,
   getAllChatMessagesSuccess,

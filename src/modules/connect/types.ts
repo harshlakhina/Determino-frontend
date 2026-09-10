@@ -329,6 +329,10 @@ export type ConnectState = {
   createGroupData: Group | null;
   createGroupError: string | null;
 
+  groupChatDetailLoading: boolean;
+  groupChatDetailData: ChatMessage|undefined;
+  groupChatDetailError: string | null;
+
   getAllChatMessagesLoading: boolean;
   getAllChatMessagesData: ChatMessage[];
   getAllChatMessagesError: string | null;
