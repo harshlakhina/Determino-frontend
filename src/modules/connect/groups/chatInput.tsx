@@ -157,9 +157,12 @@ function ChatInput({ conversationId }: ChatInputProps) {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(onSubmit)} className="shrink-0">
-        <div className="border-t border-gray-200 bg-white px-2.5 py-2 sm:px-4 sm:py-2.5">
-          <div className="mx-auto flex w-full max-w-4xl items-center gap-1.5">
+      <form
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="w-full shrink-0"
+      >
+        <div className="w-full border-t border-gray-200 bg-white px-2.5 py-2 sm:px-4 sm:py-2.5">
+          <div className="flex w-full items-center gap-1.5">
             {/* Attachment */}
             <button
               type="button"
@@ -175,6 +178,7 @@ function ChatInput({ conversationId }: ChatInputProps) {
                 name="content"
                 placeholder="Message this group..."
                 onChange={(event) => handleTyping(event.target.value)}
+                className="!rounded-full"
               />
             </div>
 
@@ -183,7 +187,7 @@ function ChatInput({ conversationId }: ChatInputProps) {
               type="submit"
               disabled={isDisabled}
               aria-label="Send message"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#5146e5] text-white transition hover:bg-[#463bd1] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#5146e5] text-white transition hover:bg-[#463bd1] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
             >
               <Icon icon="mdi:send" className="h-[15px] w-[15px]" />
             </button>

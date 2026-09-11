@@ -51,7 +51,7 @@ function getInitials(name: string) {
 
 function GroupOnlineMembers() {
   return (
-    <aside className="hidden w-[230px] shrink-0 border-l border-gray-200 bg-white lg:flex lg:flex-col xl:w-[250px]">
+    <aside className="hidden w-[300px] shrink-0 border-l border-gray-200 bg-white lg:flex lg:flex-col xl:w-[320px]">
       {/* Header */}
       <div className="flex h-14 shrink-0 items-center border-b border-gray-100 px-4">
         <div>
@@ -68,17 +68,17 @@ function GroupOnlineMembers() {
       </div>
 
       {/* Users */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2.5">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2.5">
         <div className="space-y-0.5">
           {onlineUsers.map((user) => (
             <div
               key={user.id}
-              className="group flex items-center gap-2 rounded-lg px-2 py-1.5 transition hover:bg-gray-50"
+              className="group flex items-center gap-3 rounded-lg px-2.5 py-2 transition hover:bg-gray-50"
             >
               {/* Avatar */}
               <div className="relative shrink-0">
                 <div
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-[9px] font-semibold text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-semibold text-white"
                   style={{
                     backgroundColor: user.color,
                   }}
@@ -91,11 +91,11 @@ function GroupOnlineMembers() {
 
               {/* Info */}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-semibold text-gray-900">
+                <p className="truncate text-[12px] font-semibold text-gray-900">
                   {user.name}
                 </p>
 
-                <p className="mt-0.5 text-[9px] text-gray-400">{user.role}</p>
+                <p className="mt-0.5 text-[10px] text-gray-400">{user.role}</p>
               </div>
 
               {/* Status */}

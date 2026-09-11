@@ -51,16 +51,16 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
       </button>
 
       {/* Avatar */}
-      <div
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-xs font-bold text-white sm:h-10 sm:w-10"
-        style={{ backgroundColor: groupColor }}
-      >
-        {initials}
-      </div>
+       <div
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-[19px] font-black text-white"
+          style={{ backgroundColor: groupColor }}
+        >
+          {initials}
+        </div>
 
       {/* Group info */}
       <div className="ml-2 min-w-0">
-        <h1 className="max-w-[150px] truncate text-[13px] font-semibold leading-4 text-gray-900 sm:max-w-[280px]">
+        <h1 className="max-w-[150px] truncate text-[13px] font-bold leading-4 text-gray-900 sm:max-w-[280px]">
           {group?.name ?? "Group"}
         </h1>
 

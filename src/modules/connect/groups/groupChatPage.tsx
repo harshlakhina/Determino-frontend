@@ -8,6 +8,7 @@ import GroupChatHeader from "./groupChatHeader";
 import ChatInput from "./chatInput";
 import ChatMessages from "./chatMessages";
 import GroupOnlineMembers from "./groupOnlineMembers";
+import StudyCreatorTyping from "./studyCreatorTyping";
 
 import {
   addOptimisticChatMessage,
@@ -34,6 +35,7 @@ function GroupChatPage() {
   const accessToken = useAppSelector((state) => state.auth.user?.accessToken);
 
   const currentUserId = useAppSelector((state) => state.auth.user?.user.id);
+
   const groupChatDetailLoading = useAppSelector(
     (state) => state.connect.groupChatDetailLoading,
   );
@@ -176,49 +178,44 @@ function GroupChatPage() {
   }
 
   return (
-    <div className="flex h-[100dvh] min-h-0 w-full overflow-hidden bg-[#f8f8fb]">
-      <section className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <GroupChatHeader group={group} />
-
-        <main className="min-h-0 flex-1 overflow-hidden">
-          <div className="flex h-full min-h-0 flex-col">
-            <ChatMessages
-              messages={getAllChatMessagesData}
-              currentUserId={currentUserId}
-              isLoading={getAllChatMessagesLoading}
-              conversationId={conversationId}
-              hasMoreChatMessages={hasMoreChatMessages}
-              getMoreChatMessagesLoading={getMoreChatMessagesLoading}
-            />
-
-            {/* Typing */}
-            <div
-              className={`shrink-0 overflow-hidden transition-all duration-200 ${
-                typingUsers.length ? "max-h-8 opacity-100" : "max-h-0 opacity-0"
-              }`}
-            >
-              <div className="px-3 pb-1.5 sm:px-5">
-                <div className="flex items-center gap-1.5 text-[9px] text-gray-400">
-                  <span className="flex items-center gap-0.5">
-                    <span className="h-1 w-1 animate-bounce rounded-full bg-gray-400 [animation-delay:-0.3s]" />
-                    <span className="h-1 w-1 animate-bounce rounded-full bg-gray-400 [animation-delay:-0.15s]" />
-                    <span className="h-1 w-1 animate-bounce rounded-full bg-gray-400" />
-                  </span>
-
-                  <span>
-                    {typingUsers.map((user) => user.name).join(", ")}{" "}
-                    {typingUsers.length === 1 ? "is" : "are"} typing
-                  </span>
-                </div>
-              </div>
+    <div className="flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden bg-[#f8f8fb]">
+      <GroupChatHeader group={group} />
+      {/* Main Content */}
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        {/* Chat Section */}
+        <section className="flex min-w-0 flex-1 flex-col overflow-hidden">
+          {/* Messages */}
+          <main className="min-h-0 flex-1 overflow-hidden">
+            <div className="flex h-full min-h-0 flex-col">
+              <ChatMessages
+                messages={getAllChatMessagesData}
+                currentUserId={currentUserId}
+                isLoading={getAllChatMessagesLoading}
+                conversationId={conversationId}
+                hasMoreChatMessages={hasMoreChatMessages}
+                getMoreChatMessagesLoading={getMoreChatMessagesLoading}
+              />
             </div>
+          </main>
+        </section>
 
-            <ChatInput conversationId={conversationId} />
-          </div>
-        </main>
-      </section>
+        {/* Online Members */}
+        <GroupOnlineMembers />
+      </div>
 
-      <GroupOnlineMembers />
+      {/* FULL WIDTH CHAT FOOTER */}
+      <div className="relative z-30 w-full shrink-0">
+        {/* Typing Creature */}
+        <StudyCreatorTyping
+          isVisible={typingUsers.length > 0}
+          userName={typingUsers.map((user) => user.name).join(", ")}
+        />
+
+        {/* Input must be above creature */}
+        <div className="relative z-50 w-full">
+          <ChatInput conversationId={conversationId} />
+        </div>
+      </div>
     </div>
   );
 }

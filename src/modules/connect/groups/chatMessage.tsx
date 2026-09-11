@@ -24,6 +24,7 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
     hour: "2-digit",
     minute: "2-digit",
   });
+
   const initials = getInitials(message.sender.name);
 
   const messageContent = message.isDeleted
@@ -32,42 +33,58 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
 
   const handleDeleteMessage = () => {
     if (message.deleteStatus === "deleting") return;
+
     setShowDeleteDialog(true);
   };
 
   const handleConfirmDelete = () => {
-    if (!conversationId || message.deleteStatus === "deleting") return;
+    if (!conversationId || message.deleteStatus === "deleting") {
+      return;
+    }
 
     setShowDeleteDialog(false);
+
     dispatch(optimisticDeleteChatMessage(message.id));
 
-    socket.emit("deleteMessage", { messageId: message.id, conversationId });
+    socket.emit("deleteMessage", {
+      messageId: message.id,
+      conversationId,
+    });
   };
+
+  /*
+   * ============================================================
+   * OWN MESSAGE
+   * ============================================================
+   */
 
   if (isOwn) {
     return (
       <>
         <div className="flex w-full justify-end">
-          <div className="group min-w-0 max-w-[75%] sm:max-w-[60%]">
+          <div className="group flex w-fit min-w-0 max-w-[75%] flex-col items-end sm:max-w-[60%]">
+            {/* Message bubble */}
             <div
-              className={`flex min-w-0 items-end gap-1.5 rounded-full bg-[#5146e5] px-3 py-1.5 text-white shadow-sm ${message.isDeleted ? "opacity-70" : ""}`}
+              className={`flex w-fit max-w-full items-end gap-1.5 rounded-[52px_16px_52px_52px] bg-primary-600 px-3 py-2 text-white shadow-sm ${
+                message.isDeleted ? "opacity-70" : ""
+              }`}
             >
               <p
-                className={`min-w-0 whitespace-pre-wrap break-words text-[11px] leading-[15px] sm:text-[12px] sm:leading-[16px] ${message.isDeleted ? "italic text-white/60" : ""}`}
+                className={`m-0 min-w-0 whitespace-pre-wrap break-words text-[13px] leading-[18px] sm:text-[14px] sm:leading-[19px] ${
+                  message.isDeleted ? "italic text-white/60" : "text-white"
+                }`}
               >
                 {messageContent}
               </p>
 
-              <span className="shrink-0 text-[8px] leading-3 text-white/55">
-                {time}
-              </span>
-
+              {/* Sending */}
               {message.status === "sending" && (
-                <span className="shrink-0 text-[8px] text-white/55">
+                <span className="shrink-0 text-[8px] leading-3 text-white/55">
                   Sending...
                 </span>
               )}
 
+              {/* Sent */}
               {message.status === "sent" && (
                 <Icon
                   icon="mdi:check-all"
@@ -75,25 +92,39 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
                 />
               )}
 
+              {/* Failed */}
               {message.status === "failed" && (
-                <span className="shrink-0 text-[8px] text-red-200">Failed</span>
+                <span className="shrink-0 text-[8px] leading-3 text-red-200">
+                  Failed
+                </span>
               )}
             </div>
 
-            {!message.isDeleted && message.status === "sent" && (
-              <button
-                type="button"
-                onClick={handleDeleteMessage}
-                disabled={message.deleteStatus === "deleting"}
-                className="mt-0.5 ml-auto flex items-center gap-1 text-[8px] text-gray-400 transition hover:text-red-500 sm:opacity-0 sm:group-hover:opacity-100"
-              >
-                <Icon icon="mdi:trash-can-outline" className="h-3 w-3" />
-                {message.deleteStatus === "deleting" ? "Deleting..." : "Delete"}
-              </button>
-            )}
+            {/* Time + Delete */}
+            <div className="mt-0.5 flex items-center gap-2">
+              <span className="text-[10px] leading-3 text-text-secondary">
+                {time}
+              </span>
+
+              {!message.isDeleted && message.status === "sent" && (
+                <button
+                  type="button"
+                  onClick={handleDeleteMessage}
+                  disabled={message.deleteStatus === "deleting"}
+                  className="flex items-center gap-1 text-[8px] text-gray-400 transition hover:text-red-500 sm:opacity-0 sm:group-hover:opacity-100"
+                >
+                  <Icon icon="mdi:trash-can-outline" className="h-3 w-3" />
+
+                  {message.deleteStatus === "deleting"
+                    ? "Deleting..."
+                    : "Delete"}
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
+        {/* Delete Dialog */}
         {showDeleteDialog && (
           <DeleteMessageDialog
             onCancel={() => setShowDeleteDialog(false)}
@@ -104,34 +135,55 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
     );
   }
 
+  /*
+   * ============================================================
+   * INCOMING MESSAGE
+   * ============================================================
+   */
+
   return (
-    <div className="flex w-full items-end gap-1.5">
-      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-200 text-[8px] font-semibold text-gray-600 sm:h-7 sm:w-7">
+    <div className="flex w-full items-start gap-1.5">
+      {/* Avatar */}
+      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-200 font-bold text-[8px] text-gray-600 sm:h-7 sm:w-7">
         {initials}
       </div>
 
-      <div className="min-w-0 max-w-[75%] sm:max-w-[60%]">
-        <p className="mb-0.5 px-1 text-[8px] font-semibold leading-3 text-[#5146e5]">
+      {/* Content-based message column */}
+      <div className="flex w-fit min-w-0 max-w-[75%] flex-col gap-1 sm:max-w-[60%]">
+        {/* Sender */}
+        <p className="m-0 mb-0.5 px-1 text-[12px] font-semibold leading-3 text-primary-800">
           {message.sender.name}
         </p>
 
+        {/* Message bubble */}
         <div
-          className={`flex min-w-0 items-end gap-1.5 rounded-full border border-gray-100 bg-white px-3 py-1.5 shadow-[0_1px_4px_rgba(0,0,0,0.04)] ${message.isDeleted ? "opacity-70" : ""}`}
+          className={`w-fit max-w-full rounded-2xl border border-neutral-300 bg-white px-3 py-0.5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]  ${
+            message.isDeleted ? "opacity-70" : ""
+          }`}
         >
           <p
-            className={`min-w-0 whitespace-pre-wrap break-words text-[11px] leading-[15px] sm:text-[12px] sm:leading-[16px] ${message.isDeleted ? "italic text-gray-400" : "text-gray-800"}`}
+            className={`m-0 whitespace-pre-wrap break-words text-[13px] leading-[18px] sm:text-[14px] sm:leading-[19px] py-2 ${
+              message.isDeleted ? "italic text-gray-400" : "text-gray-800"
+            }`}
           >
             {messageContent}
           </p>
-
-          <span className="shrink-0 text-[8px] leading-3 text-gray-400">
-            {time}
-          </span>
         </div>
+
+        {/* Time */}
+        <span className="px-1 text-[10px] leading-3 text-text-secondary">
+          {time}
+        </span>
       </div>
     </div>
   );
 }
+
+/*
+ * ============================================================
+ * DELETE MESSAGE DIALOG
+ * ============================================================
+ */
 
 function DeleteMessageDialog({
   onCancel,
@@ -143,18 +195,22 @@ function DeleteMessageDialog({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4 backdrop-blur-[2px]">
       <div className="w-full max-w-xs rounded-xl bg-white p-4 shadow-2xl">
+        {/* Icon */}
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50">
           <Icon icon="mdi:trash-can-outline" className="h-4 w-4 text-red-500" />
         </div>
 
+        {/* Title */}
         <h2 className="mt-3 text-sm font-semibold text-gray-900">
           Delete message?
         </h2>
 
+        {/* Description */}
         <p className="mt-1 text-xs leading-4 text-gray-500">
           Are you sure you want to delete this message?
         </p>
 
+        {/* Buttons */}
         <div className="mt-4 flex justify-end gap-1.5">
           <button
             type="button"
@@ -163,6 +219,7 @@ function DeleteMessageDialog({
           >
             Cancel
           </button>
+
           <button
             type="button"
             onClick={onConfirm}

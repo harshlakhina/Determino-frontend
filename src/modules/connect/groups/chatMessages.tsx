@@ -152,7 +152,7 @@ function ChatMessages({
       onScroll={handleScroll}
       className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
     >
-      <div className="mx-auto flex w-full max-w-4xl flex-col gap-2.5 px-2.5 py-4 sm:px-5 sm:py-5">
+      <div className="mx-auto flex w-full flex-col gap-2.5 px-2.5 py-4 sm:px-5 sm:py-5">
         {getMoreChatMessagesLoading && (
           <div className="flex items-center justify-center py-3">
             <div className="flex items-center gap-2 text-sm text-gray-500">
