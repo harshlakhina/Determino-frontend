@@ -61,7 +61,10 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
   if (isOwn) {
     return (
       <>
-        <div className="flex w-full justify-end">
+        <div
+          className="flex w-full justify-end"
+          style={{ fontFamily: 'sans-serif, "Open Sans"' }}
+        >
           <div className="group flex w-fit min-w-0 max-w-[75%] flex-col items-end sm:max-w-[60%]">
             {/* Message bubble */}
             <div
@@ -142,7 +145,10 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
    */
 
   return (
-    <div className="flex w-full items-start gap-1.5">
+    <div
+      className="flex w-full items-start gap-1.5"
+      style={{ fontFamily: 'sans-serif, "Open Sans"' }}
+    >
       {/* Avatar */}
       <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-200 font-bold text-[8px] text-gray-600 sm:h-7 sm:w-7">
         {initials}
@@ -157,12 +163,12 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
 
         {/* Message bubble */}
         <div
-          className={`w-fit max-w-full rounded-2xl border border-neutral-300 bg-white px-3 py-0.5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]  ${
+          className={`w-fit max-w-full rounded-2xl border border-neutral-300 bg-white px-3 py-0.5 shadow-[0_1px_4px_rgba(0,0,0,0.04)] ${
             message.isDeleted ? "opacity-70" : ""
           }`}
         >
           <p
-            className={`m-0 whitespace-pre-wrap break-words text-[13px] leading-[18px] sm:text-[14px] sm:leading-[19px] py-2 ${
+            className={`m-0 whitespace-pre-wrap break-words text-[13px] leading-[18px] py-2 sm:text-[14px] sm:leading-[19px] ${
               message.isDeleted ? "italic text-gray-400" : "text-gray-800"
             }`}
           >
@@ -193,7 +199,10 @@ function DeleteMessageDialog({
   onConfirm: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4 backdrop-blur-[2px]">
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4 backdrop-blur-[2px]"
+      style={{ fontFamily: 'sans-serif, "Open Sans"' }}
+    >
       <div className="w-full max-w-xs rounded-xl bg-white p-4 shadow-2xl">
         {/* Icon */}
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50">
