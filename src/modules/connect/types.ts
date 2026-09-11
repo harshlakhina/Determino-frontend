@@ -223,23 +223,27 @@ export interface QuestionHashtag {
 
 export type ChatMessageStatus = "sending" | "sent" | "failed";
 export type ChatMessageDeleteStatus = "deleting" | "deleted";
+export type MessageType = "TEXT" | "SYSTEM";
+export type SystemEventType = "USER_JOINED" | "USER_LEFT" | "USER_PROMOTED";
 
 export type ChatMessage = {
   id: string;
-  content: string;
-  isDeleted: boolean;
+  type: MessageType;
+  content?: string;
+  isDeleted?: boolean;
   createdAt: string;
-
   sender: {
     id: string;
     name: string;
   };
+  systemEventType?: SystemEventType;
 
+  conversationId: string;
   status?: ChatMessageStatus;
   clientMessageId?: string;
   deleteStatus?: ChatMessageDeleteStatus;
-  conversationId: string;
 };
+
 export interface Questions {
   id: string;
   title: string;
@@ -330,7 +334,7 @@ export type ConnectState = {
   createGroupError: string | null;
 
   groupChatDetailLoading: boolean;
-  groupChatDetailData: ChatMessage|undefined;
+  groupChatDetailData: ChatMessage | undefined;
   groupChatDetailError: string | null;
 
   getAllChatMessagesLoading: boolean;

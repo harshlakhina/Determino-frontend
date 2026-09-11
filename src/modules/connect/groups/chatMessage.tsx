@@ -5,6 +5,7 @@ import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import type { ChatMessageProps } from "../types";
 import { optimisticDeleteChatMessage } from "../slice";
 import { socket } from "@/common/socket/socket";
+import { ICONS } from "@/common/constants/icons";
 
 function getInitials(name: string) {
   return name
@@ -57,6 +58,45 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
    * OWN MESSAGE
    * ============================================================
    */
+
+  if (message.type === "SYSTEM") {
+    return (
+      <>
+        <div className="flex w-full items-center gap-3 py-3">
+          {/* Left divider */}
+          <div className="h-px flex-1 bg-primary-100" />
+
+          {/* Group event */}
+          {message.systemEventType == "USER_JOINED" && isOwn ? (
+            <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-primary-100 bg-primary-50 px-3 py-1.5 shadow-sm">
+              <Icon
+                icon={ICONS.userCheck}
+                className="h-4 w-4 text-primary-600"
+              />
+
+              <span className="text-[11px] font-medium text-primary-700 sm:text-xs">
+                You joined the group
+              </span>
+            </div>
+          ) : (
+            <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-primary-100 bg-primary-50 px-3 py-1.5 shadow-sm">
+              <Icon
+                icon={ICONS.userCheck}
+                className="h-4 w-4 text-primary-600"
+              />
+
+              <span className="text-[11px] font-medium text-primary-700 sm:text-xs">
+                {message.sender.name} joined the group
+              </span>
+            </div>
+          )}
+
+          {/* Right divider */}
+          <div className="h-px flex-1 bg-primary-100" />
+        </div>
+      </>
+    );
+  }
 
   if (isOwn) {
     return (
