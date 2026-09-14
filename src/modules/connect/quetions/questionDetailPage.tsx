@@ -8,12 +8,14 @@ import { ICONS } from "@/common/constants/icons";
 import RHFTextField from "@/common/form/rhfTextField";
 import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { store } from "@/store/store";
 
 import {
   createQuestionAnswerRequest,
   dislikeQuestionRequest,
   getQuestionAnswersRequest,
   getQuestionDetailRequest,
+  loadMoreQuestionAnswersRequest,
   upvoteQuestionRequest,
 } from "../slice";
 import { getRelativeTime } from "../utils";
@@ -48,6 +50,10 @@ function QuestionDetailPage() {
     (state) => state.connect.getQuestionAnswersLoading,
   );
 
+  const questionAnswersPagination = useAppSelector(
+    (state) => state.connect.questionAnswersPagination,
+  );
+
   const questionVoteLoading = useAppSelector(
     (state) => state.connect.questionVoteLoading[questionId ?? ""] ?? false,
   );
@@ -70,6 +76,42 @@ function QuestionDetailPage() {
 
     dispatch(getQuestionDetailRequest(questionId));
     dispatch(getQuestionAnswersRequest(questionId));
+  }, [dispatch, questionId]);
+
+  // Infinite scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      const state = store.getState().connect;
+
+      const { scrollY, innerHeight } = window;
+      const { documentElement } = document;
+
+      const threshold = 250;
+
+      const reachedBottom =
+        scrollY + innerHeight >= documentElement.scrollHeight - threshold;
+
+      if (!reachedBottom) return;
+
+      const { page, limit, hasMore, loading, loadMoreLoading } =
+        state.questionAnswersPagination;
+
+      if (loading || loadMoreLoading || !hasMore || !questionId) return;
+
+      dispatch(
+        loadMoreQuestionAnswersRequest({
+          questionId,
+          page: page + 1,
+          limit,
+        }),
+      );
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [dispatch, questionId]);
 
   const handlePostAnswer = (data: QuestionAnswerFormValues) => {
@@ -148,7 +190,7 @@ function QuestionDetailPage() {
       .toUpperCase() || "U";
 
   return (
-    <div className="min-h-screen bg-background-primary">
+    <div className="min-h-screen overflow-y-auto bg-background-primary">
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border-light bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center px-3 sm:px-5 lg:px-6">
@@ -347,20 +389,30 @@ function QuestionDetailPage() {
                   </p>
                 </div>
               ) : questionAnswers.length > 0 ? (
-                questionAnswers.map((answer) =>
-                  answer.isPending ? (
-                    <PendingQuestionAnswerCard
-                      key={answer.id}
-                      content={answer.content}
-                    />
-                  ) : (
-                    <QuestionAnswerCard
-                      key={answer.id}
-                      answer={answer}
-                      canAccept={question.author?.id === loggedInUser?.user.id}
-                    />
-                  ),
-                )
+                <>
+                  {questionAnswers.map((answer) =>
+                    answer.isPending ? (
+                      <PendingQuestionAnswerCard
+                        key={answer.id}
+                        content={answer.content}
+                      />
+                    ) : (
+                      <QuestionAnswerCard
+                        key={answer.id}
+                        answer={answer}
+                        canAccept={
+                          question.author?.id === loggedInUser?.user.id
+                        }
+                      />
+                    ),
+                  )}
+
+                  {questionAnswersPagination.loadMoreLoading && (
+                    <div className="flex justify-center py-4">
+                      <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary-200 border-t-primary-600" />
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="rounded-xl border border-border-default bg-white p-6 text-center">
                   <p className="text-sm text-text-secondary">No answers yet.</p>

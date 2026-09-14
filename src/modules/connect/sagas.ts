@@ -92,6 +92,9 @@ import {
   getQuestionDetailRequest,
   getQuestionDetailFailure,
   getQuestionDetailSuccess,
+  loadMoreQuestionAnswersRequest,
+  loadMoreQuestionAnswersSuccess,
+  loadMoreQuestionAnswersFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -524,6 +527,12 @@ function* handleGetQuestionAnswers(
     const response = yield call(
       api.get,
       CONNECT_ENDPOINTS.getQuestionAnswers(action.payload),
+      {
+        params: {
+          page: 1,
+          limit: 10,
+        },
+      },
     );
 
     yield put(getQuestionAnswersSuccess(response.data.data.answers));
@@ -534,6 +543,35 @@ function* handleGetQuestionAnswers(
     );
 
     yield put(getQuestionAnswersFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleLoadMoreQuestionAnswers(
+  action: ReturnType<typeof loadMoreQuestionAnswersRequest>,
+): SagaIterator {
+  try {
+    const { questionId, page, limit } = action.payload;
+
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getQuestionAnswers(questionId),
+      {
+        params: {
+          page,
+          limit,
+        },
+      },
+    );
+
+    yield put(loadMoreQuestionAnswersSuccess(response.data.data.answers));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchQuestionAnswersFailed,
+    );
+
+    yield put(loadMoreQuestionAnswersFailure(errorMessage));
     errorToast(errorMessage);
   }
 }
@@ -735,6 +773,10 @@ export function* connectSaga() {
     handleCreateQuestionsAnswer,
   );
   yield takeLatest(getQuestionAnswersRequest.type, handleGetQuestionAnswers);
+  yield takeLatest(
+    loadMoreQuestionAnswersRequest.type,
+    handleLoadMoreQuestionAnswers,
+  );
   yield takeLatest(answerVoteRequest.type, handleQuestionAnswerVote);
   yield takeLatest(
     deleteAnswerVoteRequest.type,

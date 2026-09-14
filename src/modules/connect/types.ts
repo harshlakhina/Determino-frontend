@@ -310,6 +310,8 @@ export type ConnectState = {
   getQuestionDetailLoading: boolean;
   getQuestionDetailError: string | null;
 
+  questionAnswersPagination: PaginationState;
+
   questionVoteLoading: Record<string, boolean>;
   answerVoteLoading: Record<string, boolean>;
 

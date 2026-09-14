@@ -88,6 +88,14 @@ const initialState: ConnectState = {
   getQuestionDetailLoading: false,
   getQuestionDetailError: null,
 
+  questionAnswersPagination: {
+    page: 1,
+    limit: 10,
+    hasMore: true,
+    loading: false,
+    loadMoreLoading: false,
+  },
+
   questionVoteLoading: {},
   answerVoteLoading: {},
 
@@ -895,6 +903,7 @@ const connectSlice = createSlice({
     getQuestionAnswersRequest: (state, _action: PayloadAction<string>) => {
       state.getQuestionAnswersLoading = true;
       state.getQuestionAnswersError = null;
+      state.questionAnswersPagination.loading = true;
     },
 
     getQuestionAnswersSuccess: (
@@ -902,11 +911,52 @@ const connectSlice = createSlice({
       action: PayloadAction<QuestionAnswer[]>,
     ) => {
       state.getQuestionAnswersLoading = false;
+      state.questionAnswersPagination.loading = false;
+
       state.getQuestionAnswersData = action.payload;
+
+      state.questionAnswersPagination.page = 1;
+
+      state.questionAnswersPagination.hasMore =
+        action.payload.length === state.questionAnswersPagination.limit;
     },
 
     getQuestionAnswersFailure: (state, action: PayloadAction<string>) => {
       state.getQuestionAnswersLoading = false;
+      state.questionAnswersPagination.loading = false;
+      state.getQuestionAnswersError = action.payload;
+    },
+
+    loadMoreQuestionAnswersRequest: (
+      state,
+      _action: PayloadAction<{
+        questionId: string;
+        page: number;
+        limit: number;
+      }>,
+    ) => {
+      state.questionAnswersPagination.loadMoreLoading = true;
+    },
+
+    loadMoreQuestionAnswersSuccess: (
+      state,
+      action: PayloadAction<QuestionAnswer[]>,
+    ) => {
+      state.questionAnswersPagination.loadMoreLoading = false;
+
+      state.getQuestionAnswersData = [
+        ...state.getQuestionAnswersData,
+        ...action.payload,
+      ];
+
+      state.questionAnswersPagination.page += 1;
+
+      state.questionAnswersPagination.hasMore =
+        action.payload.length === state.questionAnswersPagination.limit;
+    },
+
+    loadMoreQuestionAnswersFailure: (state, action: PayloadAction<string>) => {
+      state.questionAnswersPagination.loadMoreLoading = false;
       state.getQuestionAnswersError = action.payload;
     },
 
@@ -1275,6 +1325,10 @@ export const {
   getQuestionAnswersRequest,
   getQuestionAnswersSuccess,
   getQuestionAnswersFailure,
+
+  loadMoreQuestionAnswersRequest,
+  loadMoreQuestionAnswersSuccess,
+  loadMoreQuestionAnswersFailure,
 
   answerVoteRequest,
   answerVoteSuccess,
