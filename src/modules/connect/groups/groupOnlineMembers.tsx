@@ -1,11 +1,5 @@
 import { Icon } from "@iconify/react";
-
-type OnlineUser = {
-  id: string;
-  name: string;
-  role: string;
-  color: string;
-};
+import type { OnlineUser } from "../types";
 
 const onlineUsers: OnlineUser[] = [
   {

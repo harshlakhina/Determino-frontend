@@ -2,27 +2,15 @@ import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 
 import { ICONS } from "@/common/constants/icons";
+import type { GroupChatHeaderProps, GroupColor } from "../types";
 
-const GROUP_COLOR_MAP = {
+const GROUP_COLOR_MAP: Record<GroupColor, string> = {
   PURPLE: "#6658E8",
   GREEN: "#4FC487",
   CORAL: "#F05F5F",
   AMBER: "#F2B24F",
   BLUE: "#4C9BE8",
-} as const;
-
-type GroupColor = keyof typeof GROUP_COLOR_MAP;
-
-type Group = {
-  id: string;
-  name?: string;
-  memberCount?: number;
-  color?: GroupColor;
 };
-
-interface GroupChatHeaderProps {
-  group?: Group;
-}
 
 function GroupChatHeader({ group }: GroupChatHeaderProps) {
   const navigate = useNavigate();

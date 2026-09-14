@@ -22,13 +22,19 @@ export type FocusState = {
   error: string | null;
 
   showSuccessModal: boolean;
-  sessionEndType: "AUTO" | "MANUAL" | null;
+  sessionEndType: SessionEndType | null;
 
   isFinishing: boolean;
 
   analyticsLoading: boolean;
   analyticsData: AnalyticsData | null;
   analticsFailure: string | null;
+};
+
+export type SessionEndType = "AUTO" | "MANUAL";
+
+export type FinishSessionSuccessPayload = {
+  endType: SessionEndType;
 };
 
 export type StartFocusSessionPayload = {
@@ -47,10 +53,29 @@ export type RecentSession = {
   focusPercentage: number;
 };
 
+export type HeatMapItem = {
+  date: string;
+  studiedMinutes: number;
+};
+
+export type HomeStatsData = {
+  todaymin?: number;
+  totalmin?: number;
+};
+
+export type CardItem = {
+  title: string;
+  value: string;
+  subtitle?: string;
+  progress?: number;
+  icon: string;
+  color: string;
+};
+
 export type AnalyticsData = {
   todayStudyMinutes: number;
   totalStudyMinutes: number;
-  heatMap: { date: string; studiedMinutes: number }[];
+  heatMap: HeatMapItem[];
   recentSessions: RecentSession[];
 };
 
@@ -60,27 +85,17 @@ export type RecentSessionsProps = {
 };
 
 export type HomeStatsCardProps = {
-  data?: {
-    todaymin?: number;
-    totalmin?: number;
-  };
+  data?: HomeStatsData;
   isLoading?: boolean;
 };
 
 export type HeatMapProps = {
-  data?: { date: string; studiedMinutes: number }[];
+  data?: HeatMapItem[];
   isLoading?: boolean;
 };
 
 export type CardProps = {
-  card: {
-    title: string;
-    value: string;
-    subtitle?: string;
-    progress?: number;
-    icon: string;
-    color: string;
-  };
+  card: CardItem;
 };
 
 export type TimerSuccessModalProps = {

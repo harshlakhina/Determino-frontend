@@ -346,11 +346,7 @@ function* handleCreatePoseComment(
     });
 
     yield put(createPostCommentSuccess(response.data.data));
-  } catch (error: unknown) {
-    const errorMessage = getApiErrorMessage(
-      error,
-      STRINGS.connect.toast.createCommentFailed,
-    );
+  } catch {
     yield put(createPostCommentFailure(action.payload.id));
   }
 }
@@ -404,7 +400,7 @@ function* handlePostPollVote(
 }
 
 function* handleCreateQuestions(
-  action: PayloadAction<CreatePostPayload>,
+  action: ReturnType<typeof createQuestionRequest>,
 ): SagaIterator {
   try {
     const response = yield call(

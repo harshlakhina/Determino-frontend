@@ -1,7 +1,4 @@
-interface StudyCreatorTypingProps {
-  isVisible: boolean;
-  userName: string;
-}
+import type { StudyCreatorTypingProps } from "../types";
 
 function StudyCreatorTyping({ isVisible, userName }: StudyCreatorTypingProps) {
   return (

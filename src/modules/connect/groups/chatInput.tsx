@@ -12,7 +12,13 @@ import {
   updateChatMessageStatus,
 } from "../slice";
 
-import type { ChatFormValues, ChatInputProps, ChatMessage } from "../types";
+import type {
+  ChatFormValues,
+  ChatInputProps,
+  ChatMessage,
+  SendMessageErrorPayload,
+  SendMessageResponse,
+} from "../types";
 
 function ChatInput({ conversationId }: ChatInputProps) {
   const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -35,7 +41,7 @@ function ChatInput({ conversationId }: ChatInputProps) {
 
   // Send error
   useEffect(() => {
-    const handleSendMessageError = (error: { messageId?: string }) => {
+    const handleSendMessageError = (error: SendMessageErrorPayload) => {
       if (!error.messageId) return;
 
       dispatch(
@@ -120,6 +126,7 @@ function ChatInput({ conversationId }: ChatInputProps) {
 
     const optimisticMessage: ChatMessage = {
       id: messageId,
+      type: "TEXT",
       content: messageContent,
       isDeleted: false,
       createdAt: new Date().toISOString(),
@@ -140,7 +147,7 @@ function ChatInput({ conversationId }: ChatInputProps) {
         conversationId,
         content: messageContent,
       },
-      (response: { success: boolean; messageId?: string }) => {
+      (response: SendMessageResponse) => {
         if (response.success && response.messageId) {
           dispatch(
             replaceOptimisticMessage({

@@ -30,6 +30,7 @@ import { STRINGS } from "@/common/constants/string";
 import { HOME_ENDPOINTS } from "./endpoints";
 import type {
   FocusSessionApiResponse,
+  SessionEndType,
   StartFocusSessionPayload,
 } from "./types";
 import type { SagaIterator } from "redux-saga";
@@ -103,7 +104,7 @@ function* handleResumeSession() {
   }
 }
 
-function* handleFinishSession(action: PayloadAction<string>) {
+function* handleFinishSession(action: PayloadAction<SessionEndType>) {
   try {
     yield call(
       api.patch,

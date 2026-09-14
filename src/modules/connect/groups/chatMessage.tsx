@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
-import type { ChatMessageProps } from "../types";
+import type { ChatMessageProps, DeleteMessageDialogProps } from "../types";
 import { optimisticDeleteChatMessage } from "../slice";
 import { socket } from "@/common/socket/socket";
 import { ICONS } from "@/common/constants/icons";
@@ -234,10 +234,7 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
 function DeleteMessageDialog({
   onCancel,
   onConfirm,
-}: {
-  onCancel: () => void;
-  onConfirm: () => void;
-}) {
+}: DeleteMessageDialogProps) {
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4 backdrop-blur-[2px]"

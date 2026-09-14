@@ -9,6 +9,7 @@ import type {
   MainTabItem,
   StudyGroupItem,
   StudyRoomItem,
+  VoteCountItem,
 } from "./types";
 
 export {
@@ -235,6 +236,6 @@ export function getPollPercentage(
   return Math.floor((voteCount / totalVotes) * 100);
 }
 
-export function getTotalVotes(options: { voteCount: number }[]) {
+export function getTotalVotes(options: VoteCountItem[]) {
   return options.reduce((sum, option) => sum + option.voteCount, 0);
 }

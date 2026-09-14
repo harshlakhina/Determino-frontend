@@ -6,17 +6,21 @@ export type LoginFormValues = {
   password: string;
 };
 
+export type AuthUserProfile = {
+  firstName: string;
+  lastName: string;
+  role: string;
+};
+
+export type AuthUserAccount = {
+  id: string;
+  email: string;
+};
+
 export type AuthUserData = {
   accessToken: string;
-  profile: {
-    firstName: string;
-    lastName: string;
-    role: string;
-  };
-  user: {
-    id: string;
-    email: string;
-  };
+  profile: AuthUserProfile;
+  user: AuthUserAccount;
 };
 
 export type AuthState = {
@@ -49,49 +53,43 @@ export type SignUpFinalFormValues = {
   password: string;
 };
 
-type SignUpHeroContent = {
+export type AuthFeatureItem = {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+};
+
+export type FormFieldContent = {
+  label: string;
+  placeholder: string;
+};
+
+export type SignUpHeroContent = {
   titleLine1: string;
   titleLine2: string;
   titleHighlight: string;
   description: string;
   imageAlt: string;
-  features: Array<{
-    id: string;
-    icon: string;
-    title: string;
-    description: string;
-  }>;
+  features: AuthFeatureItem[];
 };
 
 export type SignUpHeroSectionProps = {
   content: SignUpHeroContent;
 };
 
-type SignUpFormContent = {
+export type SignUpFieldContent = {
+  firstName: FormFieldContent;
+  lastName: FormFieldContent;
+  email: FormFieldContent;
+  password: FormFieldContent;
+  confirmPassword: FormFieldContent;
+};
+
+export type SignUpFormContent = {
   title: string;
   description: string;
-  fields: {
-    firstName: {
-      label: string;
-      placeholder: string;
-    };
-    lastName: {
-      label: string;
-      placeholder: string;
-    };
-    email: {
-      label: string;
-      placeholder: string;
-    };
-    password: {
-      label: string;
-      placeholder: string;
-    };
-    confirmPassword: {
-      label: string;
-      placeholder: string;
-    };
-  };
+  fields: SignUpFieldContent;
   termsPrefix: string;
   termsOfService: string;
   termsConnector: string;
@@ -110,29 +108,6 @@ export type SignUpFormSectionProps = {
   loading: boolean;
 };
 
-type SignUpFieldContent = {
-  firstName: {
-    label: string;
-    placeholder: string;
-  };
-  lastName: {
-    label: string;
-    placeholder: string;
-  };
-  email: {
-    label: string;
-    placeholder: string;
-  };
-  password: {
-    label: string;
-    placeholder: string;
-  };
-  confirmPassword: {
-    label: string;
-    placeholder: string;
-  };
-};
-
 export type SignUpFormFieldsProps = {
   fields: SignUpFieldContent;
 };
@@ -144,38 +119,29 @@ export type TermsAgreementFieldProps = {
   privacyPolicyText: string;
 };
 
-type LoginHeroContent = {
+export type LoginHeroContent = {
   badge: string;
   titleLine1: string;
   titleLine2: string;
   titleHighlight: string;
   description: string;
   imageAlt: string;
-  features: Array<{
-    id: string;
-    icon: string;
-    title: string;
-    description: string;
-  }>;
+  features: AuthFeatureItem[];
 };
 
 export type LoginHeroSectionProps = {
   content: LoginHeroContent;
 };
 
-type LoginFormContent = {
+export type LoginFieldContent = {
+  email: FormFieldContent;
+  password: FormFieldContent;
+};
+
+export type LoginFormContent = {
   title: string;
   description: string;
-  fields: {
-    email: {
-      label: string;
-      placeholder: string;
-    };
-    password: {
-      label: string;
-      placeholder: string;
-    };
-  };
+  fields: LoginFieldContent;
   forgotPassword: string;
   submitButton: string;
   loadingButton: string;
@@ -189,4 +155,26 @@ export type LoginFormFieldsProps = {
   content: LoginFormContent;
   loading: boolean;
   onSubmit: FormEventHandler<HTMLFormElement>;
+};
+
+export type VerifyEmailFormContent = {
+  title: string;
+  description: string;
+  codeDescription: string;
+  expiresText: string;
+  verifyButton: string;
+  loadingButton: string;
+  resendPrefix: string;
+  resendButton: string;
+  dividerText: string;
+  backButton: string;
+};
+
+export type VerifyEmailFormSectionProps = {
+  content: VerifyEmailFormContent;
+  email: string;
+  loading?: boolean;
+  onVerify: (code: string) => void;
+  onResend: () => void;
+  onBack: () => void;
 };

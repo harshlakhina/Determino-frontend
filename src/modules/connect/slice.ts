@@ -1,20 +1,28 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   ChatMessage,
-  ChatMessageStatus,
   ConnectState,
   CreateGroupPayload,
+  CreatePostCommentPayload,
   CreatePostPayload,
   CreateQuestionAnswerPayload,
   CreateQuestionPayload,
+  GetChatMessagesRequestPayload,
   Group,
   HashtagSuggestion,
+  JoinGroupFailurePayload,
+  LoadMoreChatMessagesSuccessPayload,
+  LoadMoreCommentsPayload,
+  LoadMoreQuestionAnswersPayload,
+  PaginationPayload,
   Post,
   PostComment,
   PostPollVoteFailure,
   PostPollVotePayload,
   QuestionAnswer,
   Questions,
+  ReplaceOptimisticMessagePayload,
+  UpdateChatMessageStatusPayload,
   UploadAttachmentError,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
@@ -171,7 +179,7 @@ const connectSlice = createSlice({
 
     loadMorePostsRequest: (
       state,
-      _action: PayloadAction<{ page: number; limit: number }>,
+      _action: PayloadAction<PaginationPayload>,
     ) => {
       state.postsPagination.loadMoreLoading = true;
     },
@@ -403,7 +411,7 @@ const connectSlice = createSlice({
 
     loadMoreCommentsRequest: (
       state,
-      _action: PayloadAction<{ page: number; limit: number; postId: string }>,
+      _action: PayloadAction<LoadMoreCommentsPayload>,
     ) => {
       state.loadMoreCommentsLoading = true;
     },
@@ -422,7 +430,7 @@ const connectSlice = createSlice({
 
     createPostCommentRequest: (
       state,
-      action: PayloadAction<{ id: string; comment: string }>,
+      action: PayloadAction<CreatePostCommentPayload>,
     ) => {
       state.createCommentLoading = true;
       state.createCommentError = null;
@@ -671,7 +679,7 @@ const connectSlice = createSlice({
 
     loadMoreQuestionsRequest: (
       state,
-      _action: PayloadAction<{ page: number; limit: number }>,
+      _action: PayloadAction<PaginationPayload>,
     ) => {
       state.questionsPagination.loadMoreLoading = true;
     },
@@ -929,11 +937,7 @@ const connectSlice = createSlice({
 
     loadMoreQuestionAnswersRequest: (
       state,
-      _action: PayloadAction<{
-        questionId: string;
-        page: number;
-        limit: number;
-      }>,
+      _action: PayloadAction<LoadMoreQuestionAnswersPayload>,
     ) => {
       state.questionAnswersPagination.loadMoreLoading = true;
     },
@@ -1069,10 +1073,7 @@ const connectSlice = createSlice({
 
     joinGroupFailure: (
       state,
-      action: PayloadAction<{
-        groupId: string;
-        error: string;
-      }>,
+      action: PayloadAction<JoinGroupFailurePayload>,
     ) => {
       const { groupId, error } = action.payload;
 
@@ -1105,11 +1106,7 @@ const connectSlice = createSlice({
 
     getAllChatMessagesRequest: (
       state,
-      _action: PayloadAction<{
-        conversationId: string;
-        limit: number;
-        before: string;
-      }>,
+      _action: PayloadAction<GetChatMessagesRequestPayload>,
     ) => {
       state.getAllChatMessagesLoading = true;
       state.getAllChatMessagesError = null;
@@ -1131,21 +1128,14 @@ const connectSlice = createSlice({
 
     loadMoreChatMessagesRequest: (
       state,
-      _action: PayloadAction<{
-        conversationId: string;
-        limit: number;
-        before: string;
-      }>,
+      _action: PayloadAction<GetChatMessagesRequestPayload>,
     ) => {
       state.getMoreChatMessagesLoading = true;
     },
 
     loadMoreChatMessagesSuccess: (
       state,
-      action: PayloadAction<{
-        messages: ChatMessage[];
-        hasMore: boolean;
-      }>,
+      action: PayloadAction<LoadMoreChatMessagesSuccessPayload>,
     ) => {
       state.getAllChatMessagesData = [
         ...action.payload.messages,
@@ -1164,10 +1154,7 @@ const connectSlice = createSlice({
 
     updateChatMessageStatus: (
       state,
-      action: PayloadAction<{
-        messageId: string;
-        status: ChatMessageStatus;
-      }>,
+      action: PayloadAction<UpdateChatMessageStatusPayload>,
     ) => {
       const message = state.getAllChatMessagesData.find(
         (item) => item.id === action.payload.messageId,
@@ -1179,10 +1166,7 @@ const connectSlice = createSlice({
     },
     replaceOptimisticMessage: (
       state,
-      action: PayloadAction<{
-        temporaryMessageId: string;
-        realMessageId: string;
-      }>,
+      action: PayloadAction<ReplaceOptimisticMessagePayload>,
     ) => {
       const message = state.getAllChatMessagesData.find(
         (item) => item.id === action.payload.temporaryMessageId,

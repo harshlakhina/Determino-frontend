@@ -1,6 +1,6 @@
-import type { GroupsTabsProps, GroupTab } from "../types";
+import type { GroupsTabsProps, GroupTabItem } from "../types";
 
-const TABS: { id: GroupTab; label: string }[] = [
+const TABS: GroupTabItem[] = [
   {
     id: "my-groups",
     label: "My Groups",

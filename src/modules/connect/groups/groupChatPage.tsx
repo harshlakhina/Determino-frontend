@@ -18,15 +18,18 @@ import {
   groupChatDetailRequest,
 } from "../slice";
 
-import type { ChatMessage } from "../types";
+import type {
+  ChatMessage,
+  DeleteMessageErrorPayload,
+  MessageDeletedPayload,
+  TypingUserData,
+} from "../types";
 import GroupChatSkeleton from "../skeleton/groupChatSkeleton";
 
 function GroupChatPage() {
   const { groupId } = useParams<{ groupId: string }>();
 
-  const [typingUsers, setTypingUsers] = useState<
-    { userId: string; name: string }[]
-  >([]);
+  const [typingUsers, setTypingUsers] = useState<TypingUserData[]>([]);
 
   const dispatch = useAppDispatch();
 
@@ -110,7 +113,7 @@ function GroupChatPage() {
 
   // Typing
   useEffect(() => {
-    const handleUserTyping = (data: { userId: string; name: string }) => {
+    const handleUserTyping = (data: TypingUserData) => {
       setTypingUsers((users) => {
         if (users.some((user) => user.userId === data.userId)) {
           return users;
@@ -129,10 +132,7 @@ function GroupChatPage() {
 
   // Stop typing
   useEffect(() => {
-    const handleUserStoppedTyping = (data: {
-      userId: string;
-      name: string;
-    }) => {
+    const handleUserStoppedTyping = (data: TypingUserData) => {
       setTypingUsers((users) =>
         users.filter((user) => user.userId !== data.userId),
       );
@@ -147,7 +147,7 @@ function GroupChatPage() {
 
   // Delete error
   useEffect(() => {
-    const handleDeleteMessageError = (error: { messageId?: string }) => {
+    const handleDeleteMessageError = (error: DeleteMessageErrorPayload) => {
       if (!error.messageId) return;
 
       dispatch(rollbackDeleteChatMessage(error.messageId));
@@ -162,7 +162,7 @@ function GroupChatPage() {
 
   // Message deleted
   useEffect(() => {
-    const handleMessageDeleted = (data: { id: string; isDeleted: boolean }) => {
+    const handleMessageDeleted = (data: MessageDeletedPayload) => {
       dispatch(markChatMessageDeleted(data.id));
     };
 
