@@ -306,6 +306,10 @@ export type ConnectState = {
   getAllQuestionsError: string | null;
   questionsPagination: PaginationState;
 
+  getQuestionDetailData: Questions | null;
+  getQuestionDetailLoading: boolean;
+  getQuestionDetailError: string | null;
+
   questionVoteLoading: Record<string, boolean>;
   answerVoteLoading: Record<string, boolean>;
 

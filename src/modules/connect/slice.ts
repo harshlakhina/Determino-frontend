@@ -84,6 +84,10 @@ const initialState: ConnectState = {
   getAllQuestionsData: [],
   getAllQuestionsError: null,
 
+  getQuestionDetailData: null,
+  getQuestionDetailLoading: false,
+  getQuestionDetailError: null,
+
   questionVoteLoading: {},
   answerVoteLoading: {},
 
@@ -639,6 +643,22 @@ const connectSlice = createSlice({
       state.getAllQuestionsError = action.payload;
 
       state.questionsPagination.loading = false;
+    },
+
+    getQuestionDetailRequest: (state, _action: PayloadAction<string>) => {
+      state.getQuestionDetailLoading = true;
+      state.getQuestionDetailError = null;
+    },
+
+    getQuestionDetailSuccess: (state, action: PayloadAction<Questions>) => {
+      state.getQuestionDetailLoading = false;
+      state.getQuestionDetailData = action.payload;
+      state.getQuestionDetailError = null;
+    },
+
+    getQuestionDetailFailure: (state, action: PayloadAction<string>) => {
+      state.getQuestionDetailLoading = false;
+      state.getQuestionDetailError = action.payload;
     },
 
     loadMoreQuestionsRequest: (
@@ -1231,6 +1251,10 @@ export const {
   getAllQuestionsRequest,
   getAllQuestionsSuccess,
   getAllQuestionsFailure,
+
+  getQuestionDetailRequest,
+  getQuestionDetailSuccess,
+  getQuestionDetailFailure,
 
   loadMoreQuestionsRequest,
   loadMoreQuestionsSuccess,
