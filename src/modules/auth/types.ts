@@ -23,9 +23,18 @@ export type AuthUserData = {
   user: AuthUserAccount;
 };
 
+export type AuthVerification = {
+  email: string;
+  isEmailVerified: boolean;
+  resendAvailableAt: number;
+};
+
 export type AuthState = {
   user: AuthUserData | null;
   loading: boolean;
+  verification: AuthVerification | null;
+  verifyEmailLoading: boolean;
+  resendVerificationLoading: boolean;
   error: string | null;
 };
 
@@ -33,9 +42,13 @@ export type LoginData = AuthUserData;
 export type LoginState = AuthState;
 export type LoginApiResponse = ApiResponse<AuthUserData>;
 
-export type SignUpData = AuthUserData;
+export type SignUpData = {
+  email: string;
+  isEmailVerified: boolean;
+};
+
 export type SignUpState = AuthState;
-export type SignUpApiResponse = ApiResponse<AuthUserData>;
+export type SignUpApiResponse = ApiResponse<SignUpData>;
 
 export type SignUpFormValues = {
   firstName: string;
@@ -174,7 +187,21 @@ export type VerifyEmailFormSectionProps = {
   content: VerifyEmailFormContent;
   email: string;
   loading?: boolean;
+  verifyEmailLoading: boolean;
+  resendVerificationLoading: boolean;
+  resendAvailableAt: number;
   onVerify: (code: string) => void;
   onResend: () => void;
-  onBack: () => void;
 };
+
+export type VerifyEmailFormValues = {
+  email: string;
+  code: string;
+};
+
+export type ResendVerificationFormValues = {
+  email: string;
+};
+
+export type VerifyEmailApiResponse = ApiResponse<AuthUserData>;
+export type ResendVerificationApiResponse = ApiResponse<null>;

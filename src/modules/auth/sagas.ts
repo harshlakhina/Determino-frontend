@@ -13,14 +13,26 @@ import {
   signUpRequest,
   signUpSuccess,
   signUpFailure,
+  verifyEmailRequest,
+  verifyEmailSuccess,
+  verifyEmailFailure,
+  resendVerificationRequest,
+  resendVerificationSuccess,
+  resendVerificationFailure,
 } from "./slice";
+
 import { errorToast, successToast } from "@/common/utils/toast";
+
 import type {
   LoginApiResponse,
   LoginFormValues,
+  SignUpFinalFormValues,
+  VerifyEmailFormValues,
+  ResendVerificationFormValues,
+  VerifyEmailApiResponse,
   SignUpApiResponse,
-  SignUpFormValues,
 } from "./types";
+
 import { STRINGS } from "@/common/constants/string";
 import { AUTH_ENDPOINTS } from "./endpoints";
 import { getApiErrorMessage } from "@/common/utils/apiError";
@@ -28,6 +40,7 @@ import { persistor } from "@/store/store";
 
 const loginToast = STRINGS.auth.login.toast;
 const signUpToast = STRINGS.auth.signUp.toast;
+const verifyEmailToast = STRINGS.auth.verifyEmail.toast;
 
 export function* handleLogin(action: PayloadAction<LoginFormValues>) {
   try {
@@ -49,7 +62,7 @@ export function* handleLogin(action: PayloadAction<LoginFormValues>) {
   }
 }
 
-export function* handleSignUp(action: PayloadAction<SignUpFormValues>) {
+export function* handleSignUp(action: PayloadAction<SignUpFinalFormValues>) {
   try {
     const response: AxiosResponse<SignUpApiResponse> = yield call(
       api.post,
@@ -57,14 +70,57 @@ export function* handleSignUp(action: PayloadAction<SignUpFormValues>) {
       action.payload,
     );
 
-    const signUpData = response.data.data;
-
-    yield put(signUpSuccess(signUpData));
-    successToast(signUpToast.success);
+    yield put(signUpSuccess(response.data.data));
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, signUpToast.fallbackError);
 
     yield put(signUpFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+export function* handleVerifyEmail(
+  action: PayloadAction<VerifyEmailFormValues>,
+) {
+  try {
+    const response: AxiosResponse<VerifyEmailApiResponse> = yield call(
+      api.post,
+      AUTH_ENDPOINTS.verifyEmail,
+      action.payload,
+    );
+
+    const userData = response.data.data;
+
+    yield put(verifyEmailSuccess(userData));
+
+    successToast(verifyEmailToast.success);
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      verifyEmailToast.fallbackError,
+    );
+
+    yield put(verifyEmailFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+export function* handleResendVerification(
+  action: PayloadAction<ResendVerificationFormValues>,
+) {
+  try {
+    yield call(api.post, AUTH_ENDPOINTS.resendVerification, action.payload);
+
+    yield put(resendVerificationSuccess());
+    successToast(verifyEmailToast.resendSuccess);
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      verifyEmailToast.resendFallbackError,
+    );
+
+    yield put(resendVerificationFailure(errorMessage));
+
     errorToast(errorMessage);
   }
 }
@@ -86,6 +142,8 @@ export function* logoutSaga() {
 export function* authSaga() {
   yield takeLatest(loginRequest.type, handleLogin);
   yield takeLatest(signUpRequest.type, handleSignUp);
+  yield takeLatest(verifyEmailRequest.type, handleVerifyEmail);
+  yield takeLatest(resendVerificationRequest.type, handleResendVerification);
   yield takeLatest(logoutRequest.type, logoutSaga);
 }
 

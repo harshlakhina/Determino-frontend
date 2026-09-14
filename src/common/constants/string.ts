@@ -273,6 +273,24 @@ export const STRINGS = {
       hide: "Hide password",
       show: "Show password",
     },
+    verifyEmail: {
+      title: "Verify your email",
+      description: "We've sent a verification code to your email address.",
+      codeDescription: "Enter the 6-digit verification code",
+      expiresText: "This code expires in 10 minutes",
+      verifyButton: "Verify Email",
+      loadingButton: "Verifying...",
+      resendPrefix: "Didn't receive the code?",
+      resendButton: "Resend Code",
+      dividerText: "or",
+      backButton: "Back to Sign Up",
+      toast: {
+        success: "Email verified successfully",
+        fallbackError: "Email verification failed",
+        resendSuccess: "Verification code sent successfully",
+        resendFallbackError: "Failed to resend verification code",
+      },
+    },
   },
 
   onBoarding: {
