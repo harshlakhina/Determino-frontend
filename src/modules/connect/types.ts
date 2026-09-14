@@ -5,6 +5,27 @@ export interface PaginationState {
   loading: boolean;
   loadMoreLoading: boolean;
 }
+
+export type GroupColor = "PURPLE" | "GREEN" | "CORAL" | "AMBER" | "BLUE";
+
+export interface CreateGroupPayload {
+  name: string;
+  description?: string;
+  color: GroupColor;
+}
+
+export interface Group {
+  id: string;
+  name: string;
+  description: string;
+  color: GroupColor;
+  createdAt: string;
+  memberCount: number;
+  isJoined: boolean;
+  myRole: "ADMIN" | "MEMBER";
+  conversationId?: string;
+  isPending?: boolean;
+}
 export interface QuestionAnswerAuthor {
   id: string;
   name: string;
@@ -43,15 +64,17 @@ export type CreatePostAttachment = {
   url: string;
 };
 
+export type CreatePostPollPayload = {
+  options: string[];
+};
+
 export type CreatePostPayload = {
   title: string;
   content: string;
   type: string;
   attachments: CreatePostAttachment[];
   hashtags: string[];
-  poll?: {
-    options: string[];
-  };
+  poll?: CreatePostPollPayload;
 };
 
 export type AttachmentItem = {
@@ -200,6 +223,31 @@ export interface QuestionHashtag {
   name: string;
 }
 
+export type ChatMessageStatus = "sending" | "sent" | "failed";
+export type ChatMessageDeleteStatus = "deleting" | "deleted";
+export type MessageType = "TEXT" | "SYSTEM";
+export type SystemEventType = "USER_JOINED" | "USER_LEFT" | "USER_PROMOTED";
+
+export type ChatMessageSender = {
+  id: string;
+  name: string;
+};
+
+export type ChatMessage = {
+  id: string;
+  type: MessageType;
+  content?: string;
+  isDeleted?: boolean;
+  createdAt: string;
+  sender: ChatMessageSender;
+  systemEventType?: SystemEventType;
+
+  conversationId: string;
+  status?: ChatMessageStatus;
+  clientMessageId?: string;
+  deleteStatus?: ChatMessageDeleteStatus;
+};
+
 export interface Questions {
   id: string;
   title: string;
@@ -262,6 +310,12 @@ export type ConnectState = {
   getAllQuestionsError: string | null;
   questionsPagination: PaginationState;
 
+  getQuestionDetailData: Questions | null;
+  getQuestionDetailLoading: boolean;
+  getQuestionDetailError: string | null;
+
+  questionAnswersPagination: PaginationState;
+
   questionVoteLoading: Record<string, boolean>;
   answerVoteLoading: Record<string, boolean>;
 
@@ -275,6 +329,30 @@ export type ConnectState = {
   previousQuestionAnswers: QuestionAnswer[] | null;
 
   acceptAnswerLoading: boolean;
+
+  //groups
+  getGroupsData: Group[];
+  getGroupsLoading: boolean;
+  getGroupsError: string | null;
+  groupsPagination: PaginationState;
+
+  joinGroupLoading: Record<string, boolean>;
+  joinGroupError: Record<string, string | null>;
+
+  createGroupLoading: boolean;
+  createGroupData: Group | null;
+  createGroupError: string | null;
+
+  groupChatDetailLoading: boolean;
+  groupChatDetailData: ChatMessage | undefined;
+  groupChatDetailError: string | null;
+
+  getAllChatMessagesLoading: boolean;
+  getAllChatMessagesData: ChatMessage[];
+  getAllChatMessagesError: string | null;
+
+  hasMoreChatMessages: boolean;
+  getMoreChatMessagesLoading: boolean;
 };
 
 export interface PostCardProps {
@@ -362,15 +440,17 @@ export interface PostPollVoteFailure {
   error: string;
 }
 
+export interface PostActionsLabels {
+  helpful: string;
+  insights: string;
+  saved: string;
+  save: string;
+  share: string;
+}
+
 export interface PostActionsProps {
   post: Post;
-  labels: {
-    helpful: string;
-    insights: string;
-    saved: string;
-    save: string;
-    share: string;
-  };
+  labels: PostActionsLabels;
   onHelpful: () => void;
   onInsights: () => void;
   onSave: () => void;
@@ -488,3 +568,190 @@ export interface ConnectLayoutProps {
   activeMainTab: string;
   setActiveMainTab: (tab: string) => void;
 }
+
+export type GroupsFormValues = {
+  search: string;
+};
+
+export type GroupsHeaderProps = {
+  onCreateGroup: () => void;
+};
+
+export type GroupListProps = {
+  isCreateGroupOpen: boolean;
+  onCloseCreateGroups: () => void;
+};
+
+export type GroupTab = "my-groups" | "discover" | "trending";
+
+export interface GroupsTabsProps {
+  activeTab: GroupTab;
+  onTabChange: (tab: GroupTab) => void;
+}
+
+export interface CreateGroupDialogProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export interface CreateGroupFormValues {
+  name: string;
+  description: string;
+  color: GroupColor;
+}
+
+export interface CreateGroupDialogHeaderProps {
+  onClose: () => void;
+}
+
+export interface CreateGroupDialogFooterProps {
+  onClose: () => void;
+  disabled?: boolean;
+  loading: boolean;
+}
+
+export interface GroupCardProps {
+  group: Group;
+}
+
+export interface ChatInputProps {
+  conversationId: string | undefined;
+}
+
+export interface ChatFormValues {
+  content: string;
+}
+
+export interface ChatMessagesProps {
+  messages: ChatMessage[];
+  currentUserId?: string;
+  isLoading: boolean;
+  conversationId?: string;
+  hasMoreChatMessages: boolean;
+  getMoreChatMessagesLoading: boolean;
+}
+
+export interface ChatMessageProps {
+  message: ChatMessage;
+  isOwn: boolean;
+  conversationId?: string;
+}
+
+export interface GroupChatHeaderGroup {
+  id: string;
+  name?: string;
+  memberCount?: number;
+  color?: GroupColor;
+}
+
+export interface GroupChatHeaderProps {
+  group?: GroupChatHeaderGroup;
+}
+
+export interface OnlineUser {
+  id: string;
+  name: string;
+  role: string;
+  color: string;
+}
+
+export interface StudyCreatorTypingProps {
+  isVisible: boolean;
+  userName: string;
+}
+
+export interface PendingQuestionAnswerCardProps {
+  content: string;
+}
+
+export interface QuestionAnswerCardProps {
+  answer: QuestionAnswer;
+  canAccept: boolean;
+}
+
+export interface DeleteMessageDialogProps {
+  onCancel: () => void;
+  onConfirm: () => void;
+}
+
+export interface TypingUserData {
+  userId: string;
+  name: string;
+}
+
+export interface SendMessageErrorPayload {
+  messageId?: string;
+}
+
+export interface SendMessageResponse {
+  success: boolean;
+  messageId?: string;
+}
+
+export interface DeleteMessageErrorPayload {
+  messageId?: string;
+}
+
+export interface MessageDeletedPayload {
+  id: string;
+  isDeleted: boolean;
+}
+
+export interface GroupTabItem {
+  id: GroupTab;
+  label: string;
+}
+
+export interface VoteCountItem {
+  voteCount: number;
+}
+
+export interface PaginationPayload {
+  page: number;
+  limit: number;
+}
+
+export interface LoadMoreCommentsPayload {
+  postId: string;
+  page: number;
+  limit: number;
+}
+
+export interface CreatePostCommentPayload {
+  id: string;
+  comment: string;
+}
+
+export interface LoadMoreQuestionAnswersPayload {
+  questionId: string;
+  page: number;
+  limit: number;
+}
+
+export interface JoinGroupFailurePayload {
+  groupId: string;
+  error: string;
+}
+
+export interface GetChatMessagesRequestPayload {
+  conversationId: string;
+  limit: number;
+  before: string;
+}
+
+export interface LoadMoreChatMessagesSuccessPayload {
+  messages: ChatMessage[];
+  hasMore: boolean;
+}
+
+export interface UpdateChatMessageStatusPayload {
+  messageId: string;
+  status: ChatMessageStatus;
+}
+
+export interface ReplaceOptimisticMessagePayload {
+  temporaryMessageId: string;
+  realMessageId: string;
+}
+
+

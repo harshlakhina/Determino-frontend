@@ -8,11 +8,14 @@ import { ICONS } from "@/common/constants/icons";
 import RHFTextField from "@/common/form/rhfTextField";
 import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { store } from "@/store/store";
 
 import {
   createQuestionAnswerRequest,
   dislikeQuestionRequest,
   getQuestionAnswersRequest,
+  getQuestionDetailRequest,
+  loadMoreQuestionAnswersRequest,
   upvoteQuestionRequest,
 } from "../slice";
 import { getRelativeTime } from "../utils";
@@ -24,19 +27,35 @@ function QuestionDetailPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { questionId } = useParams();
+
   const loggedInUser = useAppSelector((state) => state.auth.user);
 
-  const {
-    getAllQuestionsData: questions,
-    createQuestionAnswerLoading,
-    getQuestionAnswersData: questionAnswers,
-    getQuestionAnswersLoading,
-  } = useAppSelector((state) => state.connect);
+  const question = useAppSelector(
+    (state) => state.connect.getQuestionDetailData,
+  );
 
-  const question = questions.find((item) => item.id === questionId);
-  if (!question) return;
+  const getQuestionDetailLoading = useAppSelector(
+    (state) => state.connect.getQuestionDetailLoading,
+  );
+
+  const createQuestionAnswerLoading = useAppSelector(
+    (state) => state.connect.createQuestionAnswerLoading,
+  );
+
+  const questionAnswers = useAppSelector(
+    (state) => state.connect.getQuestionAnswersData,
+  );
+
+  const getQuestionAnswersLoading = useAppSelector(
+    (state) => state.connect.getQuestionAnswersLoading,
+  );
+
+  const questionAnswersPagination = useAppSelector(
+    (state) => state.connect.questionAnswersPagination,
+  );
+
   const questionVoteLoading = useAppSelector(
-    (state) => state.connect.questionVoteLoading[question?.id] ?? false,
+    (state) => state.connect.questionVoteLoading[questionId ?? ""] ?? false,
   );
 
   const methods = useForm<QuestionAnswerFormValues>({
@@ -49,16 +68,57 @@ function QuestionDetailPage() {
 
   const answer = watch("answer");
 
+  const strings = STRINGS.connect.questionDetail;
+
+  // Get question detail + answers
   useEffect(() => {
     if (!questionId) return;
 
+    dispatch(getQuestionDetailRequest(questionId));
     dispatch(getQuestionAnswersRequest(questionId));
+  }, [dispatch, questionId]);
+
+  // Infinite scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      const state = store.getState().connect;
+
+      const { scrollY, innerHeight } = window;
+      const { documentElement } = document;
+
+      const threshold = 250;
+
+      const reachedBottom =
+        scrollY + innerHeight >= documentElement.scrollHeight - threshold;
+
+      if (!reachedBottom) return;
+
+      const { page, limit, hasMore, loading, loadMoreLoading } =
+        state.questionAnswersPagination;
+
+      if (loading || loadMoreLoading || !hasMore || !questionId) return;
+
+      dispatch(
+        loadMoreQuestionAnswersRequest({
+          questionId,
+          page: page + 1,
+          limit,
+        }),
+      );
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [dispatch, questionId]);
 
   const handlePostAnswer = (data: QuestionAnswerFormValues) => {
     if (!questionId || !data.answer.trim()) return;
 
     setValue("answer", "");
+
     dispatch(
       createQuestionAnswerRequest({
         questionId,
@@ -66,8 +126,9 @@ function QuestionDetailPage() {
       }),
     );
   };
+
   const handleUpvote = () => {
-    if (questionVoteLoading) return;
+    if (!question || questionVoteLoading) return;
 
     if (question.isUpvoted) {
       dispatch(dislikeQuestionRequest(question.id));
@@ -77,8 +138,22 @@ function QuestionDetailPage() {
     dispatch(upvoteQuestionRequest(question.id));
   };
 
-  const strings = STRINGS.connect.questionDetail;
+  // Question detail loading
+  if (getQuestionDetailLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background-primary px-4">
+        <div className="text-center">
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-primary-200 border-t-primary-600" />
 
+          <p className="mt-3 text-sm text-text-secondary">
+            Loading question...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Question not found
   if (!question) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background-primary px-4">
@@ -115,13 +190,13 @@ function QuestionDetailPage() {
       .toUpperCase() || "U";
 
   return (
-    <div className="min-h-screen bg-background-primary">
+    <div className="min-h-screen overflow-y-auto bg-background-primary">
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border-light bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center px-3 sm:px-5 lg:px-6">
           <button
             type="button"
-            onClick={() => navigate("/connect")}
+            onClick={() => navigate("/connect?tab=Questions")}
             className="group inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-text-primary transition-colors hover:bg-primary-50 hover:text-primary-600 sm:gap-2 sm:px-2.5"
           >
             <Icon
@@ -196,6 +271,7 @@ function QuestionDetailPage() {
 
                 {/* Actions */}
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  {/* Upvote */}
                   <button
                     disabled={questionVoteLoading}
                     onClick={handleUpvote}
@@ -206,7 +282,11 @@ function QuestionDetailPage() {
                         : "border-border-default text-text-secondary hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700"
                     }`}
                   >
-                    <Icon icon="mdi:arrow-up" />
+                    <Icon
+                      icon="mdi:arrow-up"
+                      className={questionVoteLoading ? "animate-pulse" : ""}
+                    />
+
                     <span>
                       {question.isUpvoted
                         ? strings.question.upvoted
@@ -224,6 +304,7 @@ function QuestionDetailPage() {
                     </span>
                   </button>
 
+                  {/* Answers Count */}
                   <div className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium text-text-secondary sm:h-9 sm:px-3 sm:text-xs">
                     <Icon icon="mdi:check" className="text-[17px]" />
 
@@ -236,6 +317,7 @@ function QuestionDetailPage() {
                     </span>
                   </div>
 
+                  {/* Share */}
                   <button
                     type="button"
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium text-text-secondary transition-all hover:bg-primary-50 hover:text-primary-600 active:scale-[0.98] sm:h-9 sm:px-3 sm:text-xs"
@@ -307,17 +389,30 @@ function QuestionDetailPage() {
                   </p>
                 </div>
               ) : questionAnswers.length > 0 ? (
-                questionAnswers.map((answer) =>
-                  answer.isPending ? (
-                    <PendingQuestionAnswerCard content={answer.content} />
-                  ) : (
-                    <QuestionAnswerCard
-                      key={answer.id}
-                      answer={answer}
-                      canAccept={question.author?.id === loggedInUser?.user.id}
-                    />
-                  ),
-                )
+                <>
+                  {questionAnswers.map((answer) =>
+                    answer.isPending ? (
+                      <PendingQuestionAnswerCard
+                        key={answer.id}
+                        content={answer.content}
+                      />
+                    ) : (
+                      <QuestionAnswerCard
+                        key={answer.id}
+                        answer={answer}
+                        canAccept={
+                          question.author?.id === loggedInUser?.user.id
+                        }
+                      />
+                    ),
+                  )}
+
+                  {questionAnswersPagination.loadMoreLoading && (
+                    <div className="flex justify-center py-4">
+                      <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary-200 border-t-primary-600" />
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="rounded-xl border border-border-default bg-white p-6 text-center">
                   <p className="text-sm text-text-secondary">No answers yet.</p>

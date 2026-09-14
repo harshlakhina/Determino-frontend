@@ -1,15 +1,17 @@
 import type { ApiErrorResponse, ApiResponse } from "@/common/types/api";
 
+export type OnBoardingProfile = {
+  currentOnboardingStep: number;
+  firstName: string;
+  isOnboardingCompleted: boolean;
+  lastName: string;
+  role: string | null;
+};
+
 export type OnBoardingData = {
   email: string;
   id: string;
-  profile: {
-    currentOnboardingStep: number;
-    firstName: string;
-    isOnboardingCompleted: boolean;
-    lastName: string;
-    role: string | null;
-  };
+  profile: OnBoardingProfile;
 };
 
 export interface Goal {

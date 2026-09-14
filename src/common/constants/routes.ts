@@ -17,6 +17,7 @@ export const ROUTES = {
 
   // Used by React Router
   connectQuestionDetailPattern: "/connect/questions/:questionId",
+  connectGroupPattern: "/connect/groups/:groupId",
 
   progress: "/progress",
   profile: "/profile",

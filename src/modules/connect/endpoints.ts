@@ -26,9 +26,21 @@ export const CONNECT_ENDPOINTS = {
   getQuestionAnswers: (questionId: string) =>
     `post/question/${questionId}/answer`,
 
+  getQuestionDetail: (questionId: string) => `post/question/${questionId}`,
+
   voteQuestionAnswer: (answerId: string) => `post/answer/${answerId}/vote`,
   deleteVoteQuestionAnswer: (answerId: string) =>
     `post/answer/${answerId}/vote`,
 
   acceptAnswer: (answerId: string) => `post/answer/${answerId}/accept`,
+
+  //groups
+  createGroup: "group",
+  getAllGroups: "group",
+  joinGroup: (groupId: string) => `group/${groupId}/join`,
+
+  getAllChatMessages: (conversationId: string) =>
+    `chat/${conversationId}/message`,
+
+  getGroupChatDetail: (groupId: string) => `group/${groupId}`,
 };

@@ -59,6 +59,10 @@ export default function RHFTextField({
                 id={name}
                 rows={4}
                 value={field.value ?? ""}
+                onChange={(event) => {
+                  field.onChange(event);
+                  props.onChange?.(event);
+                }}
                 className={fieldClassName}
               />
             ) : (
@@ -69,6 +73,10 @@ export default function RHFTextField({
                   id={name}
                   type={inputType}
                   value={field.value ?? ""}
+                  onChange={(event) => {
+                    field.onChange(event);
+                    props.onChange?.(event);
+                  }}
                   className={fieldClassName}
                 />
 

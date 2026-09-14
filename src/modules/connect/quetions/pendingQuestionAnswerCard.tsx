@@ -1,10 +1,10 @@
 import { ICONS } from "@/common/constants/icons";
 import { Icon } from "@iconify/react";
+import type { PendingQuestionAnswerCardProps } from "../types";
 
-interface Props {
-  content: string;
-}
-const PendingQuestionAnswerCard = ({ content }: Props) => {
+const PendingQuestionAnswerCard = ({
+  content,
+}: PendingQuestionAnswerCardProps) => {
   return (
     <div className="rounded-xl border border-primary-200 bg-white p-3 shadow-sm sm:p-4">
       <div className="flex gap-3">

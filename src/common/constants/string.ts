@@ -273,6 +273,24 @@ export const STRINGS = {
       hide: "Hide password",
       show: "Show password",
     },
+    verifyEmail: {
+      title: "Verify your email",
+      description: "We've sent a verification code to your email address.",
+      codeDescription: "Enter the 6-digit verification code",
+      expiresText: "This code expires in 10 minutes",
+      verifyButton: "Verify Email",
+      loadingButton: "Verifying...",
+      resendPrefix: "Didn't receive the code?",
+      resendButton: "Resend Code",
+      dividerText: "or",
+      backButton: "Back to Sign Up",
+      toast: {
+        success: "Email verified successfully",
+        fallbackError: "Email verification failed",
+        resendSuccess: "Verification code sent successfully",
+        resendFallbackError: "Failed to resend verification code",
+      },
+    },
   },
 
   onBoarding: {
@@ -700,6 +718,29 @@ export const STRINGS = {
       askQuestionButton: "Ask Question",
     },
 
+    createGroups: {
+      titleInputPlaceholder: "Start a Study Group",
+
+      nameLabel: "Group Name",
+      namePlaceholder: "e.g. SSC CGL Warriors",
+
+      descriptionLabel: "What's this group about?",
+      optionalLabel: "(optional)",
+      descriptionPlaceholder:
+        "Tell aspirants what they'll get from joining — daily practice, doubt-solving, accountability...",
+
+      adminInfo:
+        "You'll automatically become the group's first admin — you can promote others to help manage it anytime.",
+
+      searchPlaceholder: "Search Groups...",
+      createGroupBtn: "Create Group",
+      createGroupLoading: "Creating...",
+
+      emptyTitle: "No groups yet",
+      emptyDescription:
+        "Join a study group to learn with other aspirants, share doubts, and stay accountable.",
+    },
+
     questionDetail: {
       backToQuestions: "Back to Questions",
 
@@ -736,6 +777,14 @@ export const STRINGS = {
       title: "Study Groups",
       viewAll: "View All",
       activeNow: "Active now",
+      join: "Join",
+    },
+    groups: {
+      admin: "Admin",
+      member: "member",
+      members: "members",
+      openGroup: "Open Group",
+      joining: "Joining...",
       join: "Join",
     },
     trendingTopics: {
@@ -796,6 +845,11 @@ export const STRINGS = {
       contentMax: "Post cannot exceed 500 characters.",
       urlRequired: "URL is required",
       urlInvalid: "Please enter a valid URL",
+      groupNameRequired: "Group name is required",
+      groupNameMin: "Group name must be at least 3 characters",
+      groupNameMax: "Group name must be less than 80 characters",
+      groupDescriptionMax: "Description must be less than 300 characters",
+      groupDescriptionRequired: "Group description is required",
     },
     toast: {
       fetchPostsFailed: "Failed to fetch posts",
@@ -813,6 +867,10 @@ export const STRINGS = {
       upVoteFailed: "Up Vote API failed",
       createQuestionAnswerFailed: "Failed to post answer",
       fetchQuestionAnswersFailed: "Failed to fetch answers.",
+
+      createGroupFailed: "Failed to create group. Please try again.",
+      fetchGroupsFailed: "Failed to fetch Study Groups",
+      failedJoinGroup: "Failed to join group",
     },
     relativeTime: {
       justNow: "Just now",

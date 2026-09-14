@@ -1,5 +1,5 @@
 import { STRINGS } from "@/common/constants/string";
-import type { FocusSessionData } from "./types";
+import type { FocusSessionData, HeatMapItem } from "./types";
 
 export const durations = STRINGS.home.focus.setup.durations;
 
@@ -119,9 +119,7 @@ export function groupIntoWeeks(days: Date[]) {
   return weeks;
 }
 
-export function createActivityMap(
-  data: { date: string; studiedMinutes: number }[],
-) {
+export function createActivityMap(data: HeatMapItem[]) {
   const map = new Map<string, number>();
 
   data.forEach((item) => {

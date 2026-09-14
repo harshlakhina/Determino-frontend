@@ -71,6 +71,30 @@ import {
   loadMoreQuestionsRequest,
   loadMoreQuestionsSuccess,
   loadMoreQuestionsFailure,
+  createGroupRequest,
+  createGroupSuccess,
+  createGroupFailure,
+  getAllGroupsRequest,
+  getAllGroupsSuccess,
+  getAllGroupsFailure,
+  joinGroupRequest,
+  joinGroupFailure,
+  joinGroupSuccess,
+  getAllChatMessagesRequest,
+  getAllChatMessagesSuccess,
+  getAllChatMessagesFailure,
+  loadMoreChatMessagesRequest,
+  loadMoreChatMessagesSuccess,
+  loadMoreChatMessagesFailure,
+  groupChatDetailRequest,
+  groupChatDetailSuccess,
+  groupChatDetailFailure,
+  getQuestionDetailRequest,
+  getQuestionDetailFailure,
+  getQuestionDetailSuccess,
+  loadMoreQuestionAnswersRequest,
+  loadMoreQuestionAnswersSuccess,
+  loadMoreQuestionAnswersFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -322,11 +346,7 @@ function* handleCreatePoseComment(
     });
 
     yield put(createPostCommentSuccess(response.data.data));
-  } catch (error: unknown) {
-    const errorMessage = getApiErrorMessage(
-      error,
-      STRINGS.connect.toast.createCommentFailed,
-    );
+  } catch {
     yield put(createPostCommentFailure(action.payload.id));
   }
 }
@@ -380,7 +400,7 @@ function* handlePostPollVote(
 }
 
 function* handleCreateQuestions(
-  action: PayloadAction<CreatePostPayload>,
+  action: ReturnType<typeof createQuestionRequest>,
 ): SagaIterator {
   try {
     const response = yield call(
@@ -413,6 +433,21 @@ function* handleGetAllQuestions(): SagaIterator {
       STRINGS.connect.toast.fetchQuestionsFailed,
     );
     yield put(getAllQuestionsFailure(errorMessage));
+  }
+}
+
+function* handleQuestionDetailSaga(
+  action: ReturnType<typeof getQuestionDetailRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getQuestionDetail(action.payload),
+    );
+    yield put(getQuestionDetailSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(getQuestionDetailFailure(errorMessage));
   }
 }
 
@@ -488,6 +523,12 @@ function* handleGetQuestionAnswers(
     const response = yield call(
       api.get,
       CONNECT_ENDPOINTS.getQuestionAnswers(action.payload),
+      {
+        params: {
+          page: 1,
+          limit: 10,
+        },
+      },
     );
 
     yield put(getQuestionAnswersSuccess(response.data.data.answers));
@@ -498,6 +539,35 @@ function* handleGetQuestionAnswers(
     );
 
     yield put(getQuestionAnswersFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
+function* handleLoadMoreQuestionAnswers(
+  action: ReturnType<typeof loadMoreQuestionAnswersRequest>,
+): SagaIterator {
+  try {
+    const { questionId, page, limit } = action.payload;
+
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getQuestionAnswers(questionId),
+      {
+        params: {
+          page,
+          limit,
+        },
+      },
+    );
+
+    yield put(loadMoreQuestionAnswersSuccess(response.data.data.answers));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchQuestionAnswersFailed,
+    );
+
+    yield put(loadMoreQuestionAnswersFailure(errorMessage));
     errorToast(errorMessage);
   }
 }
@@ -542,6 +612,134 @@ function* handleAcceptAnswer(
   }
 }
 
+function* handleCreateGroup(
+  action: ReturnType<typeof createGroupRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.createGroup,
+      action.payload,
+    );
+
+    yield put(createGroupSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.createGroupFailed,
+    );
+
+    yield put(createGroupFailure(errorMessage));
+  }
+}
+
+function* handleGetAllGroups(): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllGroups);
+
+    yield put(getAllGroupsSuccess(response.data.data.groups));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchGroupsFailed,
+    );
+
+    yield put(getAllGroupsFailure(errorMessage));
+  }
+}
+
+function* handleJoinGroup(
+  action: ReturnType<typeof joinGroupRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.joinGroup(action.payload));
+
+    yield put(joinGroupSuccess(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.failedJoinGroup,
+    );
+
+    yield put(
+      joinGroupFailure({ groupId: action.payload, error: errorMessage }),
+    );
+  }
+}
+
+function* handleGetAllChatMessages(
+  action: ReturnType<typeof getAllChatMessagesRequest>,
+): SagaIterator {
+  try {
+    const { conversationId, limit } = action.payload;
+
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllChatMessages(conversationId),
+      {
+        params: {
+          limit,
+        },
+      },
+    );
+
+    yield put(getAllChatMessagesSuccess(response.data.data.messages));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Failed to fetch chat messages",
+    );
+    yield put(getAllChatMessagesFailure(errorMessage));
+  }
+}
+
+function* handleGroupChatDetail(
+  action: ReturnType<typeof groupChatDetailRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getGroupChatDetail(action.payload),
+    );
+    yield put(groupChatDetailSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Failed to fetch group chat detail",
+    );
+    yield put(groupChatDetailFailure(errorMessage));
+  }
+}
+
+function* handleLoadMoreChatMessages(
+  action: ReturnType<typeof loadMoreChatMessagesRequest>,
+): SagaIterator {
+  try {
+    const { conversationId, limit, before } = action.payload;
+
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllChatMessages(conversationId),
+      {
+        params: {
+          limit,
+          before,
+        },
+      },
+    );
+
+    yield put(
+      loadMoreChatMessagesSuccess({
+        messages: response.data.data.messages,
+        hasMore: response.data.data.hasMore,
+      }),
+    );
+  } catch (error) {
+    console.error("LOAD MORE CHAT MESSAGES ERROR:", error);
+
+    yield put(loadMoreChatMessagesFailure());
+  }
+}
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -562,6 +760,7 @@ export function* connectSaga() {
   //Question
   yield takeLatest(createQuestionRequest.type, handleCreateQuestions);
   yield takeLatest(getAllQuestionsRequest.type, handleGetAllQuestions);
+  yield takeLatest(getQuestionDetailRequest.type, handleQuestionDetailSaga);
   yield takeLatest(loadMoreQuestionsRequest.type, handleLoadMoreQuestions);
   yield takeLatest(upvoteQuestionRequest.type, handleUpvoteQuestion);
   yield takeLatest(dislikeQuestionRequest.type, handleDislikeQuestion);
@@ -570,6 +769,10 @@ export function* connectSaga() {
     handleCreateQuestionsAnswer,
   );
   yield takeLatest(getQuestionAnswersRequest.type, handleGetQuestionAnswers);
+  yield takeLatest(
+    loadMoreQuestionAnswersRequest.type,
+    handleLoadMoreQuestionAnswers,
+  );
   yield takeLatest(answerVoteRequest.type, handleQuestionAnswerVote);
   yield takeLatest(
     deleteAnswerVoteRequest.type,
@@ -577,6 +780,13 @@ export function* connectSaga() {
   );
 
   yield takeLatest(acceptAnswerRequest.type, handleAcceptAnswer);
+
+  yield takeLatest(createGroupRequest.type, handleCreateGroup);
+  yield takeLatest(getAllGroupsRequest.type, handleGetAllGroups);
+  yield takeLatest(joinGroupRequest.type, handleJoinGroup);
+  yield takeLatest(groupChatDetailRequest.type, handleGroupChatDetail);
+  yield takeLatest(getAllChatMessagesRequest.type, handleGetAllChatMessages);
+  yield takeEvery(loadMoreChatMessagesRequest.type, handleLoadMoreChatMessages);
 }
 
 export default connectSaga;

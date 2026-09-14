@@ -1,16 +1,28 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
+  ChatMessage,
   ConnectState,
+  CreateGroupPayload,
+  CreatePostCommentPayload,
   CreatePostPayload,
   CreateQuestionAnswerPayload,
   CreateQuestionPayload,
+  GetChatMessagesRequestPayload,
+  Group,
   HashtagSuggestion,
+  JoinGroupFailurePayload,
+  LoadMoreChatMessagesSuccessPayload,
+  LoadMoreCommentsPayload,
+  LoadMoreQuestionAnswersPayload,
+  PaginationPayload,
   Post,
   PostComment,
   PostPollVoteFailure,
   PostPollVotePayload,
   QuestionAnswer,
   Questions,
+  ReplaceOptimisticMessagePayload,
+  UpdateChatMessageStatusPayload,
   UploadAttachmentError,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
@@ -80,6 +92,18 @@ const initialState: ConnectState = {
   getAllQuestionsData: [],
   getAllQuestionsError: null,
 
+  getQuestionDetailData: null,
+  getQuestionDetailLoading: false,
+  getQuestionDetailError: null,
+
+  questionAnswersPagination: {
+    page: 1,
+    limit: 10,
+    hasMore: true,
+    loading: false,
+    loadMoreLoading: false,
+  },
+
   questionVoteLoading: {},
   answerVoteLoading: {},
 
@@ -94,6 +118,37 @@ const initialState: ConnectState = {
   previousQuestionAnswers: null,
 
   acceptAnswerLoading: false,
+
+  //groups
+  getGroupsData: [],
+  groupsPagination: {
+    page: 1,
+    limit: 10,
+    loading: false,
+    loadMoreLoading: false,
+    hasMore: true,
+  },
+  getGroupsLoading: false,
+  getGroupsError: null,
+
+  // Join Group
+  joinGroupLoading: {},
+  joinGroupError: {},
+
+  createGroupLoading: false,
+  createGroupData: null,
+  createGroupError: null,
+
+  groupChatDetailLoading: false,
+  groupChatDetailData: undefined,
+  groupChatDetailError: null,
+
+  getAllChatMessagesLoading: false,
+  getAllChatMessagesData: [],
+  getAllChatMessagesError: null,
+
+  hasMoreChatMessages: true,
+  getMoreChatMessagesLoading: false,
 };
 
 const connectSlice = createSlice({
@@ -124,7 +179,7 @@ const connectSlice = createSlice({
 
     loadMorePostsRequest: (
       state,
-      _action: PayloadAction<{ page: number; limit: number }>,
+      _action: PayloadAction<PaginationPayload>,
     ) => {
       state.postsPagination.loadMoreLoading = true;
     },
@@ -356,7 +411,7 @@ const connectSlice = createSlice({
 
     loadMoreCommentsRequest: (
       state,
-      _action: PayloadAction<{ page: number; limit: number; postId: string }>,
+      _action: PayloadAction<LoadMoreCommentsPayload>,
     ) => {
       state.loadMoreCommentsLoading = true;
     },
@@ -375,7 +430,7 @@ const connectSlice = createSlice({
 
     createPostCommentRequest: (
       state,
-      action: PayloadAction<{ id: string; comment: string }>,
+      action: PayloadAction<CreatePostCommentPayload>,
     ) => {
       state.createCommentLoading = true;
       state.createCommentError = null;
@@ -606,9 +661,25 @@ const connectSlice = createSlice({
       state.questionsPagination.loading = false;
     },
 
+    getQuestionDetailRequest: (state, _action: PayloadAction<string>) => {
+      state.getQuestionDetailLoading = true;
+      state.getQuestionDetailError = null;
+    },
+
+    getQuestionDetailSuccess: (state, action: PayloadAction<Questions>) => {
+      state.getQuestionDetailLoading = false;
+      state.getQuestionDetailData = action.payload;
+      state.getQuestionDetailError = null;
+    },
+
+    getQuestionDetailFailure: (state, action: PayloadAction<string>) => {
+      state.getQuestionDetailLoading = false;
+      state.getQuestionDetailError = action.payload;
+    },
+
     loadMoreQuestionsRequest: (
       state,
-      _action: PayloadAction<{ page: number; limit: number }>,
+      _action: PayloadAction<PaginationPayload>,
     ) => {
       state.questionsPagination.loadMoreLoading = true;
     },
@@ -840,6 +911,7 @@ const connectSlice = createSlice({
     getQuestionAnswersRequest: (state, _action: PayloadAction<string>) => {
       state.getQuestionAnswersLoading = true;
       state.getQuestionAnswersError = null;
+      state.questionAnswersPagination.loading = true;
     },
 
     getQuestionAnswersSuccess: (
@@ -847,11 +919,48 @@ const connectSlice = createSlice({
       action: PayloadAction<QuestionAnswer[]>,
     ) => {
       state.getQuestionAnswersLoading = false;
+      state.questionAnswersPagination.loading = false;
+
       state.getQuestionAnswersData = action.payload;
+
+      state.questionAnswersPagination.page = 1;
+
+      state.questionAnswersPagination.hasMore =
+        action.payload.length === state.questionAnswersPagination.limit;
     },
 
     getQuestionAnswersFailure: (state, action: PayloadAction<string>) => {
       state.getQuestionAnswersLoading = false;
+      state.questionAnswersPagination.loading = false;
+      state.getQuestionAnswersError = action.payload;
+    },
+
+    loadMoreQuestionAnswersRequest: (
+      state,
+      _action: PayloadAction<LoadMoreQuestionAnswersPayload>,
+    ) => {
+      state.questionAnswersPagination.loadMoreLoading = true;
+    },
+
+    loadMoreQuestionAnswersSuccess: (
+      state,
+      action: PayloadAction<QuestionAnswer[]>,
+    ) => {
+      state.questionAnswersPagination.loadMoreLoading = false;
+
+      state.getQuestionAnswersData = [
+        ...state.getQuestionAnswersData,
+        ...action.payload,
+      ];
+
+      state.questionAnswersPagination.page += 1;
+
+      state.questionAnswersPagination.hasMore =
+        action.payload.length === state.questionAnswersPagination.limit;
+    },
+
+    loadMoreQuestionAnswersFailure: (state, action: PayloadAction<string>) => {
+      state.questionAnswersPagination.loadMoreLoading = false;
       state.getQuestionAnswersError = action.payload;
     },
 
@@ -879,6 +988,232 @@ const connectSlice = createSlice({
         state.previousQuestionAnswers = null;
       }
       state.acceptAnswerLoading = false;
+    },
+
+    getAllGroupsRequest: (state) => {
+      state.groupsPagination.loading = true;
+      state.getGroupsError = null;
+    },
+
+    getAllGroupsSuccess: (state, action: PayloadAction<Group[]>) => {
+      state.getGroupsData = action.payload;
+      state.groupsPagination.loading = false;
+    },
+
+    getAllGroupsFailure: (state, action: PayloadAction<string>) => {
+      state.groupsPagination.loading = false;
+      state.getGroupsError = action.payload;
+    },
+
+    createGroupRequest: (state, action: PayloadAction<CreateGroupPayload>) => {
+      state.createGroupLoading = true;
+      state.createGroupError = null;
+
+      const tempGroup: Group = {
+        id: `temp-${Date.now()}`,
+        name: action.payload.name,
+        description: action.payload.description || "",
+        createdAt: new Date().toISOString(),
+        memberCount: 1,
+        isJoined: true,
+        myRole: "ADMIN",
+        conversationId: "",
+        isPending: true,
+        color: action.payload.color,
+      };
+
+      // Add pending group immediately
+      state.getGroupsData.unshift(tempGroup);
+    },
+
+    createGroupSuccess: (state, action: PayloadAction<Group>) => {
+      state.createGroupLoading = false;
+      state.createGroupData = action.payload;
+
+      const tempGroupIdx = state.getGroupsData.findIndex(
+        (group) => group.isPending,
+      );
+
+      if (tempGroupIdx !== -1) {
+        state.getGroupsData[tempGroupIdx] = action.payload;
+      }
+    },
+
+    createGroupFailure: (state, action: PayloadAction<string>) => {
+      state.createGroupLoading = false;
+      state.createGroupError = action.payload;
+
+      // Remove pending group
+      state.getGroupsData = state.getGroupsData.filter(
+        (group) => !group.isPending,
+      );
+    },
+
+    joinGroupRequest: (state, action: PayloadAction<string>) => {
+      const groupId = action.payload;
+
+      state.joinGroupLoading[groupId] = true;
+      state.joinGroupError[groupId] = null;
+
+      const group = state.getGroupsData.find((group) => group.id === groupId);
+
+      if (!group) return;
+
+      group.isJoined = true;
+      group.myRole = "MEMBER";
+      group.memberCount += 1;
+    },
+
+    joinGroupSuccess: (state, action: PayloadAction<string>) => {
+      const groupId = action.payload;
+
+      state.joinGroupLoading[groupId] = false;
+      state.joinGroupError[groupId] = null;
+    },
+
+    joinGroupFailure: (
+      state,
+      action: PayloadAction<JoinGroupFailurePayload>,
+    ) => {
+      const { groupId, error } = action.payload;
+
+      state.joinGroupLoading[groupId] = false;
+      state.joinGroupError[groupId] = error;
+
+      const group = state.getGroupsData.find((g) => g.id === groupId);
+
+      if (!group) return;
+
+      group.isJoined = false;
+      group.myRole = "ADMIN";
+      group.memberCount -= 1;
+    },
+
+    groupChatDetailRequest: (state, _action: PayloadAction<string>) => {
+      state.groupChatDetailLoading = true;
+      state.groupChatDetailError = null;
+    },
+
+    groupChatDetailSuccess: (state, action: PayloadAction<ChatMessage>) => {
+      state.groupChatDetailLoading = false;
+      state.groupChatDetailData = action.payload;
+      state.groupChatDetailError = null;
+    },
+    groupChatDetailFailure: (state, action: PayloadAction<string>) => {
+      state.groupChatDetailLoading = false;
+      state.groupChatDetailError = action.payload;
+    },
+
+    getAllChatMessagesRequest: (
+      state,
+      _action: PayloadAction<GetChatMessagesRequestPayload>,
+    ) => {
+      state.getAllChatMessagesLoading = true;
+      state.getAllChatMessagesError = null;
+    },
+
+    getAllChatMessagesSuccess: (
+      state,
+      action: PayloadAction<ChatMessage[]>,
+    ) => {
+      state.getAllChatMessagesLoading = false;
+      state.getAllChatMessagesData = action.payload;
+      state.getAllChatMessagesError = null;
+    },
+
+    getAllChatMessagesFailure: (state, action: PayloadAction<string>) => {
+      state.getAllChatMessagesLoading = false;
+      state.getAllChatMessagesError = action.payload;
+    },
+
+    loadMoreChatMessagesRequest: (
+      state,
+      _action: PayloadAction<GetChatMessagesRequestPayload>,
+    ) => {
+      state.getMoreChatMessagesLoading = true;
+    },
+
+    loadMoreChatMessagesSuccess: (
+      state,
+      action: PayloadAction<LoadMoreChatMessagesSuccessPayload>,
+    ) => {
+      state.getAllChatMessagesData = [
+        ...action.payload.messages,
+        ...state.getAllChatMessagesData,
+      ];
+
+      state.hasMoreChatMessages = action.payload.hasMore;
+      state.getMoreChatMessagesLoading = false;
+    },
+    loadMoreChatMessagesFailure: (state) => {
+      state.getMoreChatMessagesLoading = false;
+    },
+    addOptimisticChatMessage: (state, action: PayloadAction<ChatMessage>) => {
+      state.getAllChatMessagesData.push(action.payload);
+    },
+
+    updateChatMessageStatus: (
+      state,
+      action: PayloadAction<UpdateChatMessageStatusPayload>,
+    ) => {
+      const message = state.getAllChatMessagesData.find(
+        (item) => item.id === action.payload.messageId,
+      );
+
+      if (message) {
+        message.status = action.payload.status;
+      }
+    },
+    replaceOptimisticMessage: (
+      state,
+      action: PayloadAction<ReplaceOptimisticMessagePayload>,
+    ) => {
+      const message = state.getAllChatMessagesData.find(
+        (item) => item.id === action.payload.temporaryMessageId,
+      );
+
+      if (!message) {
+        return;
+      }
+
+      message.id = action.payload.realMessageId;
+      message.status = "sent";
+    },
+
+    optimisticDeleteChatMessage: (state, action: PayloadAction<string>) => {
+      const message = state.getAllChatMessagesData.find(
+        (message) => message.id === action.payload,
+      );
+
+      if (!message) {
+        return;
+      }
+
+      message.deleteStatus = "deleting";
+    },
+
+    rollbackDeleteChatMessage: (state, action: PayloadAction<string>) => {
+      const message = state.getAllChatMessagesData.find(
+        (message) => message.id === action.payload,
+      );
+
+      if (!message) {
+        return;
+      }
+
+      message.deleteStatus = undefined;
+    },
+    markChatMessageDeleted: (state, action: PayloadAction<string>) => {
+      const message = state.getAllChatMessagesData.find(
+        (message) => message.id === action.payload,
+      );
+
+      if (!message) {
+        return;
+      }
+
+      message.isDeleted = true;
+      message.deleteStatus = "deleted";
     },
   },
 });
@@ -951,6 +1286,10 @@ export const {
   getAllQuestionsSuccess,
   getAllQuestionsFailure,
 
+  getQuestionDetailRequest,
+  getQuestionDetailSuccess,
+  getQuestionDetailFailure,
+
   loadMoreQuestionsRequest,
   loadMoreQuestionsSuccess,
   loadMoreQuestionsFailure,
@@ -971,6 +1310,10 @@ export const {
   getQuestionAnswersSuccess,
   getQuestionAnswersFailure,
 
+  loadMoreQuestionAnswersRequest,
+  loadMoreQuestionAnswersSuccess,
+  loadMoreQuestionAnswersFailure,
+
   answerVoteRequest,
   answerVoteSuccess,
   answerVoteFailure,
@@ -982,5 +1325,37 @@ export const {
   acceptAnswerRequest,
   acceptAnswerSuccess,
   acceptAnswerFailure,
+
+  getAllGroupsRequest,
+  getAllGroupsFailure,
+  getAllGroupsSuccess,
+
+  createGroupRequest,
+  createGroupSuccess,
+  createGroupFailure,
+
+  joinGroupRequest,
+  joinGroupSuccess,
+  joinGroupFailure,
+
+  groupChatDetailRequest,
+  groupChatDetailSuccess,
+  groupChatDetailFailure,
+
+  getAllChatMessagesRequest,
+  getAllChatMessagesSuccess,
+  getAllChatMessagesFailure,
+
+  loadMoreChatMessagesRequest,
+  loadMoreChatMessagesSuccess,
+  loadMoreChatMessagesFailure,
+
+  addOptimisticChatMessage,
+  updateChatMessageStatus,
+  replaceOptimisticMessage,
+
+  optimisticDeleteChatMessage,
+  rollbackDeleteChatMessage,
+  markChatMessageDeleted,
 } = connectSlice.actions;
 export default connectSlice.reducer;

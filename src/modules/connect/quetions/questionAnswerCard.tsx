@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 
 import { ICONS } from "@/common/constants/icons";
-import type { QuestionAnswer } from "../types";
+import type { QuestionAnswerCardProps } from "../types";
 import { getRelativeTime } from "../utils";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import {
@@ -10,11 +10,6 @@ import {
   deleteAnswerVoteRequest,
   optimisticAcceptAnswer,
 } from "../slice";
-
-interface QuestionAnswerCardProps {
-  answer: QuestionAnswer;
-  canAccept: boolean;
-}
 
 function QuestionAnswerCard({ answer, canAccept }: QuestionAnswerCardProps) {
   const dispatch = useAppDispatch();

@@ -2,12 +2,14 @@ import * as yup from "yup";
 import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
 import type {
+  CreateGroupFormValues,
   CreatePostFormValues,
   CreateQuestionPayload,
   FilterTabItem,
   MainTabItem,
   StudyGroupItem,
   StudyRoomItem,
+  VoteCountItem,
 } from "./types";
 
 export {
@@ -117,6 +119,35 @@ export const creatQuestionSchema: yup.ObjectSchema<CreateQuestionPayload> =
     hashtags: yup.array().of(yup.string().required()).default([]),
   });
 
+export const createGroupSchema: yup.ObjectSchema<CreateGroupFormValues> =
+  yup.object({
+    name: yup
+      .string()
+      .required(STRINGS.connect.validation.groupNameRequired)
+      .test(
+        "not-empty",
+        STRINGS.connect.validation.groupNameRequired,
+        (value) => !!value?.trim(),
+      )
+      .min(3, STRINGS.connect.validation.groupNameMin)
+      .max(80, STRINGS.connect.validation.groupNameMax),
+
+    description: yup
+      .string()
+      .required(STRINGS.connect.validation.groupDescriptionRequired)
+      .test(
+        "not-empty",
+        STRINGS.connect.validation.groupDescriptionRequired,
+        (value) => !!value?.trim(),
+      )
+      .max(300, STRINGS.connect.validation.groupDescriptionMax),
+
+    color: yup
+      .string()
+      .oneOf(["PURPLE", "GREEN", "CORAL", "AMBER", "BLUE"])
+      .required(),
+  });
+
 export const mainTabsData: MainTabItem[] = [
   {
     label: STRINGS.connect.tabs.posts,
@@ -205,6 +236,6 @@ export function getPollPercentage(
   return Math.floor((voteCount / totalVotes) * 100);
 }
 
-export function getTotalVotes(options: { voteCount: number }[]) {
+export function getTotalVotes(options: VoteCountItem[]) {
   return options.reduce((sum, option) => sum + option.voteCount, 0);
 }

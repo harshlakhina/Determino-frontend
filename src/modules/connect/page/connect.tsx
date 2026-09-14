@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import { STRINGS } from "@/common/constants/string";
 import {
+  getAllGroupsRequest,
   getAllPostsRequest,
   getAllQuestionsRequest,
   loadMorePostsRequest,
@@ -13,9 +15,25 @@ import ConnectLayout from "../components/connectLayout";
 function Connect() {
   const dispatch = useAppDispatch();
 
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const tabFromUrl = searchParams.get("tab");
+
   const [activeMainTab, setActiveMainTab] = useState<string>(
-    STRINGS.connect.tabs.posts,
+    tabFromUrl || STRINGS.connect.tabs.posts,
   );
+
+  const handleMainTabChange = (tab: string) => {
+    setActiveMainTab(tab);
+
+    setSearchParams({ tab }, { replace: true });
+  };
+
+  useEffect(() => {
+    if (!tabFromUrl) {
+      setSearchParams({ tab: STRINGS.connect.tabs.posts }, { replace: true });
+    }
+  }, [tabFromUrl, setSearchParams]);
 
   // Initial API call based on active tab
   useEffect(() => {
@@ -26,6 +44,10 @@ function Connect() {
 
     if (activeMainTab === STRINGS.connect.tabs.questions) {
       dispatch(getAllQuestionsRequest());
+    }
+
+    if (activeMainTab === STRINGS.connect.tabs.groups) {
+      dispatch(getAllGroupsRequest());
     }
   }, [dispatch, activeMainTab]);
 
@@ -90,7 +112,7 @@ function Connect() {
   return (
     <ConnectLayout
       activeMainTab={activeMainTab}
-      setActiveMainTab={setActiveMainTab}
+      setActiveMainTab={handleMainTabChange}
     />
   );
 }

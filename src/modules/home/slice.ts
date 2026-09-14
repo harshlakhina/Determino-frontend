@@ -1,7 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
+  FinishSessionSuccessPayload,
   FocusSessionData,
   FocusState,
+  SessionEndType,
   StartFocusSessionPayload,
 } from "./types";
 
@@ -101,12 +103,15 @@ const focusSlice = createSlice({
       state.error = action.payload;
     },
 
-    finishSessionRequest: (state, _action) => {
+    finishSessionRequest: (state, _action: PayloadAction<SessionEndType>) => {
       state.finishLoading = true;
       state.error = null;
     },
 
-    finishSessionSuccess: (state, action) => {
+    finishSessionSuccess: (
+      state,
+      action: PayloadAction<FinishSessionSuccessPayload>,
+    ) => {
       state.finishLoading = false;
       state.isFinishing = false;
       state.showSuccessModal = true;

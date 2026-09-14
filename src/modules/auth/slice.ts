@@ -1,58 +1,127 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+
 import type {
   AuthState,
   AuthUserData,
   LoginFormValues,
+  ResendVerificationFormValues,
+  SignUpData,
   SignUpFinalFormValues,
+  VerifyEmailFormValues,
 } from "./types";
 
 const initialState: AuthState = {
   user: null,
+  verification: null,
   loading: false,
+  verifyEmailLoading: false,
+  resendVerificationLoading: false,
   error: null,
 };
 
 const authSlice = createSlice({
   name: "auth",
   initialState,
+
   reducers: {
     loginRequest: (state, action: PayloadAction<LoginFormValues>) => {
       void action.payload;
+
       state.loading = true;
       state.error = null;
     },
+
     loginSuccess: (state, action: PayloadAction<AuthUserData>) => {
       state.loading = false;
       state.error = null;
       state.user = action.payload;
+      state.verification = null;
     },
+
     loginFailure: (state, action: PayloadAction<string>) => {
       state.loading = false;
       state.error = action.payload;
     },
+
     signUpRequest: (state, action: PayloadAction<SignUpFinalFormValues>) => {
       void action.payload;
+
       state.loading = true;
       state.error = null;
     },
-    signUpSuccess: (state, action: PayloadAction<AuthUserData>) => {
+
+    signUpSuccess: (state, action: PayloadAction<SignUpData>) => {
       state.loading = false;
       state.error = null;
-      state.user = action.payload;
+
+      state.verification = {
+        email: action.payload.email,
+        isEmailVerified: action.payload.isEmailVerified,
+        resendAvailableAt: Date.now() + 120000,
+      };
     },
+
     signUpFailure: (state, action: PayloadAction<string>) => {
       state.loading = false;
       state.error = action.payload;
     },
+
+    verifyEmailRequest: (
+      state,
+      _action: PayloadAction<VerifyEmailFormValues>,
+    ) => {
+      state.verifyEmailLoading = true;
+      state.error = null;
+    },
+
+    verifyEmailSuccess: (state, action: PayloadAction<AuthUserData>) => {
+      state.verifyEmailLoading = false;
+      state.error = null;
+      state.user = action.payload;
+      state.verification = null;
+    },
+
+    verifyEmailFailure: (state, action: PayloadAction<string>) => {
+      state.verifyEmailLoading = false;
+      state.error = action.payload;
+    },
+
+    resendVerificationRequest: (
+      state,
+      _action: PayloadAction<ResendVerificationFormValues>,
+    ) => {
+      state.resendVerificationLoading = true;
+      state.error = null;
+    },
+
+    resendVerificationSuccess: (state) => {
+      state.resendVerificationLoading = false;
+      state.error = null;
+    },
+
+    resendVerificationFailure: (state, action: PayloadAction<string>) => {
+      state.resendVerificationLoading = false;
+      state.error = action.payload;
+    },
+
+    clearVerification: (state) => {
+      state.verification = null;
+    },
+
     logoutRequest: (state) => {
       state.loading = true;
       state.error = null;
     },
+
     logoutSuccess: (state) => {
       state.loading = false;
       state.user = null;
+      state.verification = null;
+      state.verifyEmailLoading = false;
+      state.resendVerificationLoading = false;
       state.error = null;
     },
+
     logoutFailure: (state, action: PayloadAction<string>) => {
       state.loading = false;
       state.error = action.payload;
@@ -67,10 +136,18 @@ export const {
   signUpRequest,
   signUpSuccess,
   signUpFailure,
+  verifyEmailRequest,
+  verifyEmailSuccess,
+  verifyEmailFailure,
+  resendVerificationRequest,
+  resendVerificationSuccess,
+  resendVerificationFailure,
+  clearVerification,
   logoutRequest,
   logoutSuccess,
   logoutFailure,
 } = authSlice.actions;
 
 export const authReducer = authSlice.reducer;
+
 export default authSlice.reducer;
