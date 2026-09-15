@@ -24,6 +24,7 @@ import type {
   MessageDeletedPayload,
   TypingUserData,
 } from "../types";
+
 import GroupChatSkeleton from "../skeleton/groupChatSkeleton";
 
 function GroupChatPage() {
@@ -173,6 +174,25 @@ function GroupChatPage() {
     };
   }, [dispatch]);
 
+  // Typing text
+  const getTypingText = () => {
+    const count = typingUsers.length;
+
+    if (count === 0) {
+      return "";
+    } else if (count === 1) {
+      return `${typingUsers[0].name} is typing`;
+    } else if (count === 2) {
+      return `${typingUsers[0].name} and ${typingUsers[1].name} are typing`;
+    } else {
+      const otherCount = count - 2;
+
+      return `${typingUsers[0].name}, ${typingUsers[1].name} and ${otherCount} ${
+        otherCount === 1 ? "other" : "others"
+      } are typing`;
+    }
+  };
+
   if (groupChatDetailLoading) {
     return <GroupChatSkeleton />;
   }
@@ -180,6 +200,7 @@ function GroupChatPage() {
   return (
     <div className="flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden bg-[#f8f8fb]">
       <GroupChatHeader group={group} />
+
       {/* Main Content */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Chat Section */}
@@ -208,7 +229,7 @@ function GroupChatPage() {
         {/* Typing Creature */}
         <StudyCreatorTyping
           isVisible={typingUsers.length > 0}
-          userName={typingUsers.map((user) => user.name).join(", ")}
+          userName={getTypingText()}
         />
 
         {/* Input must be above creature */}
