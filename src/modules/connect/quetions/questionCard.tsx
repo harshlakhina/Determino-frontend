@@ -95,7 +95,10 @@ function QuestionCard({ question }: QuestionCardProps) {
           <button
             type="button"
             disabled={questionVoteLoading}
-            onClick={handleUpvote}
+            onClick={(event) => {
+              event.stopPropagation();
+              handleUpvote();
+            }}
             aria-label={
               question.isUpvoted ? "Remove upvote" : "Upvote question"
             }
