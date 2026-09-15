@@ -89,7 +89,7 @@ function GroupChatPage() {
     if (socket.connected) {
       joinConversation();
     } else {
-      socket.once("connect", joinConversation);
+      socket.on("connect", joinConversation);
       socket.connect();
     }
 
