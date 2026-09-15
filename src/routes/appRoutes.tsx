@@ -9,7 +9,7 @@ import { ROUTES } from "@/common/constants/routes";
 import { LandingPage } from "@/modules/landing";
 import { Features } from "@/modules/features";
 import { About } from "@/modules/about";
-import { Login, SignUp } from "@/modules/auth";
+import { ForgotPassword, Login, SignUp } from "@/modules/auth";
 import { Onboarding } from "@/modules/onBoarding";
 import { Home, FocusLayout } from "@/modules/home";
 import { Connect } from "@/modules/connect";
@@ -45,6 +45,10 @@ const router = createBrowserRouter([
           {
             path: ROUTES.signUp,
             element: <SignUp />,
+          },
+          {
+            path: ROUTES.forgotPassword,
+            element: <ForgotPassword />,
           },
         ],
       },

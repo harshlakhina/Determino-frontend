@@ -35,6 +35,10 @@ export type AuthState = {
   verification: AuthVerification | null;
   verifyEmailLoading: boolean;
   resendVerificationLoading: boolean;
+  forgotPasswordLoading: boolean;
+  forgotPasswordSuccess: boolean;
+  resetPasswordLoading: boolean;
+  resetPasswordSuccess: boolean;
   error: string | null;
 };
 
@@ -205,3 +209,31 @@ export type ResendVerificationFormValues = {
 
 export type VerifyEmailApiResponse = ApiResponse<AuthUserData>;
 export type ResendVerificationApiResponse = ApiResponse<null>;
+
+export type ForgotPasswordFormFieldsProps = {
+  loading: boolean;
+  onSubmit: FormEventHandler<HTMLFormElement>;
+};
+
+export type ForgotPasswordFormValues = {
+  email: string;
+};
+
+export type ResetPasswordFormFieldsProps = {
+  email: string;
+  loading: boolean;
+  onSubmit: (data: ResetPasswordValues) => void;
+};
+
+export type ResetPasswordFormValues = {
+  email: string;
+  code: string;
+  newPassword: string;
+  confirmPassword: string;
+};
+
+export type ResetPasswordValues = {
+  email: string;
+  code: string;
+  newPassword: string;
+};

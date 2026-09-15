@@ -1,5 +1,5 @@
 import type { AxiosResponse } from "axios";
-import { call, put, takeLatest } from "redux-saga/effects";
+import { call, put, take, takeLatest } from "redux-saga/effects";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
 import api from "@/services/api";
@@ -19,6 +19,12 @@ import {
   resendVerificationRequest,
   resendVerificationSuccess,
   resendVerificationFailure,
+  forgotPasswordRequest,
+  forgotPasswordSuccess,
+  forgotPasswordFailure,
+  resetPasswordRequest,
+  resetPasswordFailure,
+  resetPasswordSuccess,
 } from "./slice";
 
 import { errorToast, successToast } from "@/common/utils/toast";
@@ -37,6 +43,7 @@ import { STRINGS } from "@/common/constants/string";
 import { AUTH_ENDPOINTS } from "./endpoints";
 import { getApiErrorMessage } from "@/common/utils/apiError";
 import { persistor } from "@/store/store";
+import type { SagaIterator } from "redux-saga";
 
 const loginToast = STRINGS.auth.login.toast;
 const signUpToast = STRINGS.auth.signUp.toast;
@@ -139,11 +146,39 @@ export function* logoutSaga() {
   }
 }
 
+export function* handleForgotPassword(
+  action: ReturnType<typeof forgotPasswordRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, AUTH_ENDPOINTS.forgotPassword, {
+      email: action.payload.email,
+    });
+
+    yield put(forgotPasswordSuccess());
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(forgotPasswordFailure(errorMessage));
+  }
+}
+
+export function* handleResetPassword(
+  action: ReturnType<typeof resetPasswordRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, AUTH_ENDPOINTS.resetPassword, action.payload);
+    yield put(resetPasswordSuccess());
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Unable to reset password");
+    yield put(resetPasswordFailure(errorMessage));
+  }
+}
 export function* authSaga() {
   yield takeLatest(loginRequest.type, handleLogin);
   yield takeLatest(signUpRequest.type, handleSignUp);
   yield takeLatest(verifyEmailRequest.type, handleVerifyEmail);
   yield takeLatest(resendVerificationRequest.type, handleResendVerification);
+  yield takeLatest(forgotPasswordRequest.type, handleForgotPassword);
+  yield takeLatest(resetPasswordRequest.type, handleResetPassword);
   yield takeLatest(logoutRequest.type, logoutSaga);
 }
 

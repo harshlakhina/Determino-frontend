@@ -3,8 +3,10 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   AuthState,
   AuthUserData,
+  ForgotPasswordFormValues,
   LoginFormValues,
   ResendVerificationFormValues,
+  ResetPasswordValues,
   SignUpData,
   SignUpFinalFormValues,
   VerifyEmailFormValues,
@@ -16,6 +18,10 @@ const initialState: AuthState = {
   loading: false,
   verifyEmailLoading: false,
   resendVerificationLoading: false,
+  forgotPasswordLoading: false,
+  forgotPasswordSuccess: false,
+  resetPasswordLoading: false,
+  resetPasswordSuccess: false,
   error: null,
 };
 
@@ -108,6 +114,44 @@ const authSlice = createSlice({
       state.verification = null;
     },
 
+    forgotPasswordRequest: (
+      state,
+      _action: PayloadAction<ForgotPasswordFormValues>,
+    ) => {
+      state.forgotPasswordLoading = true;
+      state.forgotPasswordSuccess = false;
+      state.error = null;
+    },
+
+    forgotPasswordSuccess: (state) => {
+      state.forgotPasswordLoading = false;
+      state.forgotPasswordSuccess = true;
+      state.error = null;
+    },
+    forgotPasswordFailure: (state, action: PayloadAction<string>) => {
+      state.forgotPasswordLoading = false;
+      state.forgotPasswordSuccess = false;
+      state.error = action.payload;
+    },
+
+    resetPasswordRequest: (
+      state,
+      _action: PayloadAction<ResetPasswordValues>,
+    ) => {
+      state.resetPasswordLoading = true;
+      state.resetPasswordSuccess = false;
+      state.error = null;
+    },
+    resetPasswordSuccess: (state) => {
+      state.resetPasswordLoading = false;
+      state.resetPasswordSuccess = true;
+      state.error = null;
+    },
+    resetPasswordFailure: (state, action: PayloadAction<string>) => {
+      state.resetPasswordLoading = false;
+      state.resetPasswordSuccess = false;
+      state.error = action.payload;
+    },
     logoutRequest: (state) => {
       state.loading = true;
       state.error = null;
@@ -143,6 +187,12 @@ export const {
   resendVerificationSuccess,
   resendVerificationFailure,
   clearVerification,
+  forgotPasswordRequest,
+  forgotPasswordSuccess,
+  forgotPasswordFailure,
+  resetPasswordRequest,
+  resetPasswordSuccess,
+  resetPasswordFailure,
   logoutRequest,
   logoutSuccess,
   logoutFailure,

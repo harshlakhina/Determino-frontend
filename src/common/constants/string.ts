@@ -268,6 +268,8 @@ export const STRINGS = {
       confirmPasswordRequired: "Please confirm your password",
       passwordsMismatch: "Passwords do not match",
       termsRequired: "Please accept the terms and conditions",
+      resetPasswordCodeRequired: "Verification code is required",
+      resetPasswordCodeInvalid: "Verification code must be 6 digits",
     },
     passwordToggle: {
       hide: "Hide password",
@@ -289,6 +291,56 @@ export const STRINGS = {
         fallbackError: "Email verification failed",
         resendSuccess: "Verification code sent successfully",
         resendFallbackError: "Failed to resend verification code",
+      },
+    },
+    forgotPassword: {
+      hero: {
+        badge: "Secure Account Recovery",
+        titleLine1: "Get Back",
+        titleLine2: "to Your",
+        titleHighlight: "Determination",
+        description:
+          "Forgot your password? Don't worry. We'll help you securely recover your account and get back to your preparation.",
+        imageAlt: "Forgot password",
+        features: [
+          {
+            id: "secure",
+            icon: "shield",
+            title: "Secure Recovery",
+            description: "Your account recovery is protected and secure.",
+          },
+          {
+            id: "quick",
+            icon: "lightning",
+            title: "Quick & Easy",
+            description: "Recover access to your account in just a few steps.",
+          },
+          {
+            id: "success",
+            icon: "trophy",
+            title: "Keep Growing",
+            description:
+              "Get back to your preparation without losing momentum.",
+          },
+        ],
+      },
+
+      form: {
+        title: "Forgot your password?",
+        description:
+          "Enter your email address and we'll send you a reset code.",
+        fields: {
+          email: {
+            label: "Email",
+            placeholder: "Enter your email address",
+          },
+        },
+        submitButton: "Send Reset Code",
+        loadingButton: "Sending...",
+        dividerText: "or",
+        googleButton: "Continue with Google",
+        rememberPassword: "Remember your password?",
+        loginLink: "Log in",
       },
     },
   },
