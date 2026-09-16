@@ -339,6 +339,10 @@ export type ConnectState = {
   joinGroupLoading: Record<string, boolean>;
   joinGroupError: Record<string, string | null>;
 
+  leaveGroupLoading: boolean;
+  leaveGroupSuccess: boolean;
+  leaveGroupError: string | null;
+
   createGroupLoading: boolean;
   createGroupData: Group | null;
   createGroupError: string | null;
@@ -754,4 +758,6 @@ export interface ReplaceOptimisticMessagePayload {
   realMessageId: string;
 }
 
-
+export type GroupLeaveToastProps = {
+  groupName: string;
+};

@@ -95,6 +95,9 @@ import {
   loadMoreQuestionAnswersRequest,
   loadMoreQuestionAnswersSuccess,
   loadMoreQuestionAnswersFailure,
+  leaveGroupRequest,
+  leaveGroupSuccess,
+  leaveGroupFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -667,6 +670,18 @@ function* handleJoinGroup(
   }
 }
 
+function* handleLeaveGroup(
+  action: ReturnType<typeof leaveGroupRequest>,
+): SagaIterator {
+  try {
+    yield call(api.delete, CONNECT_ENDPOINTS.leaveGroup(action.payload));
+    yield put(leaveGroupSuccess());
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(leaveGroupFailure(errorMessage));
+  }
+}
+
 function* handleGetAllChatMessages(
   action: ReturnType<typeof getAllChatMessagesRequest>,
 ): SagaIterator {
@@ -784,6 +799,7 @@ export function* connectSaga() {
   yield takeLatest(createGroupRequest.type, handleCreateGroup);
   yield takeLatest(getAllGroupsRequest.type, handleGetAllGroups);
   yield takeLatest(joinGroupRequest.type, handleJoinGroup);
+  yield takeLatest(leaveGroupRequest, handleLeaveGroup);
   yield takeLatest(groupChatDetailRequest.type, handleGroupChatDetail);
   yield takeLatest(getAllChatMessagesRequest.type, handleGetAllChatMessages);
   yield takeEvery(loadMoreChatMessagesRequest.type, handleLoadMoreChatMessages);

@@ -65,6 +65,7 @@ export const ICONS = {
   arrowUp: "akar-icons:arrow-up",
   info: "mdi:information-outline",
   users: "ci:users-group",
+  userMinus: "mdi:account-minus-outline",
 
   bellOff: "solar:bell-off-linear",
   logout: "solar:logout-2-linear",

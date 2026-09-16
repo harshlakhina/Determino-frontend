@@ -67,7 +67,7 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
           <div className="h-px flex-1 bg-primary-100" />
 
           {/* Group event */}
-          {message.systemEventType == "USER_JOINED" && isOwn ? (
+          {message.systemEventType === "USER_JOINED" && (
             <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-primary-100 bg-primary-50 px-3 py-1.5 shadow-sm">
               <Icon
                 icon={ICONS.userCheck}
@@ -75,18 +75,21 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
               />
 
               <span className="text-[11px] font-medium text-primary-700 sm:text-xs">
-                You joined the group
+                {isOwn
+                  ? "You joined the group"
+                  : `${message.sender.name} joined the group`}
               </span>
             </div>
-          ) : (
-            <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-primary-100 bg-primary-50 px-3 py-1.5 shadow-sm">
-              <Icon
-                icon={ICONS.userCheck}
-                className="h-4 w-4 text-primary-600"
-              />
+          )}
 
-              <span className="text-[11px] font-medium text-primary-700 sm:text-xs">
-                {message.sender.name} joined the group
+          {message.systemEventType === "USER_LEFT" && (
+            <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-red-100 bg-red-50 px-3 py-1.5 shadow-sm">
+              <Icon icon={ICONS.userMinus} className="h-4 w-4 text-red-500" />
+
+              <span className="text-[11px] font-medium text-red-600 sm:text-xs">
+                {isOwn
+                  ? "You left the group"
+                  : `${message.sender.name} left the group`}
               </span>
             </div>
           )}

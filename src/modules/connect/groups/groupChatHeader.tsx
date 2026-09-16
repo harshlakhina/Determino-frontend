@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { ICONS } from "@/common/constants/icons";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
+import { clearLeaveGroupState, leaveGroupRequest } from "../slice";
 import type { GroupChatHeaderProps, GroupColor } from "../types";
 
 const GROUP_COLOR_MAP: Record<GroupColor, string> = {
@@ -16,6 +18,11 @@ const GROUP_COLOR_MAP: Record<GroupColor, string> = {
 
 function GroupChatHeader({ group }: GroupChatHeaderProps) {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  const { leaveGroupLoading, leaveGroupSuccess } = useAppSelector(
+    (state) => state.connect,
+  );
 
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -44,6 +51,21 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  useEffect(() => {
+    if (!leaveGroupSuccess) return;
+
+    const groupName = group?.name ?? "Group";
+
+    dispatch(clearLeaveGroupState());
+
+    navigate("/connect?tab=Study Groups", {
+      state: {
+        showLeaveGroupToast: true,
+        groupName,
+      },
+    });
+  }, [leaveGroupSuccess, navigate, dispatch, group?.name]);
 
   return (
     <header className="flex h-14 shrink-0 items-center border-b border-gray-200 bg-white px-2.5 sm:px-4">
@@ -93,8 +115,9 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
             type="button"
             aria-label="More options"
             aria-expanded={isMoreOpen}
+            disabled={leaveGroupLoading}
             onClick={() => setIsMoreOpen((prev) => !prev)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-50 hover:text-gray-700 sm:h-9 sm:w-9"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-50 hover:text-gray-700 disabled:cursor-not-allowed disabled:opacity-50 sm:h-9 sm:w-9"
           >
             <Icon icon={ICONS.menuDots} className="h-[15px] w-[15px]" />
           </button>
@@ -140,8 +163,13 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
               {/* Leave Group */}
               <button
                 type="button"
-                onClick={() => setIsMoreOpen(false)}
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition hover:bg-red-50"
+                disabled={leaveGroupLoading}
+                onClick={() => {
+                  if (!group?.id || leaveGroupLoading) return;
+
+                  dispatch(leaveGroupRequest(group.id));
+                }}
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Icon
                   icon={ICONS.leaveGroup}
@@ -149,7 +177,7 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
                 />
 
                 <span className="text-[13px] font-medium text-red-500">
-                  Leave Group
+                  {leaveGroupLoading ? "Leaving..." : "Leave Group"}
                 </span>
               </button>
             </div>

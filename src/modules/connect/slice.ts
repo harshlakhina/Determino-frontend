@@ -135,6 +135,10 @@ const initialState: ConnectState = {
   joinGroupLoading: {},
   joinGroupError: {},
 
+  leaveGroupLoading: false,
+  leaveGroupSuccess: false,
+  leaveGroupError: null,
+
   createGroupLoading: false,
   createGroupData: null,
   createGroupError: null,
@@ -1089,6 +1093,30 @@ const connectSlice = createSlice({
       group.memberCount -= 1;
     },
 
+    leaveGroupRequest: (state, _action: PayloadAction<string>) => {
+      state.leaveGroupLoading = true;
+      state.leaveGroupError = null;
+      state.leaveGroupSuccess = false;
+    },
+
+    leaveGroupSuccess: (state) => {
+      state.leaveGroupLoading = false;
+      state.leaveGroupError = null;
+      state.leaveGroupSuccess = true;
+    },
+
+    leaveGroupFailure: (state, action: PayloadAction<string>) => {
+      state.leaveGroupLoading = false;
+      state.leaveGroupError = action.payload;
+      state.leaveGroupSuccess = false;
+    },
+
+    clearLeaveGroupState: (state) => {
+      state.leaveGroupLoading = false;
+      state.leaveGroupSuccess = false;
+      state.leaveGroupError = null;
+    },
+
     groupChatDetailRequest: (state, _action: PayloadAction<string>) => {
       state.groupChatDetailLoading = true;
       state.groupChatDetailError = null;
@@ -1337,6 +1365,11 @@ export const {
   joinGroupRequest,
   joinGroupSuccess,
   joinGroupFailure,
+
+  leaveGroupRequest,
+  leaveGroupSuccess,
+  leaveGroupFailure,
+  clearLeaveGroupState,
 
   groupChatDetailRequest,
   groupChatDetailSuccess,
