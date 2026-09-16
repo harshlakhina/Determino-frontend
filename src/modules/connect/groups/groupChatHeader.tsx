@@ -1,7 +1,9 @@
 import { Icon } from "@iconify/react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { ICONS } from "@/common/constants/icons";
+
 import type { GroupChatHeaderProps, GroupColor } from "../types";
 
 const GROUP_COLOR_MAP: Record<GroupColor, string> = {
@@ -15,6 +17,9 @@ const GROUP_COLOR_MAP: Record<GroupColor, string> = {
 function GroupChatHeader({ group }: GroupChatHeaderProps) {
   const navigate = useNavigate();
 
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
   const groupColor = GROUP_COLOR_MAP[group?.color ?? "PURPLE"];
 
   const initials =
@@ -25,6 +30,20 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
       .join("")
       .slice(0, 2)
       .toUpperCase() ?? "G";
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMoreOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <header className="flex h-14 shrink-0 items-center border-b border-gray-200 bg-white px-2.5 sm:px-4">
@@ -39,14 +58,14 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
       </button>
 
       {/* Avatar */}
-       <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-[19px] font-black text-white"
-          style={{ backgroundColor: groupColor }}
-        >
-          {initials}
-        </div>
+      <div
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-[19px] font-black text-white"
+        style={{ backgroundColor: groupColor }}
+      >
+        {initials}
+      </div>
 
-      {/* Group info */}
+      {/* Group Info */}
       <div className="ml-2 min-w-0">
         <h1 className="max-w-[150px] truncate text-[13px] font-bold leading-4 text-gray-900 sm:max-w-[280px]">
           {group?.name ?? "Group"}
@@ -59,6 +78,7 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
 
       {/* Actions */}
       <div className="ml-auto flex shrink-0 items-center gap-0.5">
+        {/* Search */}
         <button
           type="button"
           aria-label="Search"
@@ -67,13 +87,74 @@ function GroupChatHeader({ group }: GroupChatHeaderProps) {
           <Icon icon={ICONS.magnifier} className="h-[15px] w-[15px]" />
         </button>
 
-        <button
-          type="button"
-          aria-label="More options"
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-50 hover:text-gray-700 sm:h-9 sm:w-9"
-        >
-          <Icon icon={ICONS.menuDots} className="h-[15px] w-[15px]" />
-        </button>
+        {/* More Options */}
+        <div className="relative" ref={menuRef}>
+          <button
+            type="button"
+            aria-label="More options"
+            aria-expanded={isMoreOpen}
+            onClick={() => setIsMoreOpen((prev) => !prev)}
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-50 hover:text-gray-700 sm:h-9 sm:w-9"
+          >
+            <Icon icon={ICONS.menuDots} className="h-[15px] w-[15px]" />
+          </button>
+
+          {/* More Options Menu */}
+          {isMoreOpen && (
+            <div className="absolute right-0 top-11 z-50 w-52 overflow-hidden rounded-2xl border border-gray-100 bg-white p-1.5 shadow-[0_10px_35px_rgba(0,0,0,0.12)]">
+              {/* View Members */}
+              <button
+                type="button"
+                onClick={() => setIsMoreOpen(false)}
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition hover:bg-gray-50"
+              >
+                <Icon
+                  icon={ICONS.viewMembers}
+                  className="h-[18px] w-[18px] shrink-0 text-gray-600"
+                />
+
+                <span className="text-[13px] font-medium text-gray-800">
+                  View Members
+                </span>
+              </button>
+
+              {/* Mute Notifications */}
+              <button
+                type="button"
+                onClick={() => setIsMoreOpen(false)}
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition hover:bg-gray-50"
+              >
+                <Icon
+                  icon={ICONS.muteNotifications}
+                  className="h-[18px] w-[18px] shrink-0 text-gray-600"
+                />
+
+                <span className="text-[13px] font-medium text-gray-800">
+                  Mute Notifications
+                </span>
+              </button>
+
+              {/* Divider */}
+              <div className="my-1 h-px bg-gray-100" />
+
+              {/* Leave Group */}
+              <button
+                type="button"
+                onClick={() => setIsMoreOpen(false)}
+                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left transition hover:bg-red-50"
+              >
+                <Icon
+                  icon={ICONS.leaveGroup}
+                  className="h-[18px] w-[18px] shrink-0 text-red-500"
+                />
+
+                <span className="text-[13px] font-medium text-red-500">
+                  Leave Group
+                </span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

@@ -69,6 +69,9 @@ export const ICONS = {
   bellOff: "solar:bell-off-linear",
   logout: "solar:logout-2-linear",
   email: "mdi:email-outline",
+  viewMembers: "solar:users-group-rounded-linear",
+  muteNotifications: "solar:bell-off-linear",
+  leaveGroup: "solar:logout-2-linear",
 
   // Features Landing
   accountGroup: "mdi:account-group",
