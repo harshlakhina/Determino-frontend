@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
+  Challenge,
   ChatMessage,
   ConnectState,
   CreateGroupPayload,
@@ -153,6 +154,11 @@ const initialState: ConnectState = {
 
   hasMoreChatMessages: true,
   getMoreChatMessagesLoading: false,
+
+  // Challenges
+  getChallengesLoading: false,
+  getChallengesData: [],
+  getChallengesError: null,
 };
 
 const connectSlice = createSlice({
@@ -1243,6 +1249,22 @@ const connectSlice = createSlice({
       message.isDeleted = true;
       message.deleteStatus = "deleted";
     },
+
+    getChallengesRequest: (state) => {
+      state.getChallengesLoading = true;
+      state.getChallengesError = null;
+    },
+
+    getChallengesSuccess: (state, action: PayloadAction<Challenge[]>) => {
+      state.getChallengesLoading = false;
+      state.getChallengesData = action.payload;
+      state.getChallengesError = null;
+    },
+
+    getChallengesFailure: (state, action: PayloadAction<string>) => {
+      state.getChallengesLoading = false;
+      state.getChallengesError = action.payload;
+    },
   },
 });
 
@@ -1390,5 +1412,9 @@ export const {
   optimisticDeleteChatMessage,
   rollbackDeleteChatMessage,
   markChatMessageDeleted,
+
+  getChallengesRequest,
+  getChallengesSuccess,
+  getChallengesFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

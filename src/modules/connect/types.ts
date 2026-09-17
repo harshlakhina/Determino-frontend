@@ -269,6 +269,28 @@ export interface Questions {
   isPending?: boolean;
 }
 
+export type ChallengeType = "HABIT" | "QUIZ";
+
+export type ChallengeGoalType =
+  | "STUDY_MINUTES"
+  | "ANSWER_QUESTIONS"
+  | "ACCEPTED_ANSWERS";
+
+export type ChallengeResetPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
+
+export interface Challenge {
+  id: string;
+  title: string;
+  description: string;
+  type: ChallengeType;
+  goalType: ChallengeGoalType | null;
+  targetValue: number | null;
+  resetPeriod: ChallengeResetPeriod | null;
+  isJoined: boolean;
+  currentProgress: number;
+  isCompleted: boolean;
+}
+
 export type ConnectState = {
   loading: boolean;
   posts: Post[];
@@ -357,6 +379,10 @@ export type ConnectState = {
 
   hasMoreChatMessages: boolean;
   getMoreChatMessagesLoading: boolean;
+
+  getChallengesLoading: boolean;
+  getChallengesData: Challenge[] | [];
+  getChallengesError: string | null;
 };
 
 export interface PostCardProps {
@@ -761,3 +787,11 @@ export interface ReplaceOptimisticMessagePayload {
 export type GroupLeaveToastProps = {
   groupName: string;
 };
+
+export interface DailyGkQuizProps {
+  challenges: Challenge[];
+}
+
+export interface DailyHabitsProps {
+  challenges: Challenge[];
+}

@@ -98,6 +98,9 @@ import {
   leaveGroupRequest,
   leaveGroupSuccess,
   leaveGroupFailure,
+  getChallengesRequest,
+  getChallengesFailure,
+  getChallengesSuccess,
 } from "./slice";
 
 import api from "@/services/api";
@@ -755,6 +758,20 @@ function* handleLoadMoreChatMessages(
     yield put(loadMoreChatMessagesFailure());
   }
 }
+
+function* handleGetChallenges(): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getChallenges);
+
+    const challenges = response.data.data.challenges;
+
+    yield put(getChallengesSuccess(challenges));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(getChallengesFailure(errorMessage));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -803,6 +820,8 @@ export function* connectSaga() {
   yield takeLatest(groupChatDetailRequest.type, handleGroupChatDetail);
   yield takeLatest(getAllChatMessagesRequest.type, handleGetAllChatMessages);
   yield takeEvery(loadMoreChatMessagesRequest.type, handleLoadMoreChatMessages);
+
+  yield takeLatest(getChallengesRequest, handleGetChallenges);
 }
 
 export default connectSaga;
