@@ -101,6 +101,9 @@ import {
   getChallengesRequest,
   getChallengesFailure,
   getChallengesSuccess,
+  joinChallengeRequest,
+  joinChallengeSuccess,
+  joinChallengeFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -772,6 +775,24 @@ function* handleGetChallenges(): SagaIterator {
   }
 }
 
+function* handleJoinChallenge(
+  action: ReturnType<typeof joinChallengeRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.joinChallenge(action.payload));
+
+    yield put(joinChallengeSuccess(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(
+      joinChallengeFailure({
+        id: action.payload,
+        error: errorMessage,
+      }),
+    );
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -822,6 +843,7 @@ export function* connectSaga() {
   yield takeEvery(loadMoreChatMessagesRequest.type, handleLoadMoreChatMessages);
 
   yield takeLatest(getChallengesRequest, handleGetChallenges);
+  yield takeLatest(joinChallengeRequest.type, handleJoinChallenge);
 }
 
 export default connectSaga;

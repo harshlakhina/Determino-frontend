@@ -159,6 +159,9 @@ const initialState: ConnectState = {
   getChallengesLoading: false,
   getChallengesData: [],
   getChallengesError: null,
+
+  joinChallengeLoading: {},
+  joinChallengeError: {},
 };
 
 const connectSlice = createSlice({
@@ -1265,6 +1268,46 @@ const connectSlice = createSlice({
       state.getChallengesLoading = false;
       state.getChallengesError = action.payload;
     },
+
+    joinChallengeRequest: (state, action: PayloadAction<string>) => {
+      const challengeId = action.payload;
+
+      state.joinChallengeLoading[challengeId] = true;
+      state.joinChallengeError[challengeId] = null;
+
+      const challenge = state.getChallengesData.find(
+        (challenge) => challenge.id === challengeId,
+      );
+
+      if (challenge) {
+        challenge.isJoined = true;
+      }
+    },
+
+    joinChallengeSuccess: (state, action: PayloadAction<string>) => {
+      const challengeId = action.payload;
+
+      state.joinChallengeLoading[challengeId] = false;
+      state.joinChallengeError[challengeId] = null;
+    },
+
+    joinChallengeFailure: (
+      state,
+      action: PayloadAction<{ id: string; error: string }>,
+    ) => {
+      const { id, error } = action.payload;
+
+      state.joinChallengeLoading[id] = false;
+      state.joinChallengeError[id] = error;
+
+      const challenge = state.getChallengesData.find(
+        (challenge) => challenge.id === id,
+      );
+
+      if (challenge) {
+        challenge.isJoined = false; // rollback
+      }
+    },
   },
 });
 
@@ -1416,5 +1459,9 @@ export const {
   getChallengesRequest,
   getChallengesSuccess,
   getChallengesFailure,
+
+  joinChallengeRequest,
+  joinChallengeSuccess,
+  joinChallengeFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

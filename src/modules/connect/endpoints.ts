@@ -46,4 +46,5 @@ export const CONNECT_ENDPOINTS = {
   getGroupChatDetail: (groupId: string) => `group/${groupId}`,
 
   getChallenges: "challenge",
+  joinChallenge: (challengeId: string) => `challenge/${challengeId}/join`,
 };

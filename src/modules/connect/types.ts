@@ -383,6 +383,9 @@ export type ConnectState = {
   getChallengesLoading: boolean;
   getChallengesData: Challenge[] | [];
   getChallengesError: string | null;
+
+  joinChallengeLoading: Record<string, boolean>;
+  joinChallengeError: Record<string, string | null>;
 };
 
 export interface PostCardProps {
