@@ -26,6 +26,7 @@ import type {
   ReplaceOptimisticMessagePayload,
   SubmitDailyGkQuizPayload,
   SubmitDailyGkQuizResponse,
+  TodayLeaderboard,
   UpdateChatMessageStatusPayload,
   UploadAttachmentError,
   UploadAttachmentResponse,
@@ -165,6 +166,11 @@ const initialState: ConnectState = {
 
   joinChallengeLoading: {},
   joinChallengeError: {},
+
+  // Today Leaderboard
+  getTodayLeaderboardLoading: false,
+  getTodayLeaderboardData: null,
+  getTodayLeaderboardError: null,
 
   getQuizQuestionsLoading: false,
   getQuizQuestionsData: null,
@@ -1320,6 +1326,23 @@ const connectSlice = createSlice({
       }
     },
 
+    getTodayLeaderboardRequest: (state, _action: PayloadAction<string>) => {
+      state.getTodayLeaderboardLoading = true;
+      state.getTodayLeaderboardError = null;
+    },
+
+    getTodayLeaderboardSuccess: (
+      state,
+      action: PayloadAction<TodayLeaderboard>,
+    ) => {
+      state.getTodayLeaderboardLoading = false;
+      state.getTodayLeaderboardData = action.payload;
+    },
+    getTodayLeaderboardFailure: (state, action: PayloadAction<string>) => {
+      state.getTodayLeaderboardLoading = false;
+      state.getTodayLeaderboardError = action.payload;
+    },
+
     getQuizQuestionsRequest: (state, _action: PayloadAction<string>) => {
       state.getQuizQuestionsLoading = true;
       state.getQuizQuestionsError = null;
@@ -1516,6 +1539,10 @@ export const {
   joinChallengeSuccess,
   joinChallengeFailure,
 
+  getTodayLeaderboardRequest,
+  getTodayLeaderboardSuccess,
+  getTodayLeaderboardFailure,
+
   getQuizQuestionsRequest,
   getQuizQuestionsSuccess,
   getQuizQuestionsFailure,
@@ -1523,6 +1550,6 @@ export const {
   submitDailyGkQuizRequest,
   submitDailyGkQuizSuccess,
   submitDailyGkQuizFailure,
-  resetSubmitDailyGkQuiz
+  resetSubmitDailyGkQuiz,
 } = connectSlice.actions;
 export default connectSlice.reducer;

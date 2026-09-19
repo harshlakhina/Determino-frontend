@@ -64,8 +64,10 @@ export const CONNECT_ENDPOINTS = {
   // Challenges
   // ─────────────────────────────────────────────
   getChallenges: "challenge",
-
   joinChallenge: (challengeId: string) => `challenge/${challengeId}/join`,
+
+  getChallengeLeaderboard: (challengeId: string) =>
+    `challenge/${challengeId}/leaderboard`,
 
   getQuizQuestions: (challengeId: string) => `challenge/${challengeId}/quiz`,
   submitDailyGkQuiz: (quizId: string) => `challenge/quiz/${quizId}/submit`,

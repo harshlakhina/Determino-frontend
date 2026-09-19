@@ -387,6 +387,10 @@ export type ConnectState = {
   joinChallengeLoading: Record<string, boolean>;
   joinChallengeError: Record<string, string | null>;
 
+  getTodayLeaderboardLoading: boolean;
+  getTodayLeaderboardData: TodayLeaderboard | null;
+  getTodayLeaderboardError: string | null;
+
   getQuizQuestionsLoading: boolean;
   getQuizQuestionsData: QuizData | null;
   getQuizQuestionsError: string | null;
@@ -848,4 +852,18 @@ export interface SubmitDailyGkQuizAnswer {
 export interface SubmitDailyGkQuizPayload {
   quizId: string;
   answers: SubmitDailyGkQuizAnswer[];
+}
+
+export interface TodayLeaderboardEntry {
+  rank: number;
+  userId: string;
+  name: string;
+  score: number;
+  totalQuestions: number;
+  submittedAt: string;
+}
+
+export interface TodayLeaderboard {
+  leaderboard: TodayLeaderboardEntry[];
+  myEntry: TodayLeaderboardEntry | null;
 }

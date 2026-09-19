@@ -112,7 +112,7 @@ function DailyHabits({ challenges }: DailyHabitsProps) {
             >
               {/* Left accent */}
               <div
-                className={`absolute left-0 top-4 h-10 w-[3px] rounded-r ${
+                className={`absolute left-0 top-4 h-16 w-[3px] rounded-r ${
                   isCompleted ? "bg-[#22C55E]" : goal.bar
                 }`}
               />
