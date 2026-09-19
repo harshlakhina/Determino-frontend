@@ -278,6 +278,11 @@ export type ChallengeGoalType =
 
 export type ChallengeResetPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
 
+export interface TodayQuiz {
+  id: string;
+  isAttempted: boolean;
+}
+
 export interface Challenge {
   id: string;
   title: string;
@@ -289,6 +294,7 @@ export interface Challenge {
   isJoined: boolean;
   currentProgress: number;
   isCompleted: boolean;
+  todayQuiz: TodayQuiz | null;
 }
 
 export type ConnectState = {
