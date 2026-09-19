@@ -1,64 +1,124 @@
 import { Icon } from "@iconify/react";
+import { useNavigate } from "react-router-dom";
+
+import { ROUTES } from "@/common/constants/routes";
+
 import type { DailyGkQuizProps } from "../types";
 
 function DailyGkQuiz({ challenges }: DailyGkQuizProps) {
+  const navigate = useNavigate();
+
   return (
-    <section className="rounded-xl border border-[#E3E6F0] bg-[#FCFCFF] shadow-[0_4px_14px_rgba(87,70,223,0.05)]">
-      {challenges.map((challenge) => (
-        <div
-          key={challenge.id}
-          className="flex flex-col gap-4 px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between"
-        >
-          <div className="min-w-0 flex-1">
-            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#F2EEFF] px-2.5 py-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F4B740]" />
+    <section className="w-full space-y-3">
+      {challenges.map((challenge) => {
+        const isCompleted = challenge.isCompleted;
+        const hasTarget = challenge.targetValue !== null;
 
-              <span className="text-[10px] font-bold uppercase tracking-wide text-[#5746DF]">
-                Live Today
-              </span>
-            </div>
+        return (
+          <div
+            key={challenge.id}
+            className="relative w-full overflow-hidden rounded-2xl border border-[#DDD9F3] bg-white shadow-[0_4px_14px_rgba(87,70,223,0.05)]"
+          >
+            {/* Desktop Left Border */}
+            <div className="absolute left-0 top-0 hidden h-full w-1 bg-[#5746DF] sm:block" />
 
-            <h2 className="text-lg font-bold text-[#1C2033]">
-              {challenge.title}
-            </h2>
+            {/* Mobile Top Border */}
+            <div className="absolute left-0 top-0 h-1 w-full bg-[#5746DF] sm:hidden" />
 
-            <p className="mt-1 text-xs leading-5 text-[#6B7280]">
-              {challenge.description}
-            </p>
+            <div className="flex flex-col sm:flex-row">
+              {/* Main Content */}
+              <div className="min-w-0 flex-1 px-6 pb-5 pt-7 sm:flex sm:flex-col sm:justify-center sm:px-7 sm:py-6 sm:pl-9">
+                {/* Status */}
+                <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-[#F2EEFF] px-3 py-1.5">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isCompleted ? "bg-[#22C55E]" : "bg-[#F4A261]"
+                    }`}
+                  />
 
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-              <div>
-                <span className="text-sm font-bold text-[#1C2033]">
-                  {challenge.targetValue ?? 0}
-                </span>
-                <span className="ml-1 text-[11px] text-[#7C8399]">
-                  questions
-                </span>
+                  <span className="text-[10px] font-bold uppercase tracking-wide text-[#5746DF]">
+                    {isCompleted ? "Completed" : "Live Today"}
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h2 className="text-2xl font-black tracking-tight text-[#171A2B] sm:text-[26px]">
+                  {challenge.title}
+                </h2>
+
+                {/* Description */}
+                <p className="mt-2 max-w-3xl text-xs leading-5 text-[#687083] sm:text-sm sm:leading-6">
+                  {challenge.description}
+                </p>
+
+                {/* Stats */}
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  {hasTarget && (
+                    <div>
+                      <span className="text-lg font-bold text-[#171A2B]">
+                        {challenge.targetValue}
+                      </span>
+
+                      <span className="ml-1.5 text-[11px] text-[#73798A]">
+                        questions
+                      </span>
+                    </div>
+                  )}
+
+                  <div>
+                    <span className="text-lg font-bold text-[#171A2B]">
+                      {challenge.currentProgress}
+                    </span>
+
+                    <span className="ml-1.5 text-[11px] text-[#73798A]">
+                      completed
+                    </span>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#8B91A3]">
+                      {challenge.resetPeriod}
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              <div>
-                <span className="text-sm font-bold text-[#1C2033]">
-                  {challenge.currentProgress}
-                </span>
-                <span className="ml-1 text-[11px] text-[#7C8399]">
-                  completed
-                </span>
+              {/* Right Action */}
+              <div className="flex w-full items-center gap-5 border-t border-[#E8E7EF] px-6 py-5 sm:w-[250px] sm:flex-col sm:justify-center sm:border-l sm:border-t-0 sm:px-7 sm:py-6">
+                {/* GK Icon */}
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[18px] bg-[#F2EEFF] sm:h-[70px] sm:w-[70px]">
+                  <span className="text-xl font-bold text-[#5746DF] sm:text-[22px]">
+                    GK
+                  </span>
+                </div>
+
+                <div className="min-w-0 flex-1 sm:w-full sm:flex-none">
+                  {/* Button */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      navigate(ROUTES.dailyGkQuiz(challenge.id))
+                    }
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#5746DF] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#4939C7] sm:text-sm"
+                  >
+                    {isCompleted ? "View Quiz" : "Start Quiz"}
+
+                    <Icon
+                      icon="solar:arrow-right-linear"
+                      className="text-base sm:text-lg"
+                    />
+                  </button>
+
+                  {/* Helper Text */}
+                  <p className="mt-2 hidden text-center text-[10px] text-[#8A8F9F] sm:block">
+                    Test yourself against today's set
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-
-          <div className="flex shrink-0 flex-col items-center gap-2 lg:w-40">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F2EEFF]">
-              <span className="text-base font-bold text-[#5746DF]">GK</span>
-            </div>
-
-            <button className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#5746DF] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#4939C7]">
-              Start Quiz
-              <Icon icon="solar:arrow-right-linear" className="text-base" />
-            </button>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </section>
   );
 }

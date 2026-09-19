@@ -17,6 +17,8 @@ import { Progress } from "@/modules/progress";
 import { Profile } from "@/modules/profile";
 import QuestionDetailPage from "@/modules/connect/quetions/questionDetailPage";
 import GroupChatPage from "@/modules/connect/groups/groupChatPage";
+import DailyGkQuizPage from "@/modules/connect/challenges/dailyGkQuizPage";
+import DailyGkQuizResultPage from "@/modules/connect/challenges/dailyGkQuizResultPage";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -85,6 +87,14 @@ const router = createBrowserRouter([
           {
             path: ROUTES.connectGroupPattern,
             element: <GroupChatPage />,
+          },
+          {
+            path: ROUTES.dailyGkQuizPattern,
+            element: <DailyGkQuizPage />,
+          },
+          {
+            path: ROUTES.dailyGkQuizResultPattern,
+            element: <DailyGkQuizResultPage />,
           },
           {
             path: ROUTES.progress,

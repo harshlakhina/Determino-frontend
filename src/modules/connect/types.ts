@@ -386,6 +386,14 @@ export type ConnectState = {
 
   joinChallengeLoading: Record<string, boolean>;
   joinChallengeError: Record<string, string | null>;
+
+  getQuizQuestionsLoading: boolean;
+  getQuizQuestionsData: QuizData | null;
+  getQuizQuestionsError: string | null;
+
+  submitDailyGkQuizLoading: boolean;
+  submitDailyGkQuizData: SubmitDailyGkQuizResponse | null;
+  submitDailyGkQuizError: string | null;
 };
 
 export interface PostCardProps {
@@ -797,4 +805,47 @@ export interface DailyGkQuizProps {
 
 export interface DailyHabitsProps {
   challenges: Challenge[];
+}
+
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: string[];
+}
+
+export interface QuizData {
+  id: string;
+  title: string;
+  quizDate: string;
+  isAttempted: boolean;
+  questions: QuizQuestion[];
+}
+
+export interface QuizProgress {
+  quizId: string;
+  currentQuestionIndex: number;
+  answers: Record<string, string>;
+}
+
+export interface UseQuizProgressProps {
+  quizId: string;
+  questions: QuizQuestion[];
+}
+
+export interface SubmitDailyGkQuizResponse {
+  attemptId: string;
+  quizId: string;
+  score: number;
+  totalQuestions: number;
+  submittedAt: string;
+}
+
+export interface SubmitDailyGkQuizAnswer {
+  questionId: string;
+  selectedOption: string;
+}
+
+export interface SubmitDailyGkQuizPayload {
+  quizId: string;
+  answers: SubmitDailyGkQuizAnswer[];
 }

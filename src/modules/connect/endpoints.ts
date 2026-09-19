@@ -1,4 +1,7 @@
 export const CONNECT_ENDPOINTS = {
+  // ─────────────────────────────────────────────
+  // Posts
+  // ─────────────────────────────────────────────
   getAllPosts: "post",
   createPost: "post",
   uploadAttachmentUrl: "post/attachments/upload-url",
@@ -18,33 +21,52 @@ export const CONNECT_ENDPOINTS = {
   commentLike: (commentId: string) => `post/comment/${commentId}/like`,
   deleteCommentLike: (commentId: string) => `post/comment/${commentId}/like`,
 
-  //questions
+  // ─────────────────────────────────────────────
+  // Questions
+  // ─────────────────────────────────────────────
   createQuestion: "post/question",
   getAllQuestions: "post/question",
-  createQuestionAnswer: (questionId: string) =>
-    `post/question/${questionId}/answer`,
-  getQuestionAnswers: (questionId: string) =>
-    `post/question/${questionId}/answer`,
 
   getQuestionDetail: (questionId: string) => `post/question/${questionId}`,
 
+  createQuestionAnswer: (questionId: string) =>
+    `post/question/${questionId}/answer`,
+
+  getQuestionAnswers: (questionId: string) =>
+    `post/question/${questionId}/answer`,
+
   voteQuestionAnswer: (answerId: string) => `post/answer/${answerId}/vote`,
+
   deleteVoteQuestionAnswer: (answerId: string) =>
     `post/answer/${answerId}/vote`,
 
   acceptAnswer: (answerId: string) => `post/answer/${answerId}/accept`,
 
-  //groups
+  // ─────────────────────────────────────────────
+  // Groups
+  // ─────────────────────────────────────────────
   createGroup: "group",
   getAllGroups: "group",
-  joinGroup: (groupId: string) => `group/${groupId}/join`,
-  leaveGroup: (groudId: string) => `group/${groudId}/join`,
 
-  getAllChatMessages: (conversationId: string) =>
-    `chat/${conversationId}/message`,
+  joinGroup: (groupId: string) => `group/${groupId}/join`,
+
+  leaveGroup: (groupId: string) => `group/${groupId}/join`,
 
   getGroupChatDetail: (groupId: string) => `group/${groupId}`,
 
+  // ─────────────────────────────────────────────
+  // Chat
+  // ─────────────────────────────────────────────
+  getAllChatMessages: (conversationId: string) =>
+    `chat/${conversationId}/message`,
+
+  // ─────────────────────────────────────────────
+  // Challenges
+  // ─────────────────────────────────────────────
   getChallenges: "challenge",
+
   joinChallenge: (challengeId: string) => `challenge/${challengeId}/join`,
-};
+
+  getQuizQuestions: (challengeId: string) => `challenge/${challengeId}/quiz`,
+  submitDailyGkQuiz: (quizId: string) => `challenge/quiz/${quizId}/submit`,
+} as const;

@@ -22,7 +22,10 @@ import type {
   PostPollVotePayload,
   QuestionAnswer,
   Questions,
+  QuizData,
   ReplaceOptimisticMessagePayload,
+  SubmitDailyGkQuizPayload,
+  SubmitDailyGkQuizResponse,
   UpdateChatMessageStatusPayload,
   UploadAttachmentError,
   UploadAttachmentResponse,
@@ -162,6 +165,14 @@ const initialState: ConnectState = {
 
   joinChallengeLoading: {},
   joinChallengeError: {},
+
+  getQuizQuestionsLoading: false,
+  getQuizQuestionsData: null,
+  getQuizQuestionsError: null,
+
+  submitDailyGkQuizLoading: false,
+  submitDailyGkQuizData: null,
+  submitDailyGkQuizError: null,
 };
 
 const connectSlice = createSlice({
@@ -1308,6 +1319,47 @@ const connectSlice = createSlice({
         challenge.isJoined = false; // rollback
       }
     },
+
+    getQuizQuestionsRequest: (state, _action: PayloadAction<string>) => {
+      state.getQuizQuestionsLoading = true;
+      state.getQuizQuestionsError = null;
+    },
+
+    getQuizQuestionsSuccess: (state, action: PayloadAction<QuizData>) => {
+      state.getQuizQuestionsLoading = false;
+      state.getQuizQuestionsData = action.payload;
+    },
+
+    getQuizQuestionsFailure: (state, action: PayloadAction<string>) => {
+      state.getQuizQuestionsLoading = false;
+      state.getQuizQuestionsError = action.payload;
+    },
+
+    submitDailyGkQuizRequest: (
+      state,
+      _action: PayloadAction<SubmitDailyGkQuizPayload>,
+    ) => {
+      state.submitDailyGkQuizLoading = true;
+      state.submitDailyGkQuizError = null;
+    },
+
+    submitDailyGkQuizSuccess: (
+      state,
+      action: PayloadAction<SubmitDailyGkQuizResponse>,
+    ) => {
+      state.submitDailyGkQuizLoading = false;
+      state.submitDailyGkQuizData = action.payload;
+    },
+    submitDailyGkQuizFailure: (state, action: PayloadAction<string>) => {
+      state.submitDailyGkQuizLoading = false;
+      state.submitDailyGkQuizError = action.payload;
+    },
+
+    resetSubmitDailyGkQuiz: (state) => {
+      state.submitDailyGkQuizLoading = false;
+      state.submitDailyGkQuizData = null;
+      state.submitDailyGkQuizError = null;
+    },
   },
 });
 
@@ -1463,5 +1515,14 @@ export const {
   joinChallengeRequest,
   joinChallengeSuccess,
   joinChallengeFailure,
+
+  getQuizQuestionsRequest,
+  getQuizQuestionsSuccess,
+  getQuizQuestionsFailure,
+
+  submitDailyGkQuizRequest,
+  submitDailyGkQuizSuccess,
+  submitDailyGkQuizFailure,
+  resetSubmitDailyGkQuiz
 } = connectSlice.actions;
 export default connectSlice.reducer;
