@@ -131,9 +131,18 @@ function DailyGkQuiz({ challenges }: DailyGkQuizProps) {
                   {/* Button */}
                   <button
                     type="button"
-                    onClick={() =>
-                      navigate(ROUTES.dailyGkQuiz(challenge.id))
-                    }
+                    onClick={() => {
+                      if (isCompleted) {
+                        if (!challenge.todayQuiz?.id) return;
+
+                        navigate(
+                          ROUTES.dailyGkQuizResult(challenge.todayQuiz.id),
+                        );
+                        return;
+                      }
+
+                      navigate(ROUTES.dailyGkQuiz(challenge.id));
+                    }}
                     className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-bold text-white transition sm:text-sm ${
                       isCompleted
                         ? "bg-[#22C55E] hover:bg-[#16A34A]"

@@ -404,6 +404,10 @@ export type ConnectState = {
   submitDailyGkQuizLoading: boolean;
   submitDailyGkQuizData: SubmitDailyGkQuizResponse | null;
   submitDailyGkQuizError: string | null;
+
+  getQuizResultLoading: boolean;
+  getQuizResultData: QuizResult | null;
+  getQuizResultError: string | null;
 };
 
 export interface PostCardProps {
@@ -872,4 +876,47 @@ export interface TodayLeaderboardEntry {
 export interface TodayLeaderboard {
   leaderboard: TodayLeaderboardEntry[];
   myEntry: TodayLeaderboardEntry | null;
+}
+
+export interface QuizResultAnswer {
+  questionId: string;
+  question: string;
+  options: string[];
+  selectedOption: string;
+  correctOption: string;
+  isCorrect: boolean;
+}
+
+export interface QuizResult {
+  attemptId: string;
+  quizId: string;
+  score: number;
+  totalQuestions: number;
+  percentage: number;
+  submittedAt: string;
+  answers: QuizResultAnswer[];
+}
+
+export interface DailyGkQuizResultOverviewProps {
+  score: number;
+  totalQuestions: number;
+  percentage: number;
+  submittedAt: string;
+}
+
+export interface DailyGkQuizResultQuestionProps {
+  questionNumber: number;
+  totalQuestions: number;
+  question: string;
+  options: string[];
+  selectedOption: string;
+  correctOption: string;
+  isCorrect: boolean;
+  answers: {
+    questionId: string;
+    isCorrect: boolean;
+  }[];
+  onPrevious: () => void;
+  onNext: () => void;
+  onQuestionChange: (index: number) => void;
 }

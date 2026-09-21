@@ -1,18 +1,46 @@
-import { Icon } from "@iconify/react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
-import { ICONS } from "@/common/constants/icons";
-import { ROUTES } from "@/common/constants/routes";
-import { useAppSelector } from "@/common/hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+
+import DailyGkQuizResultHeader from "./dailyGkQuizResultHeader";
+import DailyGkQuizResultOverview from "./dailyGkQuizResultOverview";
+import DailyGkQuizResultQuestion from "./dailyGkQuizResultQuestion";
+import { getQuizResultRequest } from "../slice";
+import DailyGkQuizResultSkeleton from "../skeleton/dailyGkQuizResultSkeleton";
 
 function DailyGkQuizResultPage() {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
-  const { submitDailyGkQuizData } = useAppSelector((state) => state.connect);
+  const { quizId } = useParams<{ quizId: string }>();
 
-  if (!submitDailyGkQuizData) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const { getQuizResultData, getQuizResultLoading, getQuizResultError } =
+    useAppSelector((state) => state.connect);
+
+  useEffect(() => {
+    if (!quizId) return;
+
+    dispatch(getQuizResultRequest(quizId));
+  }, [dispatch, quizId]);
+
+  if (getQuizResultLoading) {
+    return <DailyGkQuizResultSkeleton />;
+  }
+
+  if (getQuizResultError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF] px-6">
+      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF]">
+        <p className="text-sm font-medium text-red-500">{getQuizResultError}</p>
+      </div>
+    );
+  }
+
+  if (!getQuizResultData) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF]">
         <p className="text-sm font-medium text-[#7C8399]">
           No quiz result found.
         </p>
@@ -20,61 +48,85 @@ function DailyGkQuizResultPage() {
     );
   }
 
-  const { score, totalQuestions } = submitDailyGkQuizData;
+  const { score, totalQuestions, percentage, answers, submittedAt } =
+    getQuizResultData;
 
-  const percentage =
-    totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+  if (!answers.length) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF]">
+        <p className="text-sm font-medium text-[#7C8399]">
+          No answer details found.
+        </p>
+      </div>
+    );
+  }
+
+  const currentAnswer = answers[currentIndex];
+
+  const isFirstQuestion = currentIndex === 0;
+  const isLastQuestion = currentIndex === answers.length - 1;
+
+  const handleNext = () => {
+    if (isLastQuestion) {
+      navigate("/connect?tab=Challenges");
+      return;
+    }
+
+    setCurrentIndex((prev) => prev + 1);
+  };
+
+  const handlePrevious = () => {
+    if (isFirstQuestion) return;
+
+    setCurrentIndex((prev) => prev - 1);
+  };
+
+  const handleQuestionChange = (index: number) => {
+    setCurrentIndex(index);
+  };
 
   return (
-    <div className="min-h-screen bg-[#FCFCFF] px-6 py-10">
-      <div className="mx-auto max-w-2xl">
-        <div className="rounded-2xl border border-[#E3E6F0] bg-white p-8 text-center">
-          {/* Icon */}
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F2EEFF]">
-            <Icon icon={ICONS.trophy} className="text-3xl text-[#5746DF]" />
-          </div>
+    <>
+      <DailyGkQuizResultHeader />
 
-          {/* Title */}
-          <h1 className="mt-5 text-2xl font-bold text-[#1C2033]">
-            Quiz Completed
-          </h1>
+      <main className="min-h-screen bg-[#F8F8FC] px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-6xl px-10 sm:px-12 lg:px-14">
+          {/* Overview */}
+          <DailyGkQuizResultOverview
+            score={score}
+            totalQuestions={totalQuestions}
+            percentage={percentage}
+            submittedAt={submittedAt}
+          />
 
-          <p className="mt-2 text-sm text-[#7C8399]">
-            Here is your quiz result.
-          </p>
+          {/* Question */}
+          <DailyGkQuizResultQuestion
+            questionNumber={currentIndex + 1}
+            totalQuestions={answers.length}
+            question={currentAnswer.question}
+            options={currentAnswer.options}
+            selectedOption={currentAnswer.selectedOption}
+            correctOption={currentAnswer.correctOption}
+            isCorrect={currentAnswer.isCorrect}
+            answers={answers}
+            onPrevious={handlePrevious}
+            onNext={handleNext}
+            onQuestionChange={handleQuestionChange}
+          />
 
-          {/* Score */}
-          <div className="mt-8">
-            <p className="text-5xl font-bold text-[#5746DF]">
-              {score}/{totalQuestions}
-            </p>
-
-            <p className="mt-2 text-sm font-medium text-[#7C8399]">
-              {percentage}% Score
-            </p>
-          </div>
-
-          {/* Actions */}
-          <div className="mt-8 flex gap-3">
+          {/* Back */}
+          <div className="mt-6 flex justify-center">
             <button
               type="button"
-              onClick={() => navigate(ROUTES.connect)}
-              className="flex-1 rounded-lg border border-[#E3E6F0] px-5 py-3 text-sm font-semibold text-[#1C2033] transition hover:bg-[#F7F7FB]"
+              onClick={() => navigate("/connect?tab=Challenges")}
+              className="rounded-lg border border-[#E3E6F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#1C2033] transition hover:bg-[#F7F7FB]"
             >
-              Back to Connect
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate(ROUTES.connect)}
-              className="flex-1 rounded-lg bg-[#5746DF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#4B3BC7]"
-            >
-              Continue
+              Back to Challenges
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </main>
+    </>
   );
 }
 

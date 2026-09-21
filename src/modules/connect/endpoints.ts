@@ -71,4 +71,5 @@ export const CONNECT_ENDPOINTS = {
 
   getQuizQuestions: (challengeId: string) => `challenge/${challengeId}/quiz`,
   submitDailyGkQuiz: (quizId: string) => `challenge/quiz/${quizId}/submit`,
+  getQuizResult: (quizId: string) => `challenge/quiz/${quizId}/result`,
 } as const;

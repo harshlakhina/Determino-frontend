@@ -113,6 +113,9 @@ import {
   getTodayLeaderboardRequest,
   getTodayLeaderboardFailure,
   getTodayLeaderboardSuccess,
+  getQuizResultRequest,
+  getQuizResultSuccess,
+  getQuizResultFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -860,6 +863,26 @@ function* handleSubmitDailyGkQuiz(
   }
 }
 
+function* handleGetQuizResult(
+  action: ReturnType<typeof getQuizResultRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getQuizResult(action.payload),
+    );
+
+    yield put(getQuizResultSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Failed to load quiz result",
+    );
+
+    yield put(getQuizResultFailure(errorMessage));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -915,6 +938,7 @@ export function* connectSaga() {
   yield takeLatest(getTodayLeaderboardRequest.type, handleGetTodayLeaderboard);
   yield takeLatest(getQuizQuestionsRequest.type, handleGetAllQuizQuestions);
   yield takeLatest(submitDailyGkQuizRequest.type, handleSubmitDailyGkQuiz);
+  yield takeLatest(getQuizResultRequest.type, handleGetQuizResult);
 }
 
 export default connectSaga;

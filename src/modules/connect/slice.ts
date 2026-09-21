@@ -23,6 +23,7 @@ import type {
   QuestionAnswer,
   Questions,
   QuizData,
+  QuizResult,
   ReplaceOptimisticMessagePayload,
   SubmitDailyGkQuizPayload,
   SubmitDailyGkQuizResponse,
@@ -179,6 +180,10 @@ const initialState: ConnectState = {
   submitDailyGkQuizLoading: false,
   submitDailyGkQuizData: null,
   submitDailyGkQuizError: null,
+
+  getQuizResultLoading: false,
+  getQuizResultData: null,
+  getQuizResultError: null,
 };
 
 const connectSlice = createSlice({
@@ -1383,6 +1388,21 @@ const connectSlice = createSlice({
       state.submitDailyGkQuizData = null;
       state.submitDailyGkQuizError = null;
     },
+
+    getQuizResultRequest: (state, _action: PayloadAction<string>) => {
+      state.getQuizResultLoading = true;
+      state.getQuizResultError = null;
+    },
+
+    getQuizResultSuccess: (state, action: PayloadAction<QuizResult>) => {
+      state.getQuizResultLoading = false;
+      state.getQuizResultData = action.payload;
+    },
+
+    getQuizResultFailure: (state, action: PayloadAction<string>) => {
+      state.getQuizResultLoading = false;
+      state.getQuizResultError = action.payload;
+    },
   },
 });
 
@@ -1551,5 +1571,9 @@ export const {
   submitDailyGkQuizSuccess,
   submitDailyGkQuizFailure,
   resetSubmitDailyGkQuiz,
+
+  getQuizResultRequest,
+  getQuizResultSuccess,
+  getQuizResultFailure
 } = connectSlice.actions;
 export default connectSlice.reducer;

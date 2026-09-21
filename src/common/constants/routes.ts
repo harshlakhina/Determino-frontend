@@ -37,10 +37,10 @@ export const ROUTES = {
 
   dailyGkQuizPattern: "/connect/daily-gk-quiz/:challengeId",
 
-  dailyGkQuizResult: (challengeId: string) =>
-    `/connect/daily-gk-quiz/${challengeId}/result`,
+  dailyGkQuizResult: (quizId: string) =>
+    `/connect/daily-gk-quiz/${quizId}/result`,
 
-  dailyGkQuizResultPattern: "/connect/daily-gk-quiz/:challengeId/result",
+  dailyGkQuizResultPattern: "/connect/daily-gk-quiz/:quizId/result",
 
   // ─────────────────────────────────────────────
   // User
