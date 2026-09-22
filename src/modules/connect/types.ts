@@ -386,6 +386,10 @@ export type ConnectState = {
   groupChatDetailData: ChatMessage | undefined;
   groupChatDetailError: string | null;
 
+  getActiveGroupMembersData: GetActiveGroupMembers[] | null;
+  getActiveGroupMembersLoading: boolean;
+  getActiveGroupMembersError: string | null;
+
   getAllChatMessagesLoading: boolean;
   getAllChatMessagesData: ChatMessage[];
   getAllChatMessagesError: string | null;
@@ -961,4 +965,12 @@ export interface UpdateGroupPayload {
   groupId: string;
   name: string;
   description: string;
+}
+
+export interface GetActiveGroupMembers {
+  id: string;
+  firstName: string;
+  lastName: string;
+  avatar: string | null;
+  role: GroupMemberRole;
 }

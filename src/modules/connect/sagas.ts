@@ -122,6 +122,9 @@ import {
   updateGroupRequest,
   updateGroupFailure,
   updateGroupSuccess,
+  getActiveGroupMembersRequest,
+  getActiveGroupMembersSuccess,
+  getActiveGroupMembersFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -769,6 +772,22 @@ function* handleGetAllChatMessages(
   }
 }
 
+function* handleActiveGroupMembers(
+  action: ReturnType<typeof getActiveGroupMembersRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getActiveGroupMembers(action.payload),
+    );
+
+    yield put(getActiveGroupMembersSuccess(response.data.data.onlineUsers));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(getActiveGroupMembersFailure(errorMessage));
+  }
+}
+
 function* handleGroupChatDetail(
   action: ReturnType<typeof groupChatDetailRequest>,
 ): SagaIterator {
@@ -975,6 +994,7 @@ export function* connectSaga() {
   yield takeLatest(leaveGroupRequest, handleLeaveGroup);
   yield takeLatest(groupChatDetailRequest.type, handleGroupChatDetail);
   yield takeLatest(getAllChatMessagesRequest.type, handleGetAllChatMessages);
+  yield takeLatest(getActiveGroupMembersRequest.type, handleActiveGroupMembers);
   yield takeEvery(loadMoreChatMessagesRequest.type, handleLoadMoreChatMessages);
 
   yield takeLatest(getChallengesRequest, handleGetChallenges);

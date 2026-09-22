@@ -8,6 +8,7 @@ import type {
   CreatePostPayload,
   CreateQuestionAnswerPayload,
   CreateQuestionPayload,
+  GetActiveGroupMembers,
   GetChatMessagesRequestPayload,
   Group,
   GroupMember,
@@ -161,6 +162,10 @@ const initialState: ConnectState = {
   groupChatDetailLoading: false,
   groupChatDetailData: undefined,
   groupChatDetailError: null,
+
+  getActiveGroupMembersData: null,
+  getActiveGroupMembersLoading: false,
+  getActiveGroupMembersError: null,
 
   getAllChatMessagesLoading: false,
   getAllChatMessagesData: [],
@@ -1206,6 +1211,27 @@ const connectSlice = createSlice({
       state.groupChatDetailError = action.payload;
     },
 
+    getActiveGroupMembersRequest: (state, _action: PayloadAction<string>) => {
+      state.getActiveGroupMembersLoading = true;
+      state.getActiveGroupMembersError = null;
+    },
+    getActiveGroupMembersSuccess: (
+      state,
+      action: PayloadAction<GetActiveGroupMembers[]>,
+    ) => {
+      state.getActiveGroupMembersLoading = false;
+      state.getActiveGroupMembersData = action.payload;
+    },
+    getActiveGroupMembersFailure: (state, action: PayloadAction<string>) => {
+      state.getActiveGroupMembersLoading = false;
+      state.getActiveGroupMembersError = action.payload;
+    },
+
+    clearActiveGroupMembersState: (state) => {
+      state.getActiveGroupMembersData = null;
+      state.getActiveGroupMembersLoading = false;
+    },
+
     getAllChatMessagesRequest: (
       state,
       _action: PayloadAction<GetChatMessagesRequestPayload>,
@@ -1586,6 +1612,11 @@ export const {
   groupChatDetailRequest,
   groupChatDetailSuccess,
   groupChatDetailFailure,
+
+  getActiveGroupMembersRequest,
+  getActiveGroupMembersSuccess,
+  getActiveGroupMembersFailure,
+  clearActiveGroupMembersState,
 
   getAllChatMessagesRequest,
   getAllChatMessagesSuccess,

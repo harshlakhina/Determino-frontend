@@ -58,6 +58,7 @@ export const CONNECT_ENDPOINTS = {
   // ─────────────────────────────────────────────
   // Chat
   // ─────────────────────────────────────────────
+  getActiveGroupMembers: (groupId: string) => `group/${groupId}/presence`,
   getAllChatMessages: (conversationId: string) =>
     `chat/${conversationId}/message`,
 

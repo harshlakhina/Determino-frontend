@@ -18,6 +18,7 @@ import {
   groupChatDetailRequest,
   getGroupMembersRequest,
   clearGroupMembersState,
+  getActiveGroupMembersRequest,
 } from "../slice";
 
 import type {
@@ -89,7 +90,16 @@ function GroupChatPage() {
     };
 
     const joinConversation = () => {
-      socket.emit("joinConversation", conversationId);
+      socket.emit(
+        "joinConversation",
+        conversationId,
+        (response: { success: boolean }) => {
+          if (response.success) {
+            if (!groupId) return;
+            dispatch(getActiveGroupMembersRequest(groupId));
+          }
+        },
+      );
     };
 
     if (socket.connected) {
