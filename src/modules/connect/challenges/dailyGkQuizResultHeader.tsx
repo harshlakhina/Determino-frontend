@@ -2,6 +2,8 @@ import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 
 import { ICONS } from "@/common/constants/icons";
+import { IMAGES } from "@/common/constants/images";
+import { STRINGS } from "@/common/constants/string";
 
 function DailyGkQuizResultHeader() {
   const navigate = useNavigate();
@@ -15,13 +17,15 @@ function DailyGkQuizResultHeader() {
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:px-7 lg:px-8">
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#5746DF]">
-            <span className="text-base font-black text-white">D</span>
-          </div>
+          <img
+            src={IMAGES.logo}
+            alt={STRINGS.app.name}
+            className="h-10 w-8 rounded-xl object-cover"
+          />
 
           <div>
-            <p className="text-lg font-black tracking-tight text-[#171A2B]">
-              Determino
+            <p className="text-lg font-bold text-text-primary">
+              {STRINGS.app.name}
             </p>
 
             <p className="text-[10px] font-medium text-[#8A8F9F]">

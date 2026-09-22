@@ -1,8 +1,11 @@
-import RHFTextField from "@/common/form/rhfTextField";
 import { Icon } from "@iconify/react";
 import { FormProvider, useForm } from "react-hook-form";
-import type { QuestionsFormValues, QuestionsHeaderProps } from "../types";
+
+import { ICONS } from "@/common/constants/icons";
+import RHFTextField from "@/common/form/rhfTextField";
 import { STRINGS } from "@/common/constants/string";
+
+import type { QuestionsFormValues, QuestionsHeaderProps } from "../types";
 
 const stats = [
   { value: "1,284", label: "Questions asked" },
@@ -57,7 +60,11 @@ function QuestionsHeader({ onAskQuestion }: QuestionsHeaderProps) {
           <div className="relative min-w-0 flex-1">
             <Icon
               icon="mdi:magnify"
-              className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[19px] text-text-secondary"
+              className="
+                pointer-events-none absolute left-3.5 top-1/2
+                z-10 -translate-y-1/2
+                text-[19px] text-text-secondary
+              "
             />
 
             <RHFTextField
@@ -72,14 +79,15 @@ function QuestionsHeader({ onAskQuestion }: QuestionsHeaderProps) {
             type="button"
             onClick={onAskQuestion}
             className="
-              flex h-[44px] w-full shrink-0 items-center justify-center
+               mx-auto flex h-[44px] w-full shrink-0 items-center justify-center
               gap-1.5 rounded-lg bg-primary-600
               px-5 text-[14px] font-semibold text-white
               transition-colors hover:bg-primary-700
-              sm:w-auto
-            "
+              sm:w-auto"
           >
-            <span>{createQuestion.askQuestionButton}</span>{" "}
+            <Icon icon={ICONS.questionTab} width={20} height={20} />
+
+            <span>{createQuestion.askQuestionButton}</span>
           </button>
         </div>
       </section>

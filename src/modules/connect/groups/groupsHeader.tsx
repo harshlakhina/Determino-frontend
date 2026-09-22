@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react";
 import { FormProvider, useForm } from "react-hook-form";
 import type { GroupsFormValues, GroupsHeaderProps } from "../types";
 import { STRINGS } from "@/common/constants/string";
+import { ICONS } from "@/common/constants/icons";
 
 function GroupsHeader({ onCreateGroup }: GroupsHeaderProps) {
   const methods = useForm<GroupsFormValues>({
@@ -44,6 +45,7 @@ function GroupsHeader({ onCreateGroup }: GroupsHeaderProps) {
               sm:w-auto
             "
           >
+            <Icon icon={ICONS.createGroup} width={20} height={20} />
             <span>{createGroups.createGroupBtn}</span>{" "}
           </button>
         </div>

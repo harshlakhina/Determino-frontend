@@ -113,17 +113,6 @@ function DailyGkQuizResultPage() {
             onNext={handleNext}
             onQuestionChange={handleQuestionChange}
           />
-
-          {/* Back */}
-          <div className="mt-6 flex justify-center">
-            <button
-              type="button"
-              onClick={() => navigate("/connect?tab=Challenges")}
-              className="rounded-lg border border-[#E3E6F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#1C2033] transition hover:bg-[#F7F7FB]"
-            >
-              Back to Challenges
-            </button>
-          </div>
         </div>
       </main>
     </>

@@ -66,6 +66,8 @@ export const ICONS = {
   info: "mdi:information-outline",
   users: "ci:users-group",
   userMinus: "mdi:account-minus-outline",
+  questionTab: "mdi:comment-question-outline",
+  createGroup: "mdi:account-group-outline",
 
   bellOff: "solar:bell-off-linear",
   logout: "solar:logout-2-linear",

@@ -57,7 +57,7 @@ function DailyGkQuizPage() {
 
     clearQuizProgress();
 
-    navigate(ROUTES.dailyGkQuizResult(challengeId), {
+    navigate(ROUTES.dailyGkQuizResult(submitDailyGkQuizData?.quizId), {
       replace: true,
     });
   }, [submitDailyGkQuizData, challengeId, navigate]);
