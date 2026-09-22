@@ -19,11 +19,14 @@ import {
   getGroupMembersRequest,
   clearGroupMembersState,
   getActiveGroupMembersRequest,
+  addActiveGroupMember,
+  removeActiveGroupMember,
 } from "../slice";
 
 import type {
   ChatMessage,
   DeleteMessageErrorPayload,
+  GetActiveGroupMembers,
   MessageDeletedPayload,
   TypingUserData,
 } from "../types";
@@ -187,6 +190,29 @@ function GroupChatPage() {
 
     return () => {
       socket.off("messageDeleted", handleMessageDeleted);
+    };
+  }, [dispatch]);
+
+  //online members
+  useEffect(() => {
+    const handleMemberOnline = (user: GetActiveGroupMembers) => {
+      dispatch(addActiveGroupMember(user));
+    };
+
+    socket.on("userOnline", handleMemberOnline);
+
+    return () => {
+      socket.off("userOnline", handleMemberOnline);
+    };
+  }, [dispatch]);
+
+  useEffect(() => {
+    const handleMemberOffline = (data: { userid: string }) => {
+      dispatch(removeActiveGroupMember(data.userid));
+    };
+    socket.on("userOffline", handleMemberOffline);
+    return () => {
+      socket.off("userOffline", handleMemberOffline);
     };
   }, [dispatch]);
 

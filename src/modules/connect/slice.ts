@@ -1232,6 +1232,21 @@ const connectSlice = createSlice({
       state.getActiveGroupMembersLoading = false;
     },
 
+    addActiveGroupMember: (
+      state,
+      action: PayloadAction<GetActiveGroupMembers>,
+    ) => {
+      state.getActiveGroupMembersData?.unshift(action.payload);
+    },
+
+    removeActiveGroupMember: (state, action: PayloadAction<string>) => {
+      if (!state.getActiveGroupMembersData) return;
+
+      state.getActiveGroupMembersData = state.getActiveGroupMembersData.filter(
+        (member) => member.id != action.payload,
+      );
+    },
+
     getAllChatMessagesRequest: (
       state,
       _action: PayloadAction<GetChatMessagesRequestPayload>,
@@ -1617,6 +1632,8 @@ export const {
   getActiveGroupMembersSuccess,
   getActiveGroupMembersFailure,
   clearActiveGroupMembersState,
+  addActiveGroupMember,
+  removeActiveGroupMember,
 
   getAllChatMessagesRequest,
   getAllChatMessagesSuccess,
