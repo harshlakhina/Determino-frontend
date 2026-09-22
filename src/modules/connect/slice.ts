@@ -30,6 +30,7 @@ import type {
   SubmitDailyGkQuizResponse,
   TodayLeaderboard,
   UpdateChatMessageStatusPayload,
+  UpdateGroupPayload,
   UploadAttachmentError,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
@@ -137,6 +138,9 @@ const initialState: ConnectState = {
   },
   getGroupsLoading: false,
   getGroupsError: null,
+
+  updateGroupLoading: false,
+  updateGroupError: null,
 
   // Join Group
   joinGroupLoading: {},
@@ -1045,6 +1049,21 @@ const connectSlice = createSlice({
       state.getGroupsError = action.payload;
     },
 
+    updateGroupRequest: (state, _action: PayloadAction<UpdateGroupPayload>) => {
+      state.updateGroupLoading = true;
+      state.updateGroupError = null;
+    },
+
+    updateGroupSuccess: (state) => {
+      state.updateGroupLoading = false;
+      state.updateGroupError = null;
+    },
+
+    updateGroupFailure: (state, action: PayloadAction<string>) => {
+      state.updateGroupLoading = false;
+      state.updateGroupError = action.payload;
+    },
+
     createGroupRequest: (state, action: PayloadAction<CreateGroupPayload>) => {
       state.createGroupLoading = true;
       state.createGroupError = null;
@@ -1541,6 +1560,10 @@ export const {
   getAllGroupsRequest,
   getAllGroupsFailure,
   getAllGroupsSuccess,
+
+  updateGroupRequest,
+  updateGroupSuccess,
+  updateGroupFailure,
 
   createGroupRequest,
   createGroupSuccess,

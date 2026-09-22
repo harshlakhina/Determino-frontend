@@ -119,13 +119,16 @@ import {
   getGroupMembersRequest,
   getGroupMembersFailure,
   getGroupMembersSuccess,
+  updateGroupRequest,
+  updateGroupFailure,
+  updateGroupSuccess,
 } from "./slice";
 
 import api from "@/services/api";
 import { CONNECT_ENDPOINTS } from "./endpoints";
 import type { SagaIterator } from "redux-saga";
 import { getApiErrorMessage } from "@/common/utils/apiError";
-import { errorToast } from "@/common/utils/toast";
+import { errorToast, successToast } from "@/common/utils/toast";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type { CreatePostPayload, UploadAttachmentUrlPayload } from "./types";
 import { STRINGS } from "@/common/constants/string";
@@ -672,6 +675,27 @@ function* handleGetAllGroups(): SagaIterator {
   }
 }
 
+function* handleUpdateGroup(
+  action: ReturnType<typeof updateGroupRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.patch,
+      CONNECT_ENDPOINTS.updateGroup(action.payload.groupId),
+      {
+        name: action.payload.name,
+        description: action.payload.description,
+      },
+    );
+
+    yield put(updateGroupSuccess());
+    successToast("Group details updated successfully.");
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(updateGroupFailure(errorMessage));
+  }
+}
+
 function* handleGetAllGroupMembers(
   action: ReturnType<typeof getGroupMembersRequest>,
 ): SagaIterator {
@@ -945,6 +969,7 @@ export function* connectSaga() {
 
   yield takeLatest(createGroupRequest.type, handleCreateGroup);
   yield takeLatest(getAllGroupsRequest.type, handleGetAllGroups);
+  yield takeLatest(updateGroupRequest.type, handleUpdateGroup);
   yield takeLatest(joinGroupRequest.type, handleJoinGroup);
   yield takeLatest(getGroupMembersRequest.type, handleGetAllGroupMembers);
   yield takeLatest(leaveGroupRequest, handleLeaveGroup);

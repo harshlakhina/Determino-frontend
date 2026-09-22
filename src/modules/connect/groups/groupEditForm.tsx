@@ -2,6 +2,8 @@ import RHFTextField from "@/common/form/rhfTextField";
 import { useFormContext } from "react-hook-form";
 
 import type { GroupEditFormProps, GroupEditFormValues } from "../types";
+import { Icon } from "@iconify/react";
+import { ICONS } from "@/common/constants/icons";
 
 function GroupEditForm({
   onCancel,
@@ -44,9 +46,19 @@ function GroupEditForm({
           <button
             type="submit"
             disabled={loading}
-            className="h-8 rounded-lg bg-[#6658E8] px-3.5 text-[11px] font-semibold text-white hover:bg-[#5b4dde]"
+            className="flex h-8 items-center justify-center gap-1.5 rounded-lg bg-[#6658E8] px-3.5 text-[11px] font-semibold text-white transition hover:bg-[#5b4dde] disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {loading ? "Saving..." : "Save changes"}
+            {loading ? (
+              <>
+                <Icon
+                  icon={ICONS.loading}
+                  className="h-3.5 w-3.5 animate-spin"
+                />
+                <span>Saving...</span>
+              </>
+            ) : (
+              "Save changes"
+            )}
           </button>
         </div>
       </div>

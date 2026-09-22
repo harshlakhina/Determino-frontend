@@ -1,4 +1,8 @@
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  TextareaHTMLAttributes,
+} from "react";
 
 export type RHFCheckboxProps = {
   name: string;
@@ -9,5 +13,6 @@ export type RHFTextFieldProps = {
   name: string;
   label?: string;
   multiline?: boolean;
+  leftIcon?: ReactNode;
 } & InputHTMLAttributes<HTMLInputElement> &
   TextareaHTMLAttributes<HTMLTextAreaElement>;

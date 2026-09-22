@@ -12,6 +12,7 @@ export default function RHFTextField({
   required,
   className = "",
   type = "text",
+  leftIcon,
   ...props
 }: RHFTextFieldProps) {
   const { control } = useFormContext();
@@ -31,6 +32,7 @@ export default function RHFTextField({
           w-full rounded-lg border px-3 py-2 outline-none transition-all
           ${multiline ? "min-h-[100px] resize-y" : ""}
           ${isPasswordField ? "pr-11" : ""}
+          ${leftIcon ? "pl-9" : ""}
           ${
             error
               ? "border-error-500 focus:border-error-500 focus:ring-2 focus:ring-error-100"
@@ -67,6 +69,12 @@ export default function RHFTextField({
               />
             ) : (
               <div className="relative">
+                {leftIcon && (
+                  <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">
+                    {leftIcon}
+                  </div>
+                )}
+
                 <input
                   {...props}
                   {...field}

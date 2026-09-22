@@ -51,6 +51,7 @@ export const CONNECT_ENDPOINTS = {
   joinGroup: (groupId: string) => `group/${groupId}/join`,
   getAllGroupMembers: (groudId: string) => `group/${groudId}/members`,
   leaveGroup: (groupId: string) => `group/${groupId}/join`,
+  updateGroup: (groupId: string) => `group/${groupId}`,
 
   getGroupChatDetail: (groupId: string) => `group/${groupId}`,
 

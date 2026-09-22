@@ -259,7 +259,8 @@ function GroupChatPage() {
         }}
         members={getGroupMembersData}
         loading={getGroupMembersLoading}
-          group={group}
+        group={group}
+        currentUserId={currentUserId}
       />
     </div>
   );

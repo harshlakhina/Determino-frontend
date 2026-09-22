@@ -364,6 +364,9 @@ export type ConnectState = {
   getGroupsError: string | null;
   groupsPagination: PaginationState;
 
+  updateGroupLoading: boolean;
+  updateGroupError: string | null;
+
   joinGroupLoading: Record<string, boolean>;
   joinGroupError: Record<string, string | null>;
 
@@ -940,6 +943,7 @@ export interface GroupMembersDialogProps {
   members: GroupMember[];
   loading: boolean;
   group?: Group;
+  currentUserId?: string;
 }
 
 export interface GroupEditFormValues {
@@ -951,4 +955,10 @@ export interface GroupEditFormProps {
   onCancel: () => void;
   onSubmit: (values: GroupEditFormValues) => void;
   loading?: boolean;
+}
+
+export interface UpdateGroupPayload {
+  groupId: string;
+  name: string;
+  description: string;
 }
