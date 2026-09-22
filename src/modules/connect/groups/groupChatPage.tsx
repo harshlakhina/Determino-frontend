@@ -16,6 +16,8 @@ import {
   rollbackDeleteChatMessage,
   markChatMessageDeleted,
   groupChatDetailRequest,
+  getGroupMembersRequest,
+  clearGroupMembersState,
 } from "../slice";
 
 import type {
@@ -26,11 +28,13 @@ import type {
 } from "../types";
 
 import GroupChatSkeleton from "../skeleton/groupChatSkeleton";
+import GroupMembersDialog from "./groupMembersDialog";
 
 function GroupChatPage() {
   const { groupId } = useParams<{ groupId: string }>();
 
   const [typingUsers, setTypingUsers] = useState<TypingUserData[]>([]);
+  const [isMembersDialogOpen, setIsMembersDialogOpen] = useState(false);
 
   const dispatch = useAppDispatch();
 
@@ -50,6 +54,8 @@ function GroupChatPage() {
     hasMoreChatMessages,
     getMoreChatMessagesLoading,
     groupChatDetailData,
+    getGroupMembersLoading,
+    getGroupMembersData,
   } = useAppSelector((state) => state.connect);
 
   const conversationId = groupChatDetailData?.conversationId;
@@ -199,7 +205,14 @@ function GroupChatPage() {
 
   return (
     <div className="flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden bg-[#f8f8fb]">
-      <GroupChatHeader group={group} />
+      <GroupChatHeader
+        group={group}
+        onViewMembers={() => {
+          if (!groupId) return;
+          dispatch(getGroupMembersRequest(groupId));
+          setIsMembersDialogOpen(true);
+        }}
+      />
 
       {/* Main Content */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
@@ -237,6 +250,17 @@ function GroupChatPage() {
           <ChatInput conversationId={conversationId} />
         </div>
       </div>
+
+      <GroupMembersDialog
+        open={isMembersDialogOpen}
+        onClose={() => {
+          setIsMembersDialogOpen(false);
+          dispatch(clearGroupMembersState());
+        }}
+        members={getGroupMembersData}
+        loading={getGroupMembersLoading}
+          group={group}
+      />
     </div>
   );
 }

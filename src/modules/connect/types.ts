@@ -367,6 +367,10 @@ export type ConnectState = {
   joinGroupLoading: Record<string, boolean>;
   joinGroupError: Record<string, string | null>;
 
+  getGroupMembersLoading: boolean;
+  getGroupMembersData: GroupMember[];
+  getGroupMembersError: string | null;
+
   leaveGroupLoading: boolean;
   leaveGroupSuccess: boolean;
   leaveGroupError: string | null;
@@ -701,6 +705,7 @@ export interface GroupChatHeaderGroup {
 
 export interface GroupChatHeaderProps {
   group?: GroupChatHeaderGroup;
+  onViewMembers: () => void;
 }
 
 export interface OnlineUser {
@@ -919,4 +924,31 @@ export interface DailyGkQuizResultQuestionProps {
   onPrevious: () => void;
   onNext: () => void;
   onQuestionChange: (index: number) => void;
+}
+
+export type GroupMemberRole = "ADMIN" | "MEMBER";
+
+export interface GroupMember {
+  id: string;
+  name: string;
+  role: GroupMemberRole;
+}
+
+export interface GroupMembersDialogProps {
+  open: boolean;
+  onClose: () => void;
+  members: GroupMember[];
+  loading: boolean;
+  group?: Group;
+}
+
+export interface GroupEditFormValues {
+  name: string;
+  description: string;
+}
+
+export interface GroupEditFormProps {
+  onCancel: () => void;
+  onSubmit: (values: GroupEditFormValues) => void;
+  loading?: boolean;
 }

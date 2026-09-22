@@ -49,7 +49,7 @@ export const CONNECT_ENDPOINTS = {
   getAllGroups: "group",
 
   joinGroup: (groupId: string) => `group/${groupId}/join`,
-
+  getAllGroupMembers: (groudId: string) => `group/${groudId}/members`,
   leaveGroup: (groupId: string) => `group/${groupId}/join`,
 
   getGroupChatDetail: (groupId: string) => `group/${groupId}`,

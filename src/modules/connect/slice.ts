@@ -10,6 +10,7 @@ import type {
   CreateQuestionPayload,
   GetChatMessagesRequestPayload,
   Group,
+  GroupMember,
   HashtagSuggestion,
   JoinGroupFailurePayload,
   LoadMoreChatMessagesSuccessPayload,
@@ -140,6 +141,10 @@ const initialState: ConnectState = {
   // Join Group
   joinGroupLoading: {},
   joinGroupError: {},
+
+  getGroupMembersLoading: false,
+  getGroupMembersData: [],
+  getGroupMembersError: null,
 
   leaveGroupLoading: false,
   leaveGroupSuccess: false,
@@ -1124,6 +1129,25 @@ const connectSlice = createSlice({
       group.memberCount -= 1;
     },
 
+    getGroupMembersRequest: (state, _action: PayloadAction<string>) => {
+      state.getGroupMembersLoading = true;
+      state.getGroupMembersError = null;
+    },
+    getGroupMembersSuccess: (state, action: PayloadAction<GroupMember[]>) => {
+      state.getGroupMembersLoading = false;
+      state.getGroupMembersData = action.payload;
+    },
+    getGroupMembersFailure: (state, action: PayloadAction<string>) => {
+      state.getGroupMembersLoading = false;
+      state.getGroupMembersError = action.payload;
+    },
+
+    clearGroupMembersState: (state) => {
+      state.getGroupMembersLoading = false;
+      state.getGroupMembersData = [];
+      state.getGroupMembersError = null;
+    },
+
     leaveGroupRequest: (state, _action: PayloadAction<string>) => {
       state.leaveGroupLoading = true;
       state.leaveGroupError = null;
@@ -1526,6 +1550,11 @@ export const {
   joinGroupSuccess,
   joinGroupFailure,
 
+  getGroupMembersRequest,
+  getGroupMembersSuccess,
+  getGroupMembersFailure,
+  clearGroupMembersState,
+
   leaveGroupRequest,
   leaveGroupSuccess,
   leaveGroupFailure,
@@ -1574,6 +1603,6 @@ export const {
 
   getQuizResultRequest,
   getQuizResultSuccess,
-  getQuizResultFailure
+  getQuizResultFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;
