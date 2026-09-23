@@ -52,6 +52,8 @@ export const CONNECT_ENDPOINTS = {
   getAllGroupMembers: (groudId: string) => `group/${groudId}/members`,
   leaveGroup: (groupId: string) => `group/${groupId}/join`,
   updateGroup: (groupId: string) => `group/${groupId}`,
+  promoteGroupMember: (groupId: string, targetUserId: string) =>
+    `group/${groupId}/members/${targetUserId}/promote`,
 
   getGroupChatDetail: (groupId: string) => `group/${groupId}`,
 

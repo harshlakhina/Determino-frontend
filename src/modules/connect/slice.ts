@@ -143,6 +143,9 @@ const initialState: ConnectState = {
   updateGroupLoading: false,
   updateGroupError: null,
 
+  promoteGroupMemberLoading: {},
+  promoteGroupMemberError: {},
+
   // Join Group
   joinGroupLoading: {},
   joinGroupError: {},
@@ -1069,6 +1072,48 @@ const connectSlice = createSlice({
       state.updateGroupError = action.payload;
     },
 
+    promoteGroupMemberRequest: (
+      state,
+      action: PayloadAction<{
+        groupId: string;
+        targetUserId: string;
+      }>,
+    ) => {
+      const { targetUserId } = action.payload;
+      state.promoteGroupMemberLoading[targetUserId] = true;
+      state.promoteGroupMemberError[targetUserId] = null;
+
+      const member = state.getGroupMembersData.find(
+        (member) => member.id === targetUserId,
+      );
+
+      if (member) member.role = "ADMIN";
+    },
+
+    promoteGroupMemberSuccess: (state, action: PayloadAction<string>) => {
+      const targetUserId = action.payload;
+      state.promoteGroupMemberLoading[targetUserId] = false;
+      state.promoteGroupMemberError[targetUserId] = null;
+    },
+
+    promoteGroupMemberFailure: (
+      state,
+      action: PayloadAction<{
+        targetUserId: string;
+        error: string;
+      }>,
+    ) => {
+      const { targetUserId, error } = action.payload;
+      state.promoteGroupMemberLoading[targetUserId] = false;
+      state.promoteGroupMemberError[targetUserId] = error;
+
+      const member = state.getGroupMembersData.find(
+        (member) => member.id === targetUserId,
+      );
+
+      if (member) member.role = "MEMBER";
+    },
+
     createGroupRequest: (state, action: PayloadAction<CreateGroupPayload>) => {
       state.createGroupLoading = true;
       state.createGroupError = null;
@@ -1605,6 +1650,10 @@ export const {
   updateGroupRequest,
   updateGroupSuccess,
   updateGroupFailure,
+
+  promoteGroupMemberRequest,
+  promoteGroupMemberSuccess,
+  promoteGroupMemberFailure,
 
   createGroupRequest,
   createGroupSuccess,

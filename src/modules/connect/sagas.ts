@@ -125,6 +125,9 @@ import {
   getActiveGroupMembersRequest,
   getActiveGroupMembersSuccess,
   getActiveGroupMembersFailure,
+  promoteGroupMemberRequest,
+  promoteGroupMemberFailure,
+  promoteGroupMemberSuccess,
 } from "./slice";
 
 import api from "@/services/api";
@@ -699,6 +702,30 @@ function* handleUpdateGroup(
   }
 }
 
+function* handlePromoteGroupMember(
+  action: ReturnType<typeof promoteGroupMemberRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.post,
+      CONNECT_ENDPOINTS.promoteGroupMember(
+        action.payload.groupId,
+        action.payload.targetUserId,
+      ),
+    );
+
+    yield put(promoteGroupMemberSuccess(action.payload.targetUserId));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(
+      promoteGroupMemberFailure({
+        targetUserId: action.payload.targetUserId,
+        error: errorMessage,
+      }),
+    );
+  }
+}
+
 function* handleGetAllGroupMembers(
   action: ReturnType<typeof getGroupMembersRequest>,
 ): SagaIterator {
@@ -989,6 +1016,7 @@ export function* connectSaga() {
   yield takeLatest(createGroupRequest.type, handleCreateGroup);
   yield takeLatest(getAllGroupsRequest.type, handleGetAllGroups);
   yield takeLatest(updateGroupRequest.type, handleUpdateGroup);
+  yield takeLatest(promoteGroupMemberRequest.type, handlePromoteGroupMember);
   yield takeLatest(joinGroupRequest.type, handleJoinGroup);
   yield takeLatest(getGroupMembersRequest.type, handleGetAllGroupMembers);
   yield takeLatest(leaveGroupRequest, handleLeaveGroup);

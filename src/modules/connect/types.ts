@@ -367,6 +367,9 @@ export type ConnectState = {
   updateGroupLoading: boolean;
   updateGroupError: string | null;
 
+  promoteGroupMemberLoading: Record<string, boolean>;
+  promoteGroupMemberError: Record<string, string | null>;
+
   joinGroupLoading: Record<string, boolean>;
   joinGroupError: Record<string, string | null>;
 
