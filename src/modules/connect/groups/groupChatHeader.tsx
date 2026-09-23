@@ -140,7 +140,7 @@ function GroupChatHeader({ group, onViewMembers }: GroupChatHeaderProps) {
                 />
 
                 <span className="text-[13px] font-medium text-gray-800">
-                  View Members
+                  Group info
                 </span>
               </button>
 

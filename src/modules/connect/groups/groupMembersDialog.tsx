@@ -146,7 +146,7 @@ function GroupMembersDialog({
 
               {/* Group Details */}
               <div className="min-w-0 flex-1">
-                <h3 className="truncate text-[15px] font-bold leading-tight text-gray-900">
+                <h3 className="truncate text-xl font-bold leading-tight text-gray-900">
                   {group.name}
                 </h3>
 
@@ -212,7 +212,7 @@ function GroupMembersDialog({
           </div>
 
           {/* Members */}
-          <div className="px-5 pb-5">
+          <div className="px-3 pb-5">
             {loading ? (
               <div className="space-y-1">
                 {[1, 2, 3, 4].map((item) => (
@@ -243,30 +243,39 @@ function GroupMembersDialog({
                 </p>
               </div>
             ) : (
-              <div className="overflow-visible rounded-xl border border-gray-100 bg-white">
+              <div className="overflow-visible bg-white">
                 {members.map((member) => {
                   const isPromoting = promoteGroupMemberLoading[member.id];
+
                   return (
                     <div
                       key={member.id}
-                      className="relative flex items-center gap-3 border-b border-gray-100 px-3 py-2.5 last:border-b-0"
+                      className="group mx-1 flex items-center gap-3 rounded-[16px] px-2 py-3 transition-colors duration-200 hover:bg-[#F7F7FA]"
                     >
                       {/* Avatar */}
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-600 text-[11px] font-bold text-white">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-600 text-[11px] font-bold text-white">
                         {getInitials(member.name)}
                       </div>
 
                       {/* Info */}
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[11px] font-semibold text-gray-900">
-                          {member.name}
-                        </p>
+                        <div className="flex items-center gap-2">
+                          <p className="truncate text-[13px] font-semibold text-gray-900">
+                            {member.name}
+                          </p>
+
+                          {member.role === "ADMIN" && (
+                            <span className="inline-flex shrink-0 rounded-full bg-purple-50 px-2 py-0.5 text-[8px] font-semibold text-purple-600">
+                              Admin
+                            </span>
+                          )}
+                        </div>
 
                         <span
                           className={
                             member.role === "ADMIN"
-                              ? "mt-0.5 inline-flex rounded-full bg-purple-50 px-2 py-0.5 text-[8px] font-semibold text-purple-600"
-                              : "mt-0.5 inline-flex rounded-full bg-gray-100 px-2 py-0.5 text-[8px] font-semibold text-gray-500"
+                              ? "mt-0.5 inline-flex text-[11px] text-gray-400"
+                              : "mt-0.5 inline-flex text-[11px] text-gray-400"
                           }
                         >
                           {member.role === "ADMIN" ? "Admin" : "Member"}
@@ -292,41 +301,33 @@ function GroupMembersDialog({
                           </button>
 
                           {openActionId === member.id && (
-                            <div className="absolute right-0 top-8 z-[100] w-[175px] rounded-xl border border-gray-100 bg-white p-1 shadow-[0_8px_25px_rgba(0,0,0,0.10)]">
-                              {member.role === "MEMBER" ? (
-                                <button
-                                  type="button"
-                                  disabled={isPromoting}
-                                  onClick={() => {
-                                    dispatch(
-                                      promoteGroupMemberRequest({
-                                        groupId: group.id,
-                                        targetUserId: member.id,
-                                      }),
-                                    );
+                            <div className="absolute right-0 top-8 z-[100] w-[175px] rounded-xl bg-white p-1.5 shadow-[0_8px_25px_rgba(0,0,0,0.10)]">
+                              <button
+                                type="button"
+                                disabled={isPromoting}
+                                onClick={() => {
+                                  dispatch(
+                                    promoteGroupMemberRequest({
+                                      groupId: group.id,
+                                      targetUserId: member.id,
+                                    }),
+                                  );
 
-                                    setOpenActionId(null);
-                                  }}
-                                  className="group flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-purple-50"
-                                >
-                                  <div className="flex h-6 w-6 items-center justify-center rounded-md bg-purple-50">
-                                    <Icon
-                                      icon="solar:crown-star-linear"
-                                      className="h-3.5 w-3.5 text-[#6658E8]"
-                                    />
-                                  </div>
-
-                                  <span className="text-[10px] font-semibold text-gray-800">
-                                    Promote to admin
-                                  </span>
-                                </button>
-                              ) : (
-                                <div className="px-2 py-1.5">
-                                  <p className="text-[9px] font-medium text-gray-500">
-                                    Already an admin
-                                  </p>
+                                  setOpenActionId(null);
+                                }}
+                                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-purple-50"
+                              >
+                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-purple-50">
+                                  <Icon
+                                    icon="solar:crown-star-linear"
+                                    className="h-3.5 w-3.5 text-[#6658E8]"
+                                  />
                                 </div>
-                              )}
+
+                                <span className="text-[10px] font-semibold text-gray-800">
+                                  Promote to admin
+                                </span>
+                              </button>
                             </div>
                           )}
                         </div>

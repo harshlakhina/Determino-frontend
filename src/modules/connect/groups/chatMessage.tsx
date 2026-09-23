@@ -63,39 +63,42 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
     return (
       <>
         <div className="flex w-full items-center gap-3 py-3">
-          {/* Left divider */}
-          <div className="h-px flex-1 bg-primary-100" />
-
-          {/* Group event */}
           {message.systemEventType === "USER_JOINED" && (
-            <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-primary-100 bg-primary-50 px-3 py-1.5 shadow-sm">
+            <div className="mx-auto flex w-fit items-center gap-1.5 rounded-full border border-gray-200 bg-gray-100/60  px-3.5 py-1">
               <Icon
                 icon={ICONS.userCheck}
-                className="h-4 w-4 text-primary-600"
+                className="h-[15px] w-[15px] shrink-0 text-gray-400"
               />
 
-              <span className="text-[11px] font-medium text-primary-700 sm:text-xs">
-                {isOwn
-                  ? "You joined the group"
-                  : `${message.sender.name} joined the group`}
+              <span className="text-[12px] leading-4">
+                <span className="font-semibold text-gray-500">
+                  {isOwn ? "You" : message.sender.name}
+                </span>
+                <span className="ml-1 font-normal text-gray-400">
+                  joined the group
+                </span>
               </span>
             </div>
           )}
 
           {message.systemEventType === "USER_LEFT" && (
-            <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-red-100 bg-red-50 px-3 py-1.5 shadow-sm">
-              <Icon icon={ICONS.userMinus} className="h-4 w-4 text-red-500" />
+            <div className="mx-auto flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-gray-100/60  px-3.5 py-1">
+              <Icon
+                icon={ICONS.userMinus}
+                className="h-[15px] w-[15px] shrink-0 text-gray-400"
+              />
 
-              <span className="text-[11px] font-medium text-red-600 sm:text-xs">
-                {isOwn
-                  ? "You left the group"
-                  : `${message.sender.name} left the group`}
+              <span className="text-[12px] leading-4">
+                <span className="font-semibold text-gray-500">
+                  {isOwn ? "You" : message.sender.name}
+                </span>
+
+                <span className="ml-1 font-normal text-gray-400">
+                  left the group
+                </span>
               </span>
             </div>
           )}
-
-          {/* Right divider */}
-          <div className="h-px flex-1 bg-primary-100" />
         </div>
       </>
     );
