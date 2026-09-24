@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { STRINGS } from "@/common/constants/string";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
 import type { PostCardProps } from "../types";
 import {
@@ -13,23 +13,26 @@ import {
   saveRequest,
 } from "../slice";
 
+import HelpfulToast from "./helpfulToast";
 import InsightDrawer from "./insightDrawer";
-import PostHeader from "./postHeader";
-import PostImages from "./postImages";
+import PostActions from "./postActions";
 import PostContent from "./postContent";
 import PostDocuments from "./postDocuments";
+import PostHashtags from "./postHashtags";
+import PostHeader from "./postHeader";
+import PostImages from "./postImages";
 import PostLinks from "./postLinks";
 import PostPoll from "./postPoll";
-import PostActions from "./postActions";
-import PostHashtags from "./postHashtags";
-import HelpfulToast from "./helpfulToast";
 
 const PostCard = ({ post }: PostCardProps) => {
   const { postList } = STRINGS.connect;
+
   const dispatch = useAppDispatch();
+
   const helpfulLoading = useAppSelector(
     (state) => state.connect.helpfulLoading[post.id] ?? false,
   );
+
   const helpfulSuccess = useAppSelector(
     (state) => state.connect.helpfulSuccess[post.id] ?? false,
   );
@@ -84,9 +87,9 @@ const PostCard = ({ post }: PostCardProps) => {
       <article className="relative w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.06),0_1px_3px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(16,24,40,0.08),0_8px_20px_rgba(16,24,40,0.08)]">
         <PostHeader post={post} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <div className="flex flex-row gap-8">
           {/* Content */}
-          <div className="min-w-0 flex flex-col justify-between">
+          <div className="min-w-0 flex-1 break-all">
             <PostContent
               title={post.title}
               content={post.content}
@@ -100,13 +103,14 @@ const PostCard = ({ post }: PostCardProps) => {
           </div>
 
           {/* Images */}
-          <div className="min-w-0 w-full">
+          <div className="min-w-0 flex-1">
             <PostImages
               images={imageAttachments}
               goToImageLabel={postList.goToImage}
             />
           </div>
         </div>
+
         <PostDocuments
           documents={documentAttachments}
           openLabel={postList.open}
@@ -116,14 +120,17 @@ const PostCard = ({ post }: PostCardProps) => {
 
         {post.poll && <PostPoll poll={post.poll} onVote={handlePollVote} />}
 
-        <PostActions
-          post={post}
-          labels={postList}
-          onHelpful={handleHelpful}
-          onInsights={() => setShowInsights(true)}
-          onSave={handleSave}
-          helpfulLoading={helpfulLoading}
-        />
+        <div>
+          <div className="mx-8 h-0.5 bg-gray-100" />{" "}
+          <PostActions
+            post={post}
+            labels={postList}
+            onHelpful={handleHelpful}
+            onInsights={() => setShowInsights(true)}
+            onSave={handleSave}
+            helpfulLoading={helpfulLoading}
+          />
+        </div>
       </article>
 
       {showInsights && (
