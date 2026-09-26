@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   EditProfileFormValues,
+  PrepMate,
   ProfileData,
   ProfileState,
   UploadAvatar,
@@ -23,6 +24,10 @@ const initialState: ProfileState = {
   avatarUploadConfrimLoading: false,
   avatarUploadConfirm: null,
   avatarUploadConfirmError: null,
+
+  prepmates: [],
+  prepmatesLoading: false,
+  prepmatesError: null,
 };
 
 const profileSlice = createSlice({
@@ -97,6 +102,21 @@ const profileSlice = createSlice({
       state.avatarUploadConfrimLoading = false;
       state.avatarUploadConfirmError = action.payload;
     },
+
+    getAllPrepmatesRequest: (state) => {
+      state.prepmatesLoading = true;
+      state.prepmatesError = null;
+    },
+
+    getAllPrepmatesSuccess: (state, action: PayloadAction<PrepMate[]>) => {
+      state.prepmatesLoading = false;
+      state.prepmates = action.payload;
+    },
+
+    getAllPrepmatesFailure: (state, action: PayloadAction<string>) => {
+      state.prepmatesLoading = false;
+      state.prepmatesError = action.payload;
+    },
   },
 });
 
@@ -113,5 +133,8 @@ export const {
   avatarUploadConfirmRequest,
   avatarUploadConfirmSuccess,
   avatarUploadConfirmFailure,
+  getAllPrepmatesRequest,
+  getAllPrepmatesSuccess,
+  getAllPrepmatesFailure,
 } = profileSlice.actions;
 export default profileSlice.reducer;

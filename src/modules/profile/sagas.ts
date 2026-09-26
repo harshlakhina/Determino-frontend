@@ -6,6 +6,9 @@ import {
   avatarUploadFailure,
   avatarUploadRequest,
   avatarUploadSuccess,
+  getAllPrepmatesFailure,
+  getAllPrepmatesRequest,
+  getAllPrepmatesSuccess,
   getProfileFailure,
   getProfileRequest,
   getProfileSuccess,
@@ -85,11 +88,22 @@ function* handleUploadAvatarConfirm(
   }
 }
 
+function* handleGetAllPrepmates(): SagaIterator {
+  try {
+    const response = yield call(api.get, PROFILE_ENDPOINTS.getAllPrepmates);
+    yield put(getAllPrepmatesSuccess(response.data.data.prepMates));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(getAllPrepmatesFailure(errorMessage));
+  }
+}
+
 export function* profileSaga() {
   yield takeLatest(getProfileRequest.type, handleGetProfile);
   yield takeLatest(updateProfileRequest.type, handleUpdateProfile);
   yield takeLatest(avatarUploadRequest.type, handleUploadAvatar);
   yield takeEvery(avatarUploadConfirmRequest.type, handleUploadAvatarConfirm);
+  yield takeLatest(getAllPrepmatesRequest.type, handleGetAllPrepmates);
 }
 
 export default profileSaga;

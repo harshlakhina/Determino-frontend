@@ -1,18 +1,27 @@
-import { type MouseEventHandler } from "react";
-
-type PrepMate = {
-  id: number;
-  initials: string;
-};
-
-type PrepMatesCardProps = {
-  prepMates: PrepMate[];
-  onViewAll: MouseEventHandler<HTMLButtonElement>;
-};
+import type { PrepMatesCardProps } from "../types";
 
 function PrepMatesCard({ prepMates, onViewAll }: PrepMatesCardProps) {
+  // Show only first 2 as detailed cards
+  const visiblePrepMates = prepMates.slice(0, 2);
+
+  // Show next 4 users as circles
+  const visibleAvatars = prepMates.slice(2, 6);
+
+  // Remaining users after 2 cards + 4 circles
+  const remainingCount = Math.max(prepMates.length - 6, 0);
+
+  const getInitials = (name: string) => {
+    return name
+      .split(" ")
+      .map((word) => word.charAt(0))
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+  };
+
   return (
     <div className="rounded-2xl border border-border-default bg-background-card p-4">
+      {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-base font-bold text-text-primary">
@@ -25,33 +34,89 @@ function PrepMatesCard({ prepMates, onViewAll }: PrepMatesCardProps) {
         </div>
 
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-50 text-xs font-bold text-primary-600">
-          12
+          {prepMates.length}
         </span>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <div className="flex items-center">
-          {prepMates.map((mate) => (
-            <div
-              key={mate.id}
-              className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-primary-400 to-primary-600 text-[10px] font-bold text-white first:ml-0"
-            >
-              {mate.initials}
+      {/* PrepMates */}
+      <div className="mt-4">
+        {/* First 2 PrepMates */}
+        {visiblePrepMates.map((mate) => (
+          <div
+            key={mate.connectionId}
+            className="flex items-center gap-3 border-b border-border-light py-3 last:border-b-0"
+          >
+            {/* Avatar */}
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-50 text-xs font-bold text-primary-600">
+              {mate.user.avatar ? (
+                <img
+                  src={mate.user.avatar}
+                  alt={mate.user.name}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                getInitials(mate.user.name)
+              )}
             </div>
-          ))}
 
-          <div className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-primary-50 text-[11px] font-bold text-primary-600">
-            +9
+            {/* Info */}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-text-primary">
+                {mate.user.name}
+              </p>
+
+              <p className="mt-0.5 text-xs text-text-secondary">PrepMate</p>
+            </div>
           </div>
-        </div>
+        ))}
 
-        <button
-          type="button"
-          onClick={onViewAll}
-          className="shrink-0 text-xs font-semibold text-primary-600 hover:text-primary-700"
-        >
-          View all
-        </button>
+        {/* Remaining PrepMates */}
+        {(visibleAvatars.length > 0 || remainingCount > 0) && (
+          <div className="mt-4 flex items-center justify-between">
+            {/* Additional Users */}
+            <div className="flex items-center">
+              {visibleAvatars.map((mate) => (
+                <div
+                  key={mate.connectionId}
+                  className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-primary-50 text-[11px] font-bold text-primary-600 first:ml-0"
+                >
+                  {mate.user.avatar ? (
+                    <img
+                      src={mate.user.avatar}
+                      alt={mate.user.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    getInitials(mate.user.name)
+                  )}
+                </div>
+              ))}
+
+              {/* Remaining Count */}
+              {remainingCount > 0 && (
+                <button
+                  type="button"
+                  onClick={onViewAll}
+                  aria-label={`View ${remainingCount} more PrepMate${
+                    remainingCount > 1 ? "s" : ""
+                  }`}
+                  className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-primary-50 text-[11px] font-bold text-primary-600 transition hover:bg-primary-100"
+                >
+                  +{remainingCount}
+                </button>
+              )}
+            </div>
+
+            {/* View All */}
+            <button
+              type="button"
+              onClick={onViewAll}
+              className="text-xs font-semibold text-primary-600 transition hover:text-primary-700"
+            >
+              View all
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

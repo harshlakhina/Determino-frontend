@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from "react";
 import type { UseFormReturn } from "react-hook-form";
 
 export interface EditProfileFormValues {
@@ -82,6 +83,29 @@ export interface UploadAvatarConfirmRequest {
   uploadUrl: string;
   file: File;
 }
+export interface PrepMateUser {
+  id: string;
+  name: string;
+  avatar: string | null;
+  role: string;
+}
+
+export interface PrepMate {
+  connectionId: string;
+  user: PrepMateUser;
+  connectedAt: string;
+}
+
+export type PrepMatesCardProps = {
+  prepMates: PrepMate[];
+  onViewAll: MouseEventHandler<HTMLButtonElement>;
+};
+
+export interface PrepMatesDialogProps {
+  open: boolean;
+  onClose: () => void;
+  prepMates: PrepMate[];
+}
 
 export interface ProfileState {
   profile: ProfileData | null;
@@ -98,4 +122,8 @@ export interface ProfileState {
   avatarUploadConfrimLoading: boolean;
   avatarUploadConfirm: string | null;
   avatarUploadConfirmError: string | null;
+
+  prepmates: PrepMate[];
+  prepmatesLoading: boolean;
+  prepmatesError: string | null;
 }

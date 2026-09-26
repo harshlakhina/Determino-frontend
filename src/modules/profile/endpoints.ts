@@ -3,4 +3,5 @@ export const PROFILE_ENDPOINTS = {
   updateProfile: "profile/me",
   uploadAvatar: "profile/avatar/upload",
   uploadAvatarConfirm: "profile/avatar/confirm",
+  getAllPrepmates: "connection/prepmates",
 };

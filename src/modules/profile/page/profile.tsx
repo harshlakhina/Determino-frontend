@@ -26,14 +26,18 @@ import {
   type ProfileTab,
 } from "../types";
 
-import { posts, prepMates, questions, savedPosts } from "../data";
+import { posts, questions, savedPosts } from "../data";
 
-import { getProfileRequest, updateProfileRequest } from "../slice";
+import {
+  getAllPrepmatesRequest,
+  getProfileRequest,
+  updateProfileRequest,
+} from "../slice";
 
 function Profile() {
   const dispatch = useAppDispatch();
 
-  const { profile, profileLoading, profileError } = useAppSelector(
+  const { profile, profileLoading, profileError, prepmates } = useAppSelector(
     (state) => state.profile,
   );
 
@@ -53,17 +57,18 @@ function Profile() {
   });
 
   const onSubmit = (data: EditProfileFormValues) => {
-    console.log(data);
-
     dispatch(updateProfileRequest(data));
   };
 
   useEffect(() => {
     dispatch(getProfileRequest());
+    dispatch(getAllPrepmatesRequest());
   }, [dispatch]);
 
   useEffect(() => {
-    if (!profile) return;
+    if (!profile) {
+      return;
+    }
 
     methods.reset({
       firstName: profile.profile.firstName,
@@ -100,10 +105,10 @@ function Profile() {
 
   return (
     <FormProvider {...methods}>
-      <main className="min-h-screen px-3 pb-6 sm:px-4">
+      <main className="min-h-screen pb-6">
         <ProfileHeader />
 
-        <div className="grid min-w-0 grid-cols-1 gap-4 py-2 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
+        <div className="grid min-w-0 grid-cols-1 gap-4 py-2 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] px-3">
           {/* Left Section */}
           <section className="min-w-0 space-y-4">
             <ProfileCard
@@ -164,10 +169,9 @@ function Profile() {
             />
 
             <PrepMatesCard
-              prepMates={prepMates}
+              prepMates={prepmates}
               onViewAll={() => setPrepMatesOpen(true)}
             />
-
             <ProfileAboutCard />
 
             <ProfileAccountCard
@@ -177,6 +181,7 @@ function Profile() {
           </section>
         </div>
 
+        {/* Edit Profile */}
         <EditProfileDialog
           open={isEditProfileOpen}
           onClose={() => setIsEditProfileOpen(false)}
@@ -184,16 +189,20 @@ function Profile() {
           methods={methods}
         />
 
+        {/* PrepMate Requests */}
         <PrepMateRequestsDialog
           open={isPrepMateRequestsOpen}
           onClose={() => setIsPrepMateRequestsOpen(false)}
         />
 
+        {/* PrepMates */}
         <PrepMatesDialog
           open={prepMatesOpen}
           onClose={() => setPrepMatesOpen(false)}
+          prepMates={prepmates}
         />
 
+        {/* Sign Out */}
         <SignOutDialog
           open={isSignOutDialogOpen}
           onClose={() => setIsSignOutDialogOpen(false)}
@@ -203,6 +212,7 @@ function Profile() {
           }}
         />
 
+        {/* Settings */}
         <SettingsPrivacyDialog
           open={isSettingsDialogOpen}
           onClose={() => setIsSettingsDialogOpen(false)}
