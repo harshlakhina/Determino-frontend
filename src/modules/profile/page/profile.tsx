@@ -29,6 +29,7 @@ import {
 import { posts, questions, savedPosts } from "../data";
 
 import {
+  getAllPendingRequestsRequest,
   getAllPrepmatesRequest,
   getProfileRequest,
   updateProfileRequest,
@@ -37,9 +38,8 @@ import {
 function Profile() {
   const dispatch = useAppDispatch();
 
-  const { profile, profileLoading, profileError, prepmates } = useAppSelector(
-    (state) => state.profile,
-  );
+  const { profile, profileLoading, profileError, prepmates, pendingRequests } =
+    useAppSelector((state) => state.profile);
 
   const [activeTab, setActiveTab] = useState<ProfileTab>("My Posts");
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
@@ -63,6 +63,7 @@ function Profile() {
   useEffect(() => {
     dispatch(getProfileRequest());
     dispatch(getAllPrepmatesRequest());
+    dispatch(getAllPendingRequestsRequest());
   }, [dispatch]);
 
   useEffect(() => {
@@ -165,6 +166,7 @@ function Profile() {
           {/* Right Section */}
           <section className="min-w-0 space-y-4">
             <PrepMateRequestCard
+              pendingRequests={pendingRequests}
               onViewAll={() => setIsPrepMateRequestsOpen(true)}
             />
 
@@ -193,6 +195,7 @@ function Profile() {
         <PrepMateRequestsDialog
           open={isPrepMateRequestsOpen}
           onClose={() => setIsPrepMateRequestsOpen(false)}
+          pendingRequests={pendingRequests}
         />
 
         {/* PrepMates */}

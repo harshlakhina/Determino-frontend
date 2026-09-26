@@ -4,4 +4,5 @@ export const PROFILE_ENDPOINTS = {
   uploadAvatar: "profile/avatar/upload",
   uploadAvatarConfirm: "profile/avatar/confirm",
   getAllPrepmates: "connection/prepmates",
+  getAllPendingRequests: "connection/request/pending",
 };

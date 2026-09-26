@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   EditProfileFormValues,
+  PendingRequestData,
   PrepMate,
   ProfileData,
   ProfileState,
@@ -28,6 +29,10 @@ const initialState: ProfileState = {
   prepmates: [],
   prepmatesLoading: false,
   prepmatesError: null,
+
+  pendingRequests: [],
+  pendingRequestLoading: false,
+  pendingRequestError: null,
 };
 
 const profileSlice = createSlice({
@@ -117,6 +122,24 @@ const profileSlice = createSlice({
       state.prepmatesLoading = false;
       state.prepmatesError = action.payload;
     },
+
+    getAllPendingRequestsRequest: (state) => {
+      state.pendingRequestLoading = true;
+      state.pendingRequestError = null;
+    },
+
+    getAllPendingRequestsSuccess: (
+      state,
+      action: PayloadAction<PendingRequestData[]>,
+    ) => {
+      state.pendingRequestLoading = false;
+      state.pendingRequests = action.payload;
+    },
+
+    getAllPendingRequestsFailure: (state, action: PayloadAction<string>) => {
+      state.pendingRequestLoading = false;
+      state.pendingRequestError = action.payload;
+    },
   },
 });
 
@@ -136,5 +159,8 @@ export const {
   getAllPrepmatesRequest,
   getAllPrepmatesSuccess,
   getAllPrepmatesFailure,
+  getAllPendingRequestsRequest,
+  getAllPendingRequestsSuccess,
+  getAllPendingRequestsFailure,
 } = profileSlice.actions;
 export default profileSlice.reducer;

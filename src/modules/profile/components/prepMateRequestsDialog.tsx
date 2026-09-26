@@ -1,81 +1,22 @@
 import { Icon } from "@iconify/react";
 
 import Dialog from "@/common/components/dialog";
+import { getRelativeTime } from "@/modules/connect";
+import type { PrepMateRequestsDialogProps } from "../types";
 
-interface PrepMateRequest {
-  id: number;
-  name: string;
-  initials: string;
-  exam: string;
-  time: string;
-  message: string;
-}
-
-const REQUESTS: PrepMateRequest[] = [
-  {
-    id: 1,
-    name: "Neha Singh",
-    initials: "NS",
-    exam: "Banking Aspirant · IBPS PO",
-    time: "12 min ago",
-    message:
-      "Preparing for the same exam cycle. Would be great to share useful resources and stay accountable.",
-  },
-  {
-    id: 2,
-    name: "Siddharth Rao",
-    initials: "SR",
-    exam: "UPSC Aspirant · Prelims",
-    time: "1h ago",
-    message:
-      "Saw your study updates. I’m looking to build a focused circle for consistent preparation.",
-  },
-  {
-    id: 3,
-    name: "Arjun Kumar",
-    initials: "AK",
-    exam: "SSC Aspirant · CGL 2026",
-    time: "Yesterday",
-    message:
-      "Would like to join your study network and exchange mock-test strategies.",
-  },
-  {
-    id: 4,
-    name: "Priya Meena",
-    initials: "PM",
-    exam: "SSC Aspirant · CGL 2026",
-    time: "Yesterday",
-    message:
-      "Looking for a consistent study partner to share resources and stay accountable.",
-  },
-  {
-    id: 5,
-    name: "Rahul Sharma",
-    initials: "RS",
-    exam: "Banking Aspirant · SBI PO",
-    time: "2d ago",
-    message:
-      "Would love to connect and discuss preparation strategies and mock tests.",
-  },
-  {
-    id: 6,
-    name: "Riya Kapoor",
-    initials: "RK",
-    exam: "SSC Aspirant · CHSL 2026",
-    time: "2d ago",
-    message:
-      "Preparing for the upcoming exam and would love to exchange useful notes.",
-  },
-];
-
-interface PrepMateRequestsDialogProps {
-  open: boolean;
-  onClose: () => void;
-}
+const getInitials = (name: string) => {
+  return name
+    .split(" ")
+    .map((word) => word.charAt(0))
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+};
 
 function PrepMateRequestsDialog({
   open,
   onClose,
+  pendingRequests,
 }: PrepMateRequestsDialogProps) {
   return (
     <Dialog open={open} onClose={onClose} cls="sm:max-w-3xl">
@@ -92,14 +33,14 @@ function PrepMateRequestsDialog({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-50 text-sm font-bold text-primary-600">
-            {REQUESTS.length}
+          <span className="flex h-9 min-w-9 items-center justify-center rounded-full bg-primary-50 px-2 text-sm font-bold text-primary-600">
+            {pendingRequests.length}
           </span>
 
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-text-tertiary hover:bg-background-secondary"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-text-tertiary transition hover:bg-background-secondary"
           >
             <Icon icon="solar:close-linear" className="text-xl" />
           </button>
@@ -109,7 +50,9 @@ function PrepMateRequestsDialog({
       {/* Search */}
       <div className="flex flex-col gap-3 border-b border-border-light bg-background-secondary px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-text-tertiary">
-          {REQUESTS.length} people want to be your PrepMate
+          {pendingRequests.length}{" "}
+          {pendingRequests.length === 1 ? "person wants" : "people want"} to be
+          your PrepMate
         </p>
 
         <div className="relative w-full sm:w-64">
@@ -121,69 +64,104 @@ function PrepMateRequestsDialog({
           <input
             type="text"
             placeholder="Search requests"
-            className="h-11 w-full rounded-xl border border-primary-600 bg-background-card pl-10 pr-3 text-sm text-text-primary outline-none placeholder:text-text-tertiary"
+            className="h-11 w-full rounded-xl border border-border-default bg-background-card pl-10 pr-3 text-sm text-text-primary outline-none placeholder:text-text-tertiary focus:border-primary-600"
           />
         </div>
       </div>
 
       {/* Requests */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-5">
-        {REQUESTS.map((request) => (
-          <div
-            key={request.id}
-            className="flex flex-col gap-3 border-b border-border-light py-5 last:border-b-0 lg:flex-row lg:items-center"
-          >
-            {/* Avatar */}
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-bold text-primary-600">
-              {request.initials}
-            </div>
+      <div className="max-h-[60vh] overflow-y-auto px-5">
+        {pendingRequests.length > 0 ? (
+          pendingRequests.map((request) => {
+            const { requester } = request;
 
-            {/* Content */}
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-bold text-text-primary">
-                  {request.name}
-                </h3>
+            return (
+              <div
+                key={request.connectionId}
+                className="flex flex-col gap-3 border-b border-border-light py-5 last:border-b-0 lg:flex-row lg:items-center"
+              >
+                {/* Avatar */}
+                {requester.avatar ? (
+                  <img
+                    src={requester.avatar}
+                    alt={requester.name}
+                    className="h-12 w-12 shrink-0 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-50 text-sm font-bold text-primary-600">
+                    {getInitials(requester.name)}
+                  </div>
+                )}
 
-                <span className="text-xs text-text-tertiary">
-                  {request.time}
-                </span>
+                {/* Content */}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-bold text-text-primary">
+                      {requester.name}
+                    </h3>
+
+                    <span className="text-xs text-text-tertiary">
+                      {getRelativeTime(request.createdAt)}
+                    </span>
+                  </div>
+
+                  <p className="mt-0.5 text-sm text-text-secondary">
+                    {requester.role}
+                  </p>
+
+                  <p className="mt-1.5 max-w-xl text-sm leading-5 text-text-secondary">
+                    Wants to connect with you as a PrepMate.
+                  </p>
+                </div>
+
+                {/* Actions */}
+                <div className="flex shrink-0 items-center gap-2 lg:ml-3">
+                  <button
+                    type="button"
+                    className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-primary-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary-700"
+                  >
+                    <Icon
+                      icon="solar:check-circle-linear"
+                      className="text-base"
+                    />
+                    Accept
+                  </button>
+
+                  <button
+                    type="button"
+                    className="whitespace-nowrap rounded-lg border border-border-default bg-background-card px-3 py-2 text-xs font-semibold text-text-secondary transition hover:bg-background-secondary"
+                  >
+                    Not now
+                  </button>
+
+                  <button
+                    type="button"
+                    className="whitespace-nowrap px-1 py-2 text-xs font-semibold text-primary-600 transition hover:text-primary-700"
+                  >
+                    View profile
+                  </button>
+                </div>
               </div>
-
-              <p className="mt-0.5 text-sm text-text-secondary">
-                {request.exam}
-              </p>
-
-              <p className="mt-1.5 max-w-xl text-sm leading-5 text-text-secondary">
-                {request.message}
-              </p>
+            );
+          })
+        ) : (
+          <div className="flex flex-col items-center justify-center py-12 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-50">
+              <Icon
+                icon="solar:user-plus-linear"
+                className="text-2xl text-primary-600"
+              />
             </div>
 
-            {/* Actions */}
-            <div className="flex shrink-0 items-center gap-2 lg:ml-3">
-              <button
-                type="button"
-                className="whitespace-nowrap rounded-lg bg-primary-600 px-3 py-2 text-xs font-semibold text-white hover:bg-primary-700"
-              >
-                Accept PrepMate
-              </button>
+            <h3 className="mt-3 text-sm font-semibold text-text-primary">
+              No pending requests
+            </h3>
 
-              <button
-                type="button"
-                className="whitespace-nowrap rounded-lg border border-border-default bg-background-card px-3 py-2 text-xs font-semibold text-text-secondary hover:bg-background-secondary"
-              >
-                Not now
-              </button>
-
-              <button
-                type="button"
-                className="whitespace-nowrap px-1 py-2 text-xs font-semibold text-primary-600 hover:text-primary-700"
-              >
-                View profile
-              </button>
-            </div>
+            <p className="mt-1 text-xs text-text-tertiary">
+              New PrepMate requests will appear here.
+            </p>
           </div>
-        ))}
+        )}
       </div>
     </Dialog>
   );

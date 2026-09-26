@@ -6,6 +6,9 @@ import {
   avatarUploadFailure,
   avatarUploadRequest,
   avatarUploadSuccess,
+  getAllPendingRequestsFailure,
+  getAllPendingRequestsRequest,
+  getAllPendingRequestsSuccess,
   getAllPrepmatesFailure,
   getAllPrepmatesRequest,
   getAllPrepmatesSuccess,
@@ -98,12 +101,30 @@ function* handleGetAllPrepmates(): SagaIterator {
   }
 }
 
+function* handleGetAllPendingRequests(): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      PROFILE_ENDPOINTS.getAllPendingRequests,
+    );
+
+    yield put(getAllPendingRequestsSuccess(response.data.data.requests));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(getAllPendingRequestsFailure(errorMessage));
+  }
+}
+
 export function* profileSaga() {
   yield takeLatest(getProfileRequest.type, handleGetProfile);
   yield takeLatest(updateProfileRequest.type, handleUpdateProfile);
   yield takeLatest(avatarUploadRequest.type, handleUploadAvatar);
   yield takeEvery(avatarUploadConfirmRequest.type, handleUploadAvatarConfirm);
   yield takeLatest(getAllPrepmatesRequest.type, handleGetAllPrepmates);
+  yield takeLatest(
+    getAllPendingRequestsRequest.type,
+    handleGetAllPendingRequests,
+  );
 }
 
 export default profileSaga;

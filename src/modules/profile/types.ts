@@ -116,6 +116,30 @@ export interface ProfileAvatarPreviewDialogProps {
   onChangePhoto: () => void;
 }
 
+export interface RequesterUser {
+  id: string;
+  name: string;
+  avatar: string | null;
+  role: string;
+}
+
+export interface PendingRequestData {
+  connectionId: string;
+  requester: RequesterUser;
+  createdAt: string;
+}
+
+export interface PrepMateRequestCardProps {
+  pendingRequests: PendingRequestData[];
+  onViewAll: MouseEventHandler<HTMLButtonElement>;
+}
+
+export interface PrepMateRequestsDialogProps {
+  open: boolean;
+  onClose: () => void;
+  pendingRequests: PendingRequestData[];
+}
+
 export interface ProfileState {
   profile: ProfileData | null;
   profileLoading: boolean;
@@ -135,4 +159,8 @@ export interface ProfileState {
   prepmates: PrepMate[];
   prepmatesLoading: boolean;
   prepmatesError: string | null;
+
+  pendingRequests: PendingRequestData[];
+  pendingRequestLoading: boolean;
+  pendingRequestError: string | null;
 }
