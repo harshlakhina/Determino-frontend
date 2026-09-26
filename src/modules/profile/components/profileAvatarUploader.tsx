@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
-import { ICONS } from "@/common/constants/icons";
 import { Icon } from "@iconify/react";
-import ProfileCropDialog from "./profileCropDialog";
-import type { ProfileAvatarUploaderProps } from "../types";
+
+import { ICONS } from "@/common/constants/icons";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+
+import ProfileAvatarPreviewDialog from "./profileAvatarPreviewDialog";
+import ProfileCropDialog from "./profileCropDialog";
+
+import type { ProfileAvatarUploaderProps } from "../types";
 import { avatarUploadConfirmRequest, avatarUploadRequest } from "../slice";
 
 function ProfileAvatarUploader({
@@ -13,12 +17,26 @@ function ProfileAvatarUploader({
   initials,
 }: ProfileAvatarUploaderProps) {
   const dispatch = useAppDispatch();
+
   const { avatarUpload, avatarUploadConfrimLoading, avatarUploadConfirm } =
     useAppSelector((state) => state.profile);
+
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [croppedImage, setCroppedImage] = useState<string | null>(null);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const displayAvatar = croppedImage || avatar;
+
+  const handleOpenPreview = () => {
+    setIsPreviewOpen(true);
+  };
+
+  const handleChangePhoto = () => {
+    setIsPreviewOpen(false);
+    fileInputRef.current?.click();
+  };
 
   const handleOpenFilePicker = () => {
     fileInputRef.current?.click();
@@ -46,6 +64,7 @@ function ProfileAvatarUploader({
     const imageUrl = URL.createObjectURL(file);
 
     setSelectedImage(imageUrl);
+
     event.target.value = "";
   };
 
@@ -56,18 +75,14 @@ function ProfileAvatarUploader({
 
     dispatch(
       avatarUploadConfirmRequest({
-        uploadId: avatarUpload?.uploadId,
-        uploadUrl: avatarUpload?.uploadUrl,
+        uploadId: avatarUpload.uploadId,
+        uploadUrl: avatarUpload.uploadUrl,
         file,
       }),
     );
 
     if (selectedImage) {
       URL.revokeObjectURL(selectedImage);
-    }
-
-    if (croppedImage) {
-      URL.revokeObjectURL(croppedImage);
     }
 
     const imageUrl = URL.createObjectURL(file);
@@ -83,6 +98,10 @@ function ProfileAvatarUploader({
     setSelectedImage(null);
   };
 
+  /*
+   * Cleanup only when component unmounts.
+   * Do not revoke the current croppedImage whenever state changes.
+   */
   useEffect(() => {
     return () => {
       if (selectedImage) {
@@ -93,8 +112,12 @@ function ProfileAvatarUploader({
         URL.revokeObjectURL(croppedImage);
       }
     };
-  }, [selectedImage, croppedImage]);
+  }, []);
 
+  /*
+   * After successful upload, close the crop flow.
+   * Keep croppedImage because it is used for immediate UI preview.
+   */
   useEffect(() => {
     if (avatarUploadConfirm) {
       setSelectedImage(null);
@@ -103,16 +126,16 @@ function ProfileAvatarUploader({
 
   return (
     <div className="relative mx-auto shrink-0 lg:mx-0">
-      {/* Avatar */}
+      {/* Profile Avatar */}
       <button
         type="button"
-        onClick={handleOpenFilePicker}
+        onClick={handleOpenPreview}
         className="block rounded-full"
-        aria-label="Change profile photo"
+        aria-label="View profile photo"
       >
-        {croppedImage || avatar ? (
+        {displayAvatar ? (
           <img
-            src={croppedImage || avatar || ""}
+            src={displayAvatar}
             alt={fullName}
             className="h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32"
           />
@@ -133,7 +156,7 @@ function ProfileAvatarUploader({
         <Icon icon={ICONS.camera} className="text-sm" />
       </button>
 
-      {/* File input */}
+      {/* File Input */}
       <input
         ref={fileInputRef}
         type="file"
@@ -152,6 +175,16 @@ function ProfileAvatarUploader({
           loading={avatarUploadConfrimLoading}
         />
       )}
+
+      {/* Profile Preview Dialog */}
+      <ProfileAvatarPreviewDialog
+        open={isPreviewOpen}
+        onClose={() => setIsPreviewOpen(false)}
+        avatar={displayAvatar}
+        fullName={fullName}
+        initials={initials}
+        onChangePhoto={handleChangePhoto}
+      />
     </div>
   );
 }

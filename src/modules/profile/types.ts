@@ -107,6 +107,15 @@ export interface PrepMatesDialogProps {
   prepMates: PrepMate[];
 }
 
+export interface ProfileAvatarPreviewDialogProps {
+  open: boolean;
+  onClose: () => void;
+  avatar?: string | null;
+  fullName: string;
+  initials: string;
+  onChangePhoto: () => void;
+}
+
 export interface ProfileState {
   profile: ProfileData | null;
   profileLoading: boolean;
