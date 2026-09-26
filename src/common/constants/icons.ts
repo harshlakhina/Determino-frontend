@@ -68,13 +68,15 @@ export const ICONS = {
   userMinus: "mdi:account-minus-outline",
   questionTab: "mdi:comment-question-outline",
   createGroup: "mdi:account-group-outline",
-
+  location: "mdi:map-marker-outline",
+  camera: "mdi:camera-outline",
   bellOff: "solar:bell-off-linear",
   logout: "solar:logout-2-linear",
   email: "mdi:email-outline",
   viewMembers: "solar:users-group-rounded-linear",
   muteNotifications: "solar:bell-off-linear",
   leaveGroup: "solar:logout-2-linear",
+  mail: "material-symbols:mail-outline",
 
   // Features Landing
   accountGroup: "mdi:account-group",
