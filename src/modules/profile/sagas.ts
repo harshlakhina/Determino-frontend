@@ -1,5 +1,11 @@
-import { call, put, takeLatest } from "redux-saga/effects";
+import { call, put, takeEvery, takeLatest } from "redux-saga/effects";
 import {
+  avatarUploadConfirmFailure,
+  avatarUploadConfirmRequest,
+  avatarUploadConfirmSuccess,
+  avatarUploadFailure,
+  avatarUploadRequest,
+  avatarUploadSuccess,
   getProfileFailure,
   getProfileRequest,
   getProfileSuccess,
@@ -41,9 +47,49 @@ function* handleUpdateProfile(
   }
 }
 
+function* handleUploadAvatar(
+  action: ReturnType<typeof avatarUploadRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.post, PROFILE_ENDPOINTS.uploadAvatar, {
+      mimeType: action.payload.mimeType,
+      fileName: action.payload.fileName,
+      fileSize: action.payload.fileSize,
+    });
+
+    yield put(avatarUploadSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(avatarUploadFailure(errorMessage));
+  }
+}
+
+function* handleUploadAvatarConfirm(
+  action: ReturnType<typeof avatarUploadConfirmRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.post,
+      PROFILE_ENDPOINTS.uploadAvatarConfirm,
+      {
+        uploadId: action.payload.uploadId,
+      },
+    );
+
+    yield call(api.put, action.payload.uploadUrl, action.payload.file);
+
+    yield put(avatarUploadConfirmSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(avatarUploadConfirmFailure(errorMessage));
+  }
+}
+
 export function* profileSaga() {
   yield takeLatest(getProfileRequest.type, handleGetProfile);
   yield takeLatest(updateProfileRequest.type, handleUpdateProfile);
+  yield takeLatest(avatarUploadRequest.type, handleUploadAvatar);
+  yield takeEvery(avatarUploadConfirmRequest.type, handleUploadAvatarConfirm);
 }
 
 export default profileSaga;

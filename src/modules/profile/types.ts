@@ -45,6 +45,44 @@ export type ProfileData = {
   };
 };
 
+export interface ProfileAvatarUploaderProps {
+  avatar?: string | null;
+  fullName: string;
+  initials: string;
+}
+
+export interface ProfileCropDialogProps {
+  image: string;
+  open: boolean;
+  onClose: () => void;
+  onCropComplete: (file: File) => void;
+  loading: boolean;
+}
+
+export interface CroppedAreaPixels {
+  width: number;
+  height: number;
+  x: number;
+  y: number;
+}
+
+export interface UploadAvatarRequest {
+  mimeType: string;
+  fileName: string;
+  fileSize: number;
+}
+
+export interface UploadAvatar {
+  uploadId: string;
+  uploadUrl: string;
+}
+
+export interface UploadAvatarConfirmRequest {
+  uploadId: string;
+  uploadUrl: string;
+  file: File;
+}
+
 export interface ProfileState {
   profile: ProfileData | null;
   profileLoading: boolean;
@@ -52,4 +90,12 @@ export interface ProfileState {
 
   updateProfileLoading: boolean;
   updateProfileError: string | null;
+
+  avatarUploadLoading: boolean;
+  avatarUploadError: string | null;
+  avatarUpload: UploadAvatar | null;
+
+  avatarUploadConfrimLoading: boolean;
+  avatarUploadConfirm: string | null;
+  avatarUploadConfirmError: string | null;
 }
