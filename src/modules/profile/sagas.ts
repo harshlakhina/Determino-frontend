@@ -1,11 +1,17 @@
-import { call, put, takeEvery, takeLatest } from "redux-saga/effects";
+import { call, delay, put, takeEvery, takeLatest } from "redux-saga/effects";
 import {
+  acceptConnectionFaliure,
+  acceptConnectionRequest,
+  acceptConnectionSuccess,
   avatarUploadConfirmFailure,
   avatarUploadConfirmRequest,
   avatarUploadConfirmSuccess,
   avatarUploadFailure,
   avatarUploadRequest,
   avatarUploadSuccess,
+  declineConnectionFaliure,
+  declineConnectionRequest,
+  declineConnectionSuccess,
   getAllPendingRequestsFailure,
   getAllPendingRequestsRequest,
   getAllPendingRequestsSuccess,
@@ -15,6 +21,8 @@ import {
   getProfileFailure,
   getProfileRequest,
   getProfileSuccess,
+  removeDeclineRequest,
+  removePendingRequest,
   updateProfileFailure,
   updateProfileRequest,
   updateProfileSuccess,
@@ -23,6 +31,7 @@ import type { SagaIterator } from "redux-saga";
 import { getApiErrorMessage } from "@/common/utils/apiError";
 import api from "@/services/api";
 import { PROFILE_ENDPOINTS } from "./endpoints";
+import { errorToast } from "@/common/utils/toast";
 
 function* handleGetProfile(): SagaIterator {
   try {
@@ -115,6 +124,57 @@ function* handleGetAllPendingRequests(): SagaIterator {
   }
 }
 
+function* handleAcceptConnectionRequest(
+  action: ReturnType<typeof acceptConnectionRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.patch,
+      PROFILE_ENDPOINTS.acceptConnectionRequest(action.payload),
+    );
+
+    yield put(acceptConnectionSuccess(action.payload));
+
+    yield delay(1000);
+
+    yield put(removePendingRequest(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(
+      acceptConnectionFaliure({ error: errorMessage, id: action.payload }),
+    );
+
+    errorToast("Something Went Wrong");
+  }
+}
+
+function* handleDeclineConnectionRequest(
+  action: ReturnType<typeof declineConnectionRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.patch,
+      PROFILE_ENDPOINTS.declineConnectionRequest(action.payload),
+    );
+
+    yield put(declineConnectionSuccess(action.payload));
+
+    yield delay(1000);
+
+    yield put(removeDeclineRequest(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(
+      declineConnectionFaliure({
+        error: errorMessage,
+        id: action.payload,
+      }),
+    );
+
+    errorToast("Something Went Wrong");
+  }
+}
+
 export function* profileSaga() {
   yield takeLatest(getProfileRequest.type, handleGetProfile);
   yield takeLatest(updateProfileRequest.type, handleUpdateProfile);
@@ -124,6 +184,11 @@ export function* profileSaga() {
   yield takeLatest(
     getAllPendingRequestsRequest.type,
     handleGetAllPendingRequests,
+  );
+  yield takeLatest(acceptConnectionRequest.type, handleAcceptConnectionRequest);
+  yield takeLatest(
+    declineConnectionRequest.type,
+    handleDeclineConnectionRequest,
   );
 }
 

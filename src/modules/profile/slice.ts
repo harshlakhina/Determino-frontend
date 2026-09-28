@@ -33,6 +33,14 @@ const initialState: ProfileState = {
   pendingRequests: [],
   pendingRequestLoading: false,
   pendingRequestError: null,
+
+  acceptConnectionLoading: {},
+  acceptConnectionData: {},
+  acceptConnectionError: {},
+
+  declineConnectionLoading: {},
+  declineConnectionData: {},
+  declineConnectionError: {},
 };
 
 const profileSlice = createSlice({
@@ -140,6 +148,66 @@ const profileSlice = createSlice({
       state.pendingRequestLoading = false;
       state.pendingRequestError = action.payload;
     },
+
+    acceptConnectionRequest: (state, action: PayloadAction<string>) => {
+      state.acceptConnectionLoading[action.payload] = true;
+      state.acceptConnectionError[action.payload] = null;
+    },
+    acceptConnectionSuccess: (state, action: PayloadAction<string>) => {
+      const connectionId = action.payload;
+
+      state.acceptConnectionLoading[connectionId] = false;
+      state.acceptConnectionData[connectionId] = true;
+    },
+    acceptConnectionFaliure: (
+      state,
+      action: PayloadAction<{ error: string; id: string }>,
+    ) => {
+      state.acceptConnectionLoading[action.payload.id] = false;
+      state.acceptConnectionError[action.payload.id] = action.payload.error;
+    },
+    removePendingRequest: (state, action: PayloadAction<string>) => {
+      const connectionId = action.payload;
+
+      state.pendingRequests = state.pendingRequests.filter(
+        (request) => request.connectionId != connectionId,
+      );
+
+      delete state.acceptConnectionData[connectionId];
+      delete state.acceptConnectionLoading[connectionId];
+      delete state.acceptConnectionError[connectionId];
+    },
+
+    declineConnectionRequest: (state, action: PayloadAction<string>) => {
+      state.declineConnectionLoading[action.payload] = true;
+      state.declineConnectionError[action.payload] = null;
+    },
+    declineConnectionSuccess: (state, action: PayloadAction<string>) => {
+      const connectionId = action.payload;
+
+      state.declineConnectionLoading[connectionId] = false;
+      state.declineConnectionData[connectionId] = true;
+    },
+    declineConnectionFaliure: (
+      state,
+      action: PayloadAction<{ error: string; id: string }>,
+    ) => {
+      const connectionId = action.payload.id;
+
+      state.declineConnectionLoading[connectionId] = true;
+      state.declineConnectionError[connectionId] = null;
+    },
+    removeDeclineRequest: (state, action: PayloadAction<string>) => {
+      const connectionId = action.payload;
+
+      state.pendingRequests = state.pendingRequests.filter(
+        (request) => request.connectionId != connectionId,
+      );
+
+      delete state.declineConnectionData[connectionId];
+      delete state.declineConnectionLoading[connectionId];
+      delete state.declineConnectionError[connectionId];
+    },
   },
 });
 
@@ -162,5 +230,13 @@ export const {
   getAllPendingRequestsRequest,
   getAllPendingRequestsSuccess,
   getAllPendingRequestsFailure,
+  acceptConnectionRequest,
+  acceptConnectionSuccess,
+  acceptConnectionFaliure,
+  removePendingRequest,
+  declineConnectionRequest,
+  declineConnectionSuccess,
+  declineConnectionFaliure,
+  removeDeclineRequest,
 } = profileSlice.actions;
 export default profileSlice.reducer;

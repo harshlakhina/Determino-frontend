@@ -5,4 +5,8 @@ export const PROFILE_ENDPOINTS = {
   uploadAvatarConfirm: "profile/avatar/confirm",
   getAllPrepmates: "connection/prepmates",
   getAllPendingRequests: "connection/request/pending",
+  acceptConnectionRequest: (connectionId: string) =>
+    `connection/request/${connectionId}/accept`,
+  declineConnectionRequest: (connectionId: string) =>
+    `connection/request/${connectionId}/decline`,
 };

@@ -67,6 +67,13 @@ function PrepMatesCard({ prepMates, onViewAll }: PrepMatesCardProps) {
 
               <p className="mt-0.5 text-xs text-text-secondary">PrepMate</p>
             </div>
+
+            <button
+              type="button"
+              className="shrink-0 text-[12px] font-semibold text-primary-600 transition hover:text-primary-700"
+            >
+              View profile
+            </button>
           </div>
         ))}
 

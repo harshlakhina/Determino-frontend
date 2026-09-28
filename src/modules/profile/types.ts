@@ -163,4 +163,12 @@ export interface ProfileState {
   pendingRequests: PendingRequestData[];
   pendingRequestLoading: boolean;
   pendingRequestError: string | null;
+
+  acceptConnectionLoading: Record<string, boolean>;
+  acceptConnectionData: Record<string, boolean>;
+  acceptConnectionError: Record<string, string | null>;
+
+  declineConnectionLoading: Record<string, boolean>;
+  declineConnectionData: Record<string, boolean>;
+  declineConnectionError: Record<string, string | null>;
 }

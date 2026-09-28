@@ -77,6 +77,7 @@ export const ICONS = {
   muteNotifications: "solar:bell-off-linear",
   leaveGroup: "solar:logout-2-linear",
   mail: "material-symbols:mail-outline",
+  closeCircle: "solar:close-circle-linear",
 
   // Features Landing
   accountGroup: "mdi:account-group",

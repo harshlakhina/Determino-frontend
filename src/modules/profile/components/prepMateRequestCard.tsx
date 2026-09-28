@@ -1,9 +1,11 @@
-
 import { Icon } from "@iconify/react";
 
 import { getRelativeTime } from "@/modules/connect";
 
 import type { PrepMateRequestCardProps } from "../types";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { acceptConnectionRequest, declineConnectionRequest } from "../slice";
+import { ICONS } from "@/common/constants/icons";
 
 const getInitials = (name: string) => {
   return name
@@ -18,8 +20,22 @@ function PrepMateRequestCard({
   pendingRequests,
   onViewAll,
 }: PrepMateRequestCardProps) {
+  const dispatch = useAppDispatch();
+  const {
+    acceptConnectionLoading,
+    acceptConnectionData,
+    declineConnectionLoading,
+    declineConnectionData,
+  } = useAppSelector((state) => state.profile);
   const visibleRequests = pendingRequests.slice(0, 2);
 
+  const handleAcceptConnectionRequest = (connectionId: string) => {
+    dispatch(acceptConnectionRequest(connectionId));
+  };
+
+  const handleDeclineConnectionRequest = (connectionId: string) => {
+    dispatch(declineConnectionRequest(connectionId));
+  };
   return (
     <div className="rounded-2xl border border-border-default bg-background-card p-4">
       {/* Header */}
@@ -46,6 +62,10 @@ function PrepMateRequestCard({
         <div className="space-y-3">
           {visibleRequests.map((request) => {
             const { requester } = request;
+            const isAccepting = acceptConnectionLoading[request.connectionId];
+            const isAccepted = acceptConnectionData[request.connectionId];
+            const isDeclining = declineConnectionLoading[request.connectionId];
+            const isDeclined = declineConnectionData[request.connectionId];
 
             return (
               <div
@@ -86,23 +106,69 @@ function PrepMateRequestCard({
 
                     {/* Actions */}
                     <div className="mt-3 flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        className="flex items-center gap-1 rounded-lg bg-primary-600 px-2.5 py-1.5 text-[10px] font-semibold text-white transition hover:bg-primary-700"
-                      >
-                        <Icon
-                          icon="solar:check-circle-linear"
-                          className="text-sm"
-                        />
-                        Accept
-                      </button>
+                      {isDeclined ? (
+                        <button
+                          type="button"
+                          disabled
+                          className="flex items-center gap-1 rounded-lg bg-red-50 px-2.5 py-1.5 text-[10px] font-semibold text-red-600"
+                        >
+                          <Icon icon={ICONS.closeCircle} className="text-sm" />
+                          Request Declined
+                        </button>
+                      ) : isAccepted ? (
+                        <button
+                          type="button"
+                          disabled
+                          className="flex items-center gap-1 rounded-lg bg-primary-50 px-2.5 py-1.5 text-[10px] font-semibold text-primary-600"
+                        >
+                          <Icon icon={ICONS.checkCircle} className="text-sm" />
+                          PrepMate Added
+                        </button>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            disabled={isAccepting}
+                            onClick={() =>
+                              handleAcceptConnectionRequest(
+                                request.connectionId,
+                              )
+                            }
+                            className="flex items-center gap-1 rounded-lg bg-primary-600 px-2.5 py-1.5 text-[10px] font-semibold text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-70"
+                          >
+                            <Icon
+                              icon={
+                                isAccepting ? ICONS.loading : ICONS.checkCircle
+                              }
+                              className={`text-sm ${
+                                isAccepting ? "animate-spin" : ""
+                              }`}
+                            />
 
-                      <button
-                        type="button"
-                        className="rounded-lg border border-border-default bg-background-card px-2.5 py-1.5 text-[10px] font-semibold text-text-secondary transition hover:bg-background-secondary"
-                      >
-                        Not now
-                      </button>
+                            {isAccepting ? "Accepting..." : "Accept PrepMate"}
+                          </button>
+
+                          <button
+                            type="button"
+                            disabled={isDeclining}
+                            onClick={() =>
+                              handleDeclineConnectionRequest(
+                                request.connectionId,
+                              )
+                            }
+                            className="rounded-lg border border-border-default bg-background-card px-2.5 py-1.5 text-[10px] font-semibold text-text-secondary transition hover:bg-background-secondary disabled:cursor-not-allowed disabled:opacity-70"
+                          >
+                            {isDeclining ? "Declining..." : "Not now"}
+                          </button>
+
+                          <button
+                            type="button"
+                            className="shrink-0 text-[12px] font-semibold text-primary-600 transition hover:text-primary-700"
+                          >
+                            View profile
+                          </button>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -131,8 +197,8 @@ function PrepMateRequestCard({
       {pendingRequests.length > 2 && (
         <div className="mt-4 flex items-center justify-between border-t border-border-light pt-3">
           <span className="text-xs text-text-tertiary">
-            {pendingRequests.length-2}{" "}
-            {pendingRequests.length-2 === 1
+            {pendingRequests.length - 2}{" "}
+            {pendingRequests.length - 2 === 1
               ? "pending request"
               : "pending requests"}
           </span>

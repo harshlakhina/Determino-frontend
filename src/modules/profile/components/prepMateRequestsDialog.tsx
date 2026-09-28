@@ -3,6 +3,9 @@ import { Icon } from "@iconify/react";
 import Dialog from "@/common/components/dialog";
 import { getRelativeTime } from "@/modules/connect";
 import type { PrepMateRequestsDialogProps } from "../types";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+import { acceptConnectionRequest, declineConnectionRequest } from "../slice";
+import { ICONS } from "@/common/constants/icons";
 
 const getInitials = (name: string) => {
   return name
@@ -18,6 +21,21 @@ function PrepMateRequestsDialog({
   onClose,
   pendingRequests,
 }: PrepMateRequestsDialogProps) {
+  const dispatch = useAppDispatch();
+  const {
+    acceptConnectionLoading,
+    acceptConnectionData,
+    declineConnectionLoading,
+    declineConnectionData,
+  } = useAppSelector((state) => state.profile);
+
+  const handleAcceptConnectionRequest = (connectionId: string) => {
+    dispatch(acceptConnectionRequest(connectionId));
+  };
+
+  const handleDeclineConnectionRequest = (connectionId: string) => {
+    dispatch(declineConnectionRequest(connectionId));
+  };
   return (
     <Dialog open={open} onClose={onClose} cls="sm:max-w-3xl">
       {/* Header */}
@@ -74,6 +92,10 @@ function PrepMateRequestsDialog({
         {pendingRequests.length > 0 ? (
           pendingRequests.map((request) => {
             const { requester } = request;
+            const isAccepting = acceptConnectionLoading[request.connectionId];
+            const isAccepted = acceptConnectionData[request.connectionId];
+            const isDeclining = declineConnectionLoading[request.connectionId];
+            const isDeclined = declineConnectionData[request.connectionId];
 
             return (
               <div
@@ -115,31 +137,64 @@ function PrepMateRequestsDialog({
                 </div>
 
                 {/* Actions */}
-                <div className="flex shrink-0 items-center gap-2 lg:ml-3">
-                  <button
-                    type="button"
-                    className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-primary-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary-700"
-                  >
-                    <Icon
-                      icon="solar:check-circle-linear"
-                      className="text-base"
-                    />
-                    Accept
-                  </button>
+                <div className="mt-3 flex items-center gap-1.5">
+                  {isDeclined ? (
+                    <button
+                      type="button"
+                      disabled
+                      className="flex items-center gap-1 rounded-lg bg-red-50 px-2.5 py-1.5 text-[10px] font-semibold text-red-600"
+                    >
+                      <Icon icon={ICONS.closeCircle} className="text-sm" />
+                      Request Declined
+                    </button>
+                  ) : isAccepted ? (
+                    <button
+                      type="button"
+                      disabled
+                      className="flex items-center gap-1 rounded-lg bg-primary-50 px-2.5 py-1.5 text-[10px] font-semibold text-primary-600"
+                    >
+                      <Icon icon={ICONS.checkCircle} className="text-sm" />
+                      PrepMate Added
+                    </button>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        disabled={isAccepting}
+                        onClick={() =>
+                          handleAcceptConnectionRequest(request.connectionId)
+                        }
+                        className="flex items-center gap-1 rounded-lg bg-primary-600 px-2.5 py-1.5 text-[10px] font-semibold text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-70"
+                      >
+                        <Icon
+                          icon={isAccepting ? ICONS.loading : ICONS.checkCircle}
+                          className={`text-sm ${
+                            isAccepting ? "animate-spin" : ""
+                          }`}
+                        />
 
-                  <button
-                    type="button"
-                    className="whitespace-nowrap rounded-lg border border-border-default bg-background-card px-3 py-2 text-xs font-semibold text-text-secondary transition hover:bg-background-secondary"
-                  >
-                    Not now
-                  </button>
+                        {isAccepting ? "Accepting..." : "Accept PrepMate"}
+                      </button>
 
-                  <button
-                    type="button"
-                    className="whitespace-nowrap px-1 py-2 text-xs font-semibold text-primary-600 transition hover:text-primary-700"
-                  >
-                    View profile
-                  </button>
+                      <button
+                        type="button"
+                        disabled={isDeclining}
+                        onClick={() =>
+                          handleDeclineConnectionRequest(request.connectionId)
+                        }
+                        className="rounded-lg border border-border-default bg-background-card px-2.5 py-1.5 text-[10px] font-semibold text-text-secondary transition hover:bg-background-secondary disabled:cursor-not-allowed disabled:opacity-70"
+                      >
+                        {isDeclining ? "Declining..." : "Not now"}
+                      </button>
+
+                      <button
+                        type="button"
+                        className="shrink-0 text-[12px] font-semibold text-primary-600 transition hover:text-primary-700"
+                      >
+                        View profile
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             );
