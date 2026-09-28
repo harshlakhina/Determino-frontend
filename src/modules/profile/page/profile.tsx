@@ -38,8 +38,14 @@ import {
 function Profile() {
   const dispatch = useAppDispatch();
 
-  const { profile, profileLoading, profileError, prepmates, pendingRequests } =
-    useAppSelector((state) => state.profile);
+  const {
+    profile,
+    profileLoading,
+    profileError,
+    prepmates,
+    pendingRequests,
+    updateProfileLoading,
+  } = useAppSelector((state) => state.profile);
 
   const [activeTab, setActiveTab] = useState<ProfileTab>("My Posts");
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
@@ -77,6 +83,13 @@ function Profile() {
       bio: profile.profile.bio ?? "",
     });
   }, [profile, methods]);
+
+  useEffect(() => {
+    if (!profile) {
+      return;
+    }
+    setIsEditProfileOpen(false);
+  }, [profile]);
 
   if (profileLoading) {
     return (
@@ -189,6 +202,7 @@ function Profile() {
           onClose={() => setIsEditProfileOpen(false)}
           onSubmit={onSubmit}
           methods={methods}
+          isUpdateProfileLoading={updateProfileLoading}
         />
 
         {/* PrepMate Requests */}

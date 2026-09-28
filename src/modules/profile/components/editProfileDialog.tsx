@@ -5,12 +5,14 @@ import Dialog from "@/common/components/dialog";
 import RHFTextField from "@/common/form/rhfTextField";
 
 import type { EditProfileDialogProps } from "../types";
+import LoadingButton from "@/common/components/loadingButton";
 
 function EditProfileDialog({
   open,
   onClose,
   methods,
   onSubmit,
+  isUpdateProfileLoading,
 }: EditProfileDialogProps) {
   const { handleSubmit } = methods;
 
@@ -56,24 +58,27 @@ function EditProfileDialog({
           />
         </div>
 
-        <div className="h-0.5 bg-gray-100" />
-
-        <div className="flex justify-end gap-2 border-t border-border-light px-5 py-4">
+        <footer className="flex h-[58px] shrink-0 items-center justify-between gap-2 border-t border-border-default bg-white px-6">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-border-default px-4 py-2.5 text-sm font-semibold text-text-secondary transition hover:bg-background-secondary"
+            disabled={isUpdateProfileLoading}
+            className="rounded-lg px-4 py-2 text-[14px] font-medium text-text-secondary transition bg-background-secondary hover:bg-background-tertiary disabled:opacity-50"
           >
             Cancel
           </button>
 
-          <button
+          <LoadingButton
             type="submit"
-            className="rounded-xl bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-700"
+            loading={isUpdateProfileLoading}
+            disabled={isUpdateProfileLoading}
+            fullWidth={false}
+            loadingText="Saving..."
+            className="!h-9 !min-h-0 !rounded-md !px-5 !text-sm !font-medium !shadow-none hover:!translate-y-0"
           >
-            Save changes
-          </button>
-        </div>
+            Save Changes
+          </LoadingButton>
+        </footer>
       </form>
     </Dialog>
   );

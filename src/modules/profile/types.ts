@@ -27,6 +27,7 @@ export type EditProfileDialogProps = {
   onClose: () => void;
   methods: UseFormReturn<EditProfileFormValues>;
   onSubmit: (data: EditProfileFormValues) => void;
+  isUpdateProfileLoading: boolean;
 };
 
 export type ProfileData = {
