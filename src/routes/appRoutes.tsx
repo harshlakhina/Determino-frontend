@@ -19,6 +19,7 @@ import QuestionDetailPage from "@/modules/connect/quetions/questionDetailPage";
 import GroupChatPage from "@/modules/connect/groups/groupChatPage";
 import DailyGkQuizPage from "@/modules/connect/challenges/dailyGkQuizPage";
 import DailyGkQuizResultPage from "@/modules/connect/challenges/dailyGkQuizResultPage";
+import ChatsPage from "@/modules/chats/page/chatsPage";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -103,6 +104,10 @@ const router = createBrowserRouter([
           {
             path: ROUTES.profile,
             element: <Profile />,
+          },
+          {
+            path: ROUTES.messages,
+            element: <ChatsPage />,
           },
         ],
       },
