@@ -8,9 +8,11 @@ import { useFormContext } from "react-hook-form";
 function MessageInput({ conversationId }: MessageInputProps) {
   const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isTypingRef = useRef(false);
+
   const methods = useFormContext();
   const { watch } = methods;
-  const value = watch("content");
+
+  const value = watch("content") ?? "";
 
   const stopTyping = () => {
     if (!conversationId || !isTypingRef.current) {
@@ -23,7 +25,7 @@ function MessageInput({ conversationId }: MessageInputProps) {
     }
 
     isTypingRef.current = false;
-    
+
     socket.emit("stopTyping", {
       conversationId,
     });
@@ -63,9 +65,10 @@ function MessageInput({ conversationId }: MessageInputProps) {
       stopTyping();
     };
   }, [conversationId]);
+
   return (
     <div className="shrink-0 border-t border-border-light bg-background-primary px-2 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-2 sm:py-3">
-      <div className="flex items-center gap-2 rounded-full  px-2">
+      <div className="flex items-center gap-2 px-2">
         <div className="min-w-0 flex-1">
           <RHFTextField
             name="content"
@@ -75,7 +78,6 @@ function MessageInput({ conversationId }: MessageInputProps) {
           />
         </div>
 
-        {/* Send */}
         <button
           type="submit"
           aria-label="Send message"

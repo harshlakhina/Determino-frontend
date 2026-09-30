@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import MessageInput from "./messageInput";
 import type { ChatWindowComponentProps } from "@/modules/profile/types";
@@ -7,16 +7,20 @@ import { socket } from "@/common/socket/socket";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
 import {
+  addOptimisticChatMessage,
   getAllChatMessagesRequest,
   loadMoreChatMessagesRequest,
 } from "@/modules/connect/slice";
-import ChatMessage from "@/modules/connect/groups/chatMessage";
+import ChatMessages from "@/modules/connect/groups/chatMessage";
+import type { ChatMessage, TypingUserData } from "@/modules/connect";
+import StudyCreatorTyping from "@/modules/connect/groups/studyCreatorTyping";
 
 function ChatWindow({
   selectedConversationId,
   friends,
 }: ChatWindowComponentProps) {
   const dispatch = useAppDispatch();
+  const [isOtherUserTyping, setIsOtherUserTyping] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -36,6 +40,10 @@ function ChatWindow({
 
   const currentUserId = useAppSelector((state) => state.auth.user?.user.id);
 
+  const selectedFriend = friends.find(
+    (friend) => friend.conversationId === selectedConversationId,
+  );
+
   // --------------------------------
   // Join conversation
   // --------------------------------
@@ -49,6 +57,56 @@ function ChatWindow({
 
     console.log("Joined conversation:", selectedConversationId);
   }, [selectedConversationId]);
+
+  // New message
+  useEffect(() => {
+    const handleNewMessage = (message: ChatMessage) => {
+      dispatch(addOptimisticChatMessage(message));
+    };
+
+    socket.on("newMessage", handleNewMessage);
+
+    return () => {
+      socket.off("newMessage", handleNewMessage);
+    };
+  }, [dispatch]);
+
+  // User typing
+  useEffect(() => {
+    if (!selectedConversationId) {
+      setIsOtherUserTyping(false);
+      return;
+    }
+
+    const handleUserTyping = (data: TypingUserData) => {
+      // Ignore my own typing event
+      if (data.userId === currentUserId) {
+        return;
+      }
+
+      setIsOtherUserTyping(true);
+    };
+
+    const handleUserStoppedTyping = (data: TypingUserData) => {
+      if (data.userId === currentUserId) {
+        return;
+      }
+
+      if (data.userId !== selectedFriend?.user.id) {
+        return;
+      }
+
+      setIsOtherUserTyping(false);
+    };
+
+    socket.on("userTyping", handleUserTyping);
+    socket.on("userStoppedTyping", handleUserStoppedTyping);
+
+    return () => {
+      socket.off("userTyping", handleUserTyping);
+      socket.off("userStoppedTyping", handleUserStoppedTyping);
+    };
+  }, [selectedConversationId, selectedFriend?.user.id, currentUserId]);
 
   // --------------------------------
   // Reset scroll when conversation changes
@@ -204,10 +262,6 @@ function ChatWindow({
   // Find selected friend
   // --------------------------------
 
-  const selectedFriend = friends.find(
-    (friend) => friend.conversationId === selectedConversationId,
-  );
-
   if (!selectedFriend) {
     return renderConversationNotFound();
   }
@@ -224,7 +278,16 @@ function ChatWindow({
 
       {renderMessages()}
 
-      <MessageInput conversationId={selectedConversationId} />
+      <div className="relative z-30 shrink-0">
+        <StudyCreatorTyping
+          isVisible={isOtherUserTyping}
+          userName={`${selectedFriend.user.firstName} is typing`}
+        />
+
+        <div className="relative z-40">
+          <MessageInput conversationId={selectedConversationId} />
+        </div>
+      </div>
     </section>
   );
 
@@ -426,7 +489,7 @@ function ChatWindow({
             const isMine = message.sender?.id === currentUserId;
 
             return (
-              <ChatMessage
+              <ChatMessages
                 key={message.id}
                 message={message}
                 isOwn={isMine}
