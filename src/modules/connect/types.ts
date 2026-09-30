@@ -386,7 +386,7 @@ export type ConnectState = {
   createGroupError: string | null;
 
   groupChatDetailLoading: boolean;
-  groupChatDetailData: ChatMessage | undefined;
+  groupChatDetailData: Group | undefined;
   groupChatDetailError: string | null;
 
   getActiveGroupMembersData: GetActiveGroupMembers[] | null;

@@ -196,6 +196,7 @@ export type VerifyEmailFormSectionProps = {
   resendAvailableAt: number;
   onVerify: (code: string) => void;
   onResend: () => void;
+  onBack: () => void;
 };
 
 export type VerifyEmailFormValues = {

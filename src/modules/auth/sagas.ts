@@ -1,5 +1,5 @@
 import type { AxiosResponse } from "axios";
-import { call, put, take, takeLatest } from "redux-saga/effects";
+import { call, put, takeLatest } from "redux-saga/effects";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
 import api from "@/services/api";

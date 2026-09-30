@@ -1246,7 +1246,7 @@ const connectSlice = createSlice({
       state.groupChatDetailError = null;
     },
 
-    groupChatDetailSuccess: (state, action: PayloadAction<ChatMessage>) => {
+    groupChatDetailSuccess: (state, action: PayloadAction<Group>) => {
       state.groupChatDetailLoading = false;
       state.groupChatDetailData = action.payload;
       state.groupChatDetailError = null;
