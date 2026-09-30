@@ -1,7 +1,68 @@
 import { Icon } from "@iconify/react";
 import RHFTextField from "@/common/form/rhfTextField";
+import { socket } from "@/common/socket/socket";
+import { useEffect, useRef } from "react";
+import type { MessageInputProps } from "../types";
+import { useFormContext } from "react-hook-form";
 
-function MessageInput() {
+function MessageInput({ conversationId }: MessageInputProps) {
+  const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isTypingRef = useRef(false);
+  const methods = useFormContext();
+  const { watch } = methods;
+  const value = watch("content");
+
+  const stopTyping = () => {
+    if (!conversationId || !isTypingRef.current) {
+      return;
+    }
+
+    if (typingTimeoutRef.current) {
+      clearTimeout(typingTimeoutRef.current);
+      typingTimeoutRef.current = null;
+    }
+
+    isTypingRef.current = false;
+    
+    socket.emit("stopTyping", {
+      conversationId,
+    });
+  };
+
+  const handleTyping = () => {
+    if (!conversationId) {
+      return;
+    }
+
+    const hasContent = value.trim().length > 0;
+
+    if (!hasContent) {
+      stopTyping();
+      return;
+    }
+
+    if (!isTypingRef.current) {
+      isTypingRef.current = true;
+
+      socket.emit("typing", {
+        conversationId,
+      });
+    }
+
+    if (typingTimeoutRef.current) {
+      clearTimeout(typingTimeoutRef.current);
+    }
+
+    typingTimeoutRef.current = setTimeout(() => {
+      stopTyping();
+    }, 1000);
+  };
+
+  useEffect(() => {
+    return () => {
+      stopTyping();
+    };
+  }, [conversationId]);
   return (
     <div className="shrink-0 border-t border-border-light bg-background-primary px-2 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-2 sm:py-3">
       <div className="flex items-center gap-2 rounded-full  px-2">
@@ -10,6 +71,7 @@ function MessageInput() {
             name="content"
             placeholder="Send a Message..."
             className="!rounded-full"
+            onChange={handleTyping}
           />
         </div>
 

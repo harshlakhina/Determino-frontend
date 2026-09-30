@@ -186,7 +186,13 @@ export interface FriendsData {
     lastName: string;
     avatar: string | null;
   };
-  lastMessage: string | null;
+  lastMessage: {
+    id: string;
+    content: string;
+    createdAt: string;
+    isDeleted: boolean;
+    type: string;
+  } | null;
 }
 
 export interface FriendsDataPagination {

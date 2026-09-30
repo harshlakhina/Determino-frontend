@@ -132,7 +132,7 @@ function ChatSidebar({
                   </p>
 
                   <p className="mt-0.5 truncate text-xs text-gray-500">
-                    {friend.lastMessage || "No messages yet"}
+                    {friend.lastMessage?.content || "No messages yet"}
                   </p>
                 </div>
               </button>
