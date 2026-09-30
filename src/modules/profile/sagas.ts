@@ -12,6 +12,9 @@ import {
   declineConnectionFaliure,
   declineConnectionRequest,
   declineConnectionSuccess,
+  getAllFriendsFailure,
+  getAllFriendsRequest,
+  getAllFriendsSuccess,
   getAllPendingRequestsFailure,
   getAllPendingRequestsRequest,
   getAllPendingRequestsSuccess,
@@ -175,6 +178,31 @@ function* handleDeclineConnectionRequest(
   }
 }
 
+function* handleGetAllFriends(
+  action: ReturnType<typeof getAllFriendsRequest>,
+): SagaIterator {
+  const { limit, lastActivityAt, conversationId } = action.payload;
+  try {
+    const response = yield call(api.get, PROFILE_ENDPOINTS.getAllFriends, {
+      params: {
+        limit,
+        lastActivityAt,
+        conversationId,
+      },
+    });
+
+    yield put(
+      getAllFriendsSuccess({
+        data: response.data.data,
+        pagination: response.data.pagination,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(getAllFriendsFailure(errorMessage));
+  }
+}
+
 export function* profileSaga() {
   yield takeLatest(getProfileRequest.type, handleGetProfile);
   yield takeLatest(updateProfileRequest.type, handleUpdateProfile);
@@ -190,6 +218,7 @@ export function* profileSaga() {
     declineConnectionRequest.type,
     handleDeclineConnectionRequest,
   );
+  yield takeLatest(getAllFriendsRequest.type, handleGetAllFriends);
 }
 
 export default profileSaga;

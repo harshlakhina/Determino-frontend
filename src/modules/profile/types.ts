@@ -141,6 +141,46 @@ export interface PrepMateRequestsDialogProps {
   pendingRequests: PendingRequestData[];
 }
 
+export type ChatSidebarProps = {
+  selectedConversationId: string | null;
+  onSelectConversation: (conversationId: string) => void;
+  isLoading: boolean;
+  friends: FriendsData[];
+  hasMore: boolean;
+  isLoadingMore: boolean;
+  onLoadMore: () => void;
+};
+
+export interface FriendsData {
+  conversationId: string;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    avatar: string | null;
+  };
+  lastMessage: string | null;
+}
+
+export interface FriendsDataPagination {
+  hasMore: boolean;
+  nextCursor: {
+    lastActivityAt: string;
+    conversationId: string;
+  } | null;
+}
+
+export type GetDirectChatsRequest = {
+  limit?: number;
+  lastActivityAt?: string;
+  conversationId?: string;
+};
+
+export interface ChatWindowComponentProps {
+  friends: FriendsData[];
+  selectedConversationId: string | null;
+}
+
 export interface ProfileState {
   profile: ProfileData | null;
   profileLoading: boolean;
@@ -172,4 +212,11 @@ export interface ProfileState {
   declineConnectionLoading: Record<string, boolean>;
   declineConnectionData: Record<string, boolean>;
   declineConnectionError: Record<string, string | null>;
+
+  friends: FriendsData[];
+  friendsLoading: boolean;
+  friendsLoadingMore: boolean;
+  friendsError: string | null;
+  friendsHasMore: boolean;
+  friendsNextCursor: FriendsDataPagination["nextCursor"];
 }

@@ -1,61 +1,58 @@
-import { Icon } from "@iconify/react";
+import { useMemo, useRef, useState } from "react";
+import ChatSidebarSkeleton from "./chatSidebarSkeleton";
+import type { ChatSidebarProps } from "@/modules/profile/types";
 import RHFTextField from "@/common/form/rhfTextField";
+import { Icon } from "@iconify/react";
+import { ICONS } from "@/common/constants/icons";
 
-type Conversation = {
-  id: number;
-  name: string;
-  lastMessage: string;
-  time: string;
-  unread: number;
-  online: boolean;
-};
+function ChatSidebar({
+  selectedConversationId,
+  onSelectConversation,
+  isLoading,
+  friends,
+  hasMore,
+  isLoadingMore,
+  onLoadMore,
+}: ChatSidebarProps) {
+  const [activeTab, setActiveTab] = useState<"all" | "unread">("all");
+  const conversationListRef = useRef<HTMLUListElement | null>(null);
 
-const CONVERSATIONS: Conversation[] = [
-  {
-    id: 1,
-    name: "Priya Meena",
-    lastMessage: "Also did you attempt yesterday's mock?",
-    time: "9:03 AM",
-    unread: 2,
-    online: true,
-  },
-  {
-    id: 2,
-    name: "Rohan Kumar",
-    lastMessage: "Glad it helped! Let me know if you want the update",
-    time: "8:41 PM",
-    unread: 0,
-    online: false,
-  },
-  {
-    id: 3,
-    name: "Sneha Iyer",
-    lastMessage: "Are you also appearing for the Bank PO prelims?",
-    time: "11:15 AM",
-    unread: 1,
-    online: true,
-  },
-  {
-    id: 4,
-    name: "Vikram Malhotra",
-    lastMessage: "Deal. Sundays work for you?",
-    time: "7:33 PM",
-    unread: 0,
-    online: true,
-  },
-  {
-    id: 5,
-    name: "Neha Agarwal",
-    lastMessage: "Do you have notes on the same topic by any chance?",
-    time: "8:46 AM",
-    unread: 2,
-    online: false,
-  },
-];
+  const handleScroll = () => {
+    const element = conversationListRef.current;
 
-function ChatSidebar() {
+    if (!element) {
+      return;
+    }
+
+    if (!hasMore || isLoadingMore) {
+      return;
+    }
+
+    const isNearBottom =
+      element.scrollTop + element.clientHeight >= element.scrollHeight - 50;
+
+    if (isNearBottom) {
+      onLoadMore();
+    }
+  };
+
+  const filteredFriends = useMemo(() => {
+    if (activeTab === "unread") {
+      // Abhi API response me unread count nahi hai,
+      // isliye unread filtering baad me API field ke according karenge.
+      return friends;
+    }
+
+    return friends;
+  }, [activeTab, friends]);
+
+  if (isLoading) {
+    return <ChatSidebarSkeleton />;
+  }
+
   return (
     <aside className="hidden min-h-0 shrink-0 flex-col border-r border-border-light bg-background-primary md:flex md:w-72 lg:w-[300px]">
+      {/* Header */}
       <div className="shrink-0 px-4 pt-4">
         <div className="flex flex-col gap-1.5">
           <h2 className="text-xl font-bold text-text-primary">Messages</h2>
@@ -68,69 +65,94 @@ function ChatSidebar() {
           />
         </div>
 
+        {/* Tabs */}
         <div className="mt-2.5 flex gap-4 border-b border-border-light">
-          {["all", "unread"].map((t) => (
-            <button
-              key={t}
-              type="button"
-              className="-mb-px border-b-2 pb-1.5 text-xs font-semibold capitalize"
-            >
-              {t}
-            </button>
-          ))}
+          {(["all", "unread"] as const).map((tab) => {
+            const isActive = tab === activeTab;
+
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={`-mb-px border-b-2 pb-1.5 text-xs font-semibold capitalize transition-colors ${
+                  isActive
+                    ? "border-primary-600 text-primary-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <ul className="min-h-0 flex-1 overflow-y-auto">
-        {CONVERSATIONS.map((c) => (
-          <li key={c.id}>
-            <button
-              type="button"
-              className="flex w-full items-center gap-2.5 border-l-4 px-4 py-3 text-left transition"
-            >
-              <div className="relative h-10 w-10 shrink-0 rounded-full bg-gradient-to-br from-primary-400 to-primary-600">
-                {c.online && (
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-green-500" />
-                )}
-              </div>
+      {/* Friends */}
+      <ul
+        className="min-h-0 flex-1 overflow-y-auto"
+        ref={conversationListRef}
+        onScroll={handleScroll}
+      >
+        {filteredFriends.map((friend) => {
+          const isSelected = selectedConversationId === friend.conversationId;
 
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-1.5">
-                  <p className="truncate text-sm font-semibold text-text-primary">
-                    {c.name}
-                  </p>
+          const fullName = `${friend.user.firstName} ${friend.user.lastName}`;
 
-                  <span className="shrink-0 text-[10px] text-gray-400">
-                    {c.time}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-1.5">
-                  <p
-                    className={`truncate text-xs ${
-                      c.unread
-                        ? "font-semibold text-text-primary"
-                        : "text-gray-500"
-                    }`}
-                  >
-                    {c.lastMessage}
-                  </p>
-
-                  {c.unread > 0 && (
-                    <span className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-primary-600 px-1 text-[10px] font-semibold text-white">
-                      {c.unread}
-                    </span>
+          return (
+            <li key={friend.conversationId}>
+              <button
+                type="button"
+                onClick={() => onSelectConversation(friend.conversationId)}
+                className={`flex w-full items-center gap-2.5 border-l-4 px-4 py-3 text-left transition ${
+                  isSelected
+                    ? "border-primary-600 bg-primary-50"
+                    : "border-transparent hover:bg-gray-50"
+                }`}
+              >
+                {/* Avatar */}
+                <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-primary-100">
+                  {friend.user.avatar ? (
+                    <img
+                      src={friend.user.avatar}
+                      alt={fullName}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-primary-100 text-sm font-semibold text-primary-600">
+                      {friend.user.firstName.charAt(0)}
+                    </div>
                   )}
                 </div>
-              </div>
-            </button>
-          </li>
-        ))}
 
-        {CONVERSATIONS.length === 0 && (
+                {/* Conversation content */}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-text-primary">
+                    {fullName}
+                  </p>
+
+                  <p className="mt-0.5 truncate text-xs text-gray-500">
+                    {friend.lastMessage || "No messages yet"}
+                  </p>
+                </div>
+              </button>
+            </li>
+          );
+        })}
+
+        {filteredFriends.length === 0 && (
           <p className="p-5 text-center text-xs text-gray-500">
-            No conversations found
+            No friends found
           </p>
+        )}
+
+        {isLoadingMore && (
+          <li className="flex w-full items-center justify-center">
+            <Icon
+              icon={ICONS.loading}
+              className="h-6 w-6 animate-spin text-text-primary"
+            />
+          </li>
         )}
       </ul>
     </aside>

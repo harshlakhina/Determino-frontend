@@ -9,4 +9,5 @@ export const PROFILE_ENDPOINTS = {
     `connection/request/${connectionId}/accept`,
   declineConnectionRequest: (connectionId: string) =>
     `connection/request/${connectionId}/decline`,
+  getAllFriends: "chat/direct",
 };

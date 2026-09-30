@@ -1,6 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   EditProfileFormValues,
+  FriendsData,
+  FriendsDataPagination,
+  GetDirectChatsRequest,
   PendingRequestData,
   PrepMate,
   ProfileData,
@@ -41,6 +44,13 @@ const initialState: ProfileState = {
   declineConnectionLoading: {},
   declineConnectionData: {},
   declineConnectionError: {},
+
+  friends: [],
+  friendsLoading: false,
+  friendsLoadingMore: false,
+  friendsError: null,
+  friendsHasMore: true,
+  friendsNextCursor: null,
 };
 
 const profileSlice = createSlice({
@@ -208,6 +218,45 @@ const profileSlice = createSlice({
       delete state.declineConnectionLoading[connectionId];
       delete state.declineConnectionError[connectionId];
     },
+
+    getAllFriendsRequest: (
+      state,
+      action: PayloadAction<GetDirectChatsRequest>,
+    ) => {
+      state.friendsError = null;
+
+      if (action.payload.lastActivityAt) {
+        state.friendsLoadingMore = true;
+      } else {
+        state.friendsLoading = true;
+      }
+    },
+
+    getAllFriendsSuccess: (
+      state,
+      action: PayloadAction<{
+        data: FriendsData[];
+        pagination: FriendsDataPagination;
+      }>,
+    ) => {
+      if (state.friendsLoadingMore) {
+        state.friends = [...state.friends, ...action.payload.data];
+      } else {
+        state.friends = action.payload.data;
+      }
+
+      state.friendsLoading = false;
+      state.friendsLoadingMore = false;
+
+      state.friendsHasMore = action.payload.pagination.hasMore;
+      state.friendsNextCursor = action.payload.pagination.nextCursor;
+    },
+
+    getAllFriendsFailure: (state, action: PayloadAction<string>) => {
+      state.friendsLoading = false;
+      state.friendsLoadingMore = false;
+      state.friendsError = action.payload;
+    },
   },
 });
 
@@ -238,5 +287,8 @@ export const {
   declineConnectionSuccess,
   declineConnectionFaliure,
   removeDeclineRequest,
+  getAllFriendsRequest,
+  getAllFriendsSuccess,
+  getAllFriendsFailure,
 } = profileSlice.actions;
 export default profileSlice.reducer;
