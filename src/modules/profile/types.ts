@@ -53,6 +53,23 @@ export type ProfileData = {
   };
 };
 
+export type UpdateProfileData = {
+  id: string;
+  email: string;
+  createdAt: string;
+  profile: {
+    firstName: string;
+    lastName: string;
+    role: string;
+    bio: string | null;
+    avatar: string | null;
+    exam: {
+      id: string;
+      name: string;
+    };
+  };
+};
+
 export interface ProfileAvatarUploaderProps {
   avatar?: string | null;
   fullName: string;

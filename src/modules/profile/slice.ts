@@ -8,6 +8,7 @@ import type {
   PrepMate,
   ProfileData,
   ProfileState,
+  UpdateProfileData,
   UploadAvatar,
   UploadAvatarConfirmRequest,
   UploadAvatarRequest,
@@ -80,9 +81,17 @@ const profileSlice = createSlice({
       state.updateProfileError = null;
     },
 
-    updateProfileSuccess: (state, action: PayloadAction<ProfileData>) => {
+    updateProfileSuccess: (state, action: PayloadAction<UpdateProfileData>) => {
       state.updateProfileLoading = false;
-      state.profile = action.payload;
+      if (!state.profile) {
+        return;
+      }
+
+      state.profile.id = action.payload.id;
+      state.profile.email = action.payload.email;
+      state.profile.createdAt = action.payload.createdAt;
+
+      state.profile.profile = action.payload.profile;
     },
 
     updateProfileFailure: (state, action: PayloadAction<string>) => {
