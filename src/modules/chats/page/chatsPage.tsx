@@ -6,6 +6,7 @@ import ChatSidebar from "../components/chatSidebar";
 import ChatWindow from "../components/chatWindow";
 import MessageHeader from "../components/messageHeader";
 import { getAllFriendsRequest } from "@/modules/profile/slice";
+import { socket } from "@/common/socket/socket";
 
 function ChatsPage() {
   const methods = useForm();
@@ -23,6 +24,8 @@ function ChatsPage() {
   const [selectedConversationId, setSelectedConversationId] = useState<
     string | null
   >(null);
+
+  const accessToken = useAppSelector((state) => state.auth.user?.accessToken);
 
   const handleLoadMoreFriends = () => {
     if (!friendsHasMore || friendsLoadingMore || !friendsNextCursor) {
@@ -46,6 +49,19 @@ function ChatsPage() {
     );
   }, [dispatch]);
 
+  useEffect(() => {
+    if (!accessToken) {
+      return;
+    }
+    socket.auth = {
+      token: accessToken,
+    };
+    socket.connect();
+
+    return () => {
+      socket.disconnect();
+    };
+  }, []);
   return (
     <FormProvider {...methods}>
       <div className="flex h-dvh flex-col overflow-hidden">

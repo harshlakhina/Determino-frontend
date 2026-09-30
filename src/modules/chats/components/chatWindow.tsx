@@ -2,11 +2,22 @@ import { Icon } from "@iconify/react";
 
 import MessageInput from "./messageInput";
 import type { ChatWindowComponentProps } from "@/modules/profile/types";
+import { useEffect } from "react";
+import { socket } from "@/common/socket/socket";
 
 function ChatWindow({
   selectedConversationId,
   friends,
 }: ChatWindowComponentProps) {
+  useEffect(() => {
+    if (!selectedConversationId) {
+      return;
+    }
+
+    socket.emit("joinConversation", selectedConversationId);
+
+    console.log("Joined conversation:", selectedConversationId);
+  }, [selectedConversationId]);
   if (selectedConversationId === null) {
     return (
       <section className="flex min-h-0 min-w-0 flex-1 items-center justify-center bg-background-primary">
