@@ -45,12 +45,22 @@ export type ProfileData = {
       name: string;
     };
   };
+  stats: {
+    totalStudyMinutes: number;
+    totalPosts: number;
+    totalDoubts: number;
+    totalPrepMates: number;
+  };
 };
 
 export interface ProfileAvatarUploaderProps {
   avatar?: string | null;
   fullName: string;
   initials: string;
+}
+
+export interface ProfileStatsCardProps {
+  profile: ProfileData;
 }
 
 export interface ProfileCropDialogProps {

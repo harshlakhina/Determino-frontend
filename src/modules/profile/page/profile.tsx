@@ -130,7 +130,7 @@ function Profile() {
               onEditProfile={() => setIsEditProfileOpen(true)}
             />
 
-            <ProfileStatsCard />
+            <ProfileStatsCard profile={profile} />
 
             <div className="min-w-0">
               <ProfileTabs

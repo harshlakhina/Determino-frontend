@@ -1,12 +1,36 @@
-function ProfileStatsCard() {
+import type { ProfileStatsCardProps } from "../types";
+
+function ProfileStatsCard(profile: ProfileStatsCardProps) {
+  const { stats } = profile.profile;
+
+  const totalStudyHours = Math.floor(stats.totalStudyMinutes / 60);
+  const remainingMinutes = stats.totalStudyMinutes % 60;
+
+  const studyTime =
+    totalStudyHours > 0 ? `${totalStudyHours}h` : `${remainingMinutes}m`;
+
+  const statsData = [
+    {
+      value: studyTime,
+      label: "Total study hours",
+    },
+    {
+      value: stats.totalPosts,
+      label: "Posts shared",
+    },
+    {
+      value: stats.totalDoubts,
+      label: "Doubts asked",
+    },
+    {
+      value: stats.totalPrepMates,
+      label: "PrepMates",
+    },
+  ];
+
   return (
     <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border-default bg-background-card sm:grid-cols-4">
-      {[
-        ["126h", "Total study hours"],
-        ["1", "Posts shared"],
-        ["1", "Doubts asked"],
-        ["12", "PrepMates"],
-      ].map(([value, label], index) => (
+      {statsData.map(({ value, label }, index) => (
         <div
           key={label}
           className={`border-r border-border-default px-2 py-3 text-center sm:px-3 sm:py-4 ${
@@ -25,4 +49,5 @@ function ProfileStatsCard() {
     </div>
   );
 }
+
 export default ProfileStatsCard;
