@@ -6,6 +6,7 @@ import {
   getAllGroupsRequest,
   getAllPostsRequest,
   getAllQuestionsRequest,
+  loadMoreGroupsRequest,
   loadMorePostsRequest,
   loadMoreQuestionsRequest,
 } from "../slice";
@@ -95,6 +96,21 @@ function Connect() {
 
         dispatch(
           loadMoreQuestionsRequest({
+            page: page + 1,
+            limit,
+          }),
+        );
+      }
+
+      // Groups pagination
+      if (activeMainTab === STRINGS.connect.tabs.groups) {
+        const { page, limit, hasMore, loading, loadMoreLoading } =
+          state.groupsPagination;
+
+        if (loading || loadMoreLoading || !hasMore) return;
+
+        dispatch(
+          loadMoreGroupsRequest({
             page: page + 1,
             limit,
           }),

@@ -1049,14 +1049,46 @@ const connectSlice = createSlice({
       state.groupsPagination.loading = true;
       state.getGroupsError = null;
     },
-
-    getAllGroupsSuccess: (state, action: PayloadAction<Group[]>) => {
-      state.getGroupsData = action.payload;
+    getAllGroupsSuccess: (
+      state,
+      action: PayloadAction<{
+        group: Group[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.getGroupsData = action.payload.group;
       state.groupsPagination.loading = false;
+      state.groupsPagination.page = action.payload.page;
+      state.groupsPagination.hasMore = action.payload.hasMore;
     },
-
     getAllGroupsFailure: (state, action: PayloadAction<string>) => {
       state.groupsPagination.loading = false;
+      state.getGroupsError = action.payload;
+    },
+
+    loadMoreGroupsRequest: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number }>,
+    ) => {
+      state.groupsPagination.loadMoreLoading = true;
+      state.getGroupsError = null;
+    },
+    loadMoreGroupsSuccess: (
+      state,
+      action: PayloadAction<{
+        group: Group[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.groupsPagination.loadMoreLoading = false;
+      state.getGroupsData = [...state.getGroupsData, ...action.payload.group];
+      state.groupsPagination.page = action.payload.page;
+      state.groupsPagination.hasMore = action.payload.hasMore;
+    },
+    loadMoreGroupsFailure: (state, action: PayloadAction<string>) => {
+      state.groupsPagination.loadMoreLoading = false;
       state.getGroupsError = action.payload;
     },
 
@@ -1704,6 +1736,10 @@ export const {
   getAllGroupsRequest,
   getAllGroupsFailure,
   getAllGroupsSuccess,
+
+  loadMoreGroupsRequest,
+  loadMoreGroupsSuccess,
+  loadMoreGroupsFailure,
 
   updateGroupRequest,
   updateGroupSuccess,

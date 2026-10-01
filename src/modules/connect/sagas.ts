@@ -131,6 +131,9 @@ import {
   loadMoreGroupMembersRequest,
   loadMoreGroupMembersSuccess,
   loadMoreGroupMembersFailure,
+  loadMoreGroupsRequest,
+  loadMoreGroupsSuccess,
+  loadMoreGroupsFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -671,9 +674,21 @@ function* handleCreateGroup(
 
 function* handleGetAllGroups(): SagaIterator {
   try {
-    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllGroups);
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllGroups, {
+      params: {
+        page: 1,
+        limit: 10,
+      },
+    });
 
-    yield put(getAllGroupsSuccess(response.data.data.groups));
+    const { data, pagination } = response.data;
+    yield put(
+      getAllGroupsSuccess({
+        group: data.groups,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
@@ -681,6 +696,35 @@ function* handleGetAllGroups(): SagaIterator {
     );
 
     yield put(getAllGroupsFailure(errorMessage));
+  }
+}
+
+function* handleloadMoreGroups(
+  action: ReturnType<typeof loadMoreGroupsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllGroups, {
+      params: {
+        page: action.payload.page,
+        limit: action.payload.limit,
+      },
+    });
+
+    const { data, pagination } = response.data;
+    yield put(
+      loadMoreGroupsSuccess({
+        group: data.groups,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchGroupsFailed,
+    );
+
+    yield put(loadMoreGroupsFailure(errorMessage));
   }
 }
 
@@ -1064,6 +1108,7 @@ export function* connectSaga() {
 
   yield takeLatest(createGroupRequest.type, handleCreateGroup);
   yield takeLatest(getAllGroupsRequest.type, handleGetAllGroups);
+  yield takeLatest(loadMoreGroupsRequest.type, handleloadMoreGroups);
   yield takeLatest(updateGroupRequest.type, handleUpdateGroup);
   yield takeLatest(promoteGroupMemberRequest.type, handlePromoteGroupMember);
   yield takeLatest(joinGroupRequest.type, handleJoinGroup);
