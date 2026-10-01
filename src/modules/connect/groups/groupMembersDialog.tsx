@@ -28,6 +28,9 @@ function GroupMembersDialog({
   loading,
   group,
   currentUserId,
+  loadMoreLoading,
+  hasMore,
+  onLoadMore,
 }: GroupMembersDialogProps) {
   const dispatch = useAppDispatch();
   const { updateGroupLoading, promoteGroupMemberLoading } = useAppSelector(
@@ -93,6 +96,18 @@ function GroupMembersDialog({
     );
   }
 
+  const handleMembersScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
+
+    const isNearBottom = scrollHeight - scrollTop - clientHeight < 100;
+
+    if (!isNearBottom || !hasMore || loadMoreLoading) {
+      return;
+    }
+
+    onLoadMore();
+  };
+
   if (!group) {
     return null;
   }
@@ -132,7 +147,11 @@ function GroupMembersDialog({
         </div>
 
         {/* Scrollable Content */}
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div
+          className="min-h-0 flex-1 overflow-y-auto"
+          onScroll={handleMembersScroll}
+        >
+          {" "}
           {/* Group Information */}
           <div className="shrink-0 border-b border-gray-100 px-5 py-3.5">
             <div className="flex items-center gap-3">
@@ -176,7 +195,6 @@ function GroupMembersDialog({
               </span>
             </div>
           </div>
-
           {/* Edit Form */}
           {isEditMode && (
             <GroupEditForm
@@ -185,7 +203,6 @@ function GroupMembersDialog({
               loading={updateGroupLoading}
             />
           )}
-
           {/* Members Header */}
           <div className="flex items-center justify-between px-5 pb-2 pt-3">
             <p className="text-[9px] font-bold uppercase tracking-[0.08em] text-gray-400">
@@ -196,7 +213,6 @@ function GroupMembersDialog({
               {members.length}
             </span>
           </div>
-
           {/* Search Members */}
           <div className="shrink-0 px-5 py-2">
             <RHFTextField
@@ -210,7 +226,6 @@ function GroupMembersDialog({
               }
             />
           </div>
-
           {/* Members */}
           <div className="px-3 pb-5">
             {loading ? (
@@ -335,6 +350,15 @@ function GroupMembersDialog({
                     </div>
                   );
                 })}
+
+                {loadMoreLoading && (
+                  <div className="flex items-center justify-center py-4">
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-200 border-t-[#6658E8]" />
+                    <span className="ml-2 text-[10px] font-medium text-gray-400">
+                      Loading more members...
+                    </span>
+                  </div>
+                )}
               </div>
             )}
           </div>

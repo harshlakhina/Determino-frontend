@@ -21,6 +21,7 @@ import {
   getActiveGroupMembersRequest,
   addActiveGroupMember,
   removeActiveGroupMember,
+  loadMoreGroupMembersRequest,
 } from "../slice";
 
 import type {
@@ -59,7 +60,10 @@ function GroupChatPage() {
     getMoreChatMessagesLoading,
     groupChatDetailData,
     getGroupMembersLoading,
+    loadMoreGroupMembersLoading,
     getGroupMembersData,
+    groupMembersPage,
+    hasMoreGroupMembers,
   } = useAppSelector((state) => state.connect);
 
   const conversationId = groupChatDetailData?.conversationId;
@@ -235,6 +239,20 @@ function GroupChatPage() {
     }
   };
 
+  const handleLoadMoreGroupMembers = () => {
+    if (!groupId || !hasMoreGroupMembers || loadMoreGroupMembersLoading) {
+      return;
+    }
+
+    dispatch(
+      loadMoreGroupMembersRequest({
+        groupId,
+        page: groupMembersPage + 1,
+        limit: 10,
+      }),
+    );
+  };
+
   if (groupChatDetailLoading) {
     return <GroupChatSkeleton />;
   }
@@ -245,7 +263,13 @@ function GroupChatPage() {
         group={group}
         onViewMembers={() => {
           if (!groupId) return;
-          dispatch(getGroupMembersRequest(groupId));
+          dispatch(
+            getGroupMembersRequest({
+              groupId,
+              page: 1,
+              limit: 10,
+            }),
+          );
           setIsMembersDialogOpen(true);
         }}
       />
@@ -295,8 +319,11 @@ function GroupChatPage() {
         }}
         members={getGroupMembersData}
         loading={getGroupMembersLoading}
+        loadMoreLoading={loadMoreGroupMembersLoading}
+        hasMore={hasMoreGroupMembers}
         group={group}
         currentUserId={currentUserId}
+        onLoadMore={handleLoadMoreGroupMembers}
       />
     </div>
   );

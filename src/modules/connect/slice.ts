@@ -151,7 +151,10 @@ const initialState: ConnectState = {
   joinGroupError: {},
 
   getGroupMembersLoading: false,
+  loadMoreGroupMembersLoading: false,
   getGroupMembersData: [],
+  groupMembersPage: 1,
+  hasMoreGroupMembers: true,
   getGroupMembersError: null,
 
   leaveGroupLoading: false,
@@ -1198,21 +1201,76 @@ const connectSlice = createSlice({
       group.memberCount -= 1;
     },
 
-    getGroupMembersRequest: (state, _action: PayloadAction<string>) => {
+    getGroupMembersRequest: (
+      state,
+      _action: PayloadAction<{
+        groupId: string;
+        page: number;
+        limit: number;
+      }>,
+    ) => {
       state.getGroupMembersLoading = true;
       state.getGroupMembersError = null;
     },
-    getGroupMembersSuccess: (state, action: PayloadAction<GroupMember[]>) => {
+    getGroupMembersSuccess: (
+      state,
+      action: PayloadAction<{
+        members: GroupMember[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
       state.getGroupMembersLoading = false;
-      state.getGroupMembersData = action.payload;
+
+      state.getGroupMembersData = action.payload.members;
+
+      state.groupMembersPage = action.payload.page;
+
+      state.hasMoreGroupMembers = action.payload.hasMore;
     },
     getGroupMembersFailure: (state, action: PayloadAction<string>) => {
       state.getGroupMembersLoading = false;
       state.getGroupMembersError = action.payload;
     },
 
+    loadMoreGroupMembersRequest: (
+      state,
+      _action: PayloadAction<{
+        groupId: string;
+        page: number;
+        limit: number;
+      }>,
+    ) => {
+      state.loadMoreGroupMembersLoading = true;
+      state.getGroupMembersError = null;
+    },
+    loadMoreGroupMembersSuccess: (
+      state,
+      action: PayloadAction<{
+        members: GroupMember[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.loadMoreGroupMembersLoading = false;
+
+      state.getGroupMembersData = [
+        ...state.getGroupMembersData,
+        ...action.payload.members,
+      ];
+
+      state.groupMembersPage = action.payload.page;
+
+      state.hasMoreGroupMembers = action.payload.hasMore;
+    },
+    loadMoreGroupMembersFailure: (state, action: PayloadAction<string>) => {
+      state.loadMoreGroupMembersLoading = false;
+      state.getGroupMembersError = action.payload;
+    },
+
     clearGroupMembersState: (state) => {
       state.getGroupMembersLoading = false;
+      state.loadMoreGroupMembersLoading = false;
       state.getGroupMembersData = [];
       state.getGroupMembersError = null;
     },
@@ -1666,6 +1724,10 @@ export const {
   getGroupMembersRequest,
   getGroupMembersSuccess,
   getGroupMembersFailure,
+
+  loadMoreGroupMembersRequest,
+  loadMoreGroupMembersSuccess,
+  loadMoreGroupMembersFailure,
   clearGroupMembersState,
 
   leaveGroupRequest,

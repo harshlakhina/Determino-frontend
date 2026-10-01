@@ -128,6 +128,9 @@ import {
   promoteGroupMemberRequest,
   promoteGroupMemberFailure,
   promoteGroupMemberSuccess,
+  loadMoreGroupMembersRequest,
+  loadMoreGroupMembersSuccess,
+  loadMoreGroupMembersFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -732,13 +735,59 @@ function* handleGetAllGroupMembers(
   try {
     const response = yield call(
       api.get,
-      CONNECT_ENDPOINTS.getAllGroupMembers(action.payload),
+      CONNECT_ENDPOINTS.getAllGroupMembers(action.payload.groupId),
+      {
+        params: {
+          page: action.payload.page,
+          limit: action.payload.limit,
+        },
+      },
     );
 
-    yield put(getGroupMembersSuccess(response.data.data.members));
+    const { members, pagination } = response.data.data;
+
+    yield put(
+      getGroupMembersSuccess({
+        members,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+
     yield put(getGroupMembersFailure(errorMessage));
+  }
+}
+
+function* handleLoadMoreGroupMembers(
+  action: ReturnType<typeof loadMoreGroupMembersRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllGroupMembers(action.payload.groupId),
+      {
+        params: {
+          page: action.payload.page,
+          limit: action.payload.limit,
+        },
+      },
+    );
+
+    const { members, pagination } = response.data.data;
+
+    yield put(
+      loadMoreGroupMembersSuccess({
+        members,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+
+    yield put(loadMoreGroupMembersFailure(errorMessage));
   }
 }
 
@@ -1019,6 +1068,10 @@ export function* connectSaga() {
   yield takeLatest(promoteGroupMemberRequest.type, handlePromoteGroupMember);
   yield takeLatest(joinGroupRequest.type, handleJoinGroup);
   yield takeLatest(getGroupMembersRequest.type, handleGetAllGroupMembers);
+  yield takeLatest(
+    loadMoreGroupMembersRequest.type,
+    handleLoadMoreGroupMembers,
+  );
   yield takeLatest(leaveGroupRequest, handleLeaveGroup);
   yield takeLatest(groupChatDetailRequest.type, handleGroupChatDetail);
   yield takeLatest(getAllChatMessagesRequest.type, handleGetAllChatMessages);

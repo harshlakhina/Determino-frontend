@@ -374,7 +374,13 @@ export type ConnectState = {
   joinGroupError: Record<string, string | null>;
 
   getGroupMembersLoading: boolean;
+  loadMoreGroupMembersLoading: boolean;
+
   getGroupMembersData: GroupMember[];
+
+  groupMembersPage: number;
+  hasMoreGroupMembers: boolean;
+
   getGroupMembersError: string | null;
 
   leaveGroupLoading: boolean;
@@ -951,6 +957,9 @@ export interface GroupMembersDialogProps {
   loading: boolean;
   group?: Group;
   currentUserId?: string;
+  loadMoreLoading: boolean;
+  hasMore: boolean;
+  onLoadMore: () => void;
 }
 
 export interface GroupEditFormValues {
