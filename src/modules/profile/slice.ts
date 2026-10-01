@@ -32,6 +32,9 @@ const initialState: ProfileState = {
 
   prepmates: [],
   prepmatesLoading: false,
+  loadMoreprepmatesLoading: false,
+  prepmatesPage: 1,
+  hasMoreprepmates: true,
   prepmatesError: null,
 
   pendingRequests: [],
@@ -139,14 +142,46 @@ const profileSlice = createSlice({
       state.prepmatesLoading = true;
       state.prepmatesError = null;
     },
-
-    getAllPrepmatesSuccess: (state, action: PayloadAction<PrepMate[]>) => {
+    getAllPrepmatesSuccess: (
+      state,
+      action: PayloadAction<{
+        prepmates: PrepMate[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
       state.prepmatesLoading = false;
-      state.prepmates = action.payload;
+      state.prepmates = action.payload.prepmates;
+      state.prepmatesPage = action.payload.page;
+      state.hasMoreprepmates = action.payload.hasMore;
     },
-
     getAllPrepmatesFailure: (state, action: PayloadAction<string>) => {
       state.prepmatesLoading = false;
+      state.prepmatesError = action.payload;
+    },
+
+    loadMorePrepmatesRequest: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number }>,
+    ) => {
+      state.loadMoreprepmatesLoading = true;
+      state.prepmatesError = null;
+    },
+    loadMorePrepmatesSuccess: (
+      state,
+      action: PayloadAction<{
+        prepmates: PrepMate[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.loadMoreprepmatesLoading = false;
+      state.prepmates = [...state.prepmates, ...action.payload.prepmates];
+      state.prepmatesPage = action.payload.page;
+      state.hasMoreprepmates = action.payload.hasMore;
+    },
+    loadMorePrepmatesFailure: (state, action: PayloadAction<string>) => {
+      state.loadMoreprepmatesLoading = false;
       state.prepmatesError = action.payload;
     },
 
@@ -285,6 +320,9 @@ export const {
   getAllPrepmatesRequest,
   getAllPrepmatesSuccess,
   getAllPrepmatesFailure,
+  loadMorePrepmatesRequest,
+  loadMorePrepmatesSuccess,
+  loadMorePrepmatesFailure,
   getAllPendingRequestsRequest,
   getAllPendingRequestsSuccess,
   getAllPendingRequestsFailure,

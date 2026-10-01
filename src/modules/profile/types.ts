@@ -133,6 +133,9 @@ export interface PrepMatesDialogProps {
   open: boolean;
   onClose: () => void;
   prepMates: PrepMate[];
+  loadMoreLoading: boolean;
+  hasMore: boolean;
+  onLoadMore: () => void;
 }
 
 export interface ProfileAvatarPreviewDialogProps {
@@ -231,6 +234,9 @@ export interface ProfileState {
 
   prepmates: PrepMate[];
   prepmatesLoading: boolean;
+  loadMoreprepmatesLoading: boolean;
+  prepmatesPage: number;
+  hasMoreprepmates: boolean;
   prepmatesError: string | null;
 
   pendingRequests: PendingRequestData[];

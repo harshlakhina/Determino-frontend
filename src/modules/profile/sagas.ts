@@ -24,6 +24,9 @@ import {
   getProfileFailure,
   getProfileRequest,
   getProfileSuccess,
+  loadMorePrepmatesFailure,
+  loadMorePrepmatesRequest,
+  loadMorePrepmatesSuccess,
   removeDeclineRequest,
   removePendingRequest,
   updateProfileFailure,
@@ -105,11 +108,49 @@ function* handleUploadAvatarConfirm(
 
 function* handleGetAllPrepmates(): SagaIterator {
   try {
-    const response = yield call(api.get, PROFILE_ENDPOINTS.getAllPrepmates);
-    yield put(getAllPrepmatesSuccess(response.data.data.prepMates));
+    const response = yield call(api.get, PROFILE_ENDPOINTS.getAllPrepmates, {
+      params: {
+        page: 1,
+        limit: 10,
+      },
+    });
+
+    const { prepMates, pagination } = response.data.data;
+    yield put(
+      getAllPrepmatesSuccess({
+        prepmates: prepMates,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
     yield put(getAllPrepmatesFailure(errorMessage));
+  }
+}
+
+function* handleLoadMorePrepmates(
+  action: ReturnType<typeof loadMorePrepmatesRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.get, PROFILE_ENDPOINTS.getAllPrepmates, {
+      params: {
+        page: action.payload.page,
+        limit: action.payload.limit,
+      },
+    });
+
+    const { prepMates, pagination } = response.data.data;
+    yield put(
+      loadMorePrepmatesSuccess({
+        prepmates: prepMates,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(loadMorePrepmatesFailure(errorMessage));
   }
 }
 
@@ -209,6 +250,7 @@ export function* profileSaga() {
   yield takeLatest(avatarUploadRequest.type, handleUploadAvatar);
   yield takeEvery(avatarUploadConfirmRequest.type, handleUploadAvatarConfirm);
   yield takeLatest(getAllPrepmatesRequest.type, handleGetAllPrepmates);
+  yield takeLatest(loadMorePrepmatesRequest.type, handleLoadMorePrepmates);
   yield takeLatest(
     getAllPendingRequestsRequest.type,
     handleGetAllPendingRequests,

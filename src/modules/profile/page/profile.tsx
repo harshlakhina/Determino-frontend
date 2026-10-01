@@ -32,6 +32,7 @@ import {
   getAllPendingRequestsRequest,
   getAllPrepmatesRequest,
   getProfileRequest,
+  loadMorePrepmatesRequest,
   updateProfileRequest,
 } from "../slice";
 
@@ -45,6 +46,9 @@ function Profile() {
     prepmates,
     pendingRequests,
     updateProfileLoading,
+    loadMoreprepmatesLoading,
+    hasMoreprepmates,
+    prepmatesPage,
   } = useAppSelector((state) => state.profile);
 
   const [activeTab, setActiveTab] = useState<ProfileTab>("My Posts");
@@ -90,6 +94,19 @@ function Profile() {
     }
     setIsEditProfileOpen(false);
   }, [profile]);
+
+  const handleLoadMorePrepmates = () => {
+    if (!hasMoreprepmates || loadMoreprepmatesLoading) {
+      return;
+    }
+
+    dispatch(
+      loadMorePrepmatesRequest({
+        page: prepmatesPage + 1,
+        limit: 10,
+      }),
+    );
+  };
 
   if (profileLoading) {
     return (
@@ -217,6 +234,9 @@ function Profile() {
           open={prepMatesOpen}
           onClose={() => setPrepMatesOpen(false)}
           prepMates={prepmates}
+          loadMoreLoading={loadMoreprepmatesLoading}
+          hasMore={hasMoreprepmates}
+          onLoadMore={handleLoadMorePrepmates}
         />
 
         {/* Sign Out */}

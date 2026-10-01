@@ -3,7 +3,25 @@ import { Icon } from "@iconify/react";
 import Dialog from "@/common/components/dialog";
 import type { PrepMatesDialogProps } from "../types";
 
-function PrepMatesDialog({ open, onClose, prepMates }: PrepMatesDialogProps) {
+function PrepMatesDialog({
+  open,
+  onClose,
+  prepMates,
+  loadMoreLoading,
+  hasMore,
+  onLoadMore,
+}: PrepMatesDialogProps) {
+  const handlePrepMatesScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
+
+    const isNearBottom = scrollHeight - scrollTop - clientHeight < 100;
+
+    if (!isNearBottom || !hasMore || loadMoreLoading) {
+      return;
+    }
+
+    onLoadMore();
+  };
   return (
     <Dialog open={open} onClose={onClose} cls="sm:max-w-4xl">
       {/* Header */}
@@ -40,7 +58,10 @@ function PrepMatesDialog({ open, onClose, prepMates }: PrepMatesDialogProps) {
       </div>
 
       {/* List */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-5">
+      <div
+        className="min-h-0 flex-1 overflow-y-auto px-5"
+        onScroll={handlePrepMatesScroll}
+      >
         {prepMates.length > 0 ? (
           prepMates.map((mate) => {
             const initials = mate.user.name
@@ -103,6 +124,15 @@ function PrepMatesDialog({ open, onClose, prepMates }: PrepMatesDialogProps) {
         ) : (
           <div className="flex min-h-40 items-center justify-center">
             <p className="text-sm text-text-secondary">No PrepMates found.</p>
+          </div>
+        )}
+
+        {loadMoreLoading && (
+          <div className="flex items-center justify-center py-4">
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-200 border-t-[#6658E8]" />
+            <span className="ml-2 text-[10px] font-medium text-gray-400">
+              Loading more PrepMates...
+            </span>
           </div>
         )}
       </div>
