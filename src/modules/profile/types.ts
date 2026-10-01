@@ -141,7 +141,6 @@ export interface ProfileAvatarPreviewDialogProps {
   avatar?: string | null;
   fullName: string;
   initials: string;
-  onChangePhoto: () => void;
 }
 
 export interface RequesterUser {

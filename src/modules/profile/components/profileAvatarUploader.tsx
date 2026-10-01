@@ -33,11 +33,6 @@ function ProfileAvatarUploader({
     setIsPreviewOpen(true);
   };
 
-  const handleChangePhoto = () => {
-    setIsPreviewOpen(false);
-    fileInputRef.current?.click();
-  };
-
   const handleOpenFilePicker = () => {
     fileInputRef.current?.click();
   };
@@ -183,7 +178,6 @@ function ProfileAvatarUploader({
         avatar={displayAvatar}
         fullName={fullName}
         initials={initials}
-        onChangePhoto={handleChangePhoto}
       />
     </div>
   );
