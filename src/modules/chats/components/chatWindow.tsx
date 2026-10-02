@@ -10,6 +10,7 @@ import {
   addOptimisticChatMessage,
   getAllChatMessagesRequest,
   loadMoreChatMessagesRequest,
+  markChatMessageDeleted,
 } from "@/modules/connect/slice";
 import ChatMessages from "@/modules/connect/groups/chatMessage";
 import type { ChatMessage, TypingUserData } from "@/modules/connect";
@@ -68,6 +69,18 @@ function ChatWindow({
 
     return () => {
       socket.off("newMessage", handleNewMessage);
+    };
+  }, [dispatch]);
+
+  useEffect(() => {
+    const handleMessageDeleted = (data: { id: string; isDeleted: boolean }) => {
+      dispatch(markChatMessageDeleted(data.id));
+    };
+
+    socket.on("messageDeleted", handleMessageDeleted);
+
+    return () => {
+      socket.off("messageDeleted", handleMessageDeleted);
     };
   }, [dispatch]);
 

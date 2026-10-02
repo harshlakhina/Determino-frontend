@@ -5,7 +5,7 @@ import type { LoadingButtonProps } from "./types";
 
 const variantClassNames = {
   primary:
-    "bg-gradient-to-r from-primary-700 to-primary-500 text-common-white shadow-lg shadow-primary-500/20 hover:-translate-y-0.5 hover:shadow-xl",
+    "bg-gradient-to-r from-primary-500 to-primary-600 text-common-white shadow-lg shadow-primary-500/20 hover:from-primary-700 hover:to-primary-600",
   secondary:
     "border border-primary-200 bg-background-card text-primary-700 shadow-sm hover:border-primary-300 hover:bg-primary-50",
 };
@@ -31,7 +31,7 @@ function LoadingButton({
       disabled={isDisabled}
       onClick={onClick}
       className={[
-        "group flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-all duration-200",
+        "group flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors duration-200",
         "disabled:cursor-not-allowed disabled:opacity-70 sm:h-[52px] sm:text-base",
         fullWidth ? "w-full" : "w-auto",
         variantClassNames[variant],
@@ -55,3 +55,4 @@ function LoadingButton({
 }
 
 export default LoadingButton;
+

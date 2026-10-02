@@ -28,27 +28,21 @@ function ChallengeList() {
     dispatch(getChallengesRequest());
   }, [dispatch]);
 
-  // Get leaderboard for first QUIZ challenge
-  useEffect(() => {
-    if (!getChallengesData?.length) return;
-
-    const quizChallenge = getChallengesData.find(
-      (challenge) => challenge.type === "QUIZ",
-    );
-
-    if (!quizChallenge?.id) return;
-
-    dispatch(getTodayLeaderboardRequest(quizChallenge.id));
-  }, [dispatch, getChallengesData]);
-
   const quizChallenges =
     getChallengesData?.filter((challenge) => challenge.type === "QUIZ") ?? [];
 
   const habitChallenges =
     getChallengesData?.filter((challenge) => challenge.type === "HABIT") ?? [];
 
-  // Keep the same challenge ID for leaderboard retry
+  // Keep the same challenge ID for leaderboard
   const quizChallengeId = quizChallenges[0]?.id;
+
+  // Get leaderboard for first QUIZ challenge
+  useEffect(() => {
+    if (!quizChallengeId) return;
+
+    dispatch(getTodayLeaderboardRequest(quizChallengeId));
+  }, [dispatch, quizChallengeId]);
 
   const handleLeaderboardRetry = () => {
     if (!quizChallengeId) return;

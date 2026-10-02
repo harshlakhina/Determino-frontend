@@ -150,12 +150,13 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
             </div>
 
             {/* Time + Delete */}
+            {/* Time + Delete */}
             <div className="mt-0.5 flex items-center gap-2">
               <span className="text-[10px] leading-3 text-text-secondary">
                 {time}
               </span>
 
-              {!message.isDeleted && message.status === "sent" && (
+              {!message.isDeleted && (
                 <button
                   type="button"
                   onClick={handleDeleteMessage}

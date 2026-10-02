@@ -1466,7 +1466,7 @@ const connectSlice = createSlice({
       if (!message) {
         return;
       }
-
+      message.isDeleted = true;
       message.deleteStatus = "deleting";
     },
 
