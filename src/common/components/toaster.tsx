@@ -9,7 +9,7 @@ function AppToaster() {
         zIndex: 2147483647,
       }}
       toastOptions={{
-        duration: 3000,
+        duration: 1000,
 
         style: {
           zIndex: 2147483647,

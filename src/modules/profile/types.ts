@@ -193,8 +193,10 @@ export interface FriendsData {
     content: string;
     createdAt: string;
     isDeleted: boolean;
-    type: string;
+    type?: string;
   } | null;
+
+  unreadCount: number;
 }
 
 export interface FriendsDataPagination {

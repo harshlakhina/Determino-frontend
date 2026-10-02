@@ -1,9 +1,13 @@
-import { useMemo, useRef, useState } from "react";
-import ChatSidebarSkeleton from "./chatSidebarSkeleton";
-import type { ChatSidebarProps } from "@/modules/profile/types";
-import RHFTextField from "@/common/form/rhfTextField";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
+
+import ChatSidebarSkeleton from "./chatSidebarSkeleton";
+import type { ChatSidebarProps, FriendsData } from "@/modules/profile/types";
+import RHFTextField from "@/common/form/rhfTextField";
 import { ICONS } from "@/common/constants/icons";
+import { socket } from "@/common/socket/socket";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { conversationUpdatedRequest } from "@/modules/profile/slice";
 
 function ChatSidebar({
   selectedConversationId,
@@ -14,8 +18,23 @@ function ChatSidebar({
   isLoadingMore,
   onLoadMore,
 }: ChatSidebarProps) {
+  const disapatch = useAppDispatch();
   const [activeTab, setActiveTab] = useState<"all" | "unread">("all");
   const conversationListRef = useRef<HTMLUListElement | null>(null);
+
+  useEffect(() => {
+    const handleConversationUpdated = (data: { data: FriendsData }) => {
+      if (data.data.conversationId !== selectedConversationId) {
+        disapatch(conversationUpdatedRequest(data.data));
+      }
+    };
+
+    socket.on("conversationUpdated", handleConversationUpdated);
+
+    return () => {
+      socket.off("conversationUpdated", handleConversationUpdated);
+    };
+  }, [selectedConversationId]);
 
   const handleScroll = () => {
     const element = conversationListRef.current;
@@ -38,9 +57,7 @@ function ChatSidebar({
 
   const filteredFriends = useMemo(() => {
     if (activeTab === "unread") {
-      // Abhi API response me unread count nahi hai,
-      // isliye unread filtering baad me API field ke according karenge.
-      return friends;
+      return friends.filter((friend) => friend.unreadCount > 0);
     }
 
     return friends;
@@ -88,11 +105,11 @@ function ChatSidebar({
         </div>
       </div>
 
-      {/* Friends */}
+      {/* Conversation List */}
       <ul
-        className="min-h-0 flex-1 overflow-y-auto"
         ref={conversationListRef}
         onScroll={handleScroll}
+        className="min-h-0 flex-1 overflow-y-auto"
       >
         {filteredFriends.map((friend) => {
           const isSelected = selectedConversationId === friend.conversationId;
@@ -125,29 +142,40 @@ function ChatSidebar({
                   )}
                 </div>
 
-                {/* Conversation content */}
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-text-primary">
-                    {fullName}
-                  </p>
+                {/* Conversation Content */}
+                <div className="relative min-h-10 min-w-0 flex-1">
+                  <div className="min-w-0 pr-8">
+                    <p className="truncate text-sm font-semibold leading-5 text-text-primary">
+                      {fullName}
+                    </p>
 
-                  <p className="mt-0.5 truncate text-xs text-gray-500">
-                    {friend.lastMessage?.content || "No messages yet"}
-                  </p>
+                    <p className="mt-0.5 truncate text-xs leading-4 text-gray-500">
+                      {friend.lastMessage?.content || "No messages yet"}
+                    </p>
+                  </div>
+
+                  {/* Unread Count */}
+                  {friend.unreadCount > 0 && (
+                    <span className="absolute right-0 top-1/2 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-full bg-primary-200 px-1.5 text-[10px] font-semibold leading-none text-primary-700">
+                      {friend.unreadCount > 99 ? "99+" : friend.unreadCount}
+                    </span>
+                  )}
                 </div>
               </button>
             </li>
           );
         })}
 
+        {/* Empty State */}
         {filteredFriends.length === 0 && (
           <p className="p-5 text-center text-xs text-gray-500">
             No friends found
           </p>
         )}
 
+        {/* Loading More */}
         {isLoadingMore && (
-          <li className="flex w-full items-center justify-center">
+          <li className="flex w-full items-center justify-center py-2">
             <Icon
               icon={ICONS.loading}
               className="h-6 w-6 animate-spin text-text-primary"

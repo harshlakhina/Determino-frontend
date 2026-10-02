@@ -15,6 +15,7 @@ import {
 import ChatMessages from "@/modules/connect/groups/chatMessage";
 import type { ChatMessage, TypingUserData } from "@/modules/connect";
 import StudyCreatorTyping from "@/modules/connect/groups/studyCreatorTyping";
+import { markConversationReadRequest } from "@/modules/profile/slice";
 
 function ChatWindow({
   selectedConversationId,
@@ -55,8 +56,17 @@ function ChatWindow({
     }
 
     socket.emit("joinConversation", selectedConversationId);
-
     console.log("Joined conversation:", selectedConversationId);
+
+    socket.emit(
+      "markConversationRead",
+      selectedConversationId,
+      (data: { success: boolean; data: { conversationId: string } }) => {
+        if (data.success) {
+          dispatch(markConversationReadRequest(data.data.conversationId));
+        }
+      },
+    );
   }, [selectedConversationId]);
 
   // New message

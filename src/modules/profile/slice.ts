@@ -301,6 +301,26 @@ const profileSlice = createSlice({
       state.friendsLoadingMore = false;
       state.friendsError = action.payload;
     },
+
+    markConversationReadRequest: (state, action: PayloadAction<string>) => {
+      const friend = state.friends.find(
+        (friend) => friend.conversationId === action.payload,
+      );
+      if (!friend) return;
+
+      friend.unreadCount = 0;
+    },
+
+    conversationUpdatedRequest: (state, action: PayloadAction<FriendsData>) => {
+      const updatedFriend = action.payload;
+
+      state.friends = [
+        updatedFriend,
+        ...state.friends.filter(
+          (friend) => friend.conversationId !== updatedFriend.conversationId,
+        ),
+      ];
+    },
   },
 });
 
@@ -337,5 +357,7 @@ export const {
   getAllFriendsRequest,
   getAllFriendsSuccess,
   getAllFriendsFailure,
+  markConversationReadRequest,
+  conversationUpdatedRequest,
 } = profileSlice.actions;
 export default profileSlice.reducer;
