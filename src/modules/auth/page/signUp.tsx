@@ -13,11 +13,12 @@ import {
 } from "../slice";
 import { signUpSchema } from "../utils";
 
-import SignUpHeroSection from "../components/signUpHeroSection";
 import SignUpFormSection from "../components/signUpFormSection";
 import VerifyEmailFormSection from "../components/verifyEmailFormSection";
+import LoginHeroSection from "../components/loginHeroSection";
 
 const signUpContent = STRINGS.auth.signUp;
+const loginContent = STRINGS.auth.login;
 
 function SignUpPage() {
   const dispatch = useAppDispatch();
@@ -89,9 +90,9 @@ function SignUpPage() {
 
   return (
     <FormProvider {...formMethods}>
-      <main className="min-h-dvh bg-background-secondary lg:flex lg:items-center lg:justify-center lg:px-6 lg:py-10">
-        <section className="mx-auto w-full max-w-6xl overflow-hidden bg-background-card lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:rounded-[32px] lg:border lg:border-primary-100 lg:shadow-lg lg:shadow-primary-600/10">
-          <SignUpHeroSection content={signUpContent.hero} />
+      <main className="min-h-dvh bg-[#f5f4fc] px-4 py-6 sm:px-6 lg:flex lg:items-center lg:justify-center lg:px-8 lg:py-8">
+        <section className="mx-auto grid min-h-[680px] w-full max-w-[1180px] overflow-hidden rounded-[28px] bg-white shadow-[0_25px_70px_rgba(47,40,120,0.12)] lg:grid-cols-[1.05fr_0.95fr]">
+          <LoginHeroSection content={loginContent.hero} />
 
           {showVerifyEmail ? (
             <VerifyEmailFormSection

@@ -199,33 +199,35 @@ export const STRINGS = {
     login: {
       hero: {
         badge: "Welcome back!",
-        titleLine1: "Welcome back!",
-        titleLine2: "Let's continue",
-        titleHighlight: "your learning journey.",
+        titleLine1: "Your Preparation",
+        titleLine2: "Gets",
+        titleHighlight: "Better Together",
         description:
-          "Log in to connect with your community, track your progress, and achieve your goals together.",
-        imageAlt: "Learning workspace illustration",
+          "Connect with like-minded aspirants, share your journey, learn from each other and grow — together.",
+        imageAlt: "Aspirants preparing together",
+
         features: [
           {
-            id: "secure",
-            title: "Safe & Secure",
-            description: "Your privacy and data are always protected.",
+            id: "find-aspirants",
+            title: "Find Aspirants",
+            description: "Build your network",
             icon: "shield",
           },
           {
-            id: "motivated",
-            title: "Stay Motivated",
-            description: "Track progress and stay consistent.",
+            id: "share-journey",
+            title: "Share Journey",
+            description: "Get inspired",
             icon: "lightning",
           },
           {
-            id: "goals",
-            title: "Achieve Goals",
-            description: "Access resources and reach your goals.",
+            id: "grow-together",
+            title: "Grow Together",
+            description: "Stay motivated",
             icon: "trophy",
           },
         ],
       },
+
       form: {
         title: "Welcome back",
         description:
@@ -248,6 +250,7 @@ export const STRINGS = {
         dontHaveAccount: "Don't have an account?",
         signUpLink: "Sign up",
       },
+
       toast: {
         success: "Login successful",
         fallbackError: "Something went wrong",

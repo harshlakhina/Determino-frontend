@@ -1,10 +1,13 @@
-import { ICONS } from "@/common/constants/icons";
-import { ROUTES } from "@/common/constants/routes";
-import LoadingButton from "@/common/components/loadingButton";
 import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
+
+import LoadingButton from "@/common/components/loadingButton";
+import { ICONS } from "@/common/constants/icons";
+import { ROUTES } from "@/common/constants/routes";
+
 import SignUpFormFields from "./signUpFormFields";
 import TermsAgreementField from "./termsAgreementField";
+
 import type { SignUpFormSectionProps } from "../types";
 
 function SignUpFormSection({
@@ -13,69 +16,93 @@ function SignUpFormSection({
   loading,
 }: SignUpFormSectionProps) {
   return (
-    <div className="relative flex min-h-dvh items-start justify-center px-5 pb-10 pt-8 sm:px-8 lg:min-h-0 lg:items-center lg:px-10 lg:py-12 xl:px-14">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 overflow-hidden lg:hidden">
-        <div className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary-200/35 blur-3xl" />
-        <div className="absolute -right-20 top-4 h-56 w-56 rounded-full bg-primary-100/70 blur-3xl" />
-      </div>
+    <div className="relative flex min-h-[680px] items-center justify-center bg-white px-8 py-8 sm:px-10 lg:px-8 xl:px-12">
+      <form onSubmit={onSubmit} className="w-full max-w-[400px]">
+        {/* Intro */}
+        <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#eeecff] px-3 py-1.5 text-[9px] font-medium text-[#6248df]">
+          <Icon icon={ICONS.star} className="h-3 w-3" />
+          Welcome to Determino!
+        </div>
 
-      <form onSubmit={onSubmit} className="relative z-10 w-full max-w-[460px]">
-        <header className="mb-7 text-center sm:mb-8">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-600 to-primary-500 text-xl text-common-white shadow-lg shadow-primary-500/20 sm:h-14 sm:w-14 sm:text-2xl">
-            <Icon icon={ICONS.user} />
-          </div>
-
-          <h2 className="text-[28px] font-bold leading-tight tracking-tight text-text-primary sm:text-3xl">
-            {content.title}
+        {/* Heading */}
+        <header className="mb-6">
+          <h2 className="text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111550] sm:text-[32px]">
+            Create your{" "}
+            <span className="relative inline-block bg-gradient-to-r from-[#6547e8] to-[#5944d8] bg-clip-text text-transparent">
+              account
+              <svg
+                className="pointer-events-none absolute -bottom-2 left-[3%] h-[8px] w-[94%]"
+                viewBox="0 0 160 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 7.5C30 4 57 5.3 82 6.5C109 7.8 133 4.2 157 5.8"
+                  fill="none"
+                  stroke="#5038E8"
+                  strokeLinecap="round"
+                  strokeWidth="3.5"
+                />
+              </svg>
+            </span>
           </h2>
 
-          <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-text-secondary sm:text-base">
+          <p className="mt-3 max-w-[350px] text-[11px] leading-5 text-[#686d89] sm:text-xs">
             {content.description}
           </p>
         </header>
 
+        {/* Form fields */}
         <SignUpFormFields fields={content.fields} />
 
-        <TermsAgreementField
-          prefix={content.termsPrefix}
-          termsOfServiceText={content.termsOfService}
-          connector={content.termsConnector}
-          privacyPolicyText={content.privacyPolicy}
-        />
+        {/* Terms */}
+        <div className="mt-3">
+          <TermsAgreementField
+            prefix={content.termsPrefix}
+            termsOfServiceText={content.termsOfService}
+            connector={content.termsConnector}
+            privacyPolicyText={content.privacyPolicy}
+          />
+        </div>
 
+        {/* Submit */}
         <LoadingButton
           type="submit"
           loading={loading}
           loadingText={content.loadingButton}
-          className="mt-5"
-          rightIcon={<Icon icon={ICONS.rightArrow} className="h-5 w-5" />}
+          className="mt-4 h-11 rounded-lg text-xs sm:text-sm"
+          rightIcon={<Icon icon={ICONS.rightArrow} className="h-4 w-4" />}
         >
           {content.submitButton}
         </LoadingButton>
 
-        <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-border-default" />
+        {/* Divider */}
+        <div className="my-4 flex items-center gap-3">
+          <div className="h-px flex-1 bg-[#e9e9f0]" />
 
-          <span className="whitespace-nowrap text-xs text-text-tertiary sm:text-sm">
+          <span className="whitespace-nowrap text-[9px] text-[#898ca1]">
             {content.dividerText}
           </span>
 
-          <div className="h-px flex-1 bg-border-default" />
+          <div className="h-px flex-1 bg-[#e9e9f0]" />
         </div>
 
+        {/* Google */}
         <button
           type="button"
-          className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border-default bg-background-card text-sm font-medium text-text-primary shadow-sm transition hover:border-primary-200 hover:bg-primary-50/40 sm:text-base"
+          className="flex h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-[#e2e2eb] bg-white text-[11px] font-medium text-[#333653] transition hover:border-[#d5d2f5] hover:bg-[#fafaff]"
         >
-          <Icon icon={ICONS.google} className="h-5 w-5" />
+          <Icon icon={ICONS.google} className="h-4 w-4" />
+
           {content.googleButton}
         </button>
 
-        <p className="mt-6 text-center text-sm text-text-secondary">
+        {/* Login */}
+        <p className="mt-5 text-center text-[9px] text-[#85889c] sm:text-[10px]">
           {content.alreadyHaveAccount}{" "}
           <Link
             to={ROUTES.login}
-            className="font-semibold text-primary-600 transition hover:text-primary-700"
+            className="font-semibold text-[#6248df] transition hover:text-[#5038c7]"
           >
             {content.loginLink}
           </Link>
