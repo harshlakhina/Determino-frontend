@@ -98,7 +98,7 @@ const router = createBrowserRouter([
             element: <DailyGkQuizResultPage />,
           },
           {
-            path: ROUTES.progress,
+            path: ROUTES.discover,
             element: <Discover />,
           },
           {

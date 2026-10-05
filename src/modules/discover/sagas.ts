@@ -3,6 +3,9 @@ import {
   allExamsFailure,
   allExamsRequest,
   allExamsSuccess,
+  getDiscoverFailure,
+  getDiscoverRequest,
+  getDiscoverSuccess,
   popularExamFailure,
   popularExamRequest,
   popularExamSuccess,
@@ -36,7 +39,38 @@ function* handleAllExam(): SagaIterator {
     yield put(allExamsFailure(errorMessage));
   }
 }
+
+function* handleDiscover(
+  action: ReturnType<typeof getDiscoverRequest>,
+): SagaIterator {
+  try {
+    const params: Record<string, string> = {};
+
+    const examId = action.payload?.examId;
+    const sort = action.payload?.sort;
+    const search = action.payload?.search;
+
+    if (examId) params.examId = examId;
+    if (sort) params.sort = sort;
+    if (search) params.search = search;
+
+    const response = yield call(api.get, DISCOVER_ENDPOINTS.getDiscover, {
+      params,
+    });
+    yield put(
+      getDiscoverSuccess({
+        data: response.data.data,
+        pagination: response.data.pagination.total,
+      }),
+    );
+  } catch (error) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(getDiscoverFailure(errorMessage));
+  }
+}
+
 export function* discoverSaga() {
   yield takeLatest(popularExamRequest.type, handlePopularExam);
   yield takeLatest(allExamsRequest.type, handleAllExam);
+  yield takeLatest(getDiscoverRequest.type, handleDiscover);
 }

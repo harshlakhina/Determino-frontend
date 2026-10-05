@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 import { useFormContext, useWatch } from "react-hook-form";
@@ -10,27 +11,62 @@ import RHFSortDropdown from "@/common/form/rhfSortDropdown";
 import RHFDropdown from "@/common/form/rhfDropdown";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import PopularExamShimmer from "../shimmer/popularExamShimmer";
-import { allExamsRequest } from "../slice";
+import { allExamsRequest, getDiscoverRequest } from "../slice";
+import RHFTextField from "@/common/form/rhfTextField";
+import type { DiscoverHeaderProps } from "../types";
 
-function DiscoverHeader() {
+function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
+  const {
+    popularExams,
+    popularExamLoading,
+    allExams,
+    allExamLoading,
+    pagination,
+  } = useAppSelector((state) => state.discover);
+
   const { control, setValue } = useFormContext();
 
-  const { popularExams, popularExamLoading, allExams, allExamLoading } =
-    useAppSelector((state) => state.discover);
-
-  const selectedExam = useWatch({
+  const [selectedExam, selectedSort, search] = useWatch({
     control,
-    name: "exam",
+    name: ["exam", "sortBy", "search"],
   });
 
-  const selectedExamData = popularExams.find(
-    (exam) => exam.id === selectedExam,
-  );
+  const selectedExamData =
+    popularExams.find((exam) => exam.id === selectedExam) ??
+    allExams.find((exam) => exam.id === selectedExam);
 
   const activeExamLabel = selectedExamData?.name;
+
+  useEffect(() => {
+    dispatch(
+      getDiscoverRequest({
+        examId: selectedExam || undefined,
+        sort: selectedSort || undefined,
+        search: search || undefined,
+      }),
+    );
+  }, [selectedExam, dispatch, selectedSort]);
+
+  useEffect(() => {
+    const searchValue = search?.trim() ?? "";
+
+    setIsSearchTyping(Boolean(searchValue));
+    const timerId = setTimeout(() => {
+      setIsSearchTyping(false);
+      dispatch(
+        getDiscoverRequest({
+          examId: selectedExam || undefined,
+          sort: selectedSort || undefined,
+          search: search || undefined,
+        }),
+      );
+    }, 1000);
+
+    return () => clearTimeout(timerId);
+  }, [search]);
 
   const popularExamOptions = popularExams
     .filter((exam) => exam.isPopular && exam.isActive)
@@ -69,19 +105,19 @@ function DiscoverHeader() {
         </div>
 
         {/* Search */}
-        <div className="mx-auto flex h-9 w-full max-w-[420px] items-center rounded-full border border-border-light bg-background-secondary px-3">
-          <Icon
-            icon="mdi:magnify"
-            className="shrink-0 text-lg text-text-secondary"
-          />
-
-          <input
-            type="text"
+        <div className="mx-auto w-[180px] sm:w-[240px] md:w-[420px]">
+          <RHFTextField
+            name="search"
             placeholder="Search aspirants..."
-            className="ml-2 w-full bg-transparent text-xs text-text-primary outline-none placeholder:text-text-secondary"
+            leftIcon={
+              <Icon
+                icon="mdi:magnify"
+                className="text-lg text-text-secondary"
+              />
+            }
+            className="!h-9 !rounded-full !border-border-light !bg-background-secondary !py-1.5 !text-xs"
           />
         </div>
-
         {/* Actions */}
         <div className="flex shrink-0">
           <button
@@ -202,7 +238,7 @@ function DiscoverHeader() {
         {/* Results + Sort */}
         <div className="mt-5 flex items-center justify-between">
           <p className="text-sm font-semibold text-text-secondary">
-            11 aspirants found
+            {pagination} aspirants found
           </p>
 
           <div className="flex items-center gap-2">
@@ -216,11 +252,11 @@ function DiscoverHeader() {
               options={[
                 {
                   label: "Aspirant",
-                  value: "aspirant",
+                  value: "ASPIRANT",
                 },
                 {
                   label: "Qualified",
-                  value: "qualified",
+                  value: "CLEARED_CANDIDATE",
                 },
               ]}
             />

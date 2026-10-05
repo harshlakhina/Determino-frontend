@@ -18,7 +18,7 @@ const navigationItems = [
   },
   {
     label: STRINGS.bottomNavigation.discover,
-    path: ROUTES.progress,
+    path: ROUTES.discover,
     icon: ICONS.discover,
   },
   {

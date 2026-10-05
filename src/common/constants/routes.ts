@@ -45,7 +45,7 @@ export const ROUTES = {
   // ─────────────────────────────────────────────
   // User
   // ─────────────────────────────────────────────
-  progress: "/progress",
+  discover: "/discover",
   profile: "/profile",
 
   // Messages

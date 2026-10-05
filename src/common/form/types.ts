@@ -29,7 +29,7 @@ export type RHFDropdownProps = {
   searchPlaceholder?: string;
   className?: string;
   onOpen?: () => void;
-  loading:boolean
+  loading: boolean;
 };
 
 export type RHFSortDropdownOption = {
