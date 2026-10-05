@@ -563,7 +563,7 @@ export const STRINGS = {
   bottomNavigation: {
     home: "Home",
     connect: "Connect",
-    progress: "Progress",
+    discover: "Discover",
     profile: "Profile",
   },
 
@@ -935,6 +935,20 @@ export const STRINGS = {
       hoursAgo: "hours ago",
       dayAgo: "1 day ago",
       daysAgo: "days ago",
+    },
+  },
+  discover: {
+    titlePrefix: "Find your ideal",
+    titleHighlight: "Study Partner",
+    description:
+      "Connect with focused aspirants preparing for the same exams. Share targets, track consistency, and excel together.",
+
+    exams: {
+      all: "All Exams",
+      upsc: "UPSC",
+      sscCgl: "SSC CGL",
+      bankPo: "Bank PO",
+      more: "More Exams",
     },
   },
   common: {

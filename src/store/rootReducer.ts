@@ -4,6 +4,7 @@ import OnBoardingReducer from "@/modules/onBoarding/slice";
 import focusReducer from "@/modules/home/slice";
 import connectReducer from "@/modules/connect/slice";
 import profileReducer from "@/modules/profile/slice";
+import discoverReducer from "@/modules/discover/slice";
 
 const rootReducer = combineReducers({
   auth: authReducer,
@@ -11,6 +12,7 @@ const rootReducer = combineReducers({
   focus: focusReducer,
   connect: connectReducer,
   profile: profileReducer,
+  discover: discoverReducer,
 });
 
 export default rootReducer;

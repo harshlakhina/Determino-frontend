@@ -13,13 +13,13 @@ import { ForgotPassword, Login, SignUp } from "@/modules/auth";
 import { Onboarding } from "@/modules/onBoarding";
 import { Home, FocusLayout } from "@/modules/home";
 import { Connect } from "@/modules/connect";
-import { Progress } from "@/modules/progress";
 import { Profile } from "@/modules/profile";
 import QuestionDetailPage from "@/modules/connect/quetions/questionDetailPage";
 import GroupChatPage from "@/modules/connect/groups/groupChatPage";
 import DailyGkQuizPage from "@/modules/connect/challenges/dailyGkQuizPage";
 import DailyGkQuizResultPage from "@/modules/connect/challenges/dailyGkQuizResultPage";
 import ChatsPage from "@/modules/chats/page/chatsPage";
+import { Discover } from "@/modules/discover";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -99,7 +99,7 @@ const router = createBrowserRouter([
           },
           {
             path: ROUTES.progress,
-            element: <Progress />,
+            element: <Discover />,
           },
           {
             path: ROUTES.profile,

@@ -17,9 +17,9 @@ const navigationItems = [
     icon: ICONS.usersGroupDuotone,
   },
   {
-    label: STRINGS.bottomNavigation.progress,
+    label: STRINGS.bottomNavigation.discover,
     path: ROUTES.progress,
-    icon: ICONS.chartDuotone,
+    icon: ICONS.discover,
   },
   {
     label: STRINGS.bottomNavigation.profile,
