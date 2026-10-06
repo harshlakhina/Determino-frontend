@@ -48,6 +48,10 @@ export type DiscoverData = {
 
 export type DiscoverCardProps = {
   data: DiscoverData;
+  onAcceptConnection: (connectionId: string) => void;
+  onSendConnection: (receiverId: string) => void;
+  isStatusLoading: boolean;
+  isSendLoading: boolean;
 };
 
 export interface DiscoverListProps {
@@ -77,4 +81,12 @@ export type DiscoverState = {
   discoverData: DiscoverData[];
   discoverError: string | null;
   pagination: number;
+
+  acceptConnectionLoading: Record<string, boolean>;
+  acceptConnectionData: Record<string, boolean>;
+  acceptConnectionError: Record<string, string | null>;
+
+  sendConnectionLoading: Record<string, boolean>;
+  sendConnectionData: Record<string, boolean>;
+  sendConnectionError: Record<string, string | null>;
 };

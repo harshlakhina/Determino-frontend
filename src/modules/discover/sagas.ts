@@ -1,5 +1,8 @@
 import { call, put, takeLatest } from "redux-saga/effects";
 import {
+  acceptConnectionFailure,
+  acceptConnectionRequest,
+  acceptConnectionSuccess,
   allExamsFailure,
   allExamsRequest,
   allExamsSuccess,
@@ -9,6 +12,9 @@ import {
   popularExamFailure,
   popularExamRequest,
   popularExamSuccess,
+  sendConnectionFailure,
+  sendConnectionRequest,
+  sendConnectionSuccess,
 } from "./slice";
 import type { SagaIterator } from "redux-saga";
 import { DISCOVER_ENDPOINTS } from "./endpoints";
@@ -69,8 +75,46 @@ function* handleDiscover(
   }
 }
 
+function* handleAcceptConnectionRequest(
+  action: ReturnType<typeof acceptConnectionRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.patch,
+      DISCOVER_ENDPOINTS.acceptConnectionRequest(action.payload),
+    );
+
+    yield put(acceptConnectionSuccess(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(
+      acceptConnectionFailure({ error: errorMessage, id: action.payload }),
+    );
+  }
+}
+
+function* handleSendConnectionRequest(
+  action: ReturnType<typeof sendConnectionRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.post,
+      DISCOVER_ENDPOINTS.sendConnectionRequest(action.payload),
+    );
+
+    yield put(sendConnectionSuccess(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(
+      sendConnectionFailure({ error: errorMessage, id: action.payload }),
+    );
+  }
+}
+
 export function* discoverSaga() {
   yield takeLatest(popularExamRequest.type, handlePopularExam);
   yield takeLatest(allExamsRequest.type, handleAllExam);
   yield takeLatest(getDiscoverRequest.type, handleDiscover);
+  yield takeLatest(acceptConnectionRequest.type, handleAcceptConnectionRequest);
+  yield takeLatest(sendConnectionRequest.type, handleSendConnectionRequest);
 }

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 import { useFormContext, useWatch } from "react-hook-form";
@@ -18,6 +18,7 @@ import type { DiscoverHeaderProps } from "../types";
 function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const isInitialSearch = useRef(true);
 
   const {
     popularExams,
@@ -51,6 +52,10 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
   }, [selectedExam, dispatch, selectedSort]);
 
   useEffect(() => {
+    if (isInitialSearch.current) {
+      isInitialSearch.current = false;
+      return;
+    }
     const searchValue = search?.trim() ?? "";
 
     setIsSearchTyping(Boolean(searchValue));

@@ -3,7 +3,13 @@ import { Icon } from "@iconify/react";
 import { ICONS } from "@/common/constants/icons";
 import type { DiscoverCardProps } from "../types";
 
-function DiscoverCard({ data }: DiscoverCardProps) {
+function DiscoverCard({
+  data,
+  onAcceptConnection,
+  onSendConnection,
+  isStatusLoading,
+  isSendLoading,
+}: DiscoverCardProps) {
   const connectionButton = {
     NONE: {
       label: "Add as PrepMate",
@@ -26,6 +32,24 @@ function DiscoverCard({ data }: DiscoverCardProps) {
       type: "status",
     },
   } as const;
+
+  const handleConnectionAction = () => {
+    if (data.connection.status === "PENDING_RECEIVED") {
+      const connectionId = data.connection.connectionId;
+
+      if (!connectionId) return;
+
+      onAcceptConnection(connectionId);
+    }
+
+    if (data.connection.status === "NONE") {
+      const receiverId = data.user.id;
+
+      if (!receiverId) return;
+
+      onSendConnection(receiverId);
+    }
+  };
 
   const button = connectionButton[data.connection.status];
 
@@ -108,6 +132,8 @@ function DiscoverCard({ data }: DiscoverCardProps) {
         ) : (
           <button
             type="button"
+            onClick={handleConnectionAction}
+            disabled={isStatusLoading || isSendLoading}
             className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary-600 px-2 text-xs font-semibold text-white transition hover:bg-primary-700"
           >
             <Icon icon={button.icon} className="text-base" />

@@ -1,15 +1,28 @@
 import { Icon } from "@iconify/react";
 
-import { useAppSelector } from "@/common/hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
 import DiscoverCard from "./discoverCard";
 import DiscoverCardShimmer from "../shimmer/discoverCardShimmer";
 import type { DiscoverListProps } from "../types";
+import { acceptConnectionRequest, sendConnectionRequest } from "../slice";
 
 function DiscoverList({ searchTypingLoading }: DiscoverListProps) {
-  const { discoverData, discoverLoading } = useAppSelector(
-    (state) => state.discover,
-  );
+  const dispatch = useAppDispatch();
+  const {
+    discoverData,
+    discoverLoading,
+    acceptConnectionLoading,
+    sendConnectionLoading,
+  } = useAppSelector((state) => state.discover);
+
+  const handleAcceptConnection = (connectionId: string) => {
+    dispatch(acceptConnectionRequest(connectionId));
+  };
+
+  const handleSendConnection = (receiverId: string) => {
+    dispatch(sendConnectionRequest(receiverId));
+  };
 
   const showLoading = searchTypingLoading || discoverLoading;
 
@@ -21,9 +34,29 @@ function DiscoverList({ searchTypingLoading }: DiscoverListProps) {
             <DiscoverCardShimmer key={index} />
           ))
         ) : discoverData.length > 0 ? (
-          discoverData.map((data) => (
-            <DiscoverCard key={data.user.id} data={data} />
-          ))
+          discoverData.map((data) => {
+            const connectionId = data.connection.connectionId;
+            const receiverId = data.user.id;
+
+            const isAcceptLoading = connectionId
+              ? acceptConnectionLoading[connectionId]
+              : false;
+
+            const isSendConnectionLoading = receiverId
+              ? sendConnectionLoading[receiverId]
+              : false;
+
+            return (
+              <DiscoverCard
+                key={data.user.id}
+                data={data}
+                onAcceptConnection={handleAcceptConnection}
+                isStatusLoading={isAcceptLoading}
+                isSendLoading={isSendConnectionLoading}
+                onSendConnection={handleSendConnection}
+              />
+            );
+          })
         ) : (
           <div className="col-span-full flex min-h-[360px] items-center justify-center px-4">
             <div className="flex max-w-lg flex-col items-center text-center">

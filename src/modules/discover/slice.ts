@@ -19,6 +19,14 @@ const initialState: DiscoverState = {
   discoverData: [],
   discoverError: null,
   pagination: 0,
+
+  acceptConnectionLoading: {},
+  acceptConnectionData: {},
+  acceptConnectionError: {},
+
+  sendConnectionLoading: {},
+  sendConnectionData: {},
+  sendConnectionError: {},
 };
 
 const discoverSlice = createSlice({
@@ -70,6 +78,86 @@ const discoverSlice = createSlice({
       state.discoverLoading = false;
       state.discoverError = action.payload;
     },
+
+    acceptConnectionRequest: (state, action: PayloadAction<string>) => {
+      const connectionId = action.payload;
+
+      state.acceptConnectionLoading[connectionId] = true;
+
+      const user = state.discoverData.find(
+        (data) => data.connection.connectionId === connectionId,
+      );
+
+      if (user) {
+        user.connection.status = "ACCEPTED";
+      }
+
+      state.acceptConnectionError[connectionId] = null;
+    },
+    acceptConnectionSuccess: (state, action: PayloadAction<string>) => {
+      const connectionId = action.payload;
+
+      state.acceptConnectionLoading[connectionId] = false;
+      state.acceptConnectionError[connectionId] = null;
+    },
+    acceptConnectionFailure: (
+      state,
+      action: PayloadAction<{ id: string; error: string }>,
+    ) => {
+      const connectionId = action.payload.id;
+
+      state.acceptConnectionLoading[connectionId] = false;
+
+      const user = state.discoverData.find(
+        (data) => data.connection.connectionId === connectionId,
+      );
+
+      if (user) {
+        user.connection.status = "PENDING_RECEIVED";
+      }
+
+      state.acceptConnectionError[connectionId] = action.payload.error;
+    },
+
+    sendConnectionRequest: (state, action: PayloadAction<string>) => {
+      const receiverId = action.payload;
+
+      state.sendConnectionLoading[receiverId] = true;
+      state.sendConnectionError[receiverId] = null;
+
+      const receiver = state.discoverData.find(
+        (data) => data.user.id === receiverId,
+      );
+
+      if (receiver) {
+        receiver.connection.status = "PENDING_SENT";
+      }
+    },
+
+    sendConnectionSuccess: (state, action: PayloadAction<string>) => {
+      const receiverId = action.payload;
+
+      state.sendConnectionLoading[receiverId] = false;
+      state.sendConnectionError[receiverId] = null;
+    },
+
+    sendConnectionFailure: (
+      state,
+      action: PayloadAction<{ id: string; error: string }>,
+    ) => {
+      const receiverId = action.payload.id;
+
+      state.sendConnectionLoading[receiverId] = false;
+      state.sendConnectionError[receiverId] = action.payload.error;
+
+      const receiver = state.discoverData.find(
+        (data) => data.user.id === receiverId,
+      );
+
+      if (receiver) {
+        receiver.connection.status = "NONE";
+      }
+    },
   },
 });
 
@@ -83,5 +171,11 @@ export const {
   getDiscoverRequest,
   getDiscoverSuccess,
   getDiscoverFailure,
+  acceptConnectionRequest,
+  acceptConnectionSuccess,
+  acceptConnectionFailure,
+  sendConnectionRequest,
+  sendConnectionSuccess,
+  sendConnectionFailure,
 } = discoverSlice.actions;
 export default discoverSlice.reducer;

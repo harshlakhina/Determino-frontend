@@ -4,7 +4,7 @@ import DiscoverHeader from "../components/discoverHeader";
 import DiscoverList from "../components/discoverList";
 import { useEffect, useState } from "react";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
-import { getDiscoverRequest, popularExamRequest } from "../slice";
+import { popularExamRequest } from "../slice";
 
 function Discover() {
   const methods = useForm();
@@ -13,7 +13,6 @@ function Discover() {
 
   useEffect(() => {
     dispatch(popularExamRequest());
-    dispatch(getDiscoverRequest());
   }, []);
 
   return (
