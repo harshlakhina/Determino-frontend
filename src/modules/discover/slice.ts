@@ -4,6 +4,7 @@ import type {
   DiscoverRequestPayload,
   DiscoverState,
   ExamOption,
+  LoadMoreDiscoverSuccessPayload,
 } from "./types";
 
 const initialState: DiscoverState = {
@@ -18,7 +19,13 @@ const initialState: DiscoverState = {
   discoverLoading: false,
   discoverData: [],
   discoverError: null,
-  pagination: 0,
+  discoverPagination: {
+    page: 1,
+    limit: 10,
+    hasMore: true,
+    totalData: 0,
+    loadMoreLoading: false,
+  },
 
   acceptConnectionLoading: {},
   acceptConnectionData: {},
@@ -68,14 +75,45 @@ const discoverSlice = createSlice({
     },
     getDiscoverSuccess: (
       state,
-      action: PayloadAction<{ data: DiscoverData[]; pagination: number }>,
+      action: PayloadAction<{ data: DiscoverData[]; totalLength: number }>,
     ) => {
       state.discoverLoading = false;
       state.discoverData = action.payload.data;
-      state.pagination = action.payload.pagination;
+      state.discoverPagination.totalData = action.payload.totalLength;
+
+      state.discoverPagination.page = 1;
+      state.discoverPagination.hasMore =
+        action.payload.data.length === state.discoverPagination.limit;
     },
     getDiscoverFailure: (state, action: PayloadAction<string>) => {
       state.discoverLoading = false;
+      state.discoverError = action.payload;
+    },
+
+    loadMoreDiscoverRequest: (
+      state,
+      _action: PayloadAction<DiscoverRequestPayload | undefined>,
+    ) => {
+      state.discoverPagination.loadMoreLoading = true;
+      state.discoverError = null;
+    },
+
+    loadMoreDiscoverSuccess: (
+      state,
+      action: PayloadAction<LoadMoreDiscoverSuccessPayload>,
+    ) => {
+      state.discoverPagination.loadMoreLoading = false;
+
+      state.discoverData = [...state.discoverData, ...action.payload.data];
+
+      state.discoverPagination.page = action.payload.page;
+
+      state.discoverPagination.hasMore =
+        action.payload.data.length === state.discoverPagination.limit;
+    },
+
+    loadMoreDiscoverFailure: (state, action: PayloadAction<string>) => {
+      state.discoverPagination.loadMoreLoading = false;
       state.discoverError = action.payload;
     },
 
@@ -171,6 +209,9 @@ export const {
   getDiscoverRequest,
   getDiscoverSuccess,
   getDiscoverFailure,
+  loadMoreDiscoverRequest,
+  loadMoreDiscoverSuccess,
+  loadMoreDiscoverFailure,
   acceptConnectionRequest,
   acceptConnectionSuccess,
   acceptConnectionFailure,

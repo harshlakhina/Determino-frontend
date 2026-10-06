@@ -25,7 +25,7 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
     popularExamLoading,
     allExams,
     allExamLoading,
-    pagination,
+    discoverPagination,
   } = useAppSelector((state) => state.discover);
 
   const { control, setValue } = useFormContext();
@@ -243,7 +243,7 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
         {/* Results + Sort */}
         <div className="mt-5 flex items-center justify-between">
           <p className="text-sm font-semibold text-text-secondary">
-            {pagination} aspirants found
+            {discoverPagination.totalData} aspirants found
           </p>
 
           <div className="flex items-center gap-2">

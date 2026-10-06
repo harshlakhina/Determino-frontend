@@ -66,6 +66,21 @@ export type DiscoverRequestPayload = {
   examId?: string;
   sort?: string;
   search?: string;
+  page?: number;
+  limit?: number;
+};
+
+export interface PaginationState {
+  page: number;
+  limit: number;
+  hasMore: boolean;
+  loadMoreLoading: boolean;
+  totalData: number;
+}
+
+export type LoadMoreDiscoverSuccessPayload = {
+  data: DiscoverData[];
+  page: number;
 };
 
 export type DiscoverState = {
@@ -80,7 +95,7 @@ export type DiscoverState = {
   discoverLoading: boolean;
   discoverData: DiscoverData[];
   discoverError: string | null;
-  pagination: number;
+  discoverPagination: PaginationState;
 
   acceptConnectionLoading: Record<string, boolean>;
   acceptConnectionData: Record<string, boolean>;

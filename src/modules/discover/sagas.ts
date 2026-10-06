@@ -1,4 +1,4 @@
-import { call, put, takeLatest } from "redux-saga/effects";
+import { call, put, takeLatest, takeLeading } from "redux-saga/effects";
 import {
   acceptConnectionFailure,
   acceptConnectionRequest,
@@ -9,6 +9,9 @@ import {
   getDiscoverFailure,
   getDiscoverRequest,
   getDiscoverSuccess,
+  loadMoreDiscoverFailure,
+  loadMoreDiscoverRequest,
+  loadMoreDiscoverSuccess,
   popularExamFailure,
   popularExamRequest,
   popularExamSuccess,
@@ -60,18 +63,54 @@ function* handleDiscover(
     if (sort) params.sort = sort;
     if (search) params.search = search;
 
+    params.page = String(1);
+    params.limit = String(10);
+
     const response = yield call(api.get, DISCOVER_ENDPOINTS.getDiscover, {
       params,
     });
     yield put(
       getDiscoverSuccess({
         data: response.data.data,
-        pagination: response.data.pagination.total,
+        totalLength: response.data.pagination.total,
       }),
     );
   } catch (error) {
     const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
     yield put(getDiscoverFailure(errorMessage));
+  }
+}
+
+function* handleLoadMoreDiscover(
+  action: ReturnType<typeof loadMoreDiscoverRequest>,
+): SagaIterator {
+  try {
+    const params: Record<string, string> = {};
+
+    const examId = action.payload?.examId;
+    const sort = action.payload?.sort;
+    const search = action.payload?.search;
+
+    if (examId) params.examId = examId;
+    if (sort) params.sort = sort;
+    if (search) params.search = search;
+
+    if (action.payload?.page) params.page = String(action.payload.page);
+    if (action.payload?.limit) params.limit = String(action.payload.limit);
+
+    const response = yield call(api.get, DISCOVER_ENDPOINTS.getDiscover, {
+      params,
+    });
+
+    yield put(
+      loadMoreDiscoverSuccess({
+        data: response.data.data,
+        page: action.payload?.page ?? 1,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Wentt Wrong");
+    yield put(loadMoreDiscoverFailure(errorMessage));
   }
 }
 
@@ -115,6 +154,7 @@ export function* discoverSaga() {
   yield takeLatest(popularExamRequest.type, handlePopularExam);
   yield takeLatest(allExamsRequest.type, handleAllExam);
   yield takeLatest(getDiscoverRequest.type, handleDiscover);
+  yield takeLatest(loadMoreDiscoverRequest.type, handleLoadMoreDiscover);
   yield takeLatest(acceptConnectionRequest.type, handleAcceptConnectionRequest);
   yield takeLatest(sendConnectionRequest.type, handleSendConnectionRequest);
 }
