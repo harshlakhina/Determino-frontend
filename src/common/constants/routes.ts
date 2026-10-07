@@ -47,6 +47,7 @@ export const ROUTES = {
   // ─────────────────────────────────────────────
   discover: "/discover",
   profile: "/profile",
+  publicProfile: "/profile/:userId",
 
   // Messages
   messages: "/messages",

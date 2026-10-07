@@ -13,7 +13,7 @@ import { ForgotPassword, Login, SignUp } from "@/modules/auth";
 import { Onboarding } from "@/modules/onBoarding";
 import { Home, FocusLayout } from "@/modules/home";
 import { Connect } from "@/modules/connect";
-import { Profile } from "@/modules/profile";
+import { Profile, PublicProfile } from "@/modules/profile";
 import QuestionDetailPage from "@/modules/connect/quetions/questionDetailPage";
 import GroupChatPage from "@/modules/connect/groups/groupChatPage";
 import DailyGkQuizPage from "@/modules/connect/challenges/dailyGkQuizPage";
@@ -104,6 +104,10 @@ const router = createBrowserRouter([
           {
             path: ROUTES.profile,
             element: <Profile />,
+          },
+          {
+            path: ROUTES.publicProfile,
+            element: <PublicProfile />,
           },
           {
             path: ROUTES.messages,

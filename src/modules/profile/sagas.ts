@@ -24,11 +24,17 @@ import {
   getProfileFailure,
   getProfileRequest,
   getProfileSuccess,
+  getPublicProfileFailure,
+  getPublicProfileRequest,
+  getPublicProfileSuccess,
   loadMorePrepmatesFailure,
   loadMorePrepmatesRequest,
   loadMorePrepmatesSuccess,
   removeDeclineRequest,
   removePendingRequest,
+  sendConnectionRequest,
+  sendConnectionRequestFailure,
+  sendConnectionRequestSuccess,
   updateProfileFailure,
   updateProfileRequest,
   updateProfileSuccess,
@@ -46,6 +52,21 @@ function* handleGetProfile(): SagaIterator {
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
     yield put(getProfileFailure(errorMessage));
+  }
+}
+
+function* handleGetPublicProfile(
+  action: ReturnType<typeof getPublicProfileRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      PROFILE_ENDPOINTS.publicProfile(action.payload),
+    );
+    yield put(getPublicProfileSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(getPublicProfileFailure(errorMessage));
   }
 }
 
@@ -191,6 +212,29 @@ function* handleAcceptConnectionRequest(
     errorToast("Something Went Wrong");
   }
 }
+function* handleSendConnectionRequest(
+  action: ReturnType<typeof sendConnectionRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.post,
+      PROFILE_ENDPOINTS.sendConnectionRequest(action.payload),
+    );
+
+    yield put(sendConnectionRequestSuccess(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+
+    yield put(
+      sendConnectionRequestFailure({
+        error: errorMessage,
+        id: action.payload,
+      }),
+    );
+
+    errorToast("Something Went Wrong");
+  }
+}
 
 function* handleDeclineConnectionRequest(
   action: ReturnType<typeof declineConnectionRequest>,
@@ -246,6 +290,7 @@ function* handleGetAllFriends(
 
 export function* profileSaga() {
   yield takeLatest(getProfileRequest.type, handleGetProfile);
+  yield takeLatest(getPublicProfileRequest.type, handleGetPublicProfile);
   yield takeLatest(updateProfileRequest.type, handleUpdateProfile);
   yield takeLatest(avatarUploadRequest.type, handleUploadAvatar);
   yield takeEvery(avatarUploadConfirmRequest.type, handleUploadAvatarConfirm);
@@ -256,6 +301,7 @@ export function* profileSaga() {
     handleGetAllPendingRequests,
   );
   yield takeLatest(acceptConnectionRequest.type, handleAcceptConnectionRequest);
+  yield takeLatest(sendConnectionRequest.type, handleSendConnectionRequest);
   yield takeLatest(
     declineConnectionRequest.type,
     handleDeclineConnectionRequest,

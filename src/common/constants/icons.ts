@@ -47,6 +47,7 @@ export const ICONS = {
   clockLinear: "solar:clock-circle-linear",
   arrowUpLinear: "solar:alt-arrow-up-linear",
   arrowDownLinear: "solar:alt-arrow-down-linear",
+  gallery: "solar:gallery-outline",
   chevronDown: "mdi:chevron-down",
   quoteLeft: "mingcute:quote-left-fill",
   moon: "solar:moon-outline",

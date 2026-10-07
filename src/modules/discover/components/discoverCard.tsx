@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 
 import { ICONS } from "@/common/constants/icons";
 import type { DiscoverCardProps } from "../types";
+import { useNavigate } from "react-router-dom";
 
 function DiscoverCard({
   data,
@@ -10,6 +11,7 @@ function DiscoverCard({
   isStatusLoading,
   isSendLoading,
 }: DiscoverCardProps) {
+  const navigate = useNavigate();
   const connectionButton = {
     NONE: {
       label: "Add as PrepMate",
@@ -112,6 +114,7 @@ function DiscoverCard({
       <div className="mt-3 flex gap-2">
         <button
           type="button"
+          onClick={() => navigate(`/profile/${data.user.id}`)}
           className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border-light bg-background-card px-2 text-xs font-semibold text-text-secondary transition hover:bg-background-secondary"
         >
           <Icon icon="mdi:eye-outline" className="text-base" />

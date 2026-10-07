@@ -8,6 +8,7 @@ import type {
   PrepMate,
   ProfileData,
   ProfileState,
+  PublicProfileData,
   UpdateProfileData,
   UploadAvatar,
   UploadAvatarConfirmRequest,
@@ -18,6 +19,10 @@ const initialState: ProfileState = {
   profile: null,
   profileLoading: false,
   profileError: null,
+
+  publicProfile: null,
+  publicProfileLoading: false,
+  publicProfileError: null,
 
   updateProfileLoading: false,
   updateProfileError: null,
@@ -49,6 +54,10 @@ const initialState: ProfileState = {
   declineConnectionData: {},
   declineConnectionError: {},
 
+  sendConnectionRequestLoading: {},
+  sendConnectionRequestData: {},
+  sendConnectionRequestError: {},
+
   friends: [],
   friendsLoading: false,
   friendsLoadingMore: false,
@@ -73,6 +82,22 @@ const profileSlice = createSlice({
     getProfileFailure: (state, action: PayloadAction<string>) => {
       state.profileLoading = false;
       state.profileError = action.payload;
+    },
+
+    getPublicProfileRequest: (state, _action: PayloadAction<string>) => {
+      state.publicProfileLoading = true;
+      state.publicProfileError = null;
+    },
+    getPublicProfileSuccess: (
+      state,
+      action: PayloadAction<PublicProfileData>,
+    ) => {
+      state.publicProfileLoading = false;
+      state.publicProfile = action.payload;
+    },
+    getPublicProfileFailure: (state, action: PayloadAction<string>) => {
+      state.publicProfileLoading = false;
+      state.publicProfileError = action.payload;
     },
 
     // Update Profile
@@ -220,6 +245,38 @@ const profileSlice = createSlice({
       state.acceptConnectionLoading[action.payload.id] = false;
       state.acceptConnectionError[action.payload.id] = action.payload.error;
     },
+
+    sendConnectionRequest: (state, action: PayloadAction<string>) => {
+      const userId = action.payload;
+
+      state.sendConnectionRequestLoading[userId] = true;
+      state.sendConnectionRequestError[userId] = null;
+
+      if (state.publicProfile?.id === userId) {
+        state.publicProfile.connection.status = "PENDING_SENT";
+      }
+    },
+
+    sendConnectionRequestSuccess: (state, action: PayloadAction<string>) => {
+      const userId = action.payload;
+
+      state.sendConnectionRequestLoading[userId] = false;
+      state.sendConnectionRequestData[userId] = true;
+    },
+
+    sendConnectionRequestFailure: (
+      state,
+      action: PayloadAction<{ error: string; id: string }>,
+    ) => {
+      const userId = action.payload.id;
+
+      state.sendConnectionRequestLoading[userId] = false;
+      state.sendConnectionRequestError[userId] = action.payload.error;
+
+      if (state.publicProfile?.id === userId) {
+        state.publicProfile.connection.status = "NONE";
+      }
+    },
     removePendingRequest: (state, action: PayloadAction<string>) => {
       const connectionId = action.payload;
 
@@ -328,6 +385,9 @@ export const {
   getProfileRequest,
   getProfileSuccess,
   getProfileFailure,
+  getPublicProfileRequest,
+  getPublicProfileSuccess,
+  getPublicProfileFailure,
   updateProfileRequest,
   updateProfileSuccess,
   updateProfileFailure,
@@ -349,6 +409,9 @@ export const {
   acceptConnectionRequest,
   acceptConnectionSuccess,
   acceptConnectionFaliure,
+  sendConnectionRequest,
+  sendConnectionRequestSuccess,
+  sendConnectionRequestFailure,
   removePendingRequest,
   declineConnectionRequest,
   declineConnectionSuccess,

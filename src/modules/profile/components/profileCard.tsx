@@ -52,10 +52,9 @@ function ProfileCard({ onEditProfile, profile }: ProfileHeaderProps) {
             <button
               type="button"
               onClick={onEditProfile}
-              className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-primary-600 px-5 py-2.5 text-sm font-semibold text-primary-600 transition hover:bg-primary-50 sm:w-fit"
+              className="w-full shrink-0 text-sm font-semibold text-primary-600  sm:w-fit"
             >
               <Icon icon={ICONS.edit} className="text-base" />
-              Edit profile
             </button>
           </div>
 

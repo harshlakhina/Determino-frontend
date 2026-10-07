@@ -218,10 +218,46 @@ export interface ChatWindowComponentProps {
   selectedConversationId: string | null;
 }
 
+export interface PublicProfileData {
+  id: string;
+  createdAt: string;
+  profile: {
+    firstName: string;
+    lastName: string;
+    role: string;
+    bio: string | null;
+    avatar: string | null;
+    exam: {
+      id: string;
+      name: string;
+    } | null;
+  };
+  stats: {
+    totalStudyMinutes: number;
+    totalPosts: number;
+    totalDoubts: number;
+    totalPrepMates: number;
+  };
+  connection: {
+    status: string;
+    connectionId: string;
+  };
+}
+
+export interface PublicProfileCardProps {
+  publicProfile: PublicProfileData;
+  isLoading?: boolean;
+  onAddPrepMate?: () => void;
+}
+
 export interface ProfileState {
   profile: ProfileData | null;
   profileLoading: boolean;
   profileError: string | null;
+
+  publicProfile: PublicProfileData | null;
+  publicProfileLoading: boolean;
+  publicProfileError: string | null;
 
   updateProfileLoading: boolean;
   updateProfileError: string | null;
@@ -252,6 +288,10 @@ export interface ProfileState {
   declineConnectionLoading: Record<string, boolean>;
   declineConnectionData: Record<string, boolean>;
   declineConnectionError: Record<string, string | null>;
+
+  sendConnectionRequestLoading: Record<string, boolean>;
+  sendConnectionRequestData: Record<string, boolean>;
+  sendConnectionRequestError: Record<string, string | null>;
 
   friends: FriendsData[];
   friendsLoading: boolean;
