@@ -330,7 +330,7 @@ export type ConnectState = {
 
   //Questions
   createQuestionLoading: boolean;
-  createQuestionData: Questions | null;
+  createQuestionData: boolean;
   createQuestionError: string | null;
 
   getAllQuestionsLoading: boolean;

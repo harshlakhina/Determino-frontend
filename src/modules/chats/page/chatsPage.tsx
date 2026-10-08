@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import ChatSidebar from "../components/chatSidebar";
 import ChatWindow from "../components/chatWindow";
 import MessageHeader from "../components/messageHeader";
+
 import { useChatSocket } from "@/common/hooks/useChatSocket";
 import { useFriends } from "../hooks/useFriends";
 import { useChatMessage } from "../hooks/useChatMessage";
@@ -11,7 +13,10 @@ import type { ChatFormValues } from "../types";
 
 function ChatsPage() {
   const methods = useForm<ChatFormValues>();
+  const navigate = useNavigate();
+
   const { handleSubmit } = methods;
+
   useChatSocket();
 
   const {
@@ -28,6 +33,14 @@ function ChatsPage() {
     string | null
   >(null);
 
+  const handleBack = () => {
+    navigate(-1);
+  };
+
+  const handleSelectConversation = (conversationId: string) => {
+    setSelectedConversationId(conversationId);
+  };
+
   const onSubmit = (data: ChatFormValues) => {
     if (!selectedConversationId) {
       return;
@@ -36,6 +49,7 @@ function ChatsPage() {
     sendMessage(selectedConversationId, data.content);
     methods.reset();
   };
+
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -43,20 +57,48 @@ function ChatsPage() {
           <MessageHeader />
 
           <div className="flex min-h-0 flex-1">
-            <ChatSidebar
-              selectedConversationId={selectedConversationId}
-              onSelectConversation={setSelectedConversationId}
-              isLoading={friendsLoading}
-              friends={friends}
-              hasMore={friendsHasMore}
-              isLoadingMore={friendsLoadingMore}
-              onLoadMore={handleLoadMoreFriends}
-            />
+            {/* Desktop Chat Sidebar */}
+            <div className="hidden min-h-0 md:flex">
+              <ChatSidebar
+                selectedConversationId={selectedConversationId}
+                onSelectConversation={handleSelectConversation}
+                isLoading={friendsLoading}
+                friends={friends}
+                hasMore={friendsHasMore}
+                isLoadingMore={friendsLoadingMore}
+                onLoadMore={handleLoadMoreFriends}
+                onBack={handleBack}
+              />
+            </div>
 
-            <ChatWindow
-              selectedConversationId={selectedConversationId}
-              friends={friends}
-            />
+            {/* Mobile Chat Sidebar */}
+            {!selectedConversationId && (
+              <div className="flex min-h-0 w-full md:hidden">
+                <ChatSidebar
+                  selectedConversationId={selectedConversationId}
+                  onSelectConversation={handleSelectConversation}
+                  isLoading={friendsLoading}
+                  friends={friends}
+                  hasMore={friendsHasMore}
+                  isLoadingMore={friendsLoadingMore}
+                  onLoadMore={handleLoadMoreFriends}
+                  onBack={handleBack}
+                />
+              </div>
+            )}
+
+            {/* Chat Window */}
+            <div
+              className={`min-h-0 min-w-0 flex-1 ${
+                !selectedConversationId ? "hidden md:flex" : "flex"
+              }`}
+            >
+              <ChatWindow
+                selectedConversationId={selectedConversationId}
+                friends={friends}
+                onBack={() => setSelectedConversationId(null)}
+              />
+            </div>
           </div>
         </div>
       </form>

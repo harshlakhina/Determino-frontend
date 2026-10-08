@@ -2,8 +2,11 @@ import { ICONS } from "@/common/constants/icons";
 import { IMAGES } from "@/common/constants/images";
 import { STRINGS } from "@/common/constants/string";
 import { Icon } from "@iconify/react";
+import { ROUTES } from "../constants/routes";
+import { useNavigate } from "react-router-dom";
 
 function ProtectedHeader() {
+  const navigate = useNavigate();
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-background/70 px-4 py-3 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between">
@@ -31,6 +34,7 @@ function ProtectedHeader() {
 
           <button
             type="button"
+            onClick={() => navigate(ROUTES.messages)}
             className="relative flex h-10 w-10 items-center justify-center rounded-full text-text-primary transition hover:bg-primary-50"
           >
             <Icon icon={ICONS.message} className="text-xl" />

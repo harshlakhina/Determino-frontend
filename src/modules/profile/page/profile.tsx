@@ -208,7 +208,7 @@ function Profile() {
               onViewAll={() => setPrepMatesOpen(true)}
             />
 
-            <ProfileAboutCard />
+            <ProfileAboutCard profileData={profile} />
 
             <ProfileAccountCard
               onSettings={() => setIsSettingsDialogOpen(true)}

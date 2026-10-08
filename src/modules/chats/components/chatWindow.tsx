@@ -16,11 +16,15 @@ import ChatMessages from "@/modules/connect/groups/chatMessage";
 import type { ChatMessage, TypingUserData } from "@/modules/connect";
 import StudyCreatorTyping from "@/modules/connect/groups/studyCreatorTyping";
 import { markConversationReadRequest } from "@/modules/profile/slice";
+import { useNavigate } from "react-router-dom";
 
 function ChatWindow({
   selectedConversationId,
   friends,
+  onBack,
 }: ChatWindowComponentProps) {
+  const navigate = useNavigate();
+
   const dispatch = useAppDispatch();
   const [isOtherUserTyping, setIsOtherUserTyping] = useState(false);
 
@@ -365,6 +369,14 @@ function ChatWindow({
     return (
       <div className="flex shrink-0 items-center justify-between border-b border-border-light bg-white px-4 py-3">
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Back to conversations"
+            className="flex size-8 shrink-0 items-center justify-center rounded-lg text-text-secondary transition hover:bg-primary-50 hover:text-primary-600 md:hidden"
+          >
+            <Icon icon="lucide:arrow-left" className="text-lg" />
+          </button>
           <div className="h-9 w-9 overflow-hidden rounded-full bg-primary-100">
             {friend.user.avatar ? (
               <img
@@ -388,7 +400,8 @@ function ChatWindow({
 
         <button
           type="button"
-          className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary-600 hover:bg-primary-50"
+          onClick={() => navigate(`/profile/${friend.user.id}`)}
+          className="hidden rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary-600 hover:bg-primary-50 sm:block"
         >
           View profile
         </button>

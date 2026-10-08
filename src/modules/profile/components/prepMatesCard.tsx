@@ -1,6 +1,8 @@
+import { useNavigate } from "react-router-dom";
 import type { PrepMatesCardProps } from "../types";
 
 function PrepMatesCard({ prepMates, onViewAll }: PrepMatesCardProps) {
+  const navigate = useNavigate();
   // Show only first 2 as detailed cards
   const visiblePrepMates = prepMates.slice(0, 2);
 
@@ -70,6 +72,7 @@ function PrepMatesCard({ prepMates, onViewAll }: PrepMatesCardProps) {
 
             <button
               type="button"
+              onClick={() => navigate(`/profile/${mate.user.id}`)}
               className="shrink-0 text-[12px] font-semibold text-primary-600 transition hover:text-primary-700"
             >
               View profile

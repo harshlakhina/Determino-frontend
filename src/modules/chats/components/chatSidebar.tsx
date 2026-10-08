@@ -17,6 +17,7 @@ function ChatSidebar({
   hasMore,
   isLoadingMore,
   onLoadMore,
+  onBack,
 }: ChatSidebarProps) {
   const disapatch = useAppDispatch();
   const [activeTab, setActiveTab] = useState<"all" | "unread">("all");
@@ -68,22 +69,45 @@ function ChatSidebar({
   }
 
   return (
-    <aside className="hidden min-h-0 shrink-0 flex-col border-r border-border-light bg-background-primary md:flex md:w-72 lg:w-[300px]">
+    <aside className="flex min-h-0 w-full shrink-0 flex-col border-r border-border-light bg-background-primary md:w-72 lg:w-[300px]">
+      {" "}
       {/* Header */}
       <div className="shrink-0 px-4 pt-4">
-        <div className="flex flex-col gap-1.5">
-          <h2 className="text-xl font-bold text-text-primary">Messages</h2>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Go back"
+            className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary-100 bg-primary-50 text-primary-600 transition-all duration-200 hover:bg-primary-100 active:scale-95"
+          >
+            <Icon icon="lucide:arrow-left" className="text-lg" />
+          </button>
 
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold leading-tight text-text-primary">
+              Messages
+            </h2>
+
+            <p className="mt-0.5 text-[11px] text-text-secondary">
+              Your conversations
+            </p>
+          </div>
+        </div>
+
+        {/* Search */}
+        <div className="mt-4">
           <RHFTextField
             name="search"
-            placeholder="Search messages"
-            leftIcon={<Icon icon="lucide:search" className="text-gray-500" />}
-            className="rounded-xl border-0 bg-gray-100 py-1.5 pl-9 pr-3 text-sm focus:border-0 focus:ring-0"
+            placeholder="Search conversations..."
+            leftIcon={
+              <Icon icon="lucide:search" className="text-primary-500" />
+            }
+            className="rounded-xl border border-border-light bg-background-secondary py-2 pl-10 pr-3 text-sm transition-all placeholder:text-text-secondary focus:border-primary-300 focus:bg-background-card focus:ring-2 focus:ring-primary-100"
           />
         </div>
 
         {/* Tabs */}
-        <div className="mt-2.5 flex gap-4 border-b border-border-light">
+        <div className="mt-4 flex items-center gap-5 border-b border-border-light">
           {(["all", "unread"] as const).map((tab) => {
             const isActive = tab === activeTab;
 
@@ -92,10 +116,10 @@ function ChatSidebar({
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`-mb-px border-b-2 pb-1.5 text-xs font-semibold capitalize transition-colors ${
+                className={`relative -mb-px px-1 pb-2.5 text-xs font-semibold capitalize transition-colors ${
                   isActive
-                    ? "border-primary-600 text-primary-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700"
+                    ? "text-primary-600"
+                    : "text-text-secondary hover:text-text-primary"
                 }`}
               >
                 {tab}
@@ -104,7 +128,6 @@ function ChatSidebar({
           })}
         </div>
       </div>
-
       {/* Conversation List */}
       <ul
         ref={conversationListRef}

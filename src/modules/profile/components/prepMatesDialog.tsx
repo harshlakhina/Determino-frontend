@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 
 import Dialog from "@/common/components/dialog";
 import type { PrepMatesDialogProps } from "../types";
+import { useNavigate } from "react-router-dom";
 
 function PrepMatesDialog({
   open,
@@ -11,6 +12,7 @@ function PrepMatesDialog({
   hasMore,
   onLoadMore,
 }: PrepMatesDialogProps) {
+  const navigate = useNavigate();
   const handlePrepMatesScroll = (event: React.UIEvent<HTMLDivElement>) => {
     const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
 
@@ -114,6 +116,7 @@ function PrepMatesDialog({
                 {/* Action */}
                 <button
                   type="button"
+                  onClick={() => navigate(`/profile/${mate.user.id}`)}
                   className="shrink-0 text-sm font-semibold text-primary-600 transition hover:text-primary-700"
                 >
                   View profile

@@ -9,10 +9,11 @@ import type {
 import CreateQuestionDialogHeader from "./createQuestionDialogHeader";
 import CreateQuestionDialogFooter from "./createQuestionDialogFooter";
 import CreateQuestionTags from "./createQuestionTags";
-import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { createQuestionRequest } from "../slice";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { creatQuestionSchema } from "../utils";
+import { useEffect } from "react";
 
 function CreateQuestionDialog({ open, onClose }: CreateQuestionDialogProps) {
   const methods = useForm<CreateQuestionFormValues>({
@@ -24,11 +25,26 @@ function CreateQuestionDialog({ open, onClose }: CreateQuestionDialogProps) {
 
     resolver: yupResolver(creatQuestionSchema),
   });
+  const { createQuestionData } = useAppSelector((state) => state.connect);
 
   const dispatch = useAppDispatch();
 
   const { handleSubmit, watch } = methods;
   const hashtags = watch("hashtags");
+
+  const resetForm = () => {
+    methods.reset({
+      title: "",
+      content: "",
+      hashtags: [],
+    });
+  };
+
+  useEffect(() => {
+    if (createQuestionData) {
+      resetForm();
+    }
+  }, [createQuestionData]);
 
   const onSubmit = (data: CreateQuestionFormValues) => {
     const { title, content, hashtags } = data;

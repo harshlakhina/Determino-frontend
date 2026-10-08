@@ -94,7 +94,7 @@ const initialState: ConnectState = {
   },
 
   createQuestionLoading: false,
-  createQuestionData: null,
+  createQuestionData: false,
   createQuestionError: null,
 
   getAllQuestionsLoading: false,
@@ -636,6 +636,7 @@ const connectSlice = createSlice({
     ) => {
       state.createQuestionLoading = true;
       state.createQuestionError = null;
+      state.createQuestionData = false;
 
       const tempQuestion: Questions = {
         id: `temp-${Date.now()}`,
@@ -670,6 +671,7 @@ const connectSlice = createSlice({
     createQuestionSuccess: (state, action: PayloadAction<Questions>) => {
       state.createQuestionLoading = false;
       state.createQuestionError = null;
+      state.createQuestionData = true;
 
       const tempQuestionIndex = state.getAllQuestionsData.findIndex(
         (question) => question.isPending,
@@ -685,6 +687,7 @@ const connectSlice = createSlice({
     createQuestionFailure: (state, action: PayloadAction<string>) => {
       state.createQuestionLoading = false;
       state.createQuestionError = action.payload;
+      state.createQuestionData = false;
 
       state.getAllQuestionsData = state.getAllQuestionsData.filter(
         (question) => question.isPending === false,

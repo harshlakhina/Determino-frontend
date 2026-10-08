@@ -178,6 +178,7 @@ export type ChatSidebarProps = {
   hasMore: boolean;
   isLoadingMore: boolean;
   onLoadMore: () => void;
+  onBack: () => void;
 };
 
 export interface FriendsData {
@@ -216,6 +217,7 @@ export type GetDirectChatsRequest = {
 export interface ChatWindowComponentProps {
   friends: FriendsData[];
   selectedConversationId: string | null;
+  onBack:()=>void
 }
 
 export interface PublicProfileData {
@@ -249,6 +251,10 @@ export interface PublicProfileCardProps {
   isLoading?: boolean;
   onAddPrepMate?: () => void;
 }
+
+export type ProfileAboutCardProps = {
+  profileData: ProfileData;
+};
 
 export interface ProfileState {
   profile: ProfileData | null;
