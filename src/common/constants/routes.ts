@@ -51,4 +51,7 @@ export const ROUTES = {
 
   // Messages
   messages: "/messages",
+
+  // Error Routes
+  tooManyRequests: "/too-many-requests",
 } as const;

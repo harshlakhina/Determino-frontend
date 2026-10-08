@@ -21,6 +21,7 @@ import DailyGkQuizResultPage from "@/modules/connect/challenges/dailyGkQuizResul
 import ChatsPage from "@/modules/chats/page/chatsPage";
 import { Discover } from "@/modules/discover";
 import NotFoundPage from "@/common/components/404";
+import TooManyRequest from "@/common/components/429";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -119,6 +120,13 @@ const router = createBrowserRouter([
     ],
   },
 
+  // Error Pages
+  {
+    path: ROUTES.tooManyRequests,
+    element: <TooManyRequest />,
+  },
+
+  // 404
   {
     path: "*",
     element: <NotFoundPage />,
