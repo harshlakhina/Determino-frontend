@@ -15,7 +15,7 @@ const loginContent = STRINGS.auth.login;
 function Login() {
   const dispatch = useAppDispatch();
 
-  const { loading } = useAppSelector((state) => state.auth);
+  const { loading,googleAuthLoading } = useAppSelector((state) => state.auth);
 
   const formMethods = useForm<LoginFormValues>({
     resolver: yupResolver(loginSchema),
@@ -41,6 +41,7 @@ function Login() {
             content={loginContent.form}
             onSubmit={handleSubmit(handleLogin)}
             loading={loading}
+            googleAuthLoading={googleAuthLoading}
           />
         </section>
       </main>

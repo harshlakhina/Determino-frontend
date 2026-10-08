@@ -32,6 +32,8 @@ export type AuthVerification = {
 export type AuthState = {
   user: AuthUserData | null;
   loading: boolean;
+  googleAuthLoading: boolean;
+  googleAuthError: string | null;
   verification: AuthVerification | null;
   verifyEmailLoading: boolean;
   resendVerificationLoading: boolean;
@@ -172,6 +174,7 @@ export type LoginFormFieldsProps = {
   content: LoginFormContent;
   loading: boolean;
   onSubmit: FormEventHandler<HTMLFormElement>;
+  googleAuthLoading: boolean;
 };
 
 export type VerifyEmailFormContent = {

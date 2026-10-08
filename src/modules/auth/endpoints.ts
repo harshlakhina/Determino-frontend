@@ -5,4 +5,5 @@ export const AUTH_ENDPOINTS = {
   resendVerification: "auth/resend-verification",
   forgotPassword: "auth/forgot-password",
   resetPassword: "/auth/reset-password",
+  googleAuthLogin: "auth/google",
 };

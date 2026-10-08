@@ -25,6 +25,9 @@ import {
   resetPasswordRequest,
   resetPasswordFailure,
   resetPasswordSuccess,
+  googleLoginRequest,
+  googleLoginSuccess,
+  googleLoginFailure,
 } from "./slice";
 
 import { errorToast, successToast } from "@/common/utils/toast";
@@ -66,6 +69,27 @@ export function* handleLogin(action: PayloadAction<LoginFormValues>) {
 
     yield put(loginFailure(errorMessage));
     errorToast(errorMessage);
+  }
+}
+
+export function* handleGoogleLogin(
+  action: ReturnType<typeof googleLoginRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.post, AUTH_ENDPOINTS.googleAuthLogin, {
+      idToken: action.payload,
+    });
+
+    const loginData = response.data.data;
+
+    yield put(googleLoginSuccess(loginData));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Google login failed. Please try again.",
+    );
+
+    yield put(googleLoginFailure(errorMessage));
   }
 }
 
@@ -174,6 +198,7 @@ export function* handleResetPassword(
 }
 export function* authSaga() {
   yield takeLatest(loginRequest.type, handleLogin);
+  yield takeLatest(googleLoginRequest.type, handleGoogleLogin);
   yield takeLatest(signUpRequest.type, handleSignUp);
   yield takeLatest(verifyEmailRequest.type, handleVerifyEmail);
   yield takeLatest(resendVerificationRequest.type, handleResendVerification);

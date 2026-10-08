@@ -5,8 +5,17 @@ import LoadingButton from "@/common/components/loadingButton";
 import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
 import type { LoginFormFieldsProps } from "../types";
+import { GoogleLogin } from "@react-oauth/google";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { googleLoginRequest } from "../slice";
 
-function LoginFormFields({ content, onSubmit, loading }: LoginFormFieldsProps) {
+function LoginFormFields({
+  content,
+  onSubmit,
+  loading,
+  googleAuthLoading,
+}: LoginFormFieldsProps) {
+  const dispatch = useAppDispatch();
   return (
     <div className="relative flex h-full min-h-[680px] items-center justify-center bg-white px-10 py-10 xl:px-14">
       <form onSubmit={onSubmit} className="w-full max-w-[420px]">
@@ -90,14 +99,32 @@ function LoginFormFields({ content, onSubmit, loading }: LoginFormFieldsProps) {
         </div>
 
         {/* Google */}
-        <button
-          type="button"
-          className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#e2e2eb] bg-white text-sm font-medium text-[#333653] transition hover:bg-[#fafaff] hover:border-[#d5d2f5]"
-        >
-          <Icon icon={ICONS.google} className="h-5 w-5" />
+        <div className="relative flex h-12 w-full items-center justify-center">
+          <GoogleLogin
+            width="100%"
+            onSuccess={(credentialResponse) => {
+              const idToken = credentialResponse.credential;
 
-          {content.googleButton}
-        </button>
+              if (!idToken) {
+                return;
+              }
+
+              dispatch(googleLoginRequest(idToken));
+            }}
+            onError={() => {
+              console.log("Google Login Failed");
+            }}
+          />
+
+          {googleAuthLoading && (
+            <div className="absolute inset-0 z-10 flex h-12 items-center justify-center rounded-xl border border-[#e2e2eb] bg-white">
+              <div className="flex items-center gap-2 text-sm font-medium text-[#333653]">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#7254FF] border-t-transparent" />
+                <span>Signing in...</span>
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Signup */}
         <p className="mt-7 text-center text-[11px] text-[#85889c]">

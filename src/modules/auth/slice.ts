@@ -15,6 +15,8 @@ import type {
 const initialState: AuthState = {
   user: null,
   verification: null,
+  googleAuthLoading: false,
+  googleAuthError: null,
   loading: false,
   verifyEmailLoading: false,
   resendVerificationLoading: false,
@@ -47,6 +49,20 @@ const authSlice = createSlice({
     loginFailure: (state, action: PayloadAction<string>) => {
       state.loading = false;
       state.error = action.payload;
+    },
+
+    googleLoginRequest: (state, _action: PayloadAction<string>) => {
+      state.googleAuthLoading = true;
+      state.googleAuthError = null;
+    },
+    googleLoginSuccess: (state, action: PayloadAction<AuthUserData>) => {
+      state.googleAuthLoading = false;
+      state.googleAuthError = null;
+      state.user = action.payload;
+    },
+    googleLoginFailure: (state, action: PayloadAction<string>) => {
+      state.googleAuthLoading = false;
+      state.googleAuthError = action.payload;
     },
 
     signUpRequest: (state, action: PayloadAction<SignUpFinalFormValues>) => {
@@ -177,6 +193,9 @@ export const {
   loginRequest,
   loginSuccess,
   loginFailure,
+  googleLoginRequest,
+  googleLoginSuccess,
+  googleLoginFailure,
   signUpRequest,
   signUpSuccess,
   signUpFailure,
