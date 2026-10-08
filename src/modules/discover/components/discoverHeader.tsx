@@ -9,10 +9,11 @@ import { ROUTES } from "@/common/constants/routes";
 import { STRINGS } from "@/common/constants/string";
 import RHFSortDropdown from "@/common/form/rhfSortDropdown";
 import RHFDropdown from "@/common/form/rhfDropdown";
+import RHFTextField from "@/common/form/rhfTextField";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
+
 import PopularExamShimmer from "../shimmer/popularExamShimmer";
 import { allExamsRequest, getDiscoverRequest } from "../slice";
-import RHFTextField from "@/common/form/rhfTextField";
 import type { DiscoverHeaderProps } from "../types";
 
 function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
@@ -49,18 +50,21 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
         search: search || undefined,
       }),
     );
-  }, [selectedExam, dispatch, selectedSort]);
+  }, [selectedExam, selectedSort, dispatch]);
 
   useEffect(() => {
     if (isInitialSearch.current) {
       isInitialSearch.current = false;
       return;
     }
+
     const searchValue = search?.trim() ?? "";
 
     setIsSearchTyping(Boolean(searchValue));
+
     const timerId = setTimeout(() => {
       setIsSearchTyping(false);
+
       dispatch(
         getDiscoverRequest({
           examId: selectedExam || undefined,
@@ -71,7 +75,7 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
     }, 1000);
 
     return () => clearTimeout(timerId);
-  }, [search]);
+  }, [search, selectedExam, selectedSort, dispatch, setIsSearchTyping]);
 
   const popularExamOptions = popularExams
     .filter((exam) => exam.isPopular && exam.isActive)
@@ -95,7 +99,7 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
   return (
     <>
       {/* Top Header */}
-      <header className="sticky top-0 z-50 flex shrink-0 items-center gap-3 border-b border-border-light bg-background-primary/95 px-3 py-2 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 flex shrink-0 items-center gap-3 border-b border-border-light bg-background-primary/70 px-4 py-3 backdrop-blur-xl">
         {/* Logo */}
         <div className="flex shrink-0 items-center gap-2">
           <img
@@ -123,6 +127,7 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
             className="!h-9 !rounded-full !border-border-light !bg-background-secondary !py-1.5 !text-xs"
           />
         </div>
+
         {/* Actions */}
         <div className="flex shrink-0">
           <button

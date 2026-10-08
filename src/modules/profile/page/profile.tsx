@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
+import ProtectedHeader from "@/common/components/protectedHeader";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
 import EditProfileDialog from "../components/editProfileDialog";
@@ -11,7 +12,6 @@ import PrepMatesDialog from "../components/prepMatesDialog";
 import ProfileAboutCard from "../components/profileAboutCard";
 import ProfileAccountCard from "../components/profileAccountCard";
 import ProfileCard from "../components/profileCard";
-import ProfileHeader from "../components/profileHeader";
 import ProfilePostCard from "../components/profilePostCard";
 import ProfileQuestionCard from "../components/profileQuestionCard";
 import ProfileSavedCard from "../components/profileSavedCard";
@@ -35,6 +35,7 @@ import {
   loadMorePrepmatesRequest,
   updateProfileRequest,
 } from "../slice";
+import { logoutRequest } from "@/modules/auth/slice";
 
 function Profile() {
   const dispatch = useAppDispatch();
@@ -92,6 +93,7 @@ function Profile() {
     if (!profile) {
       return;
     }
+
     setIsEditProfileOpen(false);
   }, [profile]);
 
@@ -137,9 +139,10 @@ function Profile() {
   return (
     <FormProvider {...methods}>
       <main className="min-h-screen pb-6">
-        <ProfileHeader />
+        {/* Common Header */}
+        <ProtectedHeader />
 
-        <div className="grid min-w-0 grid-cols-1 gap-4 py-2 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] px-3">
+        <div className="pt-20 grid min-w-0 grid-cols-1 gap-4 px-3 py-2 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
           {/* Left Section */}
           <section className="min-w-0 space-y-4">
             <ProfileCard
@@ -204,6 +207,7 @@ function Profile() {
               prepMates={prepmates}
               onViewAll={() => setPrepMatesOpen(true)}
             />
+
             <ProfileAboutCard />
 
             <ProfileAccountCard
@@ -246,6 +250,7 @@ function Profile() {
           onConfirm={() => {
             setIsSignOutDialogOpen(false);
             // logout logic
+            dispatch(logoutRequest());
           }}
         />
 

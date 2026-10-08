@@ -1,9 +1,9 @@
+import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import DiscoverHeader from "../components/discoverHeader";
 import DiscoverList from "../components/discoverList";
-import { useEffect, useState } from "react";
-import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import { popularExamRequest } from "../slice";
 
 function Discover() {
@@ -13,7 +13,7 @@ function Discover() {
 
   useEffect(() => {
     dispatch(popularExamRequest());
-  }, []);
+  }, [dispatch]);
 
   return (
     <FormProvider {...methods}>
