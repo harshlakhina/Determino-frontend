@@ -894,10 +894,11 @@ export const STRINGS = {
     },
     validation: {
       titleRequired: "Title is required",
-      titleMin: "Title must be 10 characters or More",
+      titleMin: "Title must be 20 characters or More",
       titleMax: "Title must be 100 characters or less",
       contentRequired: "Please write something before posting.",
-      contentMax: "Post cannot exceed 500 characters.",
+      contentMin: "Content must be 150 characters or More.",
+      contentMax: "Post cannot exceed 1000 characters.",
       urlRequired: "URL is required",
       urlInvalid: "Please enter a valid URL",
       groupNameRequired: "Group name is required",

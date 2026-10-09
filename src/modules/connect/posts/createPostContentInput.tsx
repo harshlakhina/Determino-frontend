@@ -20,7 +20,7 @@ function CreatePostContentInput({ content }: CreatePostContentInputProps) {
 
       <div className="flex h-[38px] items-end justify-end border-b border-border-default pb-[8px]">
         <span className="text-[12px] font-medium text-text-tertiary">
-          {content.length} / 500
+          {content.length} / 1000
         </span>
       </div>
     </div>

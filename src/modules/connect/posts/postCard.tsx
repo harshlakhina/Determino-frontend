@@ -84,44 +84,61 @@ const PostCard = ({ post }: PostCardProps) => {
 
   return (
     <div className="relative">
-      <article className="relative w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.06),0_1px_3px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(16,24,40,0.08),0_8px_20px_rgba(16,24,40,0.08)]">
+      <article className="group relative w-full min-w-0 rounded-2xl border border-border-default/80 bg-background-card transition-all duration-200 hover:border-border-strong hover:shadow-[0_4px_24px_rgba(87,70,223,0.06)]">
+        {/* Post Author Header */}
         <PostHeader post={post} />
 
-        <div className="flex flex-row gap-8">
-          {/* Content */}
-          <div className="min-w-0 flex-1 break-all">
+        {/* Post Body: 50/50 split on desktop when images exist, stacked on mobile; full width otherwise */}
+        {imageAttachments.length > 0 ? (
+          <div className="flex flex-col md:flex-row md:items-start gap-2 md:gap-4">
+            {/* Left Column: Content & Hashtags */}
+            <div className="min-w-0 flex-1">
+              <PostContent
+                title={post.title}
+                content={post.content}
+                seeMoreLabel={postList.seeMore}
+                seeLessLabel={postList.seeLess}
+              />
+              <PostHashtags hashtags={post.hashtags} />
+            </div>
+
+            {/* Right Column: Images */}
+            <div className="min-w-0 flex-1 md:max-w-[50%]">
+              <PostImages
+                images={imageAttachments}
+                goToImageLabel={postList.goToImage}
+              />
+            </div>
+          </div>
+        ) : (
+          <>
             <PostContent
               title={post.title}
               content={post.content}
               seeMoreLabel={postList.seeMore}
               seeLessLabel={postList.seeLess}
             />
+            <PostHashtags hashtags={post.hashtags} />
+          </>
+        )}
 
-            <div className="mt-4">
-              <PostHashtags hashtags={post.hashtags} />
-            </div>
-          </div>
+        {/* Document Attachments */}
+        {documentAttachments.length > 0 && (
+          <PostDocuments
+            documents={documentAttachments}
+            openLabel={postList.open}
+          />
+        )}
 
-          {/* Images */}
-          <div className="min-w-0 flex-1">
-            <PostImages
-              images={imageAttachments}
-              goToImageLabel={postList.goToImage}
-            />
-          </div>
-        </div>
+        {/* Link Attachments */}
+        {linkAttachments.length > 0 && <PostLinks links={linkAttachments} />}
 
-        <PostDocuments
-          documents={documentAttachments}
-          openLabel={postList.open}
-        />
-
-        <PostLinks links={linkAttachments} />
-
+        {/* Poll */}
         {post.poll && <PostPoll poll={post.poll} onVote={handlePollVote} />}
 
+        {/* Divider & Actions */}
         <div>
-          <div className="mx-8 h-0.5 bg-gray-100" />{" "}
+          <div className="mx-4 sm:mx-5 border-t border-border-default/60" />
           <PostActions
             post={post}
             labels={postList}
