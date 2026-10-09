@@ -30,6 +30,21 @@ export type EditProfileDialogProps = {
   isUpdateProfileLoading: boolean;
 };
 
+export type ProfileNetworkCardProps = {
+  requestsCount: number;
+  prepMatesCount: number;
+  onOpenRequests: () => void;
+  onOpenPrepMates: () => void;
+};
+
+export type RowProps = {
+  icon: string;
+  title: string;
+  subtitle: string;
+  count: number;
+  onClick: () => void;
+};
+
 export type ProfileData = {
   id: string;
   email: string;
@@ -217,7 +232,7 @@ export type GetDirectChatsRequest = {
 export interface ChatWindowComponentProps {
   friends: FriendsData[];
   selectedConversationId: string | null;
-  onBack:()=>void
+  onBack: () => void;
 }
 
 export interface PublicProfileData {

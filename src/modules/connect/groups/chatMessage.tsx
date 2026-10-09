@@ -112,69 +112,67 @@ function ChatMessage({ message, isOwn, conversationId }: ChatMessageProps) {
           style={{ fontFamily: 'sans-serif, "Open Sans"' }}
         >
           <div className="group flex w-fit min-w-0 max-w-[75%] flex-col items-end sm:max-w-[60%]">
-            {/* Message bubble */}
-            <div
-              className={`flex w-fit max-w-full items-end gap-1.5 rounded-[52px_16px_52px_52px] bg-primary-600 px-3 py-2 text-white shadow-sm ${
-                message.isDeleted ? "opacity-70" : ""
-              }`}
-            >
-              <p
-                className={`m-0 min-w-0 whitespace-pre-wrap break-words text-[13px] leading-[18px] sm:text-[14px] sm:leading-[19px] ${
-                  message.isDeleted ? "italic text-white/60" : "text-white"
-                }`}
-              >
-                {messageContent}
-              </p>
-
-              {/* Sending */}
-              {message.status === "sending" && (
-                <span className="shrink-0 text-[8px] leading-3 text-white/55">
-                  Sending...
-                </span>
-              )}
-
-              {/* Sent */}
-              {message.status === "sent" && (
-                <Icon
-                  icon="mdi:check-all"
-                  className="h-3 w-3 shrink-0 text-white/65"
-                />
-              )}
-
-              {/* Failed */}
-              {message.status === "failed" && (
-                <span className="shrink-0 text-[8px] leading-3 text-red-200">
-                  Failed
-                </span>
-              )}
-            </div>
-
-            {/* Time + Delete */}
-            {/* Time + Delete */}
-            <div className="mt-0.5 flex items-center gap-2">
-              <span className="text-[10px] leading-3 text-text-secondary">
-                {time}
-              </span>
-
+            {/* Message row + Delete button on left */}
+            <div className="flex w-full min-w-0 items-center justify-end">
+              {/* Delete button - left side of message */}
               {!message.isDeleted && (
                 <button
                   type="button"
                   onClick={handleDeleteMessage}
                   disabled={message.deleteStatus === "deleting"}
-                  className="flex items-center gap-1 text-[8px] text-gray-400 transition hover:text-red-500 sm:opacity-0 sm:group-hover:opacity-100"
+                  aria-label="Delete message"
+                  title="Delete message"
+                  className="flex shrink-0 items-center justify-center rounded-full p-1.5 text-gray-400 opacity-0 transition-all duration-200 hover:bg-red-50 hover:text-red-500 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <Icon icon="mdi:trash-can-outline" className="h-3 w-3" />
-
-                  {message.deleteStatus === "deleting"
-                    ? "Deleting..."
-                    : "Delete"}
+                  <Icon icon="mdi:trash-can-outline" className="h-4 w-4" />
                 </button>
               )}
+
+              {/* Message bubble - unchanged */}
+              <div
+                className={`flex w-fit min-w-0 max-w-full items-end gap-1.5 rounded-[52px_16px_52px_52px] bg-primary-600 px-3 py-2 text-white shadow-sm ${
+                  message.isDeleted ? "opacity-70" : ""
+                }`}
+              >
+                <p
+                  className={`m-0 min-w-0 whitespace-pre-wrap break-words text-[13px] leading-[18px] sm:text-[14px] sm:leading-[19px] ${
+                    message.isDeleted ? "italic text-white/60" : "text-white"
+                  }`}
+                >
+                  {messageContent}
+                </p>
+
+                {message.status === "sending" && (
+                  <span className="shrink-0 text-[8px] leading-3 text-white/55">
+                    Sending...
+                  </span>
+                )}
+
+                {message.status === "sent" && (
+                  <Icon
+                    icon="mdi:check-all"
+                    className="h-3 w-3 shrink-0 text-white/65"
+                  />
+                )}
+
+                {message.status === "failed" && (
+                  <span className="shrink-0 text-[8px] leading-3 text-red-200">
+                    Failed
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Timestamp - unchanged */}
+            <div className="mt-0.5 flex items-center gap-2">
+              <span className="text-[10px] leading-3 text-text-secondary">
+                {time}
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Delete Dialog */}
+        {/* Delete Dialog - unchanged */}
         {showDeleteDialog && (
           <DeleteMessageDialog
             onCancel={() => setShowDeleteDialog(false)}

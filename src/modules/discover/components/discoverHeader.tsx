@@ -75,7 +75,7 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
     }, 1000);
 
     return () => clearTimeout(timerId);
-  }, [search, selectedExam, selectedSort, dispatch, setIsSearchTyping]);
+  }, [search]);
 
   const popularExamOptions = popularExams
     .filter((exam) => exam.isPopular && exam.isActive)

@@ -26,8 +26,6 @@ import {
   type ProfileTab,
 } from "../types";
 
-import { posts, questions, savedPosts } from "../data";
-
 import {
   getAllPendingRequestsRequest,
   getAllPrepmatesRequest,
@@ -36,6 +34,7 @@ import {
   updateProfileRequest,
 } from "../slice";
 import { logoutRequest } from "@/modules/auth/slice";
+import ProfileNetworkCard from "../components/profileNetworkCard";
 
 function Profile() {
   const dispatch = useAppDispatch();
@@ -152,6 +151,16 @@ function Profile() {
 
             <ProfileStatsCard profile={profile} />
 
+            {/* Mobile only */}
+            <div className="lg:hidden">
+              <ProfileNetworkCard
+                requestsCount={pendingRequests.length}
+                prepMatesCount={prepmates.length}
+                onOpenRequests={() => setIsPrepMateRequestsOpen(true)}
+                onOpenPrepMates={() => setPrepMatesOpen(true)}
+              />
+            </div>
+
             <div className="min-w-0">
               <ProfileTabs
                 tabs={profileTabs}
@@ -159,56 +168,33 @@ function Profile() {
                 onChange={setActiveTab}
               />
 
-              <h2 className="mb-4 mt-7 text-lg font-bold text-text-secondary">
-                {activeTab === "My Posts"
-                  ? "Posts you've shared"
-                  : activeTab === "My Questions"
-                    ? "Questions you've asked"
-                    : "Saved posts"}
-              </h2>
-
               {activeTab === "My Posts" && (
-                <div className="space-y-4">
-                  {posts.map((post) => (
-                    <ProfilePostCard key={post.id} post={post} />
-                  ))}
-                </div>
+                <div className="space-y-4">POSTS</div>
               )}
 
               {activeTab === "My Questions" && (
-                <div className="space-y-4">
-                  {questions.map((question) => (
-                    <ProfileQuestionCard
-                      key={question.id}
-                      question={question}
-                    />
-                  ))}
-                </div>
+                <div className="space-y-4">QUESTIONS</div>
               )}
 
-              {activeTab === "Saved" && (
-                <div className="space-y-4">
-                  {savedPosts.map((post) => (
-                    <ProfileSavedCard key={post.id} post={post} />
-                  ))}
-                </div>
-              )}
+              {activeTab === "Saved" && <div className="space-y-4">SAVED</div>}
             </div>
           </section>
 
           {/* Right Section */}
           <section className="min-w-0 space-y-4">
-            <PrepMateRequestCard
-              pendingRequests={pendingRequests}
-              onViewAll={() => setIsPrepMateRequestsOpen(true)}
-            />
+            <div className="hidden space-y-4 lg:block">
+              <PrepMateRequestCard
+                pendingRequests={pendingRequests}
+                onViewAll={() => setIsPrepMateRequestsOpen(true)}
+              />
 
-            <PrepMatesCard
-              prepMates={prepmates}
-              onViewAll={() => setPrepMatesOpen(true)}
-            />
+              <PrepMatesCard
+                prepMates={prepmates}
+                onViewAll={() => setPrepMatesOpen(true)}
+              />
 
-            <ProfileAboutCard profileData={profile} />
+              <ProfileAboutCard profileData={profile} />
+            </div>
 
             <ProfileAccountCard
               onSettings={() => setIsSettingsDialogOpen(true)}
