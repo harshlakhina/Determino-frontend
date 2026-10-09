@@ -7,13 +7,14 @@ import GroupCard from "./groupCard";
 import GroupListSkeleton from "../skeleton/groupListSkeleton";
 import PendingGroup from "./pendingGroup";
 import EmptyGroupsState from "./emptyGroupsState";
+import CaughtUp from "@/common/components/caughtUp";
 
 function GroupsGrid() {
   const { getGroupsData, groupsPagination } = useAppSelector(
     (state) => state.connect,
   );
 
-  const { loading, loadMoreLoading } = groupsPagination;
+  const { loading, loadMoreLoading, hasMore } = groupsPagination;
 
   return (
     <>
@@ -42,6 +43,13 @@ function GroupsGrid() {
             className="h-6 w-6 animate-spin text-text-primary"
           />
         </div>
+      )}
+
+      {!hasMore && (
+        <CaughtUp
+          title="You've explored all groups!"
+          description="You've reached the end of the study groups list."
+        />
       )}
     </>
   );

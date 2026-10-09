@@ -170,7 +170,7 @@ function DiscoverHeader({ setIsSearchTyping }: DiscoverHeaderProps) {
         {/* Exam Filters */}
         <div className="mt-5 rounded-[14px] border border-border-light bg-background-card px-4 py-3 shadow-[0_3px_12px_rgba(87,70,223,0.03)]">
           {/* Exam Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
+          <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {/* All Exams */}
             <button
               type="button"

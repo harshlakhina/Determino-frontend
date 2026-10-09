@@ -12,6 +12,7 @@ import {
 } from "../slice";
 import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
+import CaughtUp from "@/common/components/caughtUp";
 
 function DiscoverList({ searchTypingLoading }: DiscoverListProps) {
   const dispatch = useAppDispatch();
@@ -118,6 +119,15 @@ function DiscoverList({ searchTypingLoading }: DiscoverListProps) {
                 <Icon
                   icon="line-md:loading-twotone-loop"
                   className="text-2xl text-primary-500"
+                />
+              </div>
+            )}
+
+            {!discoverPagination.hasMore && (
+              <div className="col-span-full flex justify-center">
+                <CaughtUp
+                  title="You've discovered everyone!"
+                  description="You've reached the end of your Discover list."
                 />
               </div>
             )}
