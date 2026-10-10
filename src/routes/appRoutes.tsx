@@ -22,6 +22,7 @@ import ChatsPage from "@/modules/chats/page/chatsPage";
 import { Discover } from "@/modules/discover";
 import NotFoundPage from "@/common/components/404";
 import TooManyRequest from "@/common/components/429";
+import { PrivacyPolicyPage, TermsOfServicePage } from "@/modules/legal";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -42,6 +43,14 @@ const router = createBrowserRouter([
           {
             path: ROUTES.about,
             element: <About />,
+          },
+          {
+            path: ROUTES.termsOfService,
+            element: <TermsOfServicePage />,
+          },
+          {
+            path: ROUTES.privacyPolicy,
+            element: <PrivacyPolicyPage />,
           },
           {
             path: ROUTES.login,

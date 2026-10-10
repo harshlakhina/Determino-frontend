@@ -13,6 +13,9 @@ export const STRINGS = {
   features: {
     title: "Features",
   },
+  legal: {
+    privacyPolicy: "Privacy Policy",
+  },
 
   landingPage: {
     hero: {
@@ -758,9 +761,10 @@ export const STRINGS = {
       hashtagsHint: "Add hashtags to help people discover your post.",
     },
     createQuestion: {
-      titleInputPlaceholder: "How do I approach Data Interpretation faster?",
+      titleInputPlaceholder:
+        "What are you struggling with in your preparation?",
       detailInputPlaceholder:
-        "Share what you’ve tried, where you’re stuck, or any context that’ll help others answer better...",
+        "Describe what you've tried, where you're getting stuck, and what you'd like help understanding...",
       createQuestionButton: "Post Question",
       cancelButton: "Cancel",
       addTags: "Add tags",

@@ -6,6 +6,7 @@ import type {
   CreateGroupPayload,
   CreatePostCommentPayload,
   CreatePostPayload,
+  CreateQuestionAnswerFailurePayload,
   CreateQuestionAnswerPayload,
   CreateQuestionPayload,
   GetActiveGroupMembers,
@@ -931,15 +932,19 @@ const connectSlice = createSlice({
       // Add pending answer immediately
       state.getQuestionAnswersData.unshift(tempAnswer);
 
-      const question = state.getAllQuestionsData.find(
-        (question) => question.id === action.payload.questionId,
-      );
-
-      if (!question) {
-        return;
+      // Update question detail count
+      if (state.getQuestionDetailData?.id === action.payload.questionId) {
+        state.getQuestionDetailData.answerCount += 1;
       }
 
-      question.answerCount += 1;
+      // Update question list count if the question exists
+      const question = state.getAllQuestionsData.find(
+        (item) => item.id === action.payload.questionId,
+      );
+
+      if (question) {
+        question.answerCount += 1;
+      }
     },
 
     createQuestionAnswerSuccess: (
@@ -958,16 +963,28 @@ const connectSlice = createSlice({
       }
     },
 
-    createQuestionAnswerFailure: (state, action: PayloadAction<string>) => {
+    createQuestionAnswerFailure: (
+      state,
+      action: PayloadAction<CreateQuestionAnswerFailurePayload>,
+    ) => {
       state.createQuestionAnswerLoading = false;
-      state.createQuestionAnswerError = action.payload;
+      state.createQuestionAnswerError = action.payload.error;
 
       state.getQuestionAnswersData = state.getQuestionAnswersData.filter(
         (answer) => !answer.isPending,
       );
 
+      // Roll back detail count safely
+      if (state.getQuestionDetailData?.id === action.payload.questionId) {
+        state.getQuestionDetailData.answerCount = Math.max(
+          0,
+          state.getQuestionDetailData.answerCount - 1,
+        );
+      }
+
+      // Roll back list count
       const question = state.getAllQuestionsData.find(
-        (question) => question.id === action.payload,
+        (item) => item.id === action.payload.questionId,
       );
 
       if (question) {

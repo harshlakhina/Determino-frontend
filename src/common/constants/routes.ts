@@ -5,6 +5,8 @@ export const ROUTES = {
   landing: "/",
   features: "/features",
   about: "/about",
+  termsOfService: "/terms-of-service",
+  privacyPolicy: "/privacy-policy",
 
   // ─────────────────────────────────────────────
   // Authentication & Onboarding

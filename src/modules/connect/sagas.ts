@@ -551,7 +551,14 @@ function* handleCreateQuestionsAnswer(
 
     yield put(createQuestionAnswerSuccess(response.data.data));
   } catch (error: unknown) {
-    yield put(createQuestionAnswerFailure(action.payload.questionId));
+    const errorMessage = getApiErrorMessage(error, "Failed to create answer");
+
+    yield put(
+      createQuestionAnswerFailure({
+        questionId: action.payload.questionId,
+        error: errorMessage,
+      }),
+    );
   }
 }
 

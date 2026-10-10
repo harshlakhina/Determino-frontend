@@ -41,6 +41,11 @@ export interface QuestionAnswer {
   isPending?: boolean;
 }
 
+export type CreateQuestionAnswerFailurePayload = {
+  questionId: string;
+  error: string;
+};
+
 export type CreatePostAttachmentFile = {
   tempId: string;
   file: File;

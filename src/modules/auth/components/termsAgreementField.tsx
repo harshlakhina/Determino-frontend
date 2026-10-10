@@ -1,4 +1,5 @@
 import RHFCheckbox from "@/common/form/rhfCheckBox";
+import { ROUTES } from "@/common/constants/routes";
 import { Link } from "react-router-dom";
 import type { TermsAgreementFieldProps } from "../types";
 
@@ -17,14 +18,16 @@ function TermsAgreementField({
           <span className="text-xs leading-5 text-text-secondary sm:text-sm">
             {prefix}{" "}
             <Link
-              to="#"
+              to={ROUTES.termsOfService}
+              // target="_blank"
               className="font-semibold text-primary-600 hover:text-primary-700"
             >
               {termsOfServiceText}
             </Link>{" "}
             {connector}{" "}
             <Link
-              to="#"
+              to={ROUTES.privacyPolicy}
+              // target="_blank"
               className="font-semibold text-primary-600 hover:text-primary-700"
             >
               {privacyPolicyText}
