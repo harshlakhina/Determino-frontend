@@ -269,6 +269,34 @@ export interface Questions {
   isPending?: boolean;
 }
 
+export type ChallengeType = "HABIT" | "QUIZ";
+
+export type ChallengeGoalType =
+  | "STUDY_MINUTES"
+  | "ANSWER_QUESTIONS"
+  | "ACCEPTED_ANSWERS";
+
+export type ChallengeResetPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
+
+export interface TodayQuiz {
+  id: string;
+  isAttempted: boolean;
+}
+
+export interface Challenge {
+  id: string;
+  title: string;
+  description: string;
+  type: ChallengeType;
+  goalType: ChallengeGoalType | null;
+  targetValue: number | null;
+  resetPeriod: ChallengeResetPeriod | null;
+  isJoined: boolean;
+  currentProgress: number;
+  isCompleted: boolean;
+  todayQuiz: TodayQuiz | null;
+}
+
 export type ConnectState = {
   loading: boolean;
   posts: Post[];
@@ -284,6 +312,7 @@ export type ConnectState = {
   uploadAttachmentLoading: Record<string, boolean>;
   uploadAttachmentData: UploadAttachmentResponse[];
   uploadAttachmentError: string | null;
+  uploadAttachmentFailedTempIds: string[];
   hashtagSuggestionLoading: boolean;
   hashtagSuggestions: HashtagSuggestion[];
   hashtagSuggestionError: string | null;
@@ -302,7 +331,7 @@ export type ConnectState = {
 
   //Questions
   createQuestionLoading: boolean;
-  createQuestionData: Questions | null;
+  createQuestionData: boolean;
   createQuestionError: string | null;
 
   getAllQuestionsLoading: boolean;
@@ -336,16 +365,40 @@ export type ConnectState = {
   getGroupsError: string | null;
   groupsPagination: PaginationState;
 
+  updateGroupLoading: boolean;
+  updateGroupError: string | null;
+
+  promoteGroupMemberLoading: Record<string, boolean>;
+  promoteGroupMemberError: Record<string, string | null>;
+
   joinGroupLoading: Record<string, boolean>;
   joinGroupError: Record<string, string | null>;
+
+  getGroupMembersLoading: boolean;
+  loadMoreGroupMembersLoading: boolean;
+
+  getGroupMembersData: GroupMember[];
+
+  groupMembersPage: number;
+  hasMoreGroupMembers: boolean;
+
+  getGroupMembersError: string | null;
+
+  leaveGroupLoading: boolean;
+  leaveGroupSuccess: boolean;
+  leaveGroupError: string | null;
 
   createGroupLoading: boolean;
   createGroupData: Group | null;
   createGroupError: string | null;
 
   groupChatDetailLoading: boolean;
-  groupChatDetailData: ChatMessage | undefined;
+  groupChatDetailData: Group | undefined;
   groupChatDetailError: string | null;
+
+  getActiveGroupMembersData: GetActiveGroupMembers[] | null;
+  getActiveGroupMembersLoading: boolean;
+  getActiveGroupMembersError: string | null;
 
   getAllChatMessagesLoading: boolean;
   getAllChatMessagesData: ChatMessage[];
@@ -353,6 +406,29 @@ export type ConnectState = {
 
   hasMoreChatMessages: boolean;
   getMoreChatMessagesLoading: boolean;
+
+  getChallengesLoading: boolean;
+  getChallengesData: Challenge[] | [];
+  getChallengesError: string | null;
+
+  joinChallengeLoading: Record<string, boolean>;
+  joinChallengeError: Record<string, string | null>;
+
+  getTodayLeaderboardLoading: boolean;
+  getTodayLeaderboardData: TodayLeaderboard | null;
+  getTodayLeaderboardError: string | null;
+
+  getQuizQuestionsLoading: boolean;
+  getQuizQuestionsData: QuizData | null;
+  getQuizQuestionsError: string | null;
+
+  submitDailyGkQuizLoading: boolean;
+  submitDailyGkQuizData: SubmitDailyGkQuizResponse | null;
+  submitDailyGkQuizError: string | null;
+
+  getQuizResultLoading: boolean;
+  getQuizResultData: QuizResult | null;
+  getQuizResultError: string | null;
 };
 
 export interface PostCardProps {
@@ -646,6 +722,7 @@ export interface GroupChatHeaderGroup {
 
 export interface GroupChatHeaderProps {
   group?: GroupChatHeaderGroup;
+  onViewMembers: () => void;
 }
 
 export interface OnlineUser {
@@ -754,4 +831,159 @@ export interface ReplaceOptimisticMessagePayload {
   realMessageId: string;
 }
 
+export type GroupLeaveToastProps = {
+  groupName: string;
+};
 
+export interface DailyGkQuizProps {
+  challenges: Challenge[];
+}
+
+export interface DailyHabitsProps {
+  challenges: Challenge[];
+}
+
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: string[];
+}
+
+export interface QuizData {
+  id: string;
+  title: string;
+  quizDate: string;
+  isAttempted: boolean;
+  questions: QuizQuestion[];
+}
+
+export interface QuizProgress {
+  quizId: string;
+  currentQuestionIndex: number;
+  answers: Record<string, string>;
+}
+
+export interface UseQuizProgressProps {
+  quizId: string;
+  questions: QuizQuestion[];
+}
+
+export interface SubmitDailyGkQuizResponse {
+  attemptId: string;
+  quizId: string;
+  score: number;
+  totalQuestions: number;
+  submittedAt: string;
+}
+
+export interface SubmitDailyGkQuizAnswer {
+  questionId: string;
+  selectedOption: string;
+}
+
+export interface SubmitDailyGkQuizPayload {
+  quizId: string;
+  answers: SubmitDailyGkQuizAnswer[];
+}
+
+export interface TodayLeaderboardEntry {
+  rank: number;
+  userId: string;
+  name: string;
+  score: number;
+  totalQuestions: number;
+  submittedAt: string;
+}
+
+export interface TodayLeaderboard {
+  leaderboard: TodayLeaderboardEntry[];
+  myEntry: TodayLeaderboardEntry | null;
+}
+
+export interface QuizResultAnswer {
+  questionId: string;
+  question: string;
+  options: string[];
+  selectedOption: string;
+  correctOption: string;
+  isCorrect: boolean;
+}
+
+export interface QuizResult {
+  attemptId: string;
+  quizId: string;
+  score: number;
+  totalQuestions: number;
+  percentage: number;
+  submittedAt: string;
+  answers: QuizResultAnswer[];
+}
+
+export interface DailyGkQuizResultOverviewProps {
+  score: number;
+  totalQuestions: number;
+  percentage: number;
+  submittedAt: string;
+}
+
+export interface DailyGkQuizResultQuestionProps {
+  questionNumber: number;
+  totalQuestions: number;
+  question: string;
+  options: string[];
+  selectedOption: string;
+  correctOption: string;
+  isCorrect: boolean;
+  answers: {
+    questionId: string;
+    isCorrect: boolean;
+  }[];
+  onPrevious: () => void;
+  onNext: () => void;
+  onQuestionChange: (index: number) => void;
+}
+
+export type GroupMemberRole = "ADMIN" | "MEMBER";
+
+export interface GroupMember {
+  id: string;
+  name: string;
+  role: GroupMemberRole;
+}
+
+export interface GroupMembersDialogProps {
+  open: boolean;
+  onClose: () => void;
+  members: GroupMember[];
+  loading: boolean;
+  group?: Group;
+  currentUserId?: string;
+  loadMoreLoading: boolean;
+  hasMore: boolean;
+  onLoadMore: () => void;
+}
+
+export interface GroupEditFormValues {
+  name: string;
+  description: string;
+}
+
+export interface GroupEditFormProps {
+  onCancel: () => void;
+  onSubmit: (values: GroupEditFormValues) => void;
+  loading?: boolean;
+}
+
+export interface UpdateGroupPayload {
+  groupId: string;
+  name: string;
+  description: string;
+}
+
+export interface GetActiveGroupMembers {
+  id: string;
+  firstName: string;
+  lastName: string;
+  avatar: string | null;
+  role: GroupMemberRole;
+}

@@ -35,7 +35,7 @@ function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
 
   const { createGroupLoading } = useAppSelector((state) => state.connect);
 
-  const { handleSubmit, watch, setValue } = methods;
+  const { handleSubmit, watch, setValue, reset } = methods;
   const groupName = watch("name");
   const selectedColor = watch("color");
   const { createGroups } = STRINGS.connect;
@@ -43,9 +43,11 @@ function CreateGroupDialog({ open, onClose }: CreateGroupDialogProps) {
   const onSubmit = (data: CreateGroupFormValues) => {
     dispatch(createGroupRequest(data));
 
-    setValue("description", "");
-    setValue("name", "");
-    setValue("color", "PURPLE");
+    reset({
+      name: "",
+      description: "",
+      color: "PURPLE",
+    });
     onClose();
   };
 

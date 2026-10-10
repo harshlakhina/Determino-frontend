@@ -8,6 +8,7 @@ import { QuestionsList } from "../quetions";
 import QuestionsHeader from "../quetions/questionsHeader";
 import GroupsList from "../groups/groupsList";
 import GroupsHeader from "../groups/groupsHeader";
+import ChallengeList from "../challenges/challengeList";
 
 function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
   const [activeFilterTab, setActiveFilterTab] = useState<string>(
@@ -39,7 +40,15 @@ function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
         );
 
       case STRINGS.connect.tabs.groups:
-        return <GroupsList isCreateGroupOpen={isCreateGroupOpen} onCloseCreateGroups={handleCloseCreateGroups} />;
+        return (
+          <GroupsList
+            isCreateGroupOpen={isCreateGroupOpen}
+            onCloseCreateGroups={handleCloseCreateGroups}
+          />
+        );
+
+      case STRINGS.connect.tabs.challenges:
+        return <ChallengeList />;
 
       default:
         return null;

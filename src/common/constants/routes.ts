@@ -1,24 +1,57 @@
 export const ROUTES = {
+  // ─────────────────────────────────────────────
+  // Public Routes
+  // ─────────────────────────────────────────────
   landing: "/",
+  features: "/features",
+  about: "/about",
+
+  // ─────────────────────────────────────────────
+  // Authentication & Onboarding
+  // ─────────────────────────────────────────────
   login: "/login",
   signUp: "/signUp",
-  onboarding: "/onboarding",
   forgotPassword: "/forgot-password",
+  onboarding: "/onboarding",
+
+  // ─────────────────────────────────────────────
+  // Home & Focus
+  // ─────────────────────────────────────────────
   home: "/home",
   focusSetup: "/home/focus",
   focusSession: "/home/focus/session",
-  features: "/features",
-  about: "/about",
-  connect: "/connect",
 
-  // Used for navigation
+  // ─────────────────────────────────────────────
+  // Connect
+  // ─────────────────────────────────────────────
+  connect: "/connect",
   connectQuestionDetail: (questionId: string) =>
     `/connect/questions/${questionId}`,
-
-  // Used by React Router
   connectQuestionDetailPattern: "/connect/questions/:questionId",
   connectGroupPattern: "/connect/groups/:groupId",
 
-  progress: "/progress",
+  // ─────────────────────────────────────────────
+  // Daily GK Quiz
+  // ─────────────────────────────────────────────
+  dailyGkQuiz: (challengeId: string) => `/connect/daily-gk-quiz/${challengeId}`,
+
+  dailyGkQuizPattern: "/connect/daily-gk-quiz/:challengeId",
+
+  dailyGkQuizResult: (quizId: string) =>
+    `/connect/daily-gk-quiz/${quizId}/result`,
+
+  dailyGkQuizResultPattern: "/connect/daily-gk-quiz/:quizId/result",
+
+  // ─────────────────────────────────────────────
+  // User
+  // ─────────────────────────────────────────────
+  discover: "/discover",
   profile: "/profile",
+  publicProfile: "/profile/:userId",
+
+  // Messages
+  messages: "/messages",
+
+  // Error Routes
+  tooManyRequests: "/too-many-requests",
 } as const;

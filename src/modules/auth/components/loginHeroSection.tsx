@@ -11,58 +11,76 @@ const featureIconByName: Record<string, string> = {
 
 function LoginHeroSection({ content }: LoginHeroSectionProps) {
   return (
-    <aside className="relative hidden overflow-hidden bg-gradient-to-br from-background-card via-primary-50/60 to-primary-100/70 p-10 lg:flex lg:min-h-[760px] lg:flex-col lg:justify-center xl:p-14">
-      <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary-200/30 blur-3xl" />
-      <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-primary-300/20 blur-3xl" />
+    <aside className="relative hidden overflow-hidden bg-[#f4f3ff] lg:flex lg:min-h-[680px] lg:flex-col">
+      <div className="flex h-full flex-col px-10 py-8 xl:px-12 xl:py-9">
+        {/* Heading */}
+        <div className="shrink-0">
+          <h1 className="max-w-[600px] text-[42px] font-bold leading-[1.06] tracking-[-0.04em] text-[#111550] xl:text-[46px]">
+            {content.titleLine1}
+            <br />
 
-      <div className="relative z-10">
-        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary-200 bg-background-card/80 px-4 py-2 text-sm font-medium text-primary-700 shadow-sm backdrop-blur">
-          <Icon icon={ICONS.star} className="h-4 w-4" />
-          {content.badge}
+            {content.titleLine2}{" "}
+            <span className="relative inline-block bg-gradient-to-r from-[#6547e8] to-[#5944d8] bg-clip-text text-transparent">
+              {content.titleHighlight}
+
+              <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[#6547e8]" />
+            </span>
+          </h1>
+
+          <p className="mt-6 max-w-[500px] text-[14px] leading-7 text-[#626786] xl:text-[15px]">
+            {content.description}
+          </p>
         </div>
 
-        <h1 className="max-w-lg text-4xl font-bold leading-[1.15] tracking-tight text-text-primary xl:text-5xl">
-          {content.titleLine1}
-          <br />
-          {content.titleLine2}
-          <br />
+        {/* Features */}
+        <div className="mt-8 flex w-full max-w-[600px] shrink-0">
+          {content.features.map((feature, index) => (
+            <div
+              key={feature.id}
+              className={`flex flex-1 items-start ${
+                index === 0
+                  ? "pr-6"
+                  : "border-l border-[#deddf2] pl-6"
+              }`}
+            >
+              {/* Icon */}
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e9e7ff] text-[#6048df]">
+                <Icon
+                  icon={featureIconByName[feature.icon]}
+                  className="h-[18px] w-[18px]"
+                />
+              </div>
 
-          <span className="bg-gradient-to-r from-primary-700 to-primary-500 bg-clip-text text-transparent">
-            {content.titleHighlight}
-          </span>
-        </h1>
+              {/* Text */}
+              <div className="ml-3">
+                <h2 className="whitespace-nowrap text-[13px] font-semibold leading-5 text-[#17194f] xl:text-sm">
+                  {feature.title}
+                </h2>
 
-        <p className="mt-5 max-w-md text-base leading-7 text-text-secondary">
-          {content.description}
-        </p>
+                <p className="mt-0.5 whitespace-nowrap text-[10px] leading-4 text-[#777b98] xl:text-[11px]">
+                  {feature.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
 
-        <div className="my-8 flex justify-center">
+        {/* Illustration */}
+        <div className="relative mt-auto flex min-h-0 flex-1 items-end justify-center">
           <img
-            src={IMAGES.signUp}
+            src={IMAGES.login}
             alt={content.imageAlt}
-            className="h-[245px] w-full max-w-md object-contain xl:h-[280px]"
+            className="h-full max-h-[360px] w-full max-w-[600px] object-contain object-bottom xl:max-h-[390px] xl:max-w-[630px]"
           />
         </div>
 
-        <div className="grid gap-3 xl:grid-cols-3">
-          {content.features.map((feature) => (
-            <article
-              key={feature.id}
-              className="rounded-2xl border border-common-white/80 bg-background-card/75 p-4 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-md"
-            >
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-primary-100 text-lg text-primary-700">
-                <Icon icon={featureIconByName[feature.icon]} />
-              </div>
+        {/* Bottom tagline */}
+        <div className="shrink-0 pt-2 text-center">
+          <p className="text-[11px] italic tracking-wide text-[#8588c3] xl:text-xs">
+            Real People&nbsp; × &nbsp;Real Guidance&nbsp; × &nbsp;Real Progress
+          </p>
 
-              <h2 className="text-sm font-semibold text-text-primary">
-                {feature.title}
-              </h2>
-
-              <p className="mt-1 text-xs leading-5 text-text-secondary">
-                {feature.description}
-              </p>
-            </article>
-          ))}
+          <div className="mx-auto mt-1.5 h-[2px] w-20 bg-[#aaa8e4]" />
         </div>
       </div>
     </aside>

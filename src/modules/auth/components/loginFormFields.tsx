@@ -5,31 +5,47 @@ import LoadingButton from "@/common/components/loadingButton";
 import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
 import type { LoginFormFieldsProps } from "../types";
+import { GoogleLogin } from "@react-oauth/google";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { googleLoginRequest } from "../slice";
 
-function LoginFormFields({ content, onSubmit, loading }: LoginFormFieldsProps) {
+function LoginFormFields({
+  content,
+  onSubmit,
+  loading,
+  googleAuthLoading,
+}: LoginFormFieldsProps) {
+  const dispatch = useAppDispatch();
   return (
-    <div className="relative flex min-h-dvh items-start justify-center px-5 pb-10 pt-8 sm:px-8 lg:min-h-0 lg:items-center lg:px-10 lg:py-12 xl:px-14">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 overflow-hidden lg:hidden">
-        <div className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary-200/35 blur-3xl" />
-        <div className="absolute -right-20 top-4 h-56 w-56 rounded-full bg-primary-100/70 blur-3xl" />
-      </div>
+    <div className="relative flex h-full min-h-[680px] items-center justify-center bg-white px-10 py-10 xl:px-14">
+      <form onSubmit={onSubmit} className="w-full max-w-[420px]">
+        {/* Badge */}
+        <div className="mb-5 inline-flex items-center gap-1.5 rounded-full bg-[#eeecff] px-3.5 py-1.5 text-[10px] font-medium text-[#6248df]">
+          <Icon icon={ICONS.star} className="h-3.5 w-3.5" />
+          Welcome back!
+        </div>
 
-      <form onSubmit={onSubmit} className="relative z-10 w-full max-w-[460px]">
-        <header className="mb-7 text-center sm:mb-8">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-600 to-primary-500 text-xl text-common-white shadow-lg shadow-primary-500/20 sm:h-14 sm:w-14 sm:text-2xl">
-            <Icon icon={ICONS.user} />
-          </div>
-
-          <h2 className="text-[28px] font-bold leading-tight tracking-tight text-text-primary sm:text-3xl">
-            {content.title}
+        {/* Header */}
+        <header className="mb-8">
+          <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111550] xl:text-[36px]">
+            Log in to continue
+            <br />
+            your{" "}
+            <span className="relative inline-block bg-gradient-to-r from-[#6547e8] to-[#5944d8] bg-clip-text text-transparent">
+              journey
+              <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[#6547e8]" />
+            </span>
           </h2>
 
-          <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-text-secondary sm:text-base">
-            {content.description}
+          <p className="mt-4 max-w-[370px] text-[13px] leading-6 text-[#686d89]">
+            Access your account and continue building
+            <br />
+            your preparation journey with Determino.
           </p>
         </header>
 
-        <div className="space-y-4">
+        {/* Form Fields */}
+        <div className="space-y-5">
           <RHFTextField
             name="email"
             label={content.fields.email.label}
@@ -52,7 +68,7 @@ function LoginFormFields({ content, onSubmit, loading }: LoginFormFieldsProps) {
             <div className="mt-2 flex justify-end">
               <Link
                 to={ROUTES.forgotPassword}
-                className="text-xs font-semibold text-primary-600 transition hover:text-primary-700"
+                className="text-[11px] font-medium text-[#6248df] transition hover:text-[#5038c7]"
               >
                 {content.forgotPassword}
               </Link>
@@ -60,39 +76,62 @@ function LoginFormFields({ content, onSubmit, loading }: LoginFormFieldsProps) {
           </div>
         </div>
 
+        {/* Login Button */}
         <LoadingButton
           type="submit"
           loading={loading}
           loadingText={content.loadingButton}
-          className="mt-5"
+          className="mt-6 h-12 rounded-xl text-sm"
           rightIcon={<Icon icon={ICONS.rightArrow} className="h-5 w-5" />}
         >
           {content.submitButton}
         </LoadingButton>
 
-        <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-border-default" />
+        {/* Divider */}
+        <div className="my-6 flex items-center gap-4">
+          <div className="h-px flex-1 bg-[#e9e9f0]" />
 
-          <span className="whitespace-nowrap text-xs text-text-tertiary sm:text-sm">
+          <span className="whitespace-nowrap text-[11px] text-[#898ca1]">
             {content.dividerText}
           </span>
 
-          <div className="h-px flex-1 bg-border-default" />
+          <div className="h-px flex-1 bg-[#e9e9f0]" />
         </div>
 
-        <button
-          type="button"
-          className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border-default bg-background-card text-sm font-medium text-text-primary shadow-sm transition hover:border-primary-200 hover:bg-primary-50/40 sm:text-base"
-        >
-          <Icon icon={ICONS.google} className="h-5 w-5" />
-          {content.googleButton}
-        </button>
+        {/* Google */}
+        <div className="relative flex h-12 w-full items-center justify-center">
+          <GoogleLogin
+            width="100%"
+            onSuccess={(credentialResponse) => {
+              const idToken = credentialResponse.credential;
 
-        <p className="mt-6 text-center text-sm text-text-secondary">
+              if (!idToken) {
+                return;
+              }
+
+              dispatch(googleLoginRequest(idToken));
+            }}
+            onError={() => {
+              console.log("Google Login Failed");
+            }}
+          />
+
+          {googleAuthLoading && (
+            <div className="absolute inset-0 z-10 flex h-12 items-center justify-center rounded-xl border border-[#e2e2eb] bg-white">
+              <div className="flex items-center gap-2 text-sm font-medium text-[#333653]">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#7254FF] border-t-transparent" />
+                <span>Signing in...</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Signup */}
+        <p className="mt-7 text-center text-[11px] text-[#85889c]">
           {content.dontHaveAccount}{" "}
           <Link
             to={ROUTES.signUp}
-            className="font-semibold text-primary-600 transition hover:text-primary-700"
+            className="font-semibold text-[#6248df] transition hover:text-[#5038c7]"
           >
             {content.signUpLink}
           </Link>

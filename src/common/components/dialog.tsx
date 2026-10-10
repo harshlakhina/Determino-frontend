@@ -1,11 +1,10 @@
 import { createPortal } from "react-dom";
+
 import { STRINGS } from "@/common/constants/string";
 import type { DialogProps } from "./types";
 
 function Dialog({ open, onClose, children }: DialogProps) {
-  if (!open) {
-    return null;
-  }
+  if (!open) return null;
 
   return createPortal(
     <div className="fixed inset-0 z-[99999]">

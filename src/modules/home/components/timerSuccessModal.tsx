@@ -7,12 +7,15 @@ import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
 
 import {
+  clearSession,
   closeSuccessModal,
   startFocusSessionRequest,
 } from "../slice";
 import type { TimerSuccessModalProps } from "../types";
 
-export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessModalProps) {
+export default function TimerSuccessModal({
+  plannedDuration = 0,
+}: TimerSuccessModalProps) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -29,7 +32,15 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
     );
   };
 
-  const handleViewProgress = () => {
+  const handleViewProgress = async () => {
+    dispatch(clearSession());
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch (error) {
+        console.error("Failed to exit fullscreen:", error);
+      }
+    }
     dispatch(closeSuccessModal());
     navigate(ROUTES.home);
   };
@@ -47,10 +58,7 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
             {/* Circle */}
             <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-primary-700">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
-                <Icon
-                  icon={ICONS.check}
-                  className="h-7 w-7 text-primary-600"
-                />
+                <Icon icon={ICONS.check} className="h-7 w-7 text-primary-600" />
               </div>
             </div>
 
@@ -74,7 +82,10 @@ export default function TimerSuccessModal({ plannedDuration = 0 }: TimerSuccessM
           {/* Heading */}
           <div className="mt-2 text-center">
             <h1 className="text-2xl font-bold text-white">
-              {STRINGS.home.timerSuccessModal.session} <span className="text-primary-400">{STRINGS.home.timerSuccessModal.complete}</span>
+              {STRINGS.home.timerSuccessModal.session}{" "}
+              <span className="text-primary-400">
+                {STRINGS.home.timerSuccessModal.complete}
+              </span>
             </h1>
 
             <p className="mt-2 text-sm text-gray-400">

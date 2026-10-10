@@ -16,20 +16,30 @@ import {
   rollbackDeleteChatMessage,
   markChatMessageDeleted,
   groupChatDetailRequest,
+  getGroupMembersRequest,
+  clearGroupMembersState,
+  getActiveGroupMembersRequest,
+  addActiveGroupMember,
+  removeActiveGroupMember,
+  loadMoreGroupMembersRequest,
 } from "../slice";
 
 import type {
   ChatMessage,
   DeleteMessageErrorPayload,
+  GetActiveGroupMembers,
   MessageDeletedPayload,
   TypingUserData,
 } from "../types";
+
 import GroupChatSkeleton from "../skeleton/groupChatSkeleton";
+import GroupMembersDialog from "./groupMembersDialog";
 
 function GroupChatPage() {
   const { groupId } = useParams<{ groupId: string }>();
 
   const [typingUsers, setTypingUsers] = useState<TypingUserData[]>([]);
+  const [isMembersDialogOpen, setIsMembersDialogOpen] = useState(false);
 
   const dispatch = useAppDispatch();
 
@@ -49,6 +59,11 @@ function GroupChatPage() {
     hasMoreChatMessages,
     getMoreChatMessagesLoading,
     groupChatDetailData,
+    getGroupMembersLoading,
+    loadMoreGroupMembersLoading,
+    getGroupMembersData,
+    groupMembersPage,
+    hasMoreGroupMembers,
   } = useAppSelector((state) => state.connect);
 
   const conversationId = groupChatDetailData?.conversationId;
@@ -82,13 +97,22 @@ function GroupChatPage() {
     };
 
     const joinConversation = () => {
-      socket.emit("joinConversation", conversationId);
+      socket.emit(
+        "joinConversation",
+        conversationId,
+        (response: { success: boolean }) => {
+          if (response.success) {
+            if (!groupId) return;
+            dispatch(getActiveGroupMembersRequest(groupId));
+          }
+        },
+      );
     };
 
     if (socket.connected) {
       joinConversation();
     } else {
-      socket.once("connect", joinConversation);
+      socket.on("connect", joinConversation);
       socket.connect();
     }
 
@@ -173,13 +197,83 @@ function GroupChatPage() {
     };
   }, [dispatch]);
 
+  //online members
+  useEffect(() => {
+    const handleMemberOnline = (user: GetActiveGroupMembers) => {
+      dispatch(addActiveGroupMember(user));
+    };
+
+    socket.on("userOnline", handleMemberOnline);
+
+    return () => {
+      socket.off("userOnline", handleMemberOnline);
+    };
+  }, [dispatch]);
+
+  useEffect(() => {
+    const handleMemberOffline = (data: { userid: string }) => {
+      dispatch(removeActiveGroupMember(data.userid));
+    };
+    socket.on("userOffline", handleMemberOffline);
+    return () => {
+      socket.off("userOffline", handleMemberOffline);
+    };
+  }, [dispatch]);
+
+  // Typing text
+  const getTypingText = () => {
+    const count = typingUsers.length;
+
+    if (count === 0) {
+      return "";
+    } else if (count === 1) {
+      return `${typingUsers[0].name} is typing`;
+    } else if (count === 2) {
+      return `${typingUsers[0].name} and ${typingUsers[1].name} are typing`;
+    } else {
+      const otherCount = count - 2;
+
+      return `${typingUsers[0].name}, ${typingUsers[1].name} and ${otherCount} ${
+        otherCount === 1 ? "other" : "others"
+      } are typing`;
+    }
+  };
+
+  const handleLoadMoreGroupMembers = () => {
+    if (!groupId || !hasMoreGroupMembers || loadMoreGroupMembersLoading) {
+      return;
+    }
+
+    dispatch(
+      loadMoreGroupMembersRequest({
+        groupId,
+        page: groupMembersPage + 1,
+        limit: 10,
+      }),
+    );
+  };
+
   if (groupChatDetailLoading) {
     return <GroupChatSkeleton />;
   }
 
   return (
     <div className="flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden bg-[#f8f8fb]">
-      <GroupChatHeader group={group} />
+      <GroupChatHeader
+        group={group}
+        onViewMembers={() => {
+          if (!groupId) return;
+          dispatch(
+            getGroupMembersRequest({
+              groupId,
+              page: 1,
+              limit: 10,
+            }),
+          );
+          setIsMembersDialogOpen(true);
+        }}
+      />
+
       {/* Main Content */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Chat Section */}
@@ -208,7 +302,7 @@ function GroupChatPage() {
         {/* Typing Creature */}
         <StudyCreatorTyping
           isVisible={typingUsers.length > 0}
-          userName={typingUsers.map((user) => user.name).join(", ")}
+          userName={getTypingText()}
         />
 
         {/* Input must be above creature */}
@@ -216,6 +310,21 @@ function GroupChatPage() {
           <ChatInput conversationId={conversationId} />
         </div>
       </div>
+
+      <GroupMembersDialog
+        open={isMembersDialogOpen}
+        onClose={() => {
+          setIsMembersDialogOpen(false);
+          dispatch(clearGroupMembersState());
+        }}
+        members={getGroupMembersData}
+        loading={getGroupMembersLoading}
+        loadMoreLoading={loadMoreGroupMembersLoading}
+        hasMore={hasMoreGroupMembers}
+        group={group}
+        currentUserId={currentUserId}
+        onLoadMore={handleLoadMoreGroupMembers}
+      />
     </div>
   );
 }

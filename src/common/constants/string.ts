@@ -199,33 +199,35 @@ export const STRINGS = {
     login: {
       hero: {
         badge: "Welcome back!",
-        titleLine1: "Welcome back!",
-        titleLine2: "Let's continue",
-        titleHighlight: "your learning journey.",
+        titleLine1: "Your Preparation",
+        titleLine2: "Gets",
+        titleHighlight: "Better Together",
         description:
-          "Log in to connect with your community, track your progress, and achieve your goals together.",
-        imageAlt: "Learning workspace illustration",
+          "Connect with like-minded aspirants, share your journey, learn from each other and grow — together.",
+        imageAlt: "Aspirants preparing together",
+
         features: [
           {
-            id: "secure",
-            title: "Safe & Secure",
-            description: "Your privacy and data are always protected.",
+            id: "find-aspirants",
+            title: "Find Aspirants",
+            description: "Build your network",
             icon: "shield",
           },
           {
-            id: "motivated",
-            title: "Stay Motivated",
-            description: "Track progress and stay consistent.",
+            id: "share-journey",
+            title: "Share Journey",
+            description: "Get inspired",
             icon: "lightning",
           },
           {
-            id: "goals",
-            title: "Achieve Goals",
-            description: "Access resources and reach your goals.",
+            id: "grow-together",
+            title: "Grow Together",
+            description: "Stay motivated",
             icon: "trophy",
           },
         ],
       },
+
       form: {
         title: "Welcome back",
         description:
@@ -248,6 +250,7 @@ export const STRINGS = {
         dontHaveAccount: "Don't have an account?",
         signUpLink: "Sign up",
       },
+
       toast: {
         success: "Login successful",
         fallbackError: "Something went wrong",
@@ -268,6 +271,8 @@ export const STRINGS = {
       confirmPasswordRequired: "Please confirm your password",
       passwordsMismatch: "Passwords do not match",
       termsRequired: "Please accept the terms and conditions",
+      resetPasswordCodeRequired: "Verification code is required",
+      resetPasswordCodeInvalid: "Verification code must be 6 digits",
     },
     passwordToggle: {
       hide: "Hide password",
@@ -289,6 +294,56 @@ export const STRINGS = {
         fallbackError: "Email verification failed",
         resendSuccess: "Verification code sent successfully",
         resendFallbackError: "Failed to resend verification code",
+      },
+    },
+    forgotPassword: {
+      hero: {
+        badge: "Secure Account Recovery",
+        titleLine1: "Get Back",
+        titleLine2: "to Your",
+        titleHighlight: "Determination",
+        description:
+          "Forgot your password? Don't worry. We'll help you securely recover your account and get back to your preparation.",
+        imageAlt: "Forgot password",
+        features: [
+          {
+            id: "secure",
+            icon: "shield",
+            title: "Secure Recovery",
+            description: "Your account recovery is protected and secure.",
+          },
+          {
+            id: "quick",
+            icon: "lightning",
+            title: "Quick & Easy",
+            description: "Recover access to your account in just a few steps.",
+          },
+          {
+            id: "success",
+            icon: "trophy",
+            title: "Keep Growing",
+            description:
+              "Get back to your preparation without losing momentum.",
+          },
+        ],
+      },
+
+      form: {
+        title: "Forgot your password?",
+        description:
+          "Enter your email address and we'll send you a reset code.",
+        fields: {
+          email: {
+            label: "Email",
+            placeholder: "Enter your email address",
+          },
+        },
+        submitButton: "Send Reset Code",
+        loadingButton: "Sending...",
+        dividerText: "or",
+        googleButton: "Continue with Google",
+        rememberPassword: "Remember your password?",
+        loginLink: "Log in",
       },
     },
   },
@@ -508,7 +563,7 @@ export const STRINGS = {
   bottomNavigation: {
     home: "Home",
     connect: "Connect",
-    progress: "Progress",
+    discover: "Discover",
     profile: "Profile",
   },
 
@@ -839,10 +894,11 @@ export const STRINGS = {
     },
     validation: {
       titleRequired: "Title is required",
-      titleMin: "Title must be 10 characters or More",
+      titleMin: "Title must be 20 characters or More",
       titleMax: "Title must be 100 characters or less",
       contentRequired: "Please write something before posting.",
-      contentMax: "Post cannot exceed 500 characters.",
+      contentMin: "Content must be 150 characters or More.",
+      contentMax: "Post cannot exceed 1000 characters.",
       urlRequired: "URL is required",
       urlInvalid: "Please enter a valid URL",
       groupNameRequired: "Group name is required",
@@ -880,6 +936,20 @@ export const STRINGS = {
       hoursAgo: "hours ago",
       dayAgo: "1 day ago",
       daysAgo: "days ago",
+    },
+  },
+  discover: {
+    titlePrefix: "Find your ideal",
+    titleHighlight: "Study Partner",
+    description:
+      "Connect with focused aspirants preparing for the same exams. Share targets, track consistency, and excel together.",
+
+    exams: {
+      all: "All Exams",
+      upsc: "UPSC",
+      sscCgl: "SSC CGL",
+      bankPo: "Bank PO",
+      more: "More Exams",
     },
   },
   common: {

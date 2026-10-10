@@ -11,7 +11,7 @@ function StudyCreatorTyping({ isVisible, userName }: StudyCreatorTypingProps) {
     >
       {/* Status */}
       <div className="flex items-center gap-1.5 rounded-[20px] border border-white/10 bg-[#1A1B23]/90 px-3 py-[5px] text-[11.5px] font-semibold text-white shadow-[0_4px_15px_rgba(0,0,0,0.15)] backdrop-blur-xl">
-        <span>{userName} is typing</span>
+        <span>{userName}</span>
 
         <span className="flex gap-[3px]">
           <span className="h-1 w-1 animate-pulse rounded-full bg-[#8B7FF5]" />

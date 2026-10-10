@@ -254,13 +254,13 @@ function QuestionDetailPage() {
                 </div>
 
                 {/* Question */}
-                <div className="mt-4 sm:mt-5">
-                  <h1 className="text-[18px] font-bold leading-[1.35] tracking-[-0.01em] text-text-primary sm:text-[20px] sm:leading-7 lg:text-[22px]">
+                <div className="mt-4 min-w-0 sm:mt-5">
+                  <h1 className="break-words [overflow-wrap:anywhere] text-[18px] font-bold leading-[1.35] tracking-[-0.01em] text-text-primary sm:text-[20px] sm:leading-7 lg:text-[22px]">
                     {question.title}
                   </h1>
 
                   {question.content && (
-                    <p className="mt-2 max-w-[720px] whitespace-pre-wrap text-[13px] leading-5 text-text-secondary sm:text-sm sm:leading-6">
+                    <p className="mt-2 max-w-[720px] break-words [overflow-wrap:anywhere] whitespace-pre-wrap text-[13px] leading-5 text-text-secondary sm:text-sm sm:leading-6">
                       {question.content}
                     </p>
                   )}

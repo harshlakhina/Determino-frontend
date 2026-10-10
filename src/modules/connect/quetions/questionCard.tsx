@@ -27,7 +27,7 @@ function QuestionCard({ question }: QuestionCardProps) {
 
   return (
     <article
-      className="w-full min-w-0 rounded-2xl border border-border-default bg-white p-4 shadow-sm transition-all duration-200 hover:cursor-pointer hover:border-primary-400  sm:p-5"
+      className="w-full min-w-0 overflow-hidden rounded-2xl border border-border-default bg-white p-4 shadow-sm transition-all duration-200 hover:cursor-pointer hover:border-primary-400 sm:p-5"
       onClick={() => navigate(ROUTES.connectQuestionDetail(question.id))}
     >
       {/* User */}
@@ -47,7 +47,7 @@ function QuestionCard({ question }: QuestionCardProps) {
         {/* User info */}
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-semibold leading-5 text-[#111827]">
+            <h3 className="break-words text-sm font-semibold leading-5 text-[#111827]">
               {question.author.name}
             </h3>
 
@@ -63,12 +63,12 @@ function QuestionCard({ question }: QuestionCardProps) {
       </div>
 
       {/* Question */}
-      <div className="mt-4">
-        <h2 className="text-base font-semibold leading-6 text-[#111827] sm:text-[17px]">
+      <div className="mt-4 min-w-0">
+        <h2 className="break-words [overflow-wrap:anywhere] text-base font-semibold leading-6 text-[#111827] sm:text-[17px]">
           {question.title}
         </h2>
 
-        <p className="mt-1 text-sm leading-5 text-[#64748b]">
+        <p className="mt-1 break-words [overflow-wrap:anywhere] text-sm leading-5 text-[#64748b]">
           {question.content}
         </p>
       </div>
@@ -95,7 +95,10 @@ function QuestionCard({ question }: QuestionCardProps) {
           <button
             type="button"
             disabled={questionVoteLoading}
-            onClick={handleUpvote}
+            onClick={(event) => {
+              event.stopPropagation();
+              handleUpvote();
+            }}
             aria-label={
               question.isUpvoted ? "Remove upvote" : "Upvote question"
             }

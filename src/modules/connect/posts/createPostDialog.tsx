@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
@@ -19,6 +19,7 @@ import CreatePostPreviews from "./createPostPreviews";
 import CreatePostDialogFooter from "./createPostDialogFooter";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import {
+  clearUploadAttachmentFailures,
   clearUploadedAttachments,
   createPostRequest,
   removeUploadedAttachment,
@@ -38,14 +39,38 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showPoll, setShowPoll] = useState(false);
   const dispatch = useAppDispatch();
 
-  const { uploadAttachmentData, uploadAttachmentLoading } = useAppSelector(
-    (state: RootState) => state.connect,
-  );
+  const {
+    uploadAttachmentData,
+    uploadAttachmentLoading,
+    createPostData,
+    uploadAttachmentFailedTempIds,
+  } = useAppSelector((state: RootState) => state.connect);
 
   const isAttachmentUploading = Object.values(uploadAttachmentLoading).some(
     Boolean,
   );
 
+  useEffect(() => {
+    if (!uploadAttachmentFailedTempIds.length) return;
+
+    const failedIds = uploadAttachmentFailedTempIds;
+
+    methods.setValue(
+      "image",
+      methods
+        .getValues("image")
+        .filter((item) => !failedIds.includes(item.tempId)),
+    );
+
+    methods.setValue(
+      "document",
+      methods
+        .getValues("document")
+        .filter((item) => !failedIds.includes(item.tempId)),
+    );
+
+    dispatch(clearUploadAttachmentFailures());
+  }, [uploadAttachmentFailedTempIds, dispatch]);
   const methods = useForm<CreatePostFormValues>({
     defaultValues: {
       title: "",
@@ -65,6 +90,31 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const link = methods.watch("link");
   const hashtags = methods.watch("hashtags");
   const pollOptions = methods.watch("pollOptions");
+
+  const resetForm = () => {
+    methods.reset({
+      title: "",
+      content: "",
+      image: [],
+      link: [],
+      document: [],
+      hashtags: [],
+      pollOptions: ["", ""],
+    });
+
+    setShowLink(false);
+    setShowImage(false);
+    setShowDocument(false);
+    setShowPoll(false);
+
+    dispatch(clearUploadedAttachments());
+  };
+
+  useEffect(() => {
+    if (createPostData) {
+      resetForm();
+    }
+  }, [createPostData]);
 
   const onSubmit = (data: CreatePostFormValues) => {
     const attachments = uploadAttachmentData.map((attachment) => ({

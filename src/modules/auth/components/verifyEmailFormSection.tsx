@@ -18,6 +18,7 @@ function VerifyEmailFormSection({
   verifyEmailLoading,
   resendVerificationLoading,
   resendAvailableAt,
+  onBack,
 }: VerifyEmailFormSectionProps) {
   const { control, handleSubmit, watch } = useForm<VerifyEmailFormValues>({
     defaultValues: {
@@ -158,6 +159,15 @@ function VerifyEmailFormSection({
                 : content.resendButton}
           </button>
         </div>
+
+        <button
+          type="button"
+          onClick={onBack}
+          className="mt-5 flex w-full items-center justify-center gap-2 text-sm font-semibold text-text-secondary transition hover:text-text-primary"
+        >
+          <Icon icon={ICONS.leftArrow} className="h-4 w-4" />
+          {content.backButton}
+        </button>
       </form>
     </div>
   );

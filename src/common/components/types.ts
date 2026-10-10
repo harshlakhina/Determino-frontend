@@ -47,6 +47,7 @@ export type DialogProps = {
   open: boolean;
   onClose: () => void;
   children: ReactNode;
+  cls?: string;
 };
 
 export interface CaughtUpProps {

@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
+  Challenge,
   ChatMessage,
   ConnectState,
   CreateGroupPayload,
@@ -7,8 +8,10 @@ import type {
   CreatePostPayload,
   CreateQuestionAnswerPayload,
   CreateQuestionPayload,
+  GetActiveGroupMembers,
   GetChatMessagesRequestPayload,
   Group,
+  GroupMember,
   HashtagSuggestion,
   JoinGroupFailurePayload,
   LoadMoreChatMessagesSuccessPayload,
@@ -21,8 +24,14 @@ import type {
   PostPollVotePayload,
   QuestionAnswer,
   Questions,
+  QuizData,
+  QuizResult,
   ReplaceOptimisticMessagePayload,
+  SubmitDailyGkQuizPayload,
+  SubmitDailyGkQuizResponse,
+  TodayLeaderboard,
   UpdateChatMessageStatusPayload,
+  UpdateGroupPayload,
   UploadAttachmentError,
   UploadAttachmentResponse,
   UploadAttachmentUrlPayload,
@@ -53,6 +62,7 @@ const initialState: ConnectState = {
   uploadAttachmentLoading: {},
   uploadAttachmentData: [],
   uploadAttachmentError: null,
+  uploadAttachmentFailedTempIds: [],
 
   hashtagSuggestionLoading: false,
   hashtagSuggestions: [],
@@ -85,7 +95,7 @@ const initialState: ConnectState = {
   },
 
   createQuestionLoading: false,
-  createQuestionData: null,
+  createQuestionData: false,
   createQuestionError: null,
 
   getAllQuestionsLoading: false,
@@ -131,9 +141,26 @@ const initialState: ConnectState = {
   getGroupsLoading: false,
   getGroupsError: null,
 
+  updateGroupLoading: false,
+  updateGroupError: null,
+
+  promoteGroupMemberLoading: {},
+  promoteGroupMemberError: {},
+
   // Join Group
   joinGroupLoading: {},
   joinGroupError: {},
+
+  getGroupMembersLoading: false,
+  loadMoreGroupMembersLoading: false,
+  getGroupMembersData: [],
+  groupMembersPage: 1,
+  hasMoreGroupMembers: true,
+  getGroupMembersError: null,
+
+  leaveGroupLoading: false,
+  leaveGroupSuccess: false,
+  leaveGroupError: null,
 
   createGroupLoading: false,
   createGroupData: null,
@@ -143,12 +170,41 @@ const initialState: ConnectState = {
   groupChatDetailData: undefined,
   groupChatDetailError: null,
 
+  getActiveGroupMembersData: null,
+  getActiveGroupMembersLoading: false,
+  getActiveGroupMembersError: null,
+
   getAllChatMessagesLoading: false,
   getAllChatMessagesData: [],
   getAllChatMessagesError: null,
 
   hasMoreChatMessages: true,
   getMoreChatMessagesLoading: false,
+
+  // Challenges
+  getChallengesLoading: false,
+  getChallengesData: [],
+  getChallengesError: null,
+
+  joinChallengeLoading: {},
+  joinChallengeError: {},
+
+  // Today Leaderboard
+  getTodayLeaderboardLoading: false,
+  getTodayLeaderboardData: null,
+  getTodayLeaderboardError: null,
+
+  getQuizQuestionsLoading: false,
+  getQuizQuestionsData: null,
+  getQuizQuestionsError: null,
+
+  submitDailyGkQuizLoading: false,
+  submitDailyGkQuizData: null,
+  submitDailyGkQuizError: null,
+
+  getQuizResultLoading: false,
+  getQuizResultData: null,
+  getQuizResultError: null,
 };
 
 const connectSlice = createSlice({
@@ -322,8 +378,15 @@ const connectSlice = createSlice({
       state,
       action: PayloadAction<UploadAttachmentError>,
     ) => {
+      const { tempId, error } = action.payload;
+
       state.uploadAttachmentLoading[action.payload.tempId] = false;
-      state.uploadAttachmentError = action.payload.error;
+      state.uploadAttachmentError = error;
+      state.uploadAttachmentFailedTempIds.push(tempId);
+    },
+
+    clearUploadAttachmentFailures: (state) => {
+      state.uploadAttachmentFailedTempIds = [];
     },
 
     removeUploadedAttachment: (state, action: PayloadAction<number>) => {
@@ -581,6 +644,7 @@ const connectSlice = createSlice({
     ) => {
       state.createQuestionLoading = true;
       state.createQuestionError = null;
+      state.createQuestionData = false;
 
       const tempQuestion: Questions = {
         id: `temp-${Date.now()}`,
@@ -615,6 +679,7 @@ const connectSlice = createSlice({
     createQuestionSuccess: (state, action: PayloadAction<Questions>) => {
       state.createQuestionLoading = false;
       state.createQuestionError = null;
+      state.createQuestionData = true;
 
       const tempQuestionIndex = state.getAllQuestionsData.findIndex(
         (question) => question.isPending,
@@ -630,6 +695,7 @@ const connectSlice = createSlice({
     createQuestionFailure: (state, action: PayloadAction<string>) => {
       state.createQuestionLoading = false;
       state.createQuestionError = action.payload;
+      state.createQuestionData = false;
 
       state.getAllQuestionsData = state.getAllQuestionsData.filter(
         (question) => question.isPending === false,
@@ -994,15 +1060,104 @@ const connectSlice = createSlice({
       state.groupsPagination.loading = true;
       state.getGroupsError = null;
     },
-
-    getAllGroupsSuccess: (state, action: PayloadAction<Group[]>) => {
-      state.getGroupsData = action.payload;
+    getAllGroupsSuccess: (
+      state,
+      action: PayloadAction<{
+        group: Group[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.getGroupsData = action.payload.group;
       state.groupsPagination.loading = false;
+      state.groupsPagination.page = action.payload.page;
+      state.groupsPagination.hasMore = action.payload.hasMore;
     },
-
     getAllGroupsFailure: (state, action: PayloadAction<string>) => {
       state.groupsPagination.loading = false;
       state.getGroupsError = action.payload;
+    },
+
+    loadMoreGroupsRequest: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number }>,
+    ) => {
+      state.groupsPagination.loadMoreLoading = true;
+      state.getGroupsError = null;
+    },
+    loadMoreGroupsSuccess: (
+      state,
+      action: PayloadAction<{
+        group: Group[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.groupsPagination.loadMoreLoading = false;
+      state.getGroupsData = [...state.getGroupsData, ...action.payload.group];
+      state.groupsPagination.page = action.payload.page;
+      state.groupsPagination.hasMore = action.payload.hasMore;
+    },
+    loadMoreGroupsFailure: (state, action: PayloadAction<string>) => {
+      state.groupsPagination.loadMoreLoading = false;
+      state.getGroupsError = action.payload;
+    },
+
+    updateGroupRequest: (state, _action: PayloadAction<UpdateGroupPayload>) => {
+      state.updateGroupLoading = true;
+      state.updateGroupError = null;
+    },
+
+    updateGroupSuccess: (state) => {
+      state.updateGroupLoading = false;
+      state.updateGroupError = null;
+    },
+
+    updateGroupFailure: (state, action: PayloadAction<string>) => {
+      state.updateGroupLoading = false;
+      state.updateGroupError = action.payload;
+    },
+
+    promoteGroupMemberRequest: (
+      state,
+      action: PayloadAction<{
+        groupId: string;
+        targetUserId: string;
+      }>,
+    ) => {
+      const { targetUserId } = action.payload;
+      state.promoteGroupMemberLoading[targetUserId] = true;
+      state.promoteGroupMemberError[targetUserId] = null;
+
+      const member = state.getGroupMembersData.find(
+        (member) => member.id === targetUserId,
+      );
+
+      if (member) member.role = "ADMIN";
+    },
+
+    promoteGroupMemberSuccess: (state, action: PayloadAction<string>) => {
+      const targetUserId = action.payload;
+      state.promoteGroupMemberLoading[targetUserId] = false;
+      state.promoteGroupMemberError[targetUserId] = null;
+    },
+
+    promoteGroupMemberFailure: (
+      state,
+      action: PayloadAction<{
+        targetUserId: string;
+        error: string;
+      }>,
+    ) => {
+      const { targetUserId, error } = action.payload;
+      state.promoteGroupMemberLoading[targetUserId] = false;
+      state.promoteGroupMemberError[targetUserId] = error;
+
+      const member = state.getGroupMembersData.find(
+        (member) => member.id === targetUserId,
+      );
+
+      if (member) member.role = "MEMBER";
     },
 
     createGroupRequest: (state, action: PayloadAction<CreateGroupPayload>) => {
@@ -1089,12 +1244,110 @@ const connectSlice = createSlice({
       group.memberCount -= 1;
     },
 
+    getGroupMembersRequest: (
+      state,
+      _action: PayloadAction<{
+        groupId: string;
+        page: number;
+        limit: number;
+      }>,
+    ) => {
+      state.getGroupMembersLoading = true;
+      state.getGroupMembersError = null;
+    },
+    getGroupMembersSuccess: (
+      state,
+      action: PayloadAction<{
+        members: GroupMember[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.getGroupMembersLoading = false;
+
+      state.getGroupMembersData = action.payload.members;
+
+      state.groupMembersPage = action.payload.page;
+
+      state.hasMoreGroupMembers = action.payload.hasMore;
+    },
+    getGroupMembersFailure: (state, action: PayloadAction<string>) => {
+      state.getGroupMembersLoading = false;
+      state.getGroupMembersError = action.payload;
+    },
+
+    loadMoreGroupMembersRequest: (
+      state,
+      _action: PayloadAction<{
+        groupId: string;
+        page: number;
+        limit: number;
+      }>,
+    ) => {
+      state.loadMoreGroupMembersLoading = true;
+      state.getGroupMembersError = null;
+    },
+    loadMoreGroupMembersSuccess: (
+      state,
+      action: PayloadAction<{
+        members: GroupMember[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.loadMoreGroupMembersLoading = false;
+
+      state.getGroupMembersData = [
+        ...state.getGroupMembersData,
+        ...action.payload.members,
+      ];
+
+      state.groupMembersPage = action.payload.page;
+
+      state.hasMoreGroupMembers = action.payload.hasMore;
+    },
+    loadMoreGroupMembersFailure: (state, action: PayloadAction<string>) => {
+      state.loadMoreGroupMembersLoading = false;
+      state.getGroupMembersError = action.payload;
+    },
+
+    clearGroupMembersState: (state) => {
+      state.getGroupMembersLoading = false;
+      state.loadMoreGroupMembersLoading = false;
+      state.getGroupMembersData = [];
+      state.getGroupMembersError = null;
+    },
+
+    leaveGroupRequest: (state, _action: PayloadAction<string>) => {
+      state.leaveGroupLoading = true;
+      state.leaveGroupError = null;
+      state.leaveGroupSuccess = false;
+    },
+
+    leaveGroupSuccess: (state) => {
+      state.leaveGroupLoading = false;
+      state.leaveGroupError = null;
+      state.leaveGroupSuccess = true;
+    },
+
+    leaveGroupFailure: (state, action: PayloadAction<string>) => {
+      state.leaveGroupLoading = false;
+      state.leaveGroupError = action.payload;
+      state.leaveGroupSuccess = false;
+    },
+
+    clearLeaveGroupState: (state) => {
+      state.leaveGroupLoading = false;
+      state.leaveGroupSuccess = false;
+      state.leaveGroupError = null;
+    },
+
     groupChatDetailRequest: (state, _action: PayloadAction<string>) => {
       state.groupChatDetailLoading = true;
       state.groupChatDetailError = null;
     },
 
-    groupChatDetailSuccess: (state, action: PayloadAction<ChatMessage>) => {
+    groupChatDetailSuccess: (state, action: PayloadAction<Group>) => {
       state.groupChatDetailLoading = false;
       state.groupChatDetailData = action.payload;
       state.groupChatDetailError = null;
@@ -1102,6 +1355,42 @@ const connectSlice = createSlice({
     groupChatDetailFailure: (state, action: PayloadAction<string>) => {
       state.groupChatDetailLoading = false;
       state.groupChatDetailError = action.payload;
+    },
+
+    getActiveGroupMembersRequest: (state, _action: PayloadAction<string>) => {
+      state.getActiveGroupMembersLoading = true;
+      state.getActiveGroupMembersError = null;
+    },
+    getActiveGroupMembersSuccess: (
+      state,
+      action: PayloadAction<GetActiveGroupMembers[]>,
+    ) => {
+      state.getActiveGroupMembersLoading = false;
+      state.getActiveGroupMembersData = action.payload;
+    },
+    getActiveGroupMembersFailure: (state, action: PayloadAction<string>) => {
+      state.getActiveGroupMembersLoading = false;
+      state.getActiveGroupMembersError = action.payload;
+    },
+
+    clearActiveGroupMembersState: (state) => {
+      state.getActiveGroupMembersData = null;
+      state.getActiveGroupMembersLoading = false;
+    },
+
+    addActiveGroupMember: (
+      state,
+      action: PayloadAction<GetActiveGroupMembers>,
+    ) => {
+      state.getActiveGroupMembersData?.unshift(action.payload);
+    },
+
+    removeActiveGroupMember: (state, action: PayloadAction<string>) => {
+      if (!state.getActiveGroupMembersData) return;
+
+      state.getActiveGroupMembersData = state.getActiveGroupMembersData.filter(
+        (member) => member.id != action.payload,
+      );
     },
 
     getAllChatMessagesRequest: (
@@ -1188,7 +1477,7 @@ const connectSlice = createSlice({
       if (!message) {
         return;
       }
-
+      message.isDeleted = true;
       message.deleteStatus = "deleting";
     },
 
@@ -1214,6 +1503,135 @@ const connectSlice = createSlice({
 
       message.isDeleted = true;
       message.deleteStatus = "deleted";
+    },
+
+    getChallengesRequest: (state) => {
+      state.getChallengesLoading = true;
+      state.getChallengesError = null;
+    },
+
+    getChallengesSuccess: (state, action: PayloadAction<Challenge[]>) => {
+      state.getChallengesLoading = false;
+      state.getChallengesData = action.payload;
+      state.getChallengesError = null;
+    },
+
+    getChallengesFailure: (state, action: PayloadAction<string>) => {
+      state.getChallengesLoading = false;
+      state.getChallengesError = action.payload;
+    },
+
+    joinChallengeRequest: (state, action: PayloadAction<string>) => {
+      const challengeId = action.payload;
+
+      state.joinChallengeLoading[challengeId] = true;
+      state.joinChallengeError[challengeId] = null;
+
+      const challenge = state.getChallengesData.find(
+        (challenge) => challenge.id === challengeId,
+      );
+
+      if (challenge) {
+        challenge.isJoined = true;
+      }
+    },
+
+    joinChallengeSuccess: (state, action: PayloadAction<string>) => {
+      const challengeId = action.payload;
+
+      state.joinChallengeLoading[challengeId] = false;
+      state.joinChallengeError[challengeId] = null;
+    },
+
+    joinChallengeFailure: (
+      state,
+      action: PayloadAction<{ id: string; error: string }>,
+    ) => {
+      const { id, error } = action.payload;
+
+      state.joinChallengeLoading[id] = false;
+      state.joinChallengeError[id] = error;
+
+      const challenge = state.getChallengesData.find(
+        (challenge) => challenge.id === id,
+      );
+
+      if (challenge) {
+        challenge.isJoined = false; // rollback
+      }
+    },
+
+    getTodayLeaderboardRequest: (state, _action: PayloadAction<string>) => {
+      state.getTodayLeaderboardLoading = true;
+      state.getTodayLeaderboardError = null;
+    },
+
+    getTodayLeaderboardSuccess: (
+      state,
+      action: PayloadAction<TodayLeaderboard>,
+    ) => {
+      state.getTodayLeaderboardLoading = false;
+      state.getTodayLeaderboardData = action.payload;
+    },
+    getTodayLeaderboardFailure: (state, action: PayloadAction<string>) => {
+      state.getTodayLeaderboardLoading = false;
+      state.getTodayLeaderboardError = action.payload;
+    },
+
+    getQuizQuestionsRequest: (state, _action: PayloadAction<string>) => {
+      state.getQuizQuestionsLoading = true;
+      state.getQuizQuestionsError = null;
+    },
+
+    getQuizQuestionsSuccess: (state, action: PayloadAction<QuizData>) => {
+      state.getQuizQuestionsLoading = false;
+      state.getQuizQuestionsData = action.payload;
+    },
+
+    getQuizQuestionsFailure: (state, action: PayloadAction<string>) => {
+      state.getQuizQuestionsLoading = false;
+      state.getQuizQuestionsError = action.payload;
+    },
+
+    submitDailyGkQuizRequest: (
+      state,
+      _action: PayloadAction<SubmitDailyGkQuizPayload>,
+    ) => {
+      state.submitDailyGkQuizLoading = true;
+      state.submitDailyGkQuizError = null;
+    },
+
+    submitDailyGkQuizSuccess: (
+      state,
+      action: PayloadAction<SubmitDailyGkQuizResponse>,
+    ) => {
+      state.submitDailyGkQuizLoading = false;
+      state.submitDailyGkQuizData = action.payload;
+    },
+    submitDailyGkQuizFailure: (state, action: PayloadAction<string>) => {
+      state.submitDailyGkQuizLoading = false;
+      state.submitDailyGkQuizError = action.payload;
+    },
+
+    resetSubmitDailyGkQuiz: (state) => {
+      state.submitDailyGkQuizLoading = false;
+      state.submitDailyGkQuizData = null;
+      state.submitDailyGkQuizError = null;
+    },
+
+    getQuizResultRequest: (state, _action: PayloadAction<string>) => {
+      state.getQuizResultLoading = true;
+      state.getQuizResultError = null;
+    },
+
+    getQuizResultSuccess: (state, action: PayloadAction<QuizResult>) => {
+      state.getQuizResultLoading = false;
+      state.getQuizResultData = action.payload;
+    },
+
+    getQuizResultFailure: (state, action: PayloadAction<string>) => {
+      state.getQuizResultLoading = false;
+      state.getQuizResultError = action.payload;
     },
   },
 });
@@ -1242,6 +1660,7 @@ export const {
   uploadAttachmentRequest,
   uploadAttachmentSuccess,
   uploadAttachmentFailure,
+  clearUploadAttachmentFailures,
   removeUploadedAttachment,
   clearUploadedAttachments,
 
@@ -1330,6 +1749,18 @@ export const {
   getAllGroupsFailure,
   getAllGroupsSuccess,
 
+  loadMoreGroupsRequest,
+  loadMoreGroupsSuccess,
+  loadMoreGroupsFailure,
+
+  updateGroupRequest,
+  updateGroupSuccess,
+  updateGroupFailure,
+
+  promoteGroupMemberRequest,
+  promoteGroupMemberSuccess,
+  promoteGroupMemberFailure,
+
   createGroupRequest,
   createGroupSuccess,
   createGroupFailure,
@@ -1338,9 +1769,30 @@ export const {
   joinGroupSuccess,
   joinGroupFailure,
 
+  getGroupMembersRequest,
+  getGroupMembersSuccess,
+  getGroupMembersFailure,
+
+  loadMoreGroupMembersRequest,
+  loadMoreGroupMembersSuccess,
+  loadMoreGroupMembersFailure,
+  clearGroupMembersState,
+
+  leaveGroupRequest,
+  leaveGroupSuccess,
+  leaveGroupFailure,
+  clearLeaveGroupState,
+
   groupChatDetailRequest,
   groupChatDetailSuccess,
   groupChatDetailFailure,
+
+  getActiveGroupMembersRequest,
+  getActiveGroupMembersSuccess,
+  getActiveGroupMembersFailure,
+  clearActiveGroupMembersState,
+  addActiveGroupMember,
+  removeActiveGroupMember,
 
   getAllChatMessagesRequest,
   getAllChatMessagesSuccess,
@@ -1357,5 +1809,30 @@ export const {
   optimisticDeleteChatMessage,
   rollbackDeleteChatMessage,
   markChatMessageDeleted,
+
+  getChallengesRequest,
+  getChallengesSuccess,
+  getChallengesFailure,
+
+  joinChallengeRequest,
+  joinChallengeSuccess,
+  joinChallengeFailure,
+
+  getTodayLeaderboardRequest,
+  getTodayLeaderboardSuccess,
+  getTodayLeaderboardFailure,
+
+  getQuizQuestionsRequest,
+  getQuizQuestionsSuccess,
+  getQuizQuestionsFailure,
+
+  submitDailyGkQuizRequest,
+  submitDailyGkQuizSuccess,
+  submitDailyGkQuizFailure,
+  resetSubmitDailyGkQuiz,
+
+  getQuizResultRequest,
+  getQuizResultSuccess,
+  getQuizResultFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

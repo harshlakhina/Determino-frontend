@@ -32,9 +32,15 @@ export type AuthVerification = {
 export type AuthState = {
   user: AuthUserData | null;
   loading: boolean;
+  googleAuthLoading: boolean;
+  googleAuthError: string | null;
   verification: AuthVerification | null;
   verifyEmailLoading: boolean;
   resendVerificationLoading: boolean;
+  forgotPasswordLoading: boolean;
+  forgotPasswordSuccess: boolean;
+  resetPasswordLoading: boolean;
+  resetPasswordSuccess: boolean;
   error: string | null;
 };
 
@@ -168,6 +174,7 @@ export type LoginFormFieldsProps = {
   content: LoginFormContent;
   loading: boolean;
   onSubmit: FormEventHandler<HTMLFormElement>;
+  googleAuthLoading: boolean;
 };
 
 export type VerifyEmailFormContent = {
@@ -192,6 +199,7 @@ export type VerifyEmailFormSectionProps = {
   resendAvailableAt: number;
   onVerify: (code: string) => void;
   onResend: () => void;
+  onBack: () => void;
 };
 
 export type VerifyEmailFormValues = {
@@ -205,3 +213,31 @@ export type ResendVerificationFormValues = {
 
 export type VerifyEmailApiResponse = ApiResponse<AuthUserData>;
 export type ResendVerificationApiResponse = ApiResponse<null>;
+
+export type ForgotPasswordFormFieldsProps = {
+  loading: boolean;
+  onSubmit: FormEventHandler<HTMLFormElement>;
+};
+
+export type ForgotPasswordFormValues = {
+  email: string;
+};
+
+export type ResetPasswordFormFieldsProps = {
+  email: string;
+  loading: boolean;
+  onSubmit: (data: ResetPasswordValues) => void;
+};
+
+export type ResetPasswordFormValues = {
+  email: string;
+  code: string;
+  newPassword: string;
+  confirmPassword: string;
+};
+
+export type ResetPasswordValues = {
+  email: string;
+  code: string;
+  newPassword: string;
+};

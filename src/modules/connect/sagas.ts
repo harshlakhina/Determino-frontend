@@ -95,13 +95,52 @@ import {
   loadMoreQuestionAnswersRequest,
   loadMoreQuestionAnswersSuccess,
   loadMoreQuestionAnswersFailure,
+  leaveGroupRequest,
+  leaveGroupSuccess,
+  leaveGroupFailure,
+  getChallengesRequest,
+  getChallengesFailure,
+  getChallengesSuccess,
+  joinChallengeRequest,
+  joinChallengeSuccess,
+  joinChallengeFailure,
+  getQuizQuestionsRequest,
+  getQuizQuestionsSuccess,
+  getQuizQuestionsFailure,
+  submitDailyGkQuizRequest,
+  submitDailyGkQuizFailure,
+  submitDailyGkQuizSuccess,
+  getTodayLeaderboardRequest,
+  getTodayLeaderboardFailure,
+  getTodayLeaderboardSuccess,
+  getQuizResultRequest,
+  getQuizResultSuccess,
+  getQuizResultFailure,
+  getGroupMembersRequest,
+  getGroupMembersFailure,
+  getGroupMembersSuccess,
+  updateGroupRequest,
+  updateGroupFailure,
+  updateGroupSuccess,
+  getActiveGroupMembersRequest,
+  getActiveGroupMembersSuccess,
+  getActiveGroupMembersFailure,
+  promoteGroupMemberRequest,
+  promoteGroupMemberFailure,
+  promoteGroupMemberSuccess,
+  loadMoreGroupMembersRequest,
+  loadMoreGroupMembersSuccess,
+  loadMoreGroupMembersFailure,
+  loadMoreGroupsRequest,
+  loadMoreGroupsSuccess,
+  loadMoreGroupsFailure,
 } from "./slice";
 
 import api from "@/services/api";
 import { CONNECT_ENDPOINTS } from "./endpoints";
 import type { SagaIterator } from "redux-saga";
 import { getApiErrorMessage } from "@/common/utils/apiError";
-import { errorToast } from "@/common/utils/toast";
+import { errorToast, successToast } from "@/common/utils/toast";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type { CreatePostPayload, UploadAttachmentUrlPayload } from "./types";
 import { STRINGS } from "@/common/constants/string";
@@ -635,9 +674,21 @@ function* handleCreateGroup(
 
 function* handleGetAllGroups(): SagaIterator {
   try {
-    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllGroups);
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllGroups, {
+      params: {
+        page: 1,
+        limit: 10,
+      },
+    });
 
-    yield put(getAllGroupsSuccess(response.data.data.groups));
+    const { data, pagination } = response.data;
+    yield put(
+      getAllGroupsSuccess({
+        group: data.groups,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(
       error,
@@ -645,6 +696,142 @@ function* handleGetAllGroups(): SagaIterator {
     );
 
     yield put(getAllGroupsFailure(errorMessage));
+  }
+}
+
+function* handleloadMoreGroups(
+  action: ReturnType<typeof loadMoreGroupsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getAllGroups, {
+      params: {
+        page: action.payload.page,
+        limit: action.payload.limit,
+      },
+    });
+
+    const { data, pagination } = response.data;
+    yield put(
+      loadMoreGroupsSuccess({
+        group: data.groups,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      STRINGS.connect.toast.fetchGroupsFailed,
+    );
+
+    yield put(loadMoreGroupsFailure(errorMessage));
+  }
+}
+
+function* handleUpdateGroup(
+  action: ReturnType<typeof updateGroupRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.patch,
+      CONNECT_ENDPOINTS.updateGroup(action.payload.groupId),
+      {
+        name: action.payload.name,
+        description: action.payload.description,
+      },
+    );
+
+    yield put(updateGroupSuccess());
+    successToast("Group details updated successfully.");
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(updateGroupFailure(errorMessage));
+  }
+}
+
+function* handlePromoteGroupMember(
+  action: ReturnType<typeof promoteGroupMemberRequest>,
+): SagaIterator {
+  try {
+    yield call(
+      api.post,
+      CONNECT_ENDPOINTS.promoteGroupMember(
+        action.payload.groupId,
+        action.payload.targetUserId,
+      ),
+    );
+
+    yield put(promoteGroupMemberSuccess(action.payload.targetUserId));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(
+      promoteGroupMemberFailure({
+        targetUserId: action.payload.targetUserId,
+        error: errorMessage,
+      }),
+    );
+  }
+}
+
+function* handleGetAllGroupMembers(
+  action: ReturnType<typeof getGroupMembersRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllGroupMembers(action.payload.groupId),
+      {
+        params: {
+          page: action.payload.page,
+          limit: action.payload.limit,
+        },
+      },
+    );
+
+    const { members, pagination } = response.data.data;
+
+    yield put(
+      getGroupMembersSuccess({
+        members,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+
+    yield put(getGroupMembersFailure(errorMessage));
+  }
+}
+
+function* handleLoadMoreGroupMembers(
+  action: ReturnType<typeof loadMoreGroupMembersRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getAllGroupMembers(action.payload.groupId),
+      {
+        params: {
+          page: action.payload.page,
+          limit: action.payload.limit,
+        },
+      },
+    );
+
+    const { members, pagination } = response.data.data;
+
+    yield put(
+      loadMoreGroupMembersSuccess({
+        members,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+
+    yield put(loadMoreGroupMembersFailure(errorMessage));
   }
 }
 
@@ -664,6 +851,18 @@ function* handleJoinGroup(
     yield put(
       joinGroupFailure({ groupId: action.payload, error: errorMessage }),
     );
+  }
+}
+
+function* handleLeaveGroup(
+  action: ReturnType<typeof leaveGroupRequest>,
+): SagaIterator {
+  try {
+    yield call(api.delete, CONNECT_ENDPOINTS.leaveGroup(action.payload));
+    yield put(leaveGroupSuccess());
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(leaveGroupFailure(errorMessage));
   }
 }
 
@@ -690,6 +889,22 @@ function* handleGetAllChatMessages(
       "Failed to fetch chat messages",
     );
     yield put(getAllChatMessagesFailure(errorMessage));
+  }
+}
+
+function* handleActiveGroupMembers(
+  action: ReturnType<typeof getActiveGroupMembersRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getActiveGroupMembers(action.payload),
+    );
+
+    yield put(getActiveGroupMembersSuccess(response.data.data.onlineUsers));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(getActiveGroupMembersFailure(errorMessage));
   }
 }
 
@@ -740,6 +955,116 @@ function* handleLoadMoreChatMessages(
     yield put(loadMoreChatMessagesFailure());
   }
 }
+
+function* handleGetChallenges(): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getChallenges);
+
+    const challenges = response.data.data.challenges;
+
+    yield put(getChallengesSuccess(challenges));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(getChallengesFailure(errorMessage));
+  }
+}
+
+function* handleJoinChallenge(
+  action: ReturnType<typeof joinChallengeRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.joinChallenge(action.payload));
+
+    yield put(joinChallengeSuccess(action.payload));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(
+      joinChallengeFailure({
+        id: action.payload,
+        error: errorMessage,
+      }),
+    );
+  }
+}
+
+function* handleGetTodayLeaderboard(
+  action: ReturnType<typeof getTodayLeaderboardRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getChallengeLeaderboard(action.payload),
+    );
+
+    yield put(getTodayLeaderboardSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+
+    yield put(getTodayLeaderboardFailure(errorMessage));
+  }
+}
+
+function* handleGetAllQuizQuestions(
+  action: ReturnType<typeof getQuizQuestionsRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getQuizQuestions(action.payload),
+    );
+
+    yield put(getQuizQuestionsSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Failed to load quiz questions",
+    );
+
+    yield put(getQuizQuestionsFailure(errorMessage));
+  }
+}
+
+function* handleSubmitDailyGkQuiz(
+  action: ReturnType<typeof submitDailyGkQuizRequest>,
+): SagaIterator {
+  try {
+    const { quizId, answers } = action.payload;
+
+    const response = yield call(
+      api.post,
+      CONNECT_ENDPOINTS.submitDailyGkQuiz(quizId),
+      {
+        answers,
+      },
+    );
+
+    yield put(submitDailyGkQuizSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Falied");
+    yield put(submitDailyGkQuizFailure(errorMessage));
+  }
+}
+
+function* handleGetQuizResult(
+  action: ReturnType<typeof getQuizResultRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      CONNECT_ENDPOINTS.getQuizResult(action.payload),
+    );
+
+    yield put(getQuizResultSuccess(response.data.data));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Failed to load quiz result",
+    );
+
+    yield put(getQuizResultFailure(errorMessage));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -783,10 +1108,28 @@ export function* connectSaga() {
 
   yield takeLatest(createGroupRequest.type, handleCreateGroup);
   yield takeLatest(getAllGroupsRequest.type, handleGetAllGroups);
+  yield takeLatest(loadMoreGroupsRequest.type, handleloadMoreGroups);
+  yield takeLatest(updateGroupRequest.type, handleUpdateGroup);
+  yield takeLatest(promoteGroupMemberRequest.type, handlePromoteGroupMember);
   yield takeLatest(joinGroupRequest.type, handleJoinGroup);
+  yield takeLatest(getGroupMembersRequest.type, handleGetAllGroupMembers);
+  yield takeLatest(
+    loadMoreGroupMembersRequest.type,
+    handleLoadMoreGroupMembers,
+  );
+  yield takeLatest(leaveGroupRequest, handleLeaveGroup);
   yield takeLatest(groupChatDetailRequest.type, handleGroupChatDetail);
   yield takeLatest(getAllChatMessagesRequest.type, handleGetAllChatMessages);
+  yield takeLatest(getActiveGroupMembersRequest.type, handleActiveGroupMembers);
   yield takeEvery(loadMoreChatMessagesRequest.type, handleLoadMoreChatMessages);
+
+  yield takeLatest(getChallengesRequest, handleGetChallenges);
+  yield takeLatest(joinChallengeRequest.type, handleJoinChallenge);
+
+  yield takeLatest(getTodayLeaderboardRequest.type, handleGetTodayLeaderboard);
+  yield takeLatest(getQuizQuestionsRequest.type, handleGetAllQuizQuestions);
+  yield takeLatest(submitDailyGkQuizRequest.type, handleSubmitDailyGkQuiz);
+  yield takeLatest(getQuizResultRequest.type, handleGetQuizResult);
 }
 
 export default connectSaga;

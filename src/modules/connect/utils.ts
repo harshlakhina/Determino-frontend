@@ -44,7 +44,7 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
         STRINGS.connect.validation.titleRequired,
         (value) => !!value?.trim(),
       )
-      .min(10, STRINGS.connect.validation.titleMin)
+      .min(20, STRINGS.connect.validation.titleMin)
       .max(100, STRINGS.connect.validation.titleMax),
 
     content: yup
@@ -55,7 +55,8 @@ export const createPostSchema: yup.ObjectSchema<CreatePostFormValues> =
         STRINGS.connect.validation.contentRequired,
         (value) => !!value?.trim(),
       )
-      .max(500, STRINGS.connect.validation.contentMax),
+      .min(150, STRINGS.connect.validation.contentMin)
+      .max(1000, STRINGS.connect.validation.contentMax),
 
     image: yup
       .array()

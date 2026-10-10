@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 
 import MainLayout from "@/layouts/mainLayout";
 import AuthLayout from "@/layouts/authLayout";
@@ -9,14 +9,19 @@ import { ROUTES } from "@/common/constants/routes";
 import { LandingPage } from "@/modules/landing";
 import { Features } from "@/modules/features";
 import { About } from "@/modules/about";
-import { Login, SignUp } from "@/modules/auth";
+import { ForgotPassword, Login, SignUp } from "@/modules/auth";
 import { Onboarding } from "@/modules/onBoarding";
 import { Home, FocusLayout } from "@/modules/home";
 import { Connect } from "@/modules/connect";
-import { Progress } from "@/modules/progress";
-import { Profile } from "@/modules/profile";
+import { Profile, PublicProfile } from "@/modules/profile";
 import QuestionDetailPage from "@/modules/connect/quetions/questionDetailPage";
 import GroupChatPage from "@/modules/connect/groups/groupChatPage";
+import DailyGkQuizPage from "@/modules/connect/challenges/dailyGkQuizPage";
+import DailyGkQuizResultPage from "@/modules/connect/challenges/dailyGkQuizResultPage";
+import ChatsPage from "@/modules/chats/page/chatsPage";
+import { Discover } from "@/modules/discover";
+import NotFoundPage from "@/common/components/404";
+import TooManyRequest from "@/common/components/429";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -45,6 +50,10 @@ const router = createBrowserRouter([
           {
             path: ROUTES.signUp,
             element: <SignUp />,
+          },
+          {
+            path: ROUTES.forgotPassword,
+            element: <ForgotPassword />,
           },
         ],
       },
@@ -83,21 +92,44 @@ const router = createBrowserRouter([
             element: <GroupChatPage />,
           },
           {
-            path: ROUTES.progress,
-            element: <Progress />,
+            path: ROUTES.dailyGkQuizPattern,
+            element: <DailyGkQuizPage />,
+          },
+          {
+            path: ROUTES.dailyGkQuizResultPattern,
+            element: <DailyGkQuizResultPage />,
+          },
+          {
+            path: ROUTES.discover,
+            element: <Discover />,
           },
           {
             path: ROUTES.profile,
             element: <Profile />,
+          },
+          {
+            path: ROUTES.publicProfile,
+            element: <PublicProfile />,
+          },
+          {
+            path: ROUTES.messages,
+            element: <ChatsPage />,
           },
         ],
       },
     ],
   },
 
+  // Error Pages
+  {
+    path: ROUTES.tooManyRequests,
+    element: <TooManyRequest />,
+  },
+
+  // 404
   {
     path: "*",
-    element: <Navigate to={ROUTES.login} replace />,
+    element: <NotFoundPage />,
   },
 ]);
 

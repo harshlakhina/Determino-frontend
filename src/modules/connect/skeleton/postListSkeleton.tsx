@@ -1,26 +1,6 @@
 const PostListSkeleton = () => {
   return (
     <div className="space-y-4">
-      {/* Create Post Skeleton */}
-      <div className="animate-pulse rounded-xl border border-border-default bg-white">
-        <div className="flex items-center justify-between gap-3 p-4">
-          <div className="flex flex-1 items-center gap-3">
-            <div className="h-10 w-10 shrink-0 rounded-full bg-neutral-200" />
-
-            <div className="h-4 w-48 rounded-md bg-neutral-200" />
-          </div>
-
-          <div className="h-9 w-28 rounded-lg bg-neutral-200" />
-        </div>
-
-        <div className="flex gap-4 border-t border-border-default px-4 py-3">
-          <div className="h-4 w-12 rounded bg-neutral-200" />
-          <div className="h-4 w-12 rounded bg-neutral-200" />
-          <div className="h-4 w-12 rounded bg-neutral-200" />
-          <div className="h-4 w-16 rounded bg-neutral-200" />
-        </div>
-      </div>
-
       {/* Post Skeletons */}
       {[1, 2, 3].map((item) => (
         <div

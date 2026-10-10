@@ -1,0 +1,48 @@
+import { ICONS } from "@/common/constants/icons";
+import { IMAGES } from "@/common/constants/images";
+import { ROUTES } from "@/common/constants/routes";
+import { STRINGS } from "@/common/constants/string";
+import { Icon } from "@iconify/react";
+import { useNavigate } from "react-router-dom";
+
+function ProfileHeader() {
+  const navigate = useNavigate();
+  return (
+    <header className="sticky top-0 z-50 flex shrink-0 items-center justify-between border-b border-border-light bg-background-primary/95 px-2 py-2 backdrop-blur-sm">
+      <div className="flex items-center gap-2">
+        <img
+          src={IMAGES.logo}
+          className="h-10 w-8 rounded-xl object-cover"
+          alt={STRINGS.app.name}
+        />
+
+        <p className="text-lg font-bold text-text-primary">
+          {STRINGS.app.name}
+        </p>
+      </div>
+
+      <div className="flex">
+        <button
+          type="button"
+          className="relative flex h-10 w-10 items-center justify-center rounded-full text-text-primary transition hover:bg-primary-50"
+        >
+          <Icon icon={ICONS.notification} className="text-xl" />
+
+          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-primary-600" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate(ROUTES.messages)}
+          className="relative flex h-10 w-10 items-center justify-center rounded-full text-text-primary transition hover:bg-primary-50"
+        >
+          <Icon icon={ICONS.message} className="text-xl" />
+
+          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-primary-600" />
+        </button>
+      </div>
+    </header>
+  );
+}
+
+export default ProfileHeader;

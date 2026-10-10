@@ -19,6 +19,15 @@ import {
   resendVerificationRequest,
   resendVerificationSuccess,
   resendVerificationFailure,
+  forgotPasswordRequest,
+  forgotPasswordSuccess,
+  forgotPasswordFailure,
+  resetPasswordRequest,
+  resetPasswordFailure,
+  resetPasswordSuccess,
+  googleLoginRequest,
+  googleLoginSuccess,
+  googleLoginFailure,
 } from "./slice";
 
 import { errorToast, successToast } from "@/common/utils/toast";
@@ -37,6 +46,7 @@ import { STRINGS } from "@/common/constants/string";
 import { AUTH_ENDPOINTS } from "./endpoints";
 import { getApiErrorMessage } from "@/common/utils/apiError";
 import { persistor } from "@/store/store";
+import type { SagaIterator } from "redux-saga";
 
 const loginToast = STRINGS.auth.login.toast;
 const signUpToast = STRINGS.auth.signUp.toast;
@@ -59,6 +69,27 @@ export function* handleLogin(action: PayloadAction<LoginFormValues>) {
 
     yield put(loginFailure(errorMessage));
     errorToast(errorMessage);
+  }
+}
+
+export function* handleGoogleLogin(
+  action: ReturnType<typeof googleLoginRequest>,
+): SagaIterator {
+  try {
+    const response = yield call(api.post, AUTH_ENDPOINTS.googleAuthLogin, {
+      idToken: action.payload,
+    });
+
+    const loginData = response.data.data;
+
+    yield put(googleLoginSuccess(loginData));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(
+      error,
+      "Google login failed. Please try again.",
+    );
+
+    yield put(googleLoginFailure(errorMessage));
   }
 }
 
@@ -139,11 +170,40 @@ export function* logoutSaga() {
   }
 }
 
+export function* handleForgotPassword(
+  action: ReturnType<typeof forgotPasswordRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, AUTH_ENDPOINTS.forgotPassword, {
+      email: action.payload.email,
+    });
+
+    yield put(forgotPasswordSuccess());
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Failed");
+    yield put(forgotPasswordFailure(errorMessage));
+  }
+}
+
+export function* handleResetPassword(
+  action: ReturnType<typeof resetPasswordRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, AUTH_ENDPOINTS.resetPassword, action.payload);
+    yield put(resetPasswordSuccess());
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Unable to reset password");
+    yield put(resetPasswordFailure(errorMessage));
+  }
+}
 export function* authSaga() {
   yield takeLatest(loginRequest.type, handleLogin);
+  yield takeLatest(googleLoginRequest.type, handleGoogleLogin);
   yield takeLatest(signUpRequest.type, handleSignUp);
   yield takeLatest(verifyEmailRequest.type, handleVerifyEmail);
   yield takeLatest(resendVerificationRequest.type, handleResendVerification);
+  yield takeLatest(forgotPasswordRequest.type, handleForgotPassword);
+  yield takeLatest(resetPasswordRequest.type, handleResetPassword);
   yield takeLatest(logoutRequest.type, logoutSaga);
 }
 
