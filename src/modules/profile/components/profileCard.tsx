@@ -13,7 +13,6 @@ function ProfileCard({ onEditProfile, profile }: ProfileHeaderProps) {
     `${firstName?.charAt(0) ?? ""}${lastName?.charAt(0) ?? ""}`.toUpperCase();
 
   const memberSince = new Date(profile.createdAt).toLocaleDateString("en-US", {
-    day: "numeric",
     month: "long",
     year: "numeric",
   });

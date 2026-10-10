@@ -312,6 +312,7 @@ export type ConnectState = {
   uploadAttachmentLoading: Record<string, boolean>;
   uploadAttachmentData: UploadAttachmentResponse[];
   uploadAttachmentError: string | null;
+  uploadAttachmentFailedTempIds: string[];
   hashtagSuggestionLoading: boolean;
   hashtagSuggestions: HashtagSuggestion[];
   hashtagSuggestionError: string | null;

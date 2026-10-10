@@ -3,7 +3,7 @@ import ProtectedHeader from "@/common/components/protectedHeader";
 
 import type { ConnectLayoutProps } from "../types";
 import ConnectTabs from "./connectTabs";
-import { StudyGroups, ActiveStudyRooms, TrendingTopics } from "./sidebar";
+import { StudyGroups, TrendingTopics } from "./sidebar";
 
 function ConnectLayout({
   activeMainTab,
@@ -42,9 +42,8 @@ function ConnectLayout({
           {/* Sidebar - Posts Only */}
           {!isFullWidthTab && (
             <aside className="hidden min-h-0 min-w-0 lg:block">
-              <div className="h-full min-h-0 space-y-4 overflow-y-auto overscroll-contain pb-28 pt-16 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="h-full min-h-0 space-y-4 overflow-y-auto overscroll-contain pb-28 pt-20 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <StudyGroups />
-                <ActiveStudyRooms />
                 <TrendingTopics />
               </div>
             </aside>

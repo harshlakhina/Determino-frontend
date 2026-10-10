@@ -62,6 +62,7 @@ const initialState: ConnectState = {
   uploadAttachmentLoading: {},
   uploadAttachmentData: [],
   uploadAttachmentError: null,
+  uploadAttachmentFailedTempIds: [],
 
   hashtagSuggestionLoading: false,
   hashtagSuggestions: [],
@@ -377,8 +378,15 @@ const connectSlice = createSlice({
       state,
       action: PayloadAction<UploadAttachmentError>,
     ) => {
+      const { tempId, error } = action.payload;
+
       state.uploadAttachmentLoading[action.payload.tempId] = false;
-      state.uploadAttachmentError = action.payload.error;
+      state.uploadAttachmentError = error;
+      state.uploadAttachmentFailedTempIds.push(tempId);
+    },
+
+    clearUploadAttachmentFailures: (state) => {
+      state.uploadAttachmentFailedTempIds = [];
     },
 
     removeUploadedAttachment: (state, action: PayloadAction<number>) => {
@@ -1652,6 +1660,7 @@ export const {
   uploadAttachmentRequest,
   uploadAttachmentSuccess,
   uploadAttachmentFailure,
+  clearUploadAttachmentFailures,
   removeUploadedAttachment,
   clearUploadedAttachments,
 

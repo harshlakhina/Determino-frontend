@@ -19,6 +19,7 @@ import CreatePostPreviews from "./createPostPreviews";
 import CreatePostDialogFooter from "./createPostDialogFooter";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import {
+  clearUploadAttachmentFailures,
   clearUploadedAttachments,
   createPostRequest,
   removeUploadedAttachment,
@@ -38,13 +39,38 @@ function CreatePostDialog({ open, onClose }: CreatePostDialogProps) {
   const [showPoll, setShowPoll] = useState(false);
   const dispatch = useAppDispatch();
 
-  const { uploadAttachmentData, uploadAttachmentLoading, createPostData } =
-    useAppSelector((state: RootState) => state.connect);
+  const {
+    uploadAttachmentData,
+    uploadAttachmentLoading,
+    createPostData,
+    uploadAttachmentFailedTempIds,
+  } = useAppSelector((state: RootState) => state.connect);
 
   const isAttachmentUploading = Object.values(uploadAttachmentLoading).some(
     Boolean,
   );
 
+  useEffect(() => {
+    if (!uploadAttachmentFailedTempIds.length) return;
+
+    const failedIds = uploadAttachmentFailedTempIds;
+
+    methods.setValue(
+      "image",
+      methods
+        .getValues("image")
+        .filter((item) => !failedIds.includes(item.tempId)),
+    );
+
+    methods.setValue(
+      "document",
+      methods
+        .getValues("document")
+        .filter((item) => !failedIds.includes(item.tempId)),
+    );
+
+    dispatch(clearUploadAttachmentFailures());
+  }, [uploadAttachmentFailedTempIds, dispatch]);
   const methods = useForm<CreatePostFormValues>({
     defaultValues: {
       title: "",
