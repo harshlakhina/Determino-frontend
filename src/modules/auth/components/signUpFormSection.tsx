@@ -31,17 +31,19 @@ function SignUpFormSection({
             <span className="relative inline-block bg-gradient-to-r from-[#6547e8] to-[#5944d8] bg-clip-text text-transparent">
               account
               <svg
-                className="pointer-events-none absolute -bottom-2 left-[3%] h-[8px] w-[94%]"
-                viewBox="0 0 160 12"
+                className="pointer-events-none absolute -bottom-2 left-0 h-[8px] w-full"
+                viewBox="0 0 160 14"
+                fill="none"
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
                 <path
-                  d="M3 7.5C30 4 57 5.3 82 6.5C109 7.8 133 4.2 157 5.8"
+                  d="M3 7C21 13 36 13 52 7C68 1 83 1 99 7C115 13 130 13 144 7C151 4 156 4 158 6"
                   fill="none"
-                  stroke="#5038E8"
-                  strokeLinecap="round"
+                  stroke="#6547e8"
                   strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
             </span>

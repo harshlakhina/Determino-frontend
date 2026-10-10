@@ -23,7 +23,21 @@ function LoginHeroSection({ content }: LoginHeroSectionProps) {
             <span className="relative inline-block bg-gradient-to-r from-[#6547e8] to-[#5944d8] bg-clip-text text-transparent">
               {content.titleHighlight}
 
-              <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[#6547e8]" />
+              <svg
+                className="pointer-events-none absolute -bottom-2.5 left-0 h-[10px] w-full"
+                viewBox="0 0 260 14"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 7C25 13 45 13 67 7C89 1 109 1 131 7C153 13 173 13 195 7C217 1 237 1 257 6"
+                  stroke="#6547e8"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </span>
           </h1>
 

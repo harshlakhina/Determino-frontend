@@ -7,8 +7,6 @@ import GuestRoute from "./guestRoute";
 import { ROUTES } from "@/common/constants/routes";
 
 import { LandingPage } from "@/modules/landing";
-import { Features } from "@/modules/features";
-import { About } from "@/modules/about";
 import { ForgotPassword, Login, SignUp } from "@/modules/auth";
 import { Onboarding } from "@/modules/onBoarding";
 import { Home, FocusLayout } from "@/modules/home";
@@ -35,14 +33,6 @@ const router = createBrowserRouter([
           {
             path: ROUTES.landing,
             element: <LandingPage />,
-          },
-          {
-            path: ROUTES.features,
-            element: <Features />,
-          },
-          {
-            path: ROUTES.about,
-            element: <About />,
           },
           {
             path: ROUTES.termsOfService,
