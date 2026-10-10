@@ -10,13 +10,15 @@ import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { getPublicProfileRequest, sendConnectionRequest } from "../slice";
 import PublicProfileCard from "../components/publicProfileCard";
 import PublicProfileAboutCard from "../components/publicProfileAboutCard";
+import PublicProfilePost from "../components/publicProfilePost";
+import PublicProfileQuestion from "../components/publicProfileQuestion";
 
 function PublicProfile() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { userId } = useParams<{ userId: string }>();
 
-  const [activeTab, setActiveTab] = useState<"post" | "question">("post");
+  const [activeTab, setActiveTab] = useState<"post" | "question">("question");
 
   const { publicProfile, publicProfileLoading, publicProfileError } =
     useAppSelector((state) => state.profile);
@@ -139,39 +141,49 @@ function PublicProfile() {
         </div>
       </div>
 
-      {/* Stats Card */}
-      <div className=" px-3 pb-1 sm:px-4">
+      {/* Feed Tabs */}
+      <div className="border-b border-border-light px-3 sm:px-4">
         <div className="flex w-full sm:w-fit">
           <button
             type="button"
-            onClick={() => setActiveTab("post")}
-            className={`flex-1 px-4 py-3 text-sm font-semibold transition sm:flex-none sm:px-6 ${
-              activeTab === "post"
-                ? "border-b-2 border-primary-600 text-primary-600"
+            onClick={() => setActiveTab("question")}
+            className={`relative flex-1 px-4 py-3 text-sm font-semibold transition sm:flex-none sm:px-6 ${
+              activeTab === "question"
+                ? "text-primary-600"
                 : "text-text-secondary hover:text-text-primary"
             }`}
           >
-            Post
+            Questions
+            {activeTab === "question" && (
+              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-primary-600" />
+            )}
           </button>
 
           <button
             type="button"
-            onClick={() => setActiveTab("question")}
-            className={`flex-1 px-4 py-3 text-sm font-semibold transition sm:flex-none sm:px-6 ${
-              activeTab === "question"
-                ? "border-b-2 border-primary-600 text-primary-600"
+            onClick={() => setActiveTab("post")}
+            className={`relative flex-1 px-4 py-3 text-sm font-semibold transition sm:flex-none sm:px-6 ${
+              activeTab === "post"
+                ? "text-primary-600"
                 : "text-text-secondary hover:text-text-primary"
             }`}
           >
-            Question
+            Posts
+            {activeTab === "post" && (
+              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-primary-600" />
+            )}
           </button>
         </div>
       </div>
 
-      <div className="px-3 pb-1 sm:px-4">
-        {activeTab === "post" && <div>Post content</div>}
+      <div className="px-3 pt-4 pb-6 sm:px-4">
+        {activeTab === "post" && (
+          <PublicProfilePost userId={userId || publicProfile.id} />
+        )}
 
-        {activeTab === "question" && <div>Question content</div>}
+        {activeTab === "question" && (
+          <PublicProfileQuestion userId={userId || publicProfile.id} />
+        )}
       </div>
     </div>
   );

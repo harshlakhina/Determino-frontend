@@ -1,5 +1,66 @@
 import type { MouseEventHandler } from "react";
 import type { UseFormReturn } from "react-hook-form";
+import type {
+  PaginationState,
+  PaginationPayload,
+  Post,
+  PostComment,
+  CreatePostCommentPayload,
+  LoadMoreCommentsPayload,
+  InsightDrawerProps,
+  InsightInputProps,
+  InsightItemProps,
+  PostCardProps,
+  PostHeaderProps,
+  PostContentProps,
+  PostHashtagsProps,
+  PostImagesProps,
+  PostDocumentsProps,
+  PostLinksProps,
+  PostPollProps,
+  PostActionsProps,
+  Questions,
+  QuestionCardProps,
+  QuestionsListProps,
+  QuestionAuthor,
+  QuestionHashtag,
+} from "@/modules/connect/types";
+
+export type {
+  PaginationState,
+  PaginationPayload,
+  Post,
+  PostComment,
+  CreatePostCommentPayload,
+  LoadMoreCommentsPayload,
+  InsightDrawerProps,
+  InsightInputProps,
+  InsightItemProps,
+  PostCardProps,
+  PostHeaderProps,
+  PostContentProps,
+  PostHashtagsProps,
+  PostImagesProps,
+  PostDocumentsProps,
+  PostLinksProps,
+  PostPollProps,
+  PostActionsProps,
+  Questions,
+  QuestionCardProps,
+  QuestionsListProps,
+  QuestionAuthor,
+  QuestionHashtag,
+};
+
+export type ProfilePostCardProps = PostCardProps;
+export type ProfilePostHeaderProps = PostHeaderProps;
+export type ProfilePostContentProps = PostContentProps;
+export type ProfilePostHashtagsProps = PostHashtagsProps;
+export type ProfilePostImagesProps = PostImagesProps;
+export type ProfilePostDocumentsProps = PostDocumentsProps;
+export type ProfilePostLinksProps = PostLinksProps;
+export type ProfilePostPollProps = PostPollProps;
+export type ProfilePostActionsProps = PostActionsProps;
 
 export interface EditProfileFormValues {
   firstName: string;
@@ -7,7 +68,17 @@ export interface EditProfileFormValues {
   bio: string | null;
 }
 
-export const profileTabs = ["My Posts", "My Questions", "Saved"] as const;
+export type EmptyPostStateProps = {
+  title?: string;
+  description?: string;
+};
+
+export type EmptyQuestionStateProps = {
+  title?: string;
+  description?: string;
+};
+
+export const profileTabs = [, "My Questions", "My Posts", "Saved"] as const;
 
 export type ProfileTab = (typeof profileTabs)[number];
 
@@ -320,4 +391,45 @@ export interface ProfileState {
   friendsError: string | null;
   friendsHasMore: boolean;
   friendsNextCursor: FriendsDataPagination["nextCursor"];
+
+  posts: Post[];
+  postsPagination: PaginationState;
+  error: string | null;
+  helpfulLoading: Record<string, boolean>;
+  helpfulSuccess: Record<string, boolean>;
+
+  comments: PostComment[];
+  getCommentsLoading: boolean;
+  getCommentsError: string | null;
+  loadMoreCommentsLoading: boolean;
+  createCommentLoading: boolean;
+  createCommentError: string | null;
+  createCommentData: PostComment | null;
+  pageComments: number;
+  commentsLimit: number;
+  hasMoreComments: boolean;
+
+  questionsPagination: PaginationState;
+  getAllQuestionsLoading: boolean;
+  getAllQuestionsData: Questions[];
+  getAllQuestionsError: string | null;
+  questionVoteLoading: Record<string, boolean>;
+
+  savedPosts: Post[];
+  savedPostsPagination: PaginationState;
+  savedQuestions: Questions[];
+  savedQuestionsPagination: PaginationState;
+
+  publicPosts: Post[];
+  publicPostsPagination: PaginationState;
+  publicQuestions: Questions[];
+  publicQuestionsPagination: PaginationState;
+}
+
+export type SavedTab = "Posts" | "Questions";
+
+export interface GetPublicUserContentPayload {
+  userId: string;
+  page: number;
+  limit: number;
 }

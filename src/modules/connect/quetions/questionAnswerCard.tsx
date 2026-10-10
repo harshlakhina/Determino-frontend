@@ -47,7 +47,7 @@ function QuestionAnswerCard({ answer, canAccept }: QuestionAnswerCardProps) {
 
   return (
     <article
-      className={`rounded-xl border bg-white p-3 shadow-sm transition-colors sm:p-4 ${
+      className={`overflow-hidden rounded-xl border bg-white p-3 shadow-sm transition-colors sm:p-4 ${
         answer.isAccepted
           ? "border-success-500 bg-success-75"
           : "border-border-default"
@@ -123,7 +123,7 @@ function QuestionAnswerCard({ answer, canAccept }: QuestionAnswerCardProps) {
           </div>
 
           {/* Content */}
-          <p className="mt-3 whitespace-pre-wrap text-sm leading-5 text-text-secondary">
+          <p className="mt-3 break-words whitespace-pre-wrap text-sm leading-5 text-text-secondary [overflow-wrap:anywhere]">
             {answer.content}
           </p>
         </div>

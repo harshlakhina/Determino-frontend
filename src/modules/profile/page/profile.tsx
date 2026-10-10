@@ -12,9 +12,9 @@ import PrepMatesDialog from "../components/prepMatesDialog";
 import ProfileAboutCard from "../components/profileAboutCard";
 import ProfileAccountCard from "../components/profileAccountCard";
 import ProfileCard from "../components/profileCard";
-import ProfilePostCard from "../components/profilePostCard";
-import ProfileQuestionCard from "../components/profileQuestionCard";
-import ProfileSavedCard from "../components/profileSavedCard";
+import { ProfileMyPost } from "../posts";
+import { ProfileMyQuestion } from "../questions";
+import { ProfileSaved } from "../saved";
 import ProfileStatsCard from "../components/profileStatsCard";
 import ProfileTabs from "../components/profileTabs";
 import SettingsPrivacyDialog from "../components/settingsPrivacyDialog";
@@ -51,7 +51,7 @@ function Profile() {
     prepmatesPage,
   } = useAppSelector((state) => state.profile);
 
-  const [activeTab, setActiveTab] = useState<ProfileTab>("My Posts");
+  const [activeTab, setActiveTab] = useState<ProfileTab>("My Questions");
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
   const [isPrepMateRequestsOpen, setIsPrepMateRequestsOpen] = useState(false);
   const [prepMatesOpen, setPrepMatesOpen] = useState(false);
@@ -161,22 +161,18 @@ function Profile() {
               />
             </div>
 
-            <div className="min-w-0">
+            <div className="min-w-0 flex flex-col gap-6">
               <ProfileTabs
                 tabs={profileTabs}
                 activeTab={activeTab}
                 onChange={setActiveTab}
               />
 
-              {activeTab === "My Posts" && (
-                <div className="space-y-4">POSTS</div>
-              )}
+              {activeTab === "My Posts" && <ProfileMyPost />}
 
-              {activeTab === "My Questions" && (
-                <div className="space-y-4">QUESTIONS</div>
-              )}
+              {activeTab === "My Questions" && <ProfileMyQuestion />}
 
-              {activeTab === "Saved" && <div className="space-y-4">SAVED</div>}
+              {activeTab === "Saved" && <ProfileSaved />}
             </div>
           </section>
 

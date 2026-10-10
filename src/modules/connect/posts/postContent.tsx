@@ -14,7 +14,7 @@ const PostContent = ({
   return (
     <div className="px-4 pt-2.5 pb-2 sm:px-5">
       {title && (
-        <h2 className="mb-2 text-[15.5px] sm:text-[17.5px] font-bold leading-snug tracking-tight text-text-primary break-words">
+        <h2 className="mb-2 text-[15.5px] sm:text-[17.5px] font-bold leading-snug tracking-tight text-text-primary break-words [overflow-wrap:anywhere]">
           {title}
         </h2>
       )}

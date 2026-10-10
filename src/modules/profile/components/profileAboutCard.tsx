@@ -8,18 +8,13 @@ type ProfileAboutCardProps = {
 };
 
 function ProfileAboutCard({ profileData }: ProfileAboutCardProps) {
-  const { profile, email, createdAt } = profileData;
+  const { createdAt } = profileData;
 
   const memberSince = new Date(createdAt).toLocaleDateString("en-US", {
     day: "2-digit",
     month: "long",
     year: "numeric",
   });
-
-  const roleLabel = profile.role
-    .toLowerCase()
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
 
   return (
     <div className="rounded-2xl border border-border-default bg-background-card p-4">

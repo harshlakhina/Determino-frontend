@@ -6,7 +6,7 @@ const PendingQuestionAnswerCard = ({
   content,
 }: PendingQuestionAnswerCardProps) => {
   return (
-    <div className="rounded-xl border border-primary-200 bg-white p-3 shadow-sm sm:p-4">
+    <div className="overflow-hidden rounded-xl border border-primary-200 bg-white p-3 shadow-sm sm:p-4">
       <div className="flex gap-3">
         {/* Vote */}
         <div className="flex shrink-0 flex-col items-center">
@@ -42,7 +42,7 @@ const PendingQuestionAnswerCard = ({
           </div>
 
           {/* Pending Answer Content */}
-          <p className="mt-3 whitespace-pre-wrap text-sm leading-5 text-text-primary">
+          <p className="mt-3 break-words whitespace-pre-wrap text-sm leading-5 text-text-primary [overflow-wrap:anywhere]">
             {content}...
           </p>
         </div>
