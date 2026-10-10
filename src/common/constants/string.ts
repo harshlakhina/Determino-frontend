@@ -447,120 +447,42 @@ export const STRINGS = {
     tagline: "Prep. Connect. Succeed.",
 
     description:
-      "A community platform for aspirants to connect, learn and achieve together.",
+      "A community for aspirants to connect, learn, and prepare together.",
 
     ariaLabel: "Footer navigation",
-
-    sections: [
-      {
-        id: "platform",
-        title: "Platform",
-        links: [
-          {
-            id: "communities",
-            label: "Communities",
-            href: "/communities",
-          },
-          {
-            id: "study-circles",
-            label: "Study Circles",
-            href: "/study-circles",
-          },
-          {
-            id: "mentors",
-            label: "Mentors",
-            href: "/mentors",
-          },
-          {
-            id: "challenges",
-            label: "Challenges",
-            href: "/challenges",
-          },
-        ],
-      },
-      {
-        id: "resources",
-        title: "Resources",
-        links: [
-          {
-            id: "study-tips",
-            label: "Study Tips",
-            href: "/study-tips",
-          },
-          {
-            id: "guides",
-            label: "Guides",
-            href: "/guides",
-          },
-          {
-            id: "exam-calendar",
-            label: "Exam Calendar",
-            href: "/exam-calendar",
-          },
-          {
-            id: "blog",
-            label: "Blog",
-            href: "/blog",
-          },
-        ],
-      },
-      {
-        id: "company",
-        title: "Company",
-        links: [
-          {
-            id: "about",
-            label: "About Us",
-            href: "/about",
-          },
-          {
-            id: "contact",
-            label: "Contact Us",
-            href: "/contact",
-          },
-          {
-            id: "privacy",
-            label: "Privacy Policy",
-            href: "/privacy-policy",
-          },
-          {
-            id: "terms",
-            label: "Terms of Service",
-            href: "/terms-of-service",
-          },
-        ],
-      },
-    ],
-
-    socialLinks: [
-      {
-        id: "instagram",
-        label: "Instagram",
-        href: "https://instagram.com",
-        icon: ICONS.instagram,
-      },
-      {
-        id: "youtube",
-        label: "YouTube",
-        href: "https://youtube.com",
-        icon: ICONS.youtube,
-      },
-      {
-        id: "telegram",
-        label: "Telegram",
-        href: "https://telegram.org",
-        icon: ICONS.telegram,
-      },
-      {
-        id: "twitter",
-        label: "Twitter",
-        href: "https://twitter.com",
-        icon: ICONS.twitter,
-      },
-    ],
-
-    copyright: "All rights reserved.",
     brandAriaLabel: "home",
+
+    sectionTitle: "About",
+
+    links: [
+      {
+        id: "about",
+        label: "About Determino",
+        href: "/about",
+      },
+      {
+        id: "contact",
+        label: "Contact Support",
+        href: "/contact",
+      },
+      {
+        id: "privacy",
+        label: "Privacy Policy",
+        href: "/privacy-policy",
+      },
+      {
+        id: "terms",
+        label: "Terms of Service",
+        href: "/terms-of-service",
+      },
+    ],
+
+    messageTitle: "Your preparation journey doesn't have to be a solo one.",
+
+    messageDescription:
+      "Connect with fellow aspirants, share what you learn, and move forward together.",
+
+    bottomText: "Built for aspirants, together.",
   },
 
   bottomNavigation: {
