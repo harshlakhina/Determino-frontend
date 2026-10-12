@@ -162,6 +162,10 @@ export interface ProfileAvatarUploaderProps {
   initials: string;
 }
 
+export interface PublicProfileAboutCardProps {
+  publicProfile: PublicProfileData;
+}
+
 export interface ProfileStatsCardProps {
   profile: ProfileData;
 }
@@ -254,6 +258,9 @@ export interface PrepMateRequestsDialogProps {
   open: boolean;
   onClose: () => void;
   pendingRequests: PendingRequestData[];
+  loadMoreLoading: boolean;
+  hasMore: boolean;
+  onLoadMore: () => void;
 }
 
 export type ChatSidebarProps = {
@@ -371,6 +378,9 @@ export interface ProfileState {
 
   pendingRequests: PendingRequestData[];
   pendingRequestLoading: boolean;
+  loadMorePendingRequestsLoading: boolean;
+  pendingRequestsPage: number;
+  hasMorePendingRequests: boolean;
   pendingRequestError: string | null;
 
   acceptConnectionLoading: Record<string, boolean>;

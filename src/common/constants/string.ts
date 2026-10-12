@@ -235,7 +235,7 @@ export const STRINGS = {
           id: 3,
           title: "Mentorship",
           description:
-            "Learn from successful candidates and get personal guidance.",
+            "Learn from Qualified candidates and get personal guidance.",
           icon: ICONS.accountTie,
           iconBg: colors.orange[50],
           iconColor: colors.orange[600],
@@ -252,8 +252,7 @@ export const STRINGS = {
         {
           id: 5,
           title: "Discussions",
-          description:
-            "Ask doubts, share notes and get answers from the community.",
+          description: "Ask doubts, share notes and get answers.",
           icon: ICONS.messageProcessing,
           iconBg: colors.accent[50],
           iconColor: colors.accent[500],
@@ -261,8 +260,7 @@ export const STRINGS = {
         {
           id: 6,
           title: "Track Progress",
-          description:
-            "Track your preparation with insightful analytics and stats.",
+          description: "Track your preparation.",
           icon: ICONS.chartBar,
           iconBg: colors.success[50],
           iconColor: colors.success[600],
@@ -678,10 +676,10 @@ export const STRINGS = {
       todayStudy: "Today's Study",
       studyStreak: "Study Streak",
       streakSubtitle: "Keep it up! 🔥",
-      streakValue: "12 Days",
+      streakValue: "0 Days",
       totalHours: "Total Hours",
       rank: "Rank",
-      rankValue: "#142",
+      rankValue: "-",
       rankSubtitle: "In your league",
       minutesUnit: "min",
     },

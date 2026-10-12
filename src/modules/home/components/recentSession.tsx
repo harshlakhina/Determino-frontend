@@ -48,7 +48,8 @@ function RecentSessions({ data = [], isLoading }: RecentSessionsProps) {
 
         <button
           type="button"
-          className="text-sm font-medium text-primary-600 transition hover:text-primary-700"
+          disabled={true}
+          className="text-sm font-medium text-primary-600 transition hover:text-primary-700 opacity-50"
         >
           {STRINGS.home.recentSession.viewAll}
         </button>
@@ -142,7 +143,9 @@ function RecentSessions({ data = [], isLoading }: RecentSessionsProps) {
                   {formatDuration(session.actualStudyMinutes)}
                 </p>
 
-                <p className="mt-2 text-sm text-gray-500">{STRINGS.home.recentSession.focusedLabel}</p>
+                <p className="mt-2 text-sm text-gray-500">
+                  {STRINGS.home.recentSession.focusedLabel}
+                </p>
               </div>
 
               <div className="min-w-0">
@@ -151,7 +154,9 @@ function RecentSessions({ data = [], isLoading }: RecentSessionsProps) {
                     {focusPercentage}%
                   </span>
 
-                  <span className="text-sm text-gray-500">{STRINGS.home.recentSession.focusedLabel}</span>
+                  <span className="text-sm text-gray-500">
+                    {STRINGS.home.recentSession.focusedLabel}
+                  </span>
                 </div>
 
                 <div className="h-2 w-full overflow-hidden rounded-full bg-primary-100">
@@ -169,7 +174,9 @@ function RecentSessions({ data = [], isLoading }: RecentSessionsProps) {
                   {formatDuration(totalMinutes)}
                 </p>
 
-                <p className="mt-2 text-sm text-gray-500">{STRINGS.home.recentSession.totalLabel}</p>
+                <p className="mt-2 text-sm text-gray-500">
+                  {STRINGS.home.recentSession.totalLabel}
+                </p>
               </div>
             </div>
 
@@ -214,7 +221,9 @@ function RecentSessions({ data = [], isLoading }: RecentSessionsProps) {
                 {/* Focused */}
 
                 <div className="rounded-xl bg-gray-50 p-3">
-                  <p className="text-xs text-gray-500">{STRINGS.home.recentSession.focusedCapitalized}</p>
+                  <p className="text-xs text-gray-500">
+                    {STRINGS.home.recentSession.focusedCapitalized}
+                  </p>
 
                   <p className="mt-1 text-lg font-semibold text-gray-900">
                     {formatDuration(session.actualStudyMinutes)}
@@ -224,7 +233,9 @@ function RecentSessions({ data = [], isLoading }: RecentSessionsProps) {
                 {/* Total */}
 
                 <div className="rounded-xl bg-gray-50 p-3">
-                  <p className="text-xs text-gray-500">{STRINGS.home.recentSession.totalCapitalized}</p>
+                  <p className="text-xs text-gray-500">
+                    {STRINGS.home.recentSession.totalCapitalized}
+                  </p>
 
                   <p className="mt-1 text-lg font-semibold text-gray-900">
                     {formatDuration(totalMinutes)}

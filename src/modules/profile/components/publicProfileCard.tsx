@@ -25,11 +25,6 @@ function PublicProfileCard({
   const initials =
     `${firstName?.charAt(0) ?? ""}${lastName?.charAt(0) ?? ""}`.toUpperCase();
 
-  const formattedRole = role
-    .toLowerCase()
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-
   const memberSince = new Date(createdAt).getFullYear();
 
   const isSendingPrepMateRequest =
@@ -141,7 +136,7 @@ function PublicProfileCard({
                 </div>
 
                 <p className="mt-2 text-sm font-medium text-text-secondary sm:text-base">
-                  {formattedRole}
+                  {role == "CLEARED_CANDIDATE" ? "Qualified" : "Aspirant"}
                 </p>
               </div>
 

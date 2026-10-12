@@ -17,9 +17,6 @@ function ProfileCard({ onEditProfile, profile }: ProfileHeaderProps) {
     year: "numeric",
   });
 
-  const formattedRole =
-    role.charAt(0).toUpperCase() + role.slice(1).toLowerCase();
-
   return (
     <div className="rounded-3xl border border-border-default bg-background-card px-4 py-5 shadow-sm sm:px-8 sm:py-8">
       {/* Mobile: 2-col grid (avatar | details). sm and up: original flex layout */}
@@ -50,7 +47,7 @@ function ProfileCard({ onEditProfile, profile }: ProfileHeaderProps) {
               </div>
 
               <p className="mt-2 text-sm font-medium text-text-secondary sm:text-base">
-                {formattedRole}
+                {role == "CLEARED_CANDIDATE" ? "Qualified" : "Aspirant"}
               </p>
             </div>
 

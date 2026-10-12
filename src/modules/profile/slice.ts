@@ -51,6 +51,9 @@ const initialState: ProfileState = {
 
   pendingRequests: [],
   pendingRequestLoading: false,
+  loadMorePendingRequestsLoading: false,
+  pendingRequestsPage: 1,
+  hasMorePendingRequests: true,
   pendingRequestError: null,
 
   acceptConnectionLoading: {},
@@ -293,14 +296,46 @@ const profileSlice = createSlice({
 
     getAllPendingRequestsSuccess: (
       state,
-      action: PayloadAction<PendingRequestData[]>,
+      action: PayloadAction<{
+        pendingRequests: PendingRequestData[];
+        page: number;
+        hasMore: boolean;
+      }>,
     ) => {
       state.pendingRequestLoading = false;
-      state.pendingRequests = action.payload;
+      state.pendingRequests = action.payload.pendingRequests;
     },
 
     getAllPendingRequestsFailure: (state, action: PayloadAction<string>) => {
       state.pendingRequestLoading = false;
+      state.pendingRequestError = action.payload;
+    },
+
+    loadMorePendingRequests: (
+      state,
+      _action: PayloadAction<{ page: number; limit: number }>,
+    ) => {
+      state.loadMorePendingRequestsLoading = true;
+      state.pendingRequestError = null;
+    },
+    loadMorePendingRequestsSuccess: (
+      state,
+      action: PayloadAction<{
+        pendingRequests: PendingRequestData[];
+        page: number;
+        hasMore: boolean;
+      }>,
+    ) => {
+      state.loadMorePendingRequestsLoading = false;
+      state.pendingRequests = [
+        ...state.pendingRequests,
+        ...action.payload.pendingRequests,
+      ];
+      state.pendingRequestsPage = action.payload.page;
+      state.hasMorePendingRequests = action.payload.hasMore;
+    },
+    loadMorePendingRequestsFailure: (state, action: PayloadAction<string>) => {
+      state.loadMorePendingRequestsLoading = false;
       state.pendingRequestError = action.payload;
     },
 
@@ -926,7 +961,10 @@ const profileSlice = createSlice({
       );
       if (publicQuestion) {
         publicQuestion.isUpvoted = false;
-        publicQuestion.upvoteCount = Math.max(0, publicQuestion.upvoteCount - 1);
+        publicQuestion.upvoteCount = Math.max(
+          0,
+          publicQuestion.upvoteCount - 1,
+        );
       }
     },
 
@@ -956,7 +994,10 @@ const profileSlice = createSlice({
       );
       if (publicQuestion) {
         publicQuestion.isUpvoted = false;
-        publicQuestion.upvoteCount = Math.max(0, publicQuestion.upvoteCount - 1);
+        publicQuestion.upvoteCount = Math.max(
+          0,
+          publicQuestion.upvoteCount - 1,
+        );
       }
     },
 
@@ -1213,6 +1254,9 @@ export const {
   getAllPendingRequestsRequest,
   getAllPendingRequestsSuccess,
   getAllPendingRequestsFailure,
+  loadMorePendingRequests,
+  loadMorePendingRequestsSuccess,
+  loadMorePendingRequestsFailure,
   acceptConnectionRequest,
   acceptConnectionSuccess,
   acceptConnectionFaliure,

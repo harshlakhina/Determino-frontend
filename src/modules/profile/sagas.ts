@@ -102,6 +102,9 @@ import {
   upvoteQuestionFailure,
   upvoteQuestionRequest,
   upvoteQuestionSuccess,
+  loadMorePendingRequests,
+  loadMorePendingRequestsSuccess,
+  loadMorePendingRequestsFailure,
 } from "./slice";
 import type { SagaIterator } from "redux-saga";
 import { getApiErrorMessage } from "@/common/utils/apiError";
@@ -245,12 +248,54 @@ function* handleGetAllPendingRequests(): SagaIterator {
     const response = yield call(
       api.get,
       PROFILE_ENDPOINTS.getAllPendingRequests,
+      {
+        params: {
+          page: 1,
+          limit: 10,
+        },
+      },
     );
 
-    yield put(getAllPendingRequestsSuccess(response.data.data.requests));
+    const { pagination, requests } = response.data.data;
+    yield put(
+      getAllPendingRequestsSuccess({
+        pendingRequests: requests,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
     yield put(getAllPendingRequestsFailure(errorMessage));
+  }
+}
+
+function* handleLoadMorePendingRequests(
+  action: ReturnType<typeof loadMorePendingRequests>,
+): SagaIterator {
+  try {
+    const response = yield call(
+      api.get,
+      PROFILE_ENDPOINTS.getAllPendingRequests,
+      {
+        params: {
+          page: action.payload.page,
+          limit: action.payload.limit,
+        },
+      },
+    );
+    const { pagination, requests } = response.data.data;
+
+    yield put(
+      loadMorePendingRequestsSuccess({
+        pendingRequests: requests,
+        page: pagination.page,
+        hasMore: pagination.page < pagination.totalPages,
+      }),
+    );
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(loadMorePendingRequestsFailure(errorMessage));
   }
 }
 
@@ -758,6 +803,7 @@ export function* profileSaga() {
     getAllPendingRequestsRequest.type,
     handleGetAllPendingRequests,
   );
+  yield takeLatest(loadMorePendingRequests, handleLoadMorePendingRequests);
   yield takeLatest(acceptConnectionRequest.type, handleAcceptConnectionRequest);
   yield takeLatest(sendConnectionRequest.type, handleSendConnectionRequest);
   yield takeLatest(

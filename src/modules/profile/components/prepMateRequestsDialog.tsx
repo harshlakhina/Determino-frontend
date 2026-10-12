@@ -6,6 +6,7 @@ import type { PrepMateRequestsDialogProps } from "../types";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { acceptConnectionRequest, declineConnectionRequest } from "../slice";
 import { ICONS } from "@/common/constants/icons";
+import { useNavigate } from "react-router-dom";
 
 const getInitials = (name: string) => {
   return name
@@ -20,8 +21,12 @@ function PrepMateRequestsDialog({
   open,
   onClose,
   pendingRequests,
+  loadMoreLoading,
+  hasMore,
+  onLoadMore,
 }: PrepMateRequestsDialogProps) {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const {
     acceptConnectionLoading,
     acceptConnectionData,
@@ -35,6 +40,18 @@ function PrepMateRequestsDialog({
 
   const handleDeclineConnectionRequest = (connectionId: string) => {
     dispatch(declineConnectionRequest(connectionId));
+  };
+
+  const handlePendingRequestScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
+
+    const isNearBottom = scrollHeight - scrollTop - clientHeight < 100;
+
+    if (!isNearBottom || !hasMore || loadMoreLoading) {
+      return;
+    }
+
+    onLoadMore();
   };
   return (
     <Dialog open={open} onClose={onClose} cls="sm:max-w-3xl">
@@ -88,7 +105,10 @@ function PrepMateRequestsDialog({
       </div>
 
       {/* Requests */}
-      <div className="max-h-[60vh] overflow-y-auto px-5">
+      <div
+        className="min-h-0 flex-1 overflow-y-auto px-5"
+        onScroll={handlePendingRequestScroll}
+      >
         {pendingRequests.length > 0 ? (
           pendingRequests.map((request) => {
             const { requester } = request;
@@ -128,7 +148,9 @@ function PrepMateRequestsDialog({
                   </div>
 
                   <p className="mt-0.5 text-sm text-text-secondary">
-                    {requester.role}
+                    {requester.role == "CLEARED_CANDIDATE"
+                      ? "Qualified"
+                      : "Aspirant"}
                   </p>
 
                   <p className="mt-1.5 max-w-xl text-sm leading-5 text-text-secondary">
@@ -189,6 +211,9 @@ function PrepMateRequestsDialog({
 
                       <button
                         type="button"
+                        onClick={() =>
+                          navigate(`/profile/${request.requester.id}`)
+                        }
                         className="shrink-0 text-[12px] font-semibold text-primary-600 transition hover:text-primary-700"
                       >
                         View profile
@@ -215,6 +240,15 @@ function PrepMateRequestsDialog({
             <p className="mt-1 text-xs text-text-tertiary">
               New PrepMate requests will appear here.
             </p>
+          </div>
+        )}
+
+        {loadMoreLoading && (
+          <div className="flex items-center justify-center py-4">
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-200 border-t-[#6658E8]" />
+            <span className="ml-2 text-[10px] font-medium text-gray-400">
+              Loading more Pending Requests...
+            </span>
           </div>
         )}
       </div>

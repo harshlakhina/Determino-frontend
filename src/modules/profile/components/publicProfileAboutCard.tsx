@@ -1,8 +1,19 @@
 import { Icon } from "@iconify/react";
 
 import { ICONS } from "@/common/constants/icons";
+import type { PublicProfileAboutCardProps } from "../types";
 
-function PublicProfileAboutCard() {
+function PublicProfileAboutCard({
+  publicProfile,
+}: PublicProfileAboutCardProps) {
+  const memberSince = new Date(publicProfile.createdAt).toLocaleDateString(
+    "en-US",
+    {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    },
+  );
   return (
     <div className="rounded-2xl border border-border-default bg-background-card p-4">
       <h2 className="text-base font-bold text-text-primary">About</h2>
@@ -14,9 +25,7 @@ function PublicProfileAboutCard() {
             className="shrink-0 text-base text-primary-600"
           />
 
-          <span className="min-w-0 text-sm text-text-secondary">
-            Sri Ganganagar, Rajasthan
-          </span>
+          <span className="min-w-0 text-sm text-text-secondary">-</span>
         </div>
 
         <div className="flex min-w-0 items-center gap-3">
@@ -26,7 +35,7 @@ function PublicProfileAboutCard() {
           />
 
           <span className="min-w-0 text-sm text-text-secondary">
-            Target: SSC CGL 2026
+            Target: {publicProfile.profile.exam?.name}
           </span>
         </div>
 
@@ -37,7 +46,7 @@ function PublicProfileAboutCard() {
           />
 
           <span className="min-w-0 text-sm text-text-secondary">
-            Member since 2026
+            Member since{memberSince}
           </span>
         </div>
       </div>

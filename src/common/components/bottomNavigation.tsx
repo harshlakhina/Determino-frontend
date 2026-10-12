@@ -36,6 +36,7 @@ function BottomNavigation() {
           <NavLink
             key={item.path}
             to={item.path}
+            end
             className={({ isActive }) =>
               `relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-xs font-medium transition ${
                 isActive

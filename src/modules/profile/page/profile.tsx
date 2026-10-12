@@ -30,6 +30,7 @@ import {
   getAllPendingRequestsRequest,
   getAllPrepmatesRequest,
   getProfileRequest,
+  loadMorePendingRequests,
   loadMorePrepmatesRequest,
   updateProfileRequest,
 } from "../slice";
@@ -47,6 +48,9 @@ function Profile() {
     pendingRequests,
     updateProfileLoading,
     loadMoreprepmatesLoading,
+    loadMorePendingRequestsLoading,
+    hasMorePendingRequests,
+    pendingRequestsPage,
     hasMoreprepmates,
     prepmatesPage,
   } = useAppSelector((state) => state.profile);
@@ -104,6 +108,19 @@ function Profile() {
     dispatch(
       loadMorePrepmatesRequest({
         page: prepmatesPage + 1,
+        limit: 10,
+      }),
+    );
+  };
+
+  const handleLoadMorePendingRequests = () => {
+    if (!hasMorePendingRequests || loadMorePendingRequestsLoading) {
+      return;
+    }
+
+    dispatch(
+      loadMorePendingRequests({
+        page: pendingRequestsPage + 1,
         limit: 10,
       }),
     );
@@ -213,6 +230,9 @@ function Profile() {
           open={isPrepMateRequestsOpen}
           onClose={() => setIsPrepMateRequestsOpen(false)}
           pendingRequests={pendingRequests}
+          loadMoreLoading={loadMorePendingRequestsLoading}
+          hasMore={hasMorePendingRequests}
+          onLoadMore={handleLoadMorePendingRequests}
         />
 
         {/* PrepMates */}

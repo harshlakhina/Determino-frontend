@@ -6,6 +6,7 @@ import type { PrepMateRequestCardProps } from "../types";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { acceptConnectionRequest, declineConnectionRequest } from "../slice";
 import { ICONS } from "@/common/constants/icons";
+import { useNavigate } from "react-router-dom";
 
 const getInitials = (name: string) => {
   return name
@@ -21,6 +22,7 @@ function PrepMateRequestCard({
   onViewAll,
 }: PrepMateRequestCardProps) {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const {
     acceptConnectionLoading,
     acceptConnectionData,
@@ -95,7 +97,9 @@ function PrepMateRequestCard({
                         </h3>
 
                         <p className="mt-0.5 text-xs text-text-secondary">
-                          {requester.role}
+                          {requester.role == "CLEARED_CANDIDATE"
+                            ? "Qualified"
+                            : "Aspirant"}
                         </p>
                       </div>
 
@@ -163,6 +167,9 @@ function PrepMateRequestCard({
 
                           <button
                             type="button"
+                            onClick={() =>
+                              navigate(`/profile/${request.requester.id}`)
+                            }
                             className="shrink-0 text-[12px] font-semibold text-primary-600 transition hover:text-primary-700"
                           >
                             View profile

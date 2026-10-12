@@ -27,9 +27,7 @@ function ProfileAboutCard({ profileData }: ProfileAboutCardProps) {
             className="shrink-0 text-base text-primary-600"
           />
 
-          <span className="min-w-0 text-sm text-text-secondary">
-            Sri Ganganagar, Rajasthan
-          </span>
+          <span className="min-w-0 text-sm text-text-secondary">-</span>
         </div>
 
         <div className="flex min-w-0 items-center gap-3">
@@ -39,7 +37,7 @@ function ProfileAboutCard({ profileData }: ProfileAboutCardProps) {
           />
 
           <span className="min-w-0 text-sm text-text-secondary">
-            Target: SSC CGL 2026
+            Target: {profileData.profile.exam.name}
           </span>
         </div>
 

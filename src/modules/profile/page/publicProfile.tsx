@@ -137,7 +137,7 @@ function PublicProfile() {
 
         {/* About - 35% */}
         <div className="w-full lg:w-[30%]">
-          <PublicProfileAboutCard />
+          <PublicProfileAboutCard publicProfile={publicProfile} />
         </div>
       </div>
 

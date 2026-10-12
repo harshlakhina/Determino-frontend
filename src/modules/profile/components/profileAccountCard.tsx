@@ -14,6 +14,7 @@ function ProfileAccountCard({ onSettings, onLogout }: ProfileAccountCardProps) {
         <button
           type="button"
           onClick={onSettings}
+          disabled={true}
           className="flex w-full items-center gap-3 rounded-xl border border-border-default bg-background-card px-3 py-2.5 text-left transition hover:bg-background-secondary"
         >
           <Icon
