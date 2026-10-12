@@ -30,6 +30,7 @@ export type RHFDropdownProps = {
   className?: string;
   onOpen?: () => void;
   loading: boolean;
+  fullWidth?: boolean;
 };
 
 export type RHFSortDropdownOption = {

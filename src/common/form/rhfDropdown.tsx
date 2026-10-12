@@ -13,6 +13,7 @@ export default function RHFDropdown({
   className = "",
   onOpen,
   loading,
+  fullWidth = false,
 }: RHFDropdownProps) {
   const { control } = useFormContext();
 
@@ -25,9 +26,9 @@ export default function RHFDropdown({
   const [position, setPosition] = useState({
     top: 0,
     left: 0,
+    width: 260,
   });
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     if (!isOpen) return;
 
@@ -50,27 +51,23 @@ export default function RHFDropdown({
     };
   }, [isOpen]);
 
-  // Position dropdown
   useEffect(() => {
     if (!isOpen || !triggerRef.current) return;
 
     const updatePosition = () => {
       const rect = triggerRef.current!.getBoundingClientRect();
-      const width = 260;
+      const width = fullWidth
+        ? Math.min(rect.width, window.innerWidth - 16)
+        : 260;
 
-      let left = rect.right - width;
+      let left = fullWidth ? rect.left : rect.right - width;
 
-      if (left < 8) {
-        left = 8;
-      }
-
-      if (left + width > window.innerWidth - 8) {
-        left = window.innerWidth - width - 8;
-      }
+      left = Math.max(8, Math.min(left, window.innerWidth - width - 8));
 
       setPosition({
         top: rect.bottom + 6,
         left,
+        width,
       });
     };
 
@@ -83,7 +80,7 @@ export default function RHFDropdown({
       window.removeEventListener("resize", updatePosition);
       window.removeEventListener("scroll", updatePosition, true);
     };
-  }, [isOpen]);
+  }, [isOpen, fullWidth]);
 
   const handleToggle = () => {
     const nextOpen = !isOpen;
@@ -91,9 +88,7 @@ export default function RHFDropdown({
     setIsOpen(nextOpen);
     setSearch("");
 
-    if (nextOpen) {
-      onOpen?.();
-    }
+    if (nextOpen) onOpen?.();
   };
 
   return (
@@ -117,36 +112,38 @@ export default function RHFDropdown({
 
         return (
           <>
-            {/* Trigger */}
             <button
               ref={triggerRef}
               type="button"
               onClick={handleToggle}
-              className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-primary-200 bg-primary-50 px-4 text-xs font-semibold text-primary-600 transition hover:bg-primary-100 ${className}`}
+              className={`flex h-9 items-center gap-1.5 rounded-full border border-primary-200 bg-primary-50 px-4 text-xs font-semibold text-primary-600 transition hover:bg-primary-100 ${
+                fullWidth ? "w-full justify-between" : "shrink-0"
+              } ${className}`}
             >
-              <span className="max-w-[120px] truncate">
+              <span
+                className={fullWidth ? "truncate" : "max-w-[120px] truncate"}
+              >
                 {selectedOption?.label || placeholder}
               </span>
 
               <Icon
                 icon="mdi:chevron-down"
-                className={`text-sm transition-transform duration-200 ${
+                className={`shrink-0 text-sm transition-transform duration-200 ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
 
-            {/* Dropdown */}
             {isOpen && (
               <div
                 ref={dropdownRef}
-                className="fixed z-[100] w-[260px] overflow-hidden rounded-xl border border-border-light bg-background-card shadow-[0_8px_24px_rgba(30,27,75,0.10)]"
+                className="fixed z-[100] overflow-hidden rounded-xl border border-border-light bg-background-card shadow-[0_8px_24px_rgba(30,27,75,0.10)]"
                 style={{
                   top: position.top,
                   left: position.left,
+                  width: position.width,
                 }}
               >
-                {/* Search */}
                 <div className="p-2.5">
                   <div className="relative">
                     <Icon
@@ -165,7 +162,6 @@ export default function RHFDropdown({
                   </div>
                 </div>
 
-                {/* Options */}
                 <div className="max-h-[220px] overflow-y-auto px-1.5 pb-1.5 scrollbar-thin">
                   {loading ? (
                     <ExamDropdownShimmer />

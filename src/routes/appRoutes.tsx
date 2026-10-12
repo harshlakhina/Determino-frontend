@@ -21,6 +21,8 @@ import { Discover } from "@/modules/discover";
 import NotFoundPage from "@/common/components/404";
 import TooManyRequest from "@/common/components/429";
 import { PrivacyPolicyPage, TermsOfServicePage } from "@/modules/legal";
+import { About } from "@/modules/about";
+import { ContactUs } from "@/modules/contact";
 
 const router = createBrowserRouter([
   // Guest Routes (Redirect to onboarding if authenticated)
@@ -42,6 +44,8 @@ const router = createBrowserRouter([
             path: ROUTES.privacyPolicy,
             element: <PrivacyPolicyPage />,
           },
+          { path: ROUTES.about, element: <About /> },
+          { path: ROUTES.contact, element: <ContactUs /> },
           {
             path: ROUTES.login,
             element: <Login />,
