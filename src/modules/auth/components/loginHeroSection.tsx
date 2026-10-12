@@ -12,18 +12,31 @@ const featureIconByName: Record<string, string> = {
 function LoginHeroSection({ content }: LoginHeroSectionProps) {
   return (
     <aside className="relative hidden overflow-hidden bg-[#f4f3ff] lg:flex lg:min-h-[680px] lg:flex-col">
-      <div className="flex h-full flex-col px-10 py-8 xl:px-12 xl:py-9">
+      <div className="flex h-full flex-1 flex-col px-10 py-8 xl:px-12 xl:py-9">
         {/* Heading */}
         <div className="shrink-0">
           <h1 className="max-w-[600px] text-[42px] font-bold leading-[1.06] tracking-[-0.04em] text-[#111550] xl:text-[46px]">
             {content.titleLine1}
             <br />
-
             {content.titleLine2}{" "}
             <span className="relative inline-block bg-gradient-to-r from-[#6547e8] to-[#5944d8] bg-clip-text text-transparent">
               {content.titleHighlight}
 
-              <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[#6547e8]" />
+              <svg
+                className="pointer-events-none absolute -bottom-2.5 left-0 h-[10px] w-full"
+                viewBox="0 0 260 14"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 7C25 13 45 13 67 7C89 1 109 1 131 7C153 13 173 13 195 7C217 1 237 1 257 6"
+                  stroke="#6547e8"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </span>
           </h1>
 
@@ -43,7 +56,6 @@ function LoginHeroSection({ content }: LoginHeroSectionProps) {
                   : "border-l border-[#deddf2] pl-6"
               }`}
             >
-              {/* Icon */}
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e9e7ff] text-[#6048df]">
                 <Icon
                   icon={featureIconByName[feature.icon]}
@@ -51,7 +63,6 @@ function LoginHeroSection({ content }: LoginHeroSectionProps) {
                 />
               </div>
 
-              {/* Text */}
               <div className="ml-3">
                 <h2 className="whitespace-nowrap text-[13px] font-semibold leading-5 text-[#17194f] xl:text-sm">
                   {feature.title}
@@ -65,12 +76,25 @@ function LoginHeroSection({ content }: LoginHeroSectionProps) {
           ))}
         </div>
 
-        {/* Illustration */}
-        <div className="relative mt-auto flex min-h-0 flex-1 items-end justify-center">
+        {/* Illustration with decorative curved background */}
+        <div className="relative mt-auto flex min-h-[280px] flex-1 items-end justify-center overflow-hidden">
+          {/* Large soft purple oval */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-8 left-1/2 h-[260px] w-[115%] -translate-x-1/2 rounded-[50%] bg-gradient-to-b from-[#e5e2ff] via-[#eceaff] to-[#f4f3ff] xl:h-[300px]"
+          />
+
+          {/* Inner decorative curve */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-10 left-1/2 h-[220px] w-[100%] -translate-x-1/2 rounded-[50%] border border-white/60 bg-[#e8e5ff]/40 xl:h-[250px]"
+          />
+
+          {/* Illustration */}
           <img
             src={IMAGES.login}
             alt={content.imageAlt}
-            className="h-full max-h-[360px] w-full max-w-[600px] object-contain object-bottom xl:max-h-[390px] xl:max-w-[630px]"
+            className="relative z-10 h-full max-h-[360px] w-full max-w-[600px] object-contain object-bottom xl:max-h-[390px] xl:max-w-[630px]"
           />
         </div>
 

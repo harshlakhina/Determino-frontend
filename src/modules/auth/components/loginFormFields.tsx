@@ -33,7 +33,21 @@ function LoginFormFields({
             your{" "}
             <span className="relative inline-block bg-gradient-to-r from-[#6547e8] to-[#5944d8] bg-clip-text text-transparent">
               journey
-              <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[#6547e8]" />
+              <svg
+                className="pointer-events-none absolute -bottom-2 left-0 h-[8px] w-full"
+                viewBox="0 0 140 14"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 7C19 13 32 13 46 7C60 1 73 1 87 7C101 13 114 13 126 7C132 4 136 4 138 6"
+                  stroke="#6547e8"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </span>
           </h2>
 

@@ -8,10 +8,194 @@ export const STRINGS = {
 
   about: {
     title: "About",
+    eyebrow: "About Determino",
+    heroTitle: "Your preparation journey doesn't have to be a solo one.",
+    heroDescription:
+      "Determino is a community platform for government-exam aspirants to connect with fellow learners, find PrepMates, share knowledge, and learn from people who have already qualified.",
+    tagline: "Prep. Connect. Succeed.",
+
+    whyTitle:
+      "Preparation is challenging enough. You shouldn't have to do it alone.",
+    whyParagraphs: [
+      "Preparing for a government exam takes consistency, patience, and effort. Along the way, aspirants often have questions, need a fresh perspective, or wish they could speak with someone who has already faced similar challenges.",
+      "Determino was created around that idea: make it easier for aspirants to find one another, share what they learn, and connect with people at different stages of the journey.",
+      "Whether you're preparing alongside a fellow aspirant or learning from the experience of someone who has already qualified, meaningful connections can make the journey feel less solitary.",
+      "We believe preparation becomes more meaningful when people can learn from one another.",
+    ],
+
+    featuresTitle: "A community built around your preparation",
+    featuresDescription:
+      "Connect with fellow aspirants, learn from qualified candidates, exchange knowledge, and keep moving forward.",
+
+    features: [
+      {
+        title: "Discover fellow aspirants",
+        description: "Connect with aspirants who share your goals.",
+        icon: "users",
+      },
+      {
+        title: "Find your PrepMates",
+        description: "Build meaningful study connections.",
+        icon: "heart",
+      },
+      {
+        title: "Share questions and knowledge",
+        description: "Exchange ideas and learn from the community.",
+        icon: "message",
+      },
+      {
+        title: "Stay consistent",
+        description: "Track your study time and preparation habits.",
+        icon: "clockLinear",
+      },
+      {
+        title: "Learn from experience",
+        description: "Gain insights from qualified candidates.",
+        icon: "diploma",
+      },
+    ] as const,
+
+    journeyTitle: "Learn from experience. Grow together.",
+    journeyParagraphs: [
+      "Every preparation journey is different. Some aspirants are just getting started, some are working toward their next attempt, and others have already qualified and gained valuable experience along the way.",
+      "Determino brings these journeys closer together. Aspirants can connect with people who understand their current challenges, exchange ideas with fellow learners, and gain perspective from those who have already reached an important milestone.",
+      "Because sometimes, hearing about someone else's experience can help you approach your own journey with a little more clarity and confidence.",
+    ],
+
+    principlesTitle: "Built with aspirants in mind",
+    principles: [
+      {
+        title: "Connection over isolation",
+        description:
+          "Make it easier for aspirants to discover and connect with people who understand their goals.",
+      },
+      {
+        title: "Learning through shared experience",
+        description:
+          "Create opportunities for aspirants to exchange knowledge, ask questions, and learn from the experiences of people at different stages, including those who have already qualified.",
+      },
+      {
+        title: "Progress at your own pace",
+        description:
+          "Recognize that every preparation journey is different and encourage people to keep moving forward at their own pace.",
+      },
+    ],
+
+    ctaTitle:
+      "Your goals. Their experience. A community moving forward together.",
+    ctaDescription:
+      "Whether you're looking for fellow aspirants to prepare alongside or hoping to learn from someone who has already qualified, Determino is built to help you connect, share, and keep moving forward.",
+    explore: "Explore Determino",
+    contactSupport: "Contact Support",
+
+    footerDescription:
+      "A community for aspirants to connect, learn, and prepare together.",
+    footerHeading: "About",
+    footerLinks: [
+      { label: "About Determino", href: "/about" },
+      { label: "Contact Support", href: "/support" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+    ],
+    footerMessageTitle:
+      "Your preparation journey doesn't have to be a solo one.",
+    footerMessageDescription:
+      "Connect with fellow aspirants, share what you learn, and move forward together.",
+    copyright: "© 2026 Determino",
+    footerTagline: "Built for aspirants, together.",
+  },
+
+  contact: {
+    eyebrow: "Determino Support",
+    title: "We're here to help.",
+    description:
+      "Have a question or run into an issue while using Determino? Send us a message, and we'll do our best to help you get back to your preparation journey.",
+
+    formTitle: "Send us a message",
+    formDescription:
+      "Tell us what you need help with. Please avoid sharing your password or other sensitive account information.",
+
+    fields: {
+      name: "Your name",
+      email: "Email address",
+      topic: "What do you need help with?",
+      subject: "Subject",
+      message: "Message",
+    },
+
+    placeholders: {
+      name: "Enter your name.",
+      email: "you@example.com",
+      topic: "Select a topic...",
+      subject: "Briefly describe your issue.",
+      message: "Describe what happened and how we can help...",
+    },
+
+    emailHint: "We may use this address to respond to your request.",
+
+    topics: [
+      { value: "account", label: "Account and sign-in" },
+      { value: "profile", label: "Profile and onboarding" },
+      { value: "prepmates", label: "PrepMate requests and connections" },
+      { value: "posts", label: "Posts, questions, and comments" },
+      { value: "chat", label: "Private chat" },
+      { value: "tracker", label: "Study timer and activity tracking" },
+      { value: "privacy", label: "Privacy or account deletion" },
+      { value: "technical", label: "Report a technical issue" },
+      { value: "general", label: "General question" },
+      { value: "other", label: "Other" },
+    ],
+
+    errors: {
+      name: "Please enter your name.",
+      email: "Please enter a valid email address.",
+      topic: "Please select a help topic.",
+      subject: "Please provide a subject.",
+      message: "Please enter your message.",
+    },
+
+    submitButton: "Send message",
+    successMessage:
+      "Thank you for reaching out. Your message has been validated, but has not been sent yet.",
+    privacyReminder:
+      "Please don't include passwords, authentication codes, or sensitive personal information in your message.",
+
+    supportTitle: "How can we help?",
+
+    supportItems: [
+      {
+        title: "Account help",
+        description:
+          "Having trouble signing in, completing your profile, or managing your account? Tell us what happened so we can understand the issue.",
+        icon: "questionTab",
+      },
+      {
+        title: "PrepMate and community help",
+        description:
+          "Need help with a connection, post, question, or conversation? Include enough detail for us to understand the problem.",
+        icon: "users",
+      },
+      {
+        title: "Technical issues",
+        description:
+          "If something isn't working as expected, describe what you were doing, what happened, and any error message you saw.",
+        icon: "message",
+      },
+    ],
+
+    emailBoxDescription: "You can also contact us directly by email.",
+    supportEmail: "support@determino.in",
+
+    reassuranceTitle: "Every question matters.",
+    reassuranceDescription:
+      '"Determino is built to help aspirants move forward together. If something is unclear or not working as expected, let us know."',
   },
 
   features: {
     title: "Features",
+  },
+  legal: {
+    privacyPolicy: "Privacy Policy",
   },
 
   landingPage: {
@@ -444,120 +628,42 @@ export const STRINGS = {
     tagline: "Prep. Connect. Succeed.",
 
     description:
-      "A community platform for aspirants to connect, learn and achieve together.",
+      "A community for aspirants to connect, learn, and prepare together.",
 
     ariaLabel: "Footer navigation",
-
-    sections: [
-      {
-        id: "platform",
-        title: "Platform",
-        links: [
-          {
-            id: "communities",
-            label: "Communities",
-            href: "/communities",
-          },
-          {
-            id: "study-circles",
-            label: "Study Circles",
-            href: "/study-circles",
-          },
-          {
-            id: "mentors",
-            label: "Mentors",
-            href: "/mentors",
-          },
-          {
-            id: "challenges",
-            label: "Challenges",
-            href: "/challenges",
-          },
-        ],
-      },
-      {
-        id: "resources",
-        title: "Resources",
-        links: [
-          {
-            id: "study-tips",
-            label: "Study Tips",
-            href: "/study-tips",
-          },
-          {
-            id: "guides",
-            label: "Guides",
-            href: "/guides",
-          },
-          {
-            id: "exam-calendar",
-            label: "Exam Calendar",
-            href: "/exam-calendar",
-          },
-          {
-            id: "blog",
-            label: "Blog",
-            href: "/blog",
-          },
-        ],
-      },
-      {
-        id: "company",
-        title: "Company",
-        links: [
-          {
-            id: "about",
-            label: "About Us",
-            href: "/about",
-          },
-          {
-            id: "contact",
-            label: "Contact Us",
-            href: "/contact",
-          },
-          {
-            id: "privacy",
-            label: "Privacy Policy",
-            href: "/privacy-policy",
-          },
-          {
-            id: "terms",
-            label: "Terms of Service",
-            href: "/terms-of-service",
-          },
-        ],
-      },
-    ],
-
-    socialLinks: [
-      {
-        id: "instagram",
-        label: "Instagram",
-        href: "https://instagram.com",
-        icon: ICONS.instagram,
-      },
-      {
-        id: "youtube",
-        label: "YouTube",
-        href: "https://youtube.com",
-        icon: ICONS.youtube,
-      },
-      {
-        id: "telegram",
-        label: "Telegram",
-        href: "https://telegram.org",
-        icon: ICONS.telegram,
-      },
-      {
-        id: "twitter",
-        label: "Twitter",
-        href: "https://twitter.com",
-        icon: ICONS.twitter,
-      },
-    ],
-
-    copyright: "All rights reserved.",
     brandAriaLabel: "home",
+
+    sectionTitle: "About",
+
+    links: [
+      {
+        id: "about",
+        label: "About Determino",
+        href: "/about",
+      },
+      {
+        id: "contact",
+        label: "Contact Support",
+        href: "/contact",
+      },
+      {
+        id: "privacy",
+        label: "Privacy Policy",
+        href: "/privacy-policy",
+      },
+      {
+        id: "terms",
+        label: "Terms of Service",
+        href: "/terms-of-service",
+      },
+    ],
+
+    messageTitle: "Your preparation journey doesn't have to be a solo one.",
+
+    messageDescription:
+      "Connect with fellow aspirants, share what you learn, and move forward together.",
+
+    bottomText: "Built for aspirants, together.",
   },
 
   bottomNavigation: {
@@ -758,9 +864,10 @@ export const STRINGS = {
       hashtagsHint: "Add hashtags to help people discover your post.",
     },
     createQuestion: {
-      titleInputPlaceholder: "How do I approach Data Interpretation faster?",
+      titleInputPlaceholder:
+        "What are you struggling with in your preparation?",
       detailInputPlaceholder:
-        "Share what you’ve tried, where you’re stuck, or any context that’ll help others answer better...",
+        "Describe what you've tried, where you're getting stuck, and what you'd like help understanding...",
       createQuestionButton: "Post Question",
       cancelButton: "Cancel",
       addTags: "Add tags",
