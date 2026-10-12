@@ -5,4 +5,5 @@ export const HOME_ENDPOINTS = {
   resumeSession: "study-session/resume",
   finishSession: "study-session/finish",
   analyticDashboard: "analytics/dashboard",
+  serverTime: "time",
 };

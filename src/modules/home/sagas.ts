@@ -34,6 +34,7 @@ import type {
   StartFocusSessionPayload,
 } from "./types";
 import type { SagaIterator } from "redux-saga";
+import { syncServerClock } from "./serverTime";
 
 const focusToast = STRINGS.home.focus.toast;
 
@@ -43,6 +44,8 @@ function* handleCheckCurrentSession() {
       api.get,
       HOME_ENDPOINTS.getCurrentSession,
     );
+
+    yield call(syncServerClock);
 
     yield put(checkCurrentSessionSuccess(response.data.data));
   } catch (error: unknown) {
@@ -61,12 +64,11 @@ function* handleStartFocusSession(
       action.payload,
     );
 
+    yield call(syncServerClock);
+
     yield put(startFocusSessionSuccess(response.data.data));
   } catch (error: unknown) {
-    const errorMessage = getApiErrorMessage(
-      error,
-      focusToast.fallbackError,
-    );
+    const errorMessage = getApiErrorMessage(error, focusToast.fallbackError);
 
     yield put(startFocusSessionFailure(errorMessage));
     errorToast(errorMessage);
@@ -106,11 +108,7 @@ function* handleResumeSession() {
 
 function* handleFinishSession(action: PayloadAction<SessionEndType>) {
   try {
-    yield call(
-      api.patch,
-      HOME_ENDPOINTS.finishSession,
-      {},
-    );
+    yield call(api.patch, HOME_ENDPOINTS.finishSession, {});
 
     yield put(finishSessionSuccess({ endType: action.payload }));
   } catch (error) {

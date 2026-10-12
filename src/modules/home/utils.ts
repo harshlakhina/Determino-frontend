@@ -1,5 +1,6 @@
 import { STRINGS } from "@/common/constants/string";
 import type { FocusSessionData, HeatMapItem } from "./types";
+import { getCorrectedNow } from "./serverTime";
 
 export const durations = STRINGS.home.focus.setup.durations;
 
@@ -11,7 +12,7 @@ export function getRemainingSeconds(session: FocusSessionData) {
   let elapsedSeconds = 0;
 
   if (session.status === "RUNNING") {
-    const diff = Math.max(Date.now() - startedTime, 0);
+    const diff = Math.max(getCorrectedNow() - startedTime, 0);
     elapsedSeconds = Math.floor(diff / 1000);
   }
 
