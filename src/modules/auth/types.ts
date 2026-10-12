@@ -125,6 +125,7 @@ export type SignUpFormSectionProps = {
   content: SignUpFormContent;
   onSubmit: FormEventHandler<HTMLFormElement>;
   loading: boolean;
+  googleAuthLoading:boolean
 };
 
 export type SignUpFormFieldsProps = {

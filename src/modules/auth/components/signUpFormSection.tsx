@@ -9,12 +9,17 @@ import SignUpFormFields from "./signUpFormFields";
 import TermsAgreementField from "./termsAgreementField";
 
 import type { SignUpFormSectionProps } from "../types";
+import { GoogleLogin } from "@react-oauth/google";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { googleLoginRequest } from "../slice";
 
 function SignUpFormSection({
   content,
   onSubmit,
   loading,
+  googleAuthLoading,
 }: SignUpFormSectionProps) {
+  const dispatch = useAppDispatch();
   return (
     <div className="relative flex min-h-[680px] items-center justify-center bg-white px-8 py-8 sm:px-10 lg:px-8 xl:px-12">
       <form onSubmit={onSubmit} className="w-full max-w-[400px]">
@@ -90,14 +95,32 @@ function SignUpFormSection({
         </div>
 
         {/* Google */}
-        <button
-          type="button"
-          className="flex h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-[#e2e2eb] bg-white text-[11px] font-medium text-[#333653] transition hover:border-[#d5d2f5] hover:bg-[#fafaff]"
-        >
-          <Icon icon={ICONS.google} className="h-4 w-4" />
+        <div className="relative flex h-12 w-full items-center justify-center">
+          <GoogleLogin
+            width="100%"
+            onSuccess={(credentialResponse) => {
+              const idToken = credentialResponse.credential;
 
-          {content.googleButton}
-        </button>
+              if (!idToken) {
+                return;
+              }
+
+              dispatch(googleLoginRequest(idToken));
+            }}
+            onError={() => {
+              console.log("Google Login Failed");
+            }}
+          />
+
+          {googleAuthLoading && (
+            <div className="absolute inset-0 z-10 flex h-12 items-center justify-center rounded-xl border border-[#e2e2eb] bg-white">
+              <div className="flex items-center gap-2 text-sm font-medium text-[#333653]">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#7254FF] border-t-transparent" />
+                <span>Signing in...</span>
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Login */}
         <p className="mt-5 text-center text-[9px] text-[#85889c] sm:text-[10px]">

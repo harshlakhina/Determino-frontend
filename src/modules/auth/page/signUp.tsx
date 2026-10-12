@@ -28,6 +28,7 @@ function SignUpPage() {
     verification,
     verifyEmailLoading,
     resendVerificationLoading,
+    googleAuthLoading,
   } = useAppSelector((state) => state.auth);
 
   const formMethods = useForm<SignUpFormValues>({
@@ -110,6 +111,7 @@ function SignUpPage() {
               content={signUpContent.form}
               onSubmit={handleSubmit(handleSignUp)}
               loading={loading}
+              googleAuthLoading={googleAuthLoading}
             />
           )}
         </section>
