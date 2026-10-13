@@ -16,18 +16,19 @@ function LoginFormFields({
   googleAuthLoading,
 }: LoginFormFieldsProps) {
   const dispatch = useAppDispatch();
+
   return (
-    <div className="relative flex h-full min-h-[680px] items-center justify-center bg-white px-10 py-10 xl:px-14">
+    <div className="relative flex w-full items-center justify-center bg-white px-5 py-7 sm:px-8 sm:py-10 lg:min-h-[680px] lg:px-10 xl:px-14">
       <form onSubmit={onSubmit} className="w-full max-w-[420px]">
         {/* Badge */}
-        <div className="mb-5 inline-flex items-center gap-1.5 rounded-full bg-[#eeecff] px-3.5 py-1.5 text-[10px] font-medium text-[#6248df]">
+        <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#eeecff] px-3.5 py-1.5 text-[10px] font-medium text-[#6248df] sm:mb-5">
           <Icon icon={ICONS.star} className="h-3.5 w-3.5" />
           Welcome back!
         </div>
 
         {/* Header */}
-        <header className="mb-8">
-          <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111550] xl:text-[36px]">
+        <header className="mb-6 sm:mb-8">
+          <h2 className="text-[27px] font-bold leading-tight tracking-[-0.03em] text-[#111550] sm:text-[32px] xl:text-[36px]">
             Log in to continue
             <br />
             your{" "}
@@ -51,15 +52,14 @@ function LoginFormFields({
             </span>
           </h2>
 
-          <p className="mt-4 max-w-[370px] text-[13px] leading-6 text-[#686d89]">
-            Access your account and continue building
-            <br />
-            your preparation journey with Determino.
+          <p className="mt-3 max-w-[370px] text-[13px] leading-6 text-[#686d89] sm:mt-4">
+            Access your account and continue building your preparation journey
+            with Determino.
           </p>
         </header>
 
         {/* Form Fields */}
-        <div className="space-y-5">
+        <div className="space-y-4 sm:space-y-5">
           <RHFTextField
             name="email"
             label={content.fields.email.label}
@@ -95,14 +95,14 @@ function LoginFormFields({
           type="submit"
           loading={loading}
           loadingText={content.loadingButton}
-          className="mt-6 h-12 rounded-xl text-sm"
+          className="mt-5 h-12 rounded-xl text-sm sm:mt-6"
           rightIcon={<Icon icon={ICONS.rightArrow} className="h-5 w-5" />}
         >
           {content.submitButton}
         </LoadingButton>
 
         {/* Divider */}
-        <div className="my-6 flex items-center gap-4">
+        <div className="my-5 flex items-center gap-3 sm:my-6 sm:gap-4">
           <div className="h-px flex-1 bg-[#e9e9f0]" />
 
           <span className="whitespace-nowrap text-[11px] text-[#898ca1]">
@@ -113,7 +113,7 @@ function LoginFormFields({
         </div>
 
         {/* Google */}
-        <div className="relative flex h-12 w-full items-center justify-center">
+        <div className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-xl">
           <GoogleLogin
             width="100%"
             onSuccess={(credentialResponse) => {
@@ -141,7 +141,7 @@ function LoginFormFields({
         </div>
 
         {/* Signup */}
-        <p className="mt-7 text-center text-[11px] text-[#85889c]">
+        <p className="mt-5 text-center text-[11px] leading-5 text-[#85889c] sm:mt-7">
           {content.dontHaveAccount}{" "}
           <Link
             to={ROUTES.signUp}

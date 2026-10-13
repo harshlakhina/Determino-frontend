@@ -20,8 +20,9 @@ function SignUpFormSection({
   googleAuthLoading,
 }: SignUpFormSectionProps) {
   const dispatch = useAppDispatch();
+
   return (
-    <div className="relative flex min-h-[680px] items-center justify-center bg-white px-8 py-8 sm:px-10 lg:px-8 xl:px-12">
+    <div className="relative flex w-full items-center justify-center bg-white px-5 py-7 sm:px-8 sm:py-10 lg:min-h-[680px] lg:px-8 xl:px-12">
       <form onSubmit={onSubmit} className="w-full max-w-[400px]">
         {/* Intro */}
         <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#eeecff] px-3 py-1.5 text-[9px] font-medium text-[#6248df]">
@@ -30,8 +31,8 @@ function SignUpFormSection({
         </div>
 
         {/* Heading */}
-        <header className="mb-6">
-          <h2 className="text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#111550] sm:text-[32px]">
+        <header className="mb-5 sm:mb-6">
+          <h2 className="text-[27px] font-bold leading-tight tracking-[-0.03em] text-[#111550] sm:text-[32px]">
             Create your{" "}
             <span className="relative inline-block bg-gradient-to-r from-[#6547e8] to-[#5944d8] bg-clip-text text-transparent">
               account
@@ -95,7 +96,7 @@ function SignUpFormSection({
         </div>
 
         {/* Google */}
-        <div className="relative flex h-12 w-full items-center justify-center">
+        <div className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-xl">
           <GoogleLogin
             width="100%"
             onSuccess={(credentialResponse) => {
@@ -123,7 +124,7 @@ function SignUpFormSection({
         </div>
 
         {/* Login */}
-        <p className="mt-5 text-center text-[9px] text-[#85889c] sm:text-[10px]">
+        <p className="mt-5 text-center text-[10px] leading-5 text-[#85889c] sm:mt-6 sm:text-[11px]">
           {content.alreadyHaveAccount}{" "}
           <Link
             to={ROUTES.login}

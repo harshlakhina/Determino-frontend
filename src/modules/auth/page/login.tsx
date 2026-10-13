@@ -15,7 +15,7 @@ const loginContent = STRINGS.auth.login;
 function Login() {
   const dispatch = useAppDispatch();
 
-  const { loading,googleAuthLoading } = useAppSelector((state) => state.auth);
+  const { loading, googleAuthLoading } = useAppSelector((state) => state.auth);
 
   const formMethods = useForm<LoginFormValues>({
     resolver: yupResolver(loginSchema),
@@ -33,8 +33,8 @@ function Login() {
 
   return (
     <FormProvider {...formMethods}>
-      <main className="min-h-dvh bg-[#f5f4fc] px-4 py-6 sm:px-6 lg:flex lg:items-center lg:justify-center lg:px-8 lg:py-8">
-        <section className="mx-auto grid min-h-[680px] w-full max-w-[1180px] overflow-hidden rounded-[28px] bg-white shadow-[0_25px_70px_rgba(47,40,120,0.12)] lg:grid-cols-[1.05fr_0.95fr]">
+      <main className="flex min-h-[calc(100dvh-140px)] items-center justify-center bg-[#f5f4fc] px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
+        <section className="mx-auto grid w-full max-w-[1180px] overflow-hidden rounded-2xl bg-white shadow-[0_25px_70px_rgba(47,40,120,0.12)] sm:rounded-[28px] lg:grid-cols-[1.05fr_0.95fr]">
           <LoginHeroSection content={loginContent.hero} />
 
           <LoginFormFields
