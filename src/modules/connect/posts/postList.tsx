@@ -56,7 +56,7 @@ const PostList = () => {
           </div>
         )}
 
-        {!hasMore && (
+        {!hasMore && posts.length > 0 && (
           <CaughtUp
             title="You're all caught up"
             description="You've reached the end of your posts."

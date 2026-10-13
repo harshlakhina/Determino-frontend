@@ -45,7 +45,7 @@ function GroupsGrid() {
         </div>
       )}
 
-      {!hasMore && (
+      {!hasMore && getGroupsData.length > 0 && (
         <CaughtUp
           title="You've explored all groups!"
           description="You've reached the end of the study groups list."

@@ -105,7 +105,7 @@ function LoginFormFields({
         <div className="my-5 flex items-center gap-3 sm:my-6 sm:gap-4">
           <div className="h-px flex-1 bg-[#e9e9f0]" />
 
-          <span className="whitespace-nowrap text-[11px] text-[#898ca1]">
+          <span className="whitespace-nowrap text-sm text-[#898ca1]">
             {content.dividerText}
           </span>
 
@@ -115,7 +115,6 @@ function LoginFormFields({
         {/* Google */}
         <div className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-xl">
           <GoogleLogin
-            width="100%"
             onSuccess={(credentialResponse) => {
               const idToken = credentialResponse.credential;
 
@@ -141,7 +140,7 @@ function LoginFormFields({
         </div>
 
         {/* Signup */}
-        <p className="mt-5 text-center text-[11px] leading-5 text-[#85889c] sm:mt-7">
+        <p className="mt-5 text-center text-sm leading-5 text-[#85889c] sm:mt-7">
           {content.dontHaveAccount}{" "}
           <Link
             to={ROUTES.signUp}

@@ -88,7 +88,7 @@ function SignUpFormSection({
         <div className="my-4 flex items-center gap-3">
           <div className="h-px flex-1 bg-[#e9e9f0]" />
 
-          <span className="whitespace-nowrap text-[9px] text-[#898ca1]">
+          <span className="whitespace-nowrap text-sm text-[#898ca1]">
             {content.dividerText}
           </span>
 
@@ -98,7 +98,6 @@ function SignUpFormSection({
         {/* Google */}
         <div className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-xl">
           <GoogleLogin
-            width="100%"
             onSuccess={(credentialResponse) => {
               const idToken = credentialResponse.credential;
 
@@ -124,7 +123,8 @@ function SignUpFormSection({
         </div>
 
         {/* Login */}
-        <p className="mt-5 text-center text-[10px] leading-5 text-[#85889c] sm:mt-6 sm:text-[11px]">
+
+        <p className="mt-5 text-center text-sm leading-5 text-[#85889c] sm:mt-6">
           {content.alreadyHaveAccount}{" "}
           <Link
             to={ROUTES.login}
