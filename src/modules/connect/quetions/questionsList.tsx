@@ -44,7 +44,7 @@ const QuestionsList = ({
             />
           </div>
         )}
-        {!hasMore && (
+        {!hasMore && getAllQuestionsData.length > 0 && (
           <CaughtUp
             title="You're all caught up"
             description="You've reached the end of the Questions."
