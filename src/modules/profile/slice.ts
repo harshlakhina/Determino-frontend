@@ -340,8 +340,15 @@ const profileSlice = createSlice({
     },
 
     acceptConnectionRequest: (state, action: PayloadAction<string>) => {
-      state.acceptConnectionLoading[action.payload] = true;
-      state.acceptConnectionError[action.payload] = null;
+      const connectionId = action.payload;
+
+      state.acceptConnectionLoading[connectionId] = true;
+      state.acceptConnectionError[connectionId] = null;
+
+      // Optimistic UI update
+      if (state.publicProfile?.connection.connectionId === connectionId) {
+        state.publicProfile.connection.status = "ACCEPTED";
+      }
     },
     acceptConnectionSuccess: (state, action: PayloadAction<string>) => {
       const connectionId = action.payload;
@@ -353,8 +360,15 @@ const profileSlice = createSlice({
       state,
       action: PayloadAction<{ error: string; id: string }>,
     ) => {
-      state.acceptConnectionLoading[action.payload.id] = false;
-      state.acceptConnectionError[action.payload.id] = action.payload.error;
+      const { id, error } = action.payload;
+
+      state.acceptConnectionLoading[id] = false;
+      state.acceptConnectionError[id] = error;
+
+      // Rollback optimistic update
+      if (state.publicProfile?.connection.connectionId === id) {
+        state.publicProfile.connection.status = "PENDING_RECEIVED";
+      }
     },
 
     sendConnectionRequest: (state, action: PayloadAction<string>) => {

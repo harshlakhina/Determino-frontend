@@ -3,6 +3,12 @@ import type { ReactNode } from "react";
 type DrawerPosition = "left" | "right";
 type LoadingButtonVariant = "primary" | "secondary";
 
+export interface SEOProps {
+  title: string;
+  description: string;
+  path?: string;
+}
+
 export interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;

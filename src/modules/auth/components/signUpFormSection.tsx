@@ -98,7 +98,7 @@ function SignUpFormSection({
         {/* Google */}
         <div className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-xl">
           <GoogleLogin
-            width="100%"
+            width="350"
             onSuccess={(credentialResponse) => {
               const idToken = credentialResponse.credential;
 
