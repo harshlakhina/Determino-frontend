@@ -17,7 +17,7 @@ function CreateQuetionTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
   const [value, setValue] = useState("");
   const [isOpen, setIsOpen] = useState(true);
 
-  const trimmedValue = value.trim();
+  const trimmedValue = value.trim().replace(/^#+/, "");
   const showSuggestions = Boolean(trimmedValue);
 
   useEffect(() => {
@@ -39,7 +39,7 @@ function CreateQuetionTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
   };
 
   const handleAddHashtag = (hashtag: string) => {
-    onAdd(hashtag);
+    onAdd(hashtag.replace(/^#+/, "").trim());
     handleClear();
   };
 

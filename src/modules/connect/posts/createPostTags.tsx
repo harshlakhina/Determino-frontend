@@ -1,10 +1,7 @@
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
-import {
-  clearHashtagSuggestions,
-  hashtagSuggestionRequest,
-} from "../slice";
+import { clearHashtagSuggestions, hashtagSuggestionRequest } from "../slice";
 import type { CreatePostTagsProps } from "../types";
 import { Icon } from "@iconify/react";
 import { useEffect, useState } from "react";
@@ -20,7 +17,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
   const [value, setValue] = useState("");
   const [isOpen, setIsOpen] = useState(true);
 
-  const trimmedValue = value.trim();
+  const trimmedValue = value.trim().replace(/^#+/, "");
   const showSuggestions = Boolean(trimmedValue);
 
   useEffect(() => {
@@ -42,7 +39,7 @@ function CreatePostTags({ hashtags, onAdd, onRemove }: CreatePostTagsProps) {
   };
 
   const handleAddHashtag = (hashtag: string) => {
-    onAdd(hashtag);
+    onAdd(hashtag.replace(/^#+/, "").trim());
     handleClear();
   };
 
