@@ -5,6 +5,7 @@ import focusReducer from "@/modules/home/slice";
 import connectReducer from "@/modules/connect/slice";
 import profileReducer from "@/modules/profile/slice";
 import discoverReducer from "@/modules/discover/slice";
+import contactReducer from "@/modules/contact/slice";
 
 const rootReducer = combineReducers({
   auth: authReducer,
@@ -13,6 +14,7 @@ const rootReducer = combineReducers({
   connect: connectReducer,
   profile: profileReducer,
   discover: discoverReducer,
+  contact: contactReducer,
 });
 
 export default rootReducer;

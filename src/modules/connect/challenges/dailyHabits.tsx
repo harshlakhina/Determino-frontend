@@ -83,7 +83,14 @@ function DailyHabits({ challenges }: DailyHabitsProps) {
       </div>
 
       <div className="overflow-hidden rounded-xl border border-[#E3E6F0] bg-white">
-        {challenges.map((habit, index) => {
+        {challenges.length === 0 ? (
+          <div className="px-4 py-8 text-center">
+            <p className="text-xs text-[#7C8399]">
+              No daily habits available right now.
+            </p>
+          </div>
+        ) : (
+          challenges.map((habit, index) => {
           const isJoining = joinChallengeLoading[habit.id] ?? false;
 
           const currentProgress = habit.currentProgress ?? 0;
@@ -220,7 +227,8 @@ function DailyHabits({ challenges }: DailyHabitsProps) {
               )}
             </div>
           );
-        })}
+        })
+      )}
       </div>
     </section>
   );

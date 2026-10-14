@@ -15,14 +15,14 @@ function ConnectLayout({
     activeMainTab === STRINGS.connect.tabs.challenges;
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden">
+    <div className="flex min-h-screen w-full flex-col lg:h-screen lg:overflow-hidden">
       {/* Common Protected Header */}
       <ProtectedHeader />
 
       {/* Main Content */}
-      <main className="min-h-0 flex-1 overflow-hidden px-4">
+      <main className="min-h-0 flex-1 px-4 lg:overflow-hidden">
         <div
-          className={`grid h-full min-h-0 w-full gap-6 ${
+          className={`grid w-full gap-6 lg:h-full lg:min-h-0 ${
             isFullWidthTab
               ? "grid-cols-1"
               : "grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px]"
@@ -31,7 +31,7 @@ function ConnectLayout({
           {/* Main Content */}
           <section
             id="connect-feed-scroll"
-            className="min-h-0 min-w-0 overflow-y-auto overscroll-contain pb-28 pt-16 pr-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="min-h-0 min-w-0 pt-16 pb-6 pr-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-28 lg:pr-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <ConnectTabs
               activeMainTab={activeMainTab}

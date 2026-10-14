@@ -56,17 +56,25 @@ function Connect() {
   useEffect(() => {
     const scrollContainer = document.getElementById("connect-feed-scroll");
 
-    if (!scrollContainer) return;
-
     const handleScroll = () => {
       const state = store.getState().connect;
-
-      const { scrollTop, clientHeight, scrollHeight } = scrollContainer;
-
       const threshold = 250;
 
-      const reachedBottom =
-        scrollTop + clientHeight >= scrollHeight - threshold;
+      let reachedBottom = false;
+
+      // On mobile / tablet, scroll occurs on window
+      if (window.innerWidth < 1024) {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const clientHeight = window.innerHeight;
+        const scrollHeight = document.documentElement.scrollHeight;
+
+        reachedBottom = scrollTop + clientHeight >= scrollHeight - threshold;
+      } else if (scrollContainer) {
+        // On desktop, scroll occurs inside #connect-feed-scroll
+        const { scrollTop, clientHeight, scrollHeight } = scrollContainer;
+
+        reachedBottom = scrollTop + clientHeight >= scrollHeight - threshold;
+      }
 
       if (!reachedBottom) return;
 
@@ -118,10 +126,12 @@ function Connect() {
       }
     };
 
-    scrollContainer.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    scrollContainer?.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      scrollContainer.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", handleScroll);
+      scrollContainer?.removeEventListener("scroll", handleScroll);
     };
   }, [dispatch, activeMainTab]);
 

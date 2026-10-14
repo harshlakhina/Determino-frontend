@@ -8,6 +8,24 @@ import type { DailyGkQuizProps } from "../types";
 function DailyGkQuiz({ challenges }: DailyGkQuizProps) {
   const navigate = useNavigate();
 
+  if (challenges.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#DDD9F3] bg-white px-6 py-8 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-50">
+          <Icon icon="solar:quiz-bold" className="text-2xl text-primary-600" />
+        </div>
+
+        <h3 className="mt-3 text-sm font-bold text-[#171A2B]">
+          No quiz challenges live today
+        </h3>
+
+        <p className="mt-1 text-xs text-[#687083]">
+          Check back tomorrow for the next GK challenge!
+        </p>
+      </div>
+    );
+  }
+
   return (
     <section className="w-full space-y-3">
       {challenges.map((challenge) => {

@@ -1,5 +1,6 @@
 import { authSaga } from "@/modules/auth/sagas";
 import { connectSaga } from "@/modules/connect/sagas";
+import { contactSaga } from "@/modules/contact/sagas";
 import { discoverSaga } from "@/modules/discover/sagas";
 import { focusSaga } from "@/modules/home/sagas";
 import { onBoardingSaga } from "@/modules/onBoarding/sagas";
@@ -14,5 +15,6 @@ export default function* rootSaga() {
     fork(connectSaga),
     fork(profileSaga),
     fork(discoverSaga),
+    fork(contactSaga),
   ]);
 }

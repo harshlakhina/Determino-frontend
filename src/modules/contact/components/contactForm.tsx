@@ -4,13 +4,17 @@ import { Icon } from "@iconify/react";
 
 import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
-import type { CreateContactUsFormValues } from "../types";
+import type { ContactFormProps, CreateContactUsFormValues } from "../types";
 import { contactSchema } from "../schema";
 import RHFTextField from "@/common/form/rhfTextField";
 import RHFDropdown from "@/common/form/rhfDropdown";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { createContactRequest } from "../slice";
+import LoadingButton from "@/common/components/loadingButton";
 
-export default function ContactForm() {
+export default function ContactForm({ isLoading }: ContactFormProps) {
   const contact = STRINGS.contact;
+  const dispatch = useAppDispatch();
 
   const methods = useForm<CreateContactUsFormValues>({
     resolver: yupResolver(contactSchema),
@@ -27,6 +31,7 @@ export default function ContactForm() {
     console.log(data);
 
     // Connect your support API here.
+    dispatch(createContactRequest(data));
     methods.reset();
   };
 
@@ -79,12 +84,6 @@ export default function ContactForm() {
               loading={false}
               fullWidth
             />
-
-            {methods.formState.errors.topic && (
-              <p className="mt-1 text-sm text-error-500">
-                {methods.formState.errors.topic.message}
-              </p>
-            )}
           </div>
 
           <RHFTextField
@@ -106,20 +105,22 @@ export default function ContactForm() {
             {contact.privacyReminder}
           </p>
 
-          <button
+          <LoadingButton
             type="submit"
-            disabled={methods.formState.isSubmitting}
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit"
+            loading={isLoading}
+            loadingText="Submitting..."
+            rightIcon={
+              <Icon
+                icon={ICONS.rightArrow}
+                width={18}
+                height={18}
+                aria-hidden="true"
+              />
+            }
+            className="min-h-11 h-auto rounded-lg py-3 sm:h-auto"
           >
             {contact.submitButton}
-
-            <Icon
-              icon={ICONS.rightArrow}
-              width={18}
-              height={18}
-              aria-hidden="true"
-            />
-          </button>
+          </LoadingButton>
         </form>
       </FormProvider>
     </section>
