@@ -56,7 +56,7 @@ function ChatsPage() {
         <div className="flex h-dvh flex-col overflow-hidden">
           <MessageHeader />
 
-          <div className="flex min-h-0 flex-1">
+          <div className="mt-14 flex min-h-0 flex-1 sm:mt-16">
             {/* Desktop Chat Sidebar */}
             <div className="hidden min-h-0 md:flex">
               <ChatSidebar

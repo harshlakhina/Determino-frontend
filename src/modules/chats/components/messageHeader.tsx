@@ -6,7 +6,8 @@ import { STRINGS } from "@/common/constants/string";
 
 function MessageHeader() {
   return (
-    <header className="sticky top-0 z-50 flex shrink-0 items-center justify-between border-b border-border-light bg-background-primary/95 px-3 py-2 backdrop-blur-sm sm:px-4 sm:py-2.5">
+    <header className="fixed inset-x-0 top-0 z-50 flex h-16 shrink-0 items-center justify-between border-b border-border-light/50 bg-background-primary/70 px-3 backdrop-blur-xl sm:h-16 sm:px-4">
+      {" "}
       {/* Logo */}
       <div className="flex min-w-0 items-center gap-2">
         <img
@@ -19,7 +20,6 @@ function MessageHeader() {
           {STRINGS.app.name}
         </p>
       </div>
-
       {/* Notification */}
       <div className="shrink-0">
         <button

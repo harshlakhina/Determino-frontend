@@ -1,7 +1,6 @@
 import AboutHero from "../components/aboutHero";
 import AboutSection from "../components/aboutSection";
 import AboutFeatures from "../components/aboutFeatures";
-import AboutPrinciples from "../components/aboutPrinciples";
 import AboutCta from "../components/aboutCta";
 import { STRINGS } from "@/common/constants/string";
 import SEO from "@/common/components/seo";
@@ -46,8 +45,6 @@ export default function AboutPage() {
             ))}
           </div>
         </AboutSection>
-
-        <AboutPrinciples />
 
         <AboutCta />
       </main>

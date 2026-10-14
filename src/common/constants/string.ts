@@ -62,25 +62,6 @@ export const STRINGS = {
       "Because sometimes, hearing about someone else's experience can help you approach your own journey with a little more clarity and confidence.",
     ],
 
-    principlesTitle: "Built with aspirants in mind",
-    principles: [
-      {
-        title: "Connection over isolation",
-        description:
-          "Make it easier for aspirants to discover and connect with people who understand their goals.",
-      },
-      {
-        title: "Learning through shared experience",
-        description:
-          "Create opportunities for aspirants to exchange knowledge, ask questions, and learn from the experiences of people at different stages, including those who have already qualified.",
-      },
-      {
-        title: "Progress at your own pace",
-        description:
-          "Recognize that every preparation journey is different and encourage people to keep moving forward at their own pace.",
-      },
-    ],
-
     ctaTitle:
       "Your goals. Their experience. A community moving forward together.",
     ctaDescription:

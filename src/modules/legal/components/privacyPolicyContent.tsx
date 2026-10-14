@@ -1,6 +1,8 @@
+import { STRINGS } from "@/common/constants/string";
 import PrivacyPolicySection from "./privacyPolicySection";
 
 function PrivacyPolicyContent() {
+  const { contact } = STRINGS;
   return (
     <article className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
       <div className="mb-8 border-b border-neutral-200 pb-8">
@@ -52,13 +54,6 @@ function PrivacyPolicyContent() {
             Determino is currently operated by two individuals and is intended
             to provide a supportive learning community for government exam
             aspirants.
-          </p>
-          <p>
-            <strong>Website:</strong> [Insert website URL]
-          </p>
-          <p>
-            <strong>Privacy and Support Email:</strong> [Insert official support
-            email]
           </p>
         </PrivacyPolicySection>
 
@@ -523,10 +518,22 @@ function PrivacyPolicyContent() {
             support email.
           </p>
           <p>
-            <strong>Email:</strong> [Insert official support email]
+            <strong>Email:</strong>{" "}
+            <a
+              href={`mailto:${contact.supportEmail}`}
+              className="inline-block break-all text-sm font-semibold text-primary-600 transition hover:underline"
+            >
+              {contact.supportEmail}
+            </a>
           </p>
           <p>
-            <strong>Website:</strong> [Insert website URL]
+            <strong>Website:</strong>{" "}
+            <a
+              href="https://www.determino.in/"
+              className="inline-block break-all text-sm font-semibold text-primary-600 transition hover:underline"
+            >
+              determino.in
+            </a>
           </p>
           <p>
             We will make reasonable efforts to respond to privacy-related
