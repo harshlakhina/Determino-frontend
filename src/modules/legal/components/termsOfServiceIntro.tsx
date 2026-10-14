@@ -7,12 +7,6 @@ function TermsOfServiceIntro() {
 
       <div className="space-y-4 text-sm leading-7 text-neutral-600 sm:text-base">
         <p>
-          Welcome to Determino, a platform created to help government exam
-          aspirants connect, learn together, share knowledge, and support one
-          another throughout their preparation journey.
-        </p>
-
-        <p>
           By accessing or using Determino, you agree to these Terms of Service.
           If you do not agree with these terms, please do not use the platform.
         </p>

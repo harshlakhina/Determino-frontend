@@ -1,7 +1,11 @@
+import { Link } from "react-router-dom";
 import TermsOfServiceIntro from "./termsOfServiceIntro";
 import TermsOfServiceSection from "./termsOfServiceSection";
+import { STRINGS } from "@/common/constants/string";
 
 function TermsOfServiceContent() {
+  const { contact } = STRINGS;
+
   return (
     <article className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
       <TermsOfServiceIntro />
@@ -37,10 +41,22 @@ function TermsOfServiceContent() {
             <strong>Platform:</strong> Determino
           </p>
           <p>
-            <strong>Website:</strong> [Insert website URL]
+            <strong>Website:</strong>
+            <Link
+              to="https://www.determino.in/"
+              className="inline-block break-all text-sm font-semibold text-primary-600 transition hover:underline"
+            >
+              determino.in
+            </Link>
           </p>
           <p>
-            <strong>Contact Email:</strong> [Insert official support email]
+            <strong>Contact Email:</strong>
+            <a
+              href={`mailto:${contact.supportEmail}`}
+              className="inline-block break-all text-sm font-semibold text-primary-600 transition hover:underline"
+            >
+              {contact.supportEmail}
+            </a>
           </p>
         </TermsOfServiceSection>
 
@@ -323,12 +339,12 @@ function TermsOfServiceContent() {
           </p>
           <p>
             <strong>Privacy Policy:</strong>{" "}
-            <a
-              href="/privacy-policy"
+            <Link
+              to="/privacy-policy"
               className="font-medium text-primary-700 underline underline-offset-4 hover:text-primary-800"
             >
               Read our Privacy Policy
-            </a>
+            </Link>
           </p>
         </TermsOfServiceSection>
 
@@ -383,7 +399,13 @@ function TermsOfServiceContent() {
             support email.
           </p>
           <p>
-            <strong>Email:</strong> [Insert official support email]
+            <strong>Email:</strong>{" "}
+            <a
+              href={`mailto:${contact.supportEmail}`}
+              className="inline-block break-all text-sm font-semibold text-primary-600 transition hover:underline"
+            >
+              {contact.supportEmail}
+            </a>
           </p>
           <p>
             We will make reasonable efforts to review and respond to your

@@ -29,25 +29,9 @@ function PrivacyPolicyContent() {
       </div>
 
       <div className="space-y-10">
-        <PrivacyPolicySection id="introduction" number={1} title="Introduction">
-          <p>
-            Welcome to Determino, a platform designed to help government exam
-            aspirants connect, share knowledge, ask questions, and support each
-            other during their preparation journey.
-          </p>
-          <p>
-            Your privacy matters to us. This Policy explains what information we
-            may collect, how we use it, how it may be shared, and the choices
-            available to you.
-          </p>
-          <p>
-            By using Determino, you acknowledge that you have read this Policy.
-          </p>
-        </PrivacyPolicySection>
-
         <PrivacyPolicySection
           id="about-determino"
-          number={2}
+          number={1}
           title="About Determino"
         >
           <p>
@@ -59,7 +43,7 @@ function PrivacyPolicyContent() {
 
         <PrivacyPolicySection
           id="information-we-collect"
-          number={3}
+          number={2}
           title="Information We Collect"
         >
           <p>
@@ -68,7 +52,7 @@ function PrivacyPolicyContent() {
           </p>
 
           <h3 className="font-semibold text-text-primary">
-            3.1 Account Information
+            2.1 Account Information
           </h3>
           <p>When you register or sign in, we may collect:</p>
           <ul className="list-disc space-y-2 pl-6">
@@ -86,7 +70,7 @@ function PrivacyPolicyContent() {
           </p>
 
           <h3 className="font-semibold text-text-primary">
-            3.2 Profile and Exam Information
+            2.2 Profile and Exam Information
           </h3>
           <p>We may collect:</p>
           <ul className="list-disc space-y-2 pl-6">
@@ -101,7 +85,7 @@ function PrivacyPolicyContent() {
           </p>
 
           <h3 className="font-semibold text-text-primary">
-            3.3 Posts and User-Generated Content
+            2.3 Posts and User-Generated Content
           </h3>
           <p>We may collect and store:</p>
           <ul className="list-disc space-y-2 pl-6">
@@ -116,7 +100,7 @@ function PrivacyPolicyContent() {
           </p>
 
           <h3 className="font-semibold text-text-primary">
-            3.4 PrepMate Connections and Chat
+            2.4 PrepMate Connections and Chat
           </h3>
           <p>We may process:</p>
           <ul className="list-disc space-y-2 pl-6">
@@ -131,7 +115,7 @@ function PrivacyPolicyContent() {
           </p>
 
           <h3 className="font-semibold text-text-primary">
-            3.5 Study Activity
+            2.5 Study Activity
           </h3>
           <p>
             We may collect and store information such as study hours, activity
@@ -140,7 +124,7 @@ function PrivacyPolicyContent() {
           </p>
 
           <h3 className="font-semibold text-text-primary">
-            3.6 Technical and Usage Information
+            2.6 Technical and Usage Information
           </h3>
           <p>
             Technical information may be processed as necessary to operate and
@@ -158,7 +142,7 @@ function PrivacyPolicyContent() {
           </p>
 
           <h3 className="font-semibold text-text-primary">
-            3.7 Approximate Location
+            2.7 Approximate Location
           </h3>
           <p>
             Determino may process approximate location information where
@@ -170,7 +154,7 @@ function PrivacyPolicyContent() {
 
         <PrivacyPolicySection
           id="how-we-use-information"
-          number={4}
+          number={3}
           title="How We Use Your Information"
         >
           <p>We use information for purposes such as:</p>
@@ -195,14 +179,14 @@ function PrivacyPolicyContent() {
 
         <PrivacyPolicySection
           id="what-others-can-see"
-          number={5}
+          number={4}
           title="What Other Users Can See"
         >
           <p>
             Determino is a community platform, and some information is intended
             to be visible to other members.
           </p>
-          <h3 className="font-semibold text-text-primary">5.1 Profiles</h3>
+          <h3 className="font-semibold text-text-primary">4.1 Profiles</h3>
           <p>
             User profiles are designed to be visible to other users. Information
             displayed may include your name, profile photo, exam details,
@@ -212,7 +196,7 @@ function PrivacyPolicyContent() {
           <p>Please consider what you share on your profile.</p>
 
           <h3 className="font-semibold text-text-primary">
-            5.2 Posts, Questions, and Comments
+            4.2 Posts, Questions, and Comments
           </h3>
           <p>
             Posts, questions, and comments are visible to signed-in users
@@ -224,7 +208,7 @@ function PrivacyPolicyContent() {
           </p>
 
           <h3 className="font-semibold text-text-primary">
-            5.3 PrepMate Connections and Private Chat
+            4.3 PrepMate Connections and Private Chat
           </h3>
           <p>
             Private chat is intended for users who have accepted each other's
@@ -239,107 +223,53 @@ function PrivacyPolicyContent() {
 
         <PrivacyPolicySection
           id="how-we-share-information"
-          number={6}
+          number={5}
           title="How We Share Information"
         >
           <p>
             We do not currently plan to sell users' personal information or
             share it with unrelated parties for their own marketing purposes.
           </p>
-          <p>
-            We may share or allow processing of information in the following
-            circumstances.
-          </p>
-
-          <h3 className="font-semibold text-text-primary">
-            6.1 Service Providers
-          </h3>
-          <p>
-            We use or plan to use service providers to operate Determino,
-            including:
-          </p>
-          <ul className="list-disc space-y-2 pl-6">
-            <li>
-              <strong>Firebase Hosting</strong> for the frontend.
-            </li>
-            <li>
-              <strong>A VPS hosting provider</strong> for the NestJS backend and
-              PostgreSQL database.
-            </li>
-            <li>
-              <strong>Supabase Storage</strong> for profile photos and uploaded
-              images.
-            </li>
-            <li>
-              <strong>Resend</strong> for email delivery.
-            </li>
-            <li>
-              <strong>Google</strong> for Google sign-in.
-            </li>
-            <li>
-              Relevant infrastructure providers for real-time communication and
-              other platform functions.
-            </li>
-          </ul>
-          <p>
-            These providers may process information necessary to deliver their
-            services. The precise information each provider handles depends on
-            the integration and configuration.
-          </p>
-
-          <h3 className="font-semibold text-text-primary">
-            6.2 Security and Platform Operations
-          </h3>
-          <p>
-            We may use or disclose information when reasonably necessary to
-            protect accounts, investigate misuse, maintain platform security, or
-            address technical problems.
-          </p>
-
-          <h3 className="font-semibold text-text-primary">
-            6.3 Other Circumstances
-          </h3>
-          <p>
-            Information may also be handled where necessary to respond to
-            legitimate requests, protect users, or address situations affecting
-            the safety and operation of Determino.
-          </p>
-          <p>
-            We have not yet completed verification of all providers'
-            data-processing locations. We therefore do not claim that all
-            information is stored or processed exclusively in India.
-          </p>
         </PrivacyPolicySection>
 
         <PrivacyPolicySection
           id="data-storage-security"
-          number={7}
-          title="Data Storage and Security"
+          number={6}
+          title="Data Security"
         >
           <p>
-            Determino plans to use PostgreSQL on a VPS for database storage,
-            Supabase Storage for images, Firebase Hosting for the frontend, and
-            Resend for email delivery.
+            We take reasonable technical and organizational measures designed to
+            protect your personal information against unauthorized access,
+            alteration, disclosure, loss, and misuse. These measures include
+            hashing account passwords before storing them and using HTTPS to
+            protect information transmitted between your device and our
+            services.
           </p>
           <p>
-            We take steps intended to protect information from unauthorized
-            access, misuse, loss, or disclosure. These include password hashing
-            and HTTPS for data transmission.
+            We may rely on third-party service providers to support the
+            operation of Determino, including hosting, data storage, and email
+            delivery. These providers may process information on our behalf as
+            necessary to provide their services
           </p>
           <p>
-            No online service or storage system can be guaranteed to be
-            completely secure. Users should keep their account credentials
-            confidential and contact us if they suspect unauthorized access.
+            Although we take steps to protect your information, no method of
+            electronic transmission or storage is completely secure. You are
+            responsible for keeping your account credentials confidential.
+            Please contact us if you suspect unauthorized access to your
+            account.
           </p>
           <p>
-            The exact backup arrangements, server-log retention, and other
-            operational security details are still being determined.
+            We retain personal information for as long as necessary to provide
+            our services and for other legitimate purposes described in this
+            Privacy Policy, subject to applicable requirements. Our backup,
+            log-retention, and data-deletion practices will be managed in
+            accordance with our operational policies.
           </p>
         </PrivacyPolicySection>
 
         <PrivacyPolicySection
           id="data-retention"
-          number={8}
+          number={7}
           title="Data Retention"
         >
           <p>
@@ -361,7 +291,7 @@ function PrivacyPolicyContent() {
 
         <PrivacyPolicySection
           id="account-deletion"
-          number={9}
+          number={8}
           title="Account Deletion"
         >
           <p>
@@ -385,30 +315,8 @@ function PrivacyPolicyContent() {
         </PrivacyPolicySection>
 
         <PrivacyPolicySection
-          id="cookies"
-          number={10}
-          title="Cookies and Similar Technologies"
-        >
-          <p>
-            Determino's use of cookies and similar technologies depends on its
-            frontend, authentication, hosting, and third-party service
-            configurations.
-          </p>
-          <p>
-            We have not yet completed verification of the cookies or similar
-            technologies used by the platform. We will update this section to
-            describe the actual implementation once it has been checked.
-          </p>
-          <p>
-            Your browser may provide settings for managing cookies and certain
-            forms of browser storage. Changing these settings may affect some
-            platform features.
-          </p>
-        </PrivacyPolicySection>
-
-        <PrivacyPolicySection
           id="google-sign-in"
-          number={11}
+          number={9}
           title="Google Sign-In"
         >
           <p>Determino offers Google sign-in as an authentication option.</p>
@@ -427,7 +335,7 @@ function PrivacyPolicyContent() {
 
         <PrivacyPolicySection
           id="children-privacy"
-          number={12}
+          number={10}
           title="Children's Privacy and Eligibility"
         >
           <p>Determino is intended for users who are at least 16 years old.</p>
@@ -444,7 +352,7 @@ function PrivacyPolicyContent() {
 
         <PrivacyPolicySection
           id="privacy-choices"
-          number={13}
+          number={11}
           title="Your Choices and Privacy Requests"
         >
           <p>
@@ -471,29 +379,8 @@ function PrivacyPolicyContent() {
         </PrivacyPolicySection>
 
         <PrivacyPolicySection
-          id="third-party-services"
-          number={14}
-          title="Third-Party Services"
-        >
-          <p>
-            Determino relies on third-party services to support hosting,
-            storage, authentication, email delivery, and other functions.
-          </p>
-          <p>
-            Those services may have their own privacy practices and operational
-            arrangements. Information processed by them may be subject to their
-            applicable policies.
-          </p>
-          <p>
-            We encourage users to review the relevant provider information where
-            appropriate. We will continue to verify the providers used by
-            Determino and how they process information.
-          </p>
-        </PrivacyPolicySection>
-
-        <PrivacyPolicySection
           id="policy-changes"
-          number={15}
+          number={12}
           title="Changes to This Privacy Policy"
         >
           <p>
@@ -511,7 +398,7 @@ function PrivacyPolicyContent() {
           </p>
         </PrivacyPolicySection>
 
-        <PrivacyPolicySection id="contact-us" number={16} title="Contact Us">
+        <PrivacyPolicySection id="contact-us" number={13} title="Contact Us">
           <p>
             If you have questions, concerns, or requests relating to this
             Privacy Policy, please contact Determino through its official
@@ -524,15 +411,6 @@ function PrivacyPolicyContent() {
               className="inline-block break-all text-sm font-semibold text-primary-600 transition hover:underline"
             >
               {contact.supportEmail}
-            </a>
-          </p>
-          <p>
-            <strong>Website:</strong>{" "}
-            <a
-              href="https://www.determino.in/"
-              className="inline-block break-all text-sm font-semibold text-primary-600 transition hover:underline"
-            >
-              determino.in
             </a>
           </p>
           <p>

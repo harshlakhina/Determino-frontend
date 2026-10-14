@@ -33,12 +33,6 @@ function PrivacyPolicyHero() {
             {STRINGS.legal.privacyPolicy}
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-700 sm:text-base sm:leading-7">
-            Your privacy matters to us. This Privacy Policy explains what
-            information we collect, how we use it, how it may be shared, and the
-            choices available to you when using Determino.
-          </p>
-
           <div className="mt-5 flex items-center gap-2 text-xs font-medium text-neutral-700 sm:text-sm">
             <Icon
               icon={ICONS.calendar}
