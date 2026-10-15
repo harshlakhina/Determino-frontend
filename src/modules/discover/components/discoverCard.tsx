@@ -91,11 +91,12 @@ function DiscoverCard({
         </div>
       </div>
 
-      <div className="mt-3 flex min-h-[48px] items-center rounded-r-lg border-l-[3px] border-primary-600 bg-background-secondary px-3 py-2">
-        <p className="text-[13px] font-medium italic leading-[18px] text-text-secondary">
+      <div className="mt-3 flex min-h-[48px] w-full min-w-0 items-start rounded-r-lg border-l-[3px] border-primary-600 bg-background-secondary px-3 py-2">
+        <p className="line-clamp-2 min-w-0 break-words text-[13px] font-medium italic leading-[18px] text-text-secondary">
           "{data.profile.bio || "No bio yet"}"
         </p>
       </div>
+      
       {/* Focused Time */}
       <div className="mt-3 border-b border-border-light pb-3">
         <div className="flex items-center gap-1.5">
@@ -109,7 +110,6 @@ function DiscoverCard({
           </span>
         </div>
       </div>
-
       {/* Actions */}
       <div className="mt-3 flex gap-2">
         <button

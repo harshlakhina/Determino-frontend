@@ -120,7 +120,8 @@ function ProfileAvatarUploader({
   }, [avatarUploadConfirm]);
 
   return (
-    <div className="relative mx-auto shrink-0 lg:mx-0">
+    <div className="relative shrink-0">
+      {" "}
       {/* Profile Avatar */}
       <button
         type="button"
@@ -140,7 +141,6 @@ function ProfileAvatarUploader({
           </div>
         )}
       </button>
-
       {/* Camera */}
       <button
         type="button"
@@ -150,7 +150,6 @@ function ProfileAvatarUploader({
       >
         <Icon icon={ICONS.camera} className="text-sm" />
       </button>
-
       {/* File Input */}
       <input
         ref={fileInputRef}
@@ -159,7 +158,6 @@ function ProfileAvatarUploader({
         className="hidden"
         onChange={handleFileChange}
       />
-
       {/* Crop Dialog */}
       {selectedImage && (
         <ProfileCropDialog
@@ -170,7 +168,6 @@ function ProfileAvatarUploader({
           loading={avatarUploadConfrimLoading}
         />
       )}
-
       {/* Profile Preview Dialog */}
       <ProfileAvatarPreviewDialog
         open={isPreviewOpen}

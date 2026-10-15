@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 
 import { ICONS } from "@/common/constants/icons";
+import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 
 import PublicProfileAvatarPreviewDialog from "./publicProfileAvatarPreviewDialog";
 import type { PublicProfileCardProps } from "../types";
-import { useAppDispatch, useAppSelector } from "@/common/hooks/reduxHooks";
 import { acceptConnectionRequest } from "../slice";
 
 function PublicProfileCard({
@@ -17,10 +17,9 @@ function PublicProfileCard({
   const [showAvatarPreview, setShowAvatarPreview] = useState(false);
 
   const { profile, connection, createdAt } = publicProfile;
-
   const { firstName, lastName, role, bio, avatar, exam } = profile;
 
-  const fullName = `${firstName} ${lastName}`.trim();
+  const fullName = `${firstName ?? ""} ${lastName ?? ""}`.trim();
 
   const initials =
     `${firstName?.charAt(0) ?? ""}${lastName?.charAt(0) ?? ""}`.toUpperCase();
@@ -31,6 +30,7 @@ function PublicProfileCard({
     useAppSelector(
       (state) => state.profile.sendConnectionRequestLoading[publicProfile.id],
     ) ?? false;
+
   const isAcceptingPrepMate =
     useAppSelector(
       (state) => state.profile.acceptConnectionLoading[connection.connectionId],
@@ -64,17 +64,15 @@ function PublicProfileCard({
     connectionButton.NONE;
 
   const isStatus = button.type === "status";
-  
+
   const handleConnectionAction = () => {
     switch (connection.status) {
       case "NONE":
         onAddPrepMate?.();
         break;
-
       case "PENDING_RECEIVED":
         dispatch(acceptConnectionRequest(connection.connectionId));
         break;
-
       default:
         break;
     }
@@ -82,122 +80,123 @@ function PublicProfileCard({
 
   return (
     <>
-      <div className="rounded-3xl border border-border-default bg-background-card px-6 py-7 shadow-sm sm:px-8 sm:py-8">
-        <div className="flex flex-col gap-7 lg:flex-row lg:items-start">
-          {/* Avatar */}
-          <button
-            type="button"
-            disabled={!avatar}
-            onClick={() => avatar && setShowAvatarPreview(true)}
-            className="group relative mx-auto shrink-0 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 lg:mx-0"
-            aria-label={
-              avatar
-                ? `View ${fullName}'s profile photo`
-                : `${fullName}'s profile photo`
-            }
-          >
-            <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-4 border-primary-50 bg-primary-100 text-2xl font-bold text-primary-600 shadow-sm">
+      <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-border-default bg-background-card p-4 shadow-sm sm:p-6 lg:p-8">
+        {/* Profile Header */}
+        <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+          <div className="flex min-w-0 items-start gap-4 sm:contents">
+            {/* Avatar */}
+            <button
+              type="button"
+              disabled={!avatar}
+              onClick={() => avatar && setShowAvatarPreview(true)}
+              className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-primary-50 text-xl font-bold text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 sm:h-24 sm:w-24 lg:h-28 lg:w-28"
+              aria-label={
+                avatar
+                  ? `View ${fullName}'s profile photo`
+                  : `${fullName}'s profile photo`
+              }
+            >
               {avatar ? (
-                <img
-                  src={avatar}
-                  alt={fullName}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                <>
+                  <img
+                    src={avatar}
+                    alt={fullName}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/30">
+                    <Icon
+                      icon={ICONS.gallery}
+                      className="text-xl text-white opacity-0 group-hover:opacity-100"
+                    />
+                  </span>
+                </>
               ) : (
                 initials
               )}
-            </div>
+            </button>
 
-            {avatar && (
-              <div className="absolute inset-1 flex items-center justify-center rounded-full bg-black/0 transition-all duration-200 group-hover:bg-black/25">
-                <Icon
-                  icon={ICONS.gallery}
-                  className="text-xl text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                />
-              </div>
-            )}
-          </button>
+            {/* Name and basic information */}
+            <div className="min-w-0 flex-1 sm:pt-1">
+              <h1 className="break-words text-lg font-bold leading-tight tracking-tight text-text-primary sm:text-2xl lg:text-[34px]">
+                {fullName}
+              </h1>
 
-          {/* Profile Content */}
-          <div className="min-w-0 flex-1">
-            {/* Top section */}
-            <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">
-                    {fullName}
-                  </h1>
+              <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2">
+                <span className="text-sm font-medium text-text-secondary">
+                  {role === "CLEARED_CANDIDATE" ? "Qualified" : "Aspirant"}
+                </span>
 
-                  {exam?.name && (
-                    <span className="rounded-full border border-primary-100 bg-primary-50 px-3 py-1.5 text-xs font-semibold text-primary-600">
-                      {exam.name}
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-2 text-sm font-medium text-text-secondary sm:text-base">
-                  {role == "CLEARED_CANDIDATE" ? "Qualified" : "Aspirant"}
-                </p>
-              </div>
-
-              {/* Connection */}
-              <div className="shrink-0">
-                {isStatus ? (
-                  <div
-                    className={`inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold ${
-                      connection.status === "ACCEPTED"
-                        ? "bg-success-50 text-success-600"
-                        : "bg-amber-50 text-amber-600"
-                    }`}
-                  >
-                    <Icon icon={button.icon} className="text-base" />
-                    {button.label}
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleConnectionAction}
-                    disabled={
-                      isLoading ||
-                      isSendingPrepMateRequest ||
-                      isAcceptingPrepMate
-                    }
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <Icon icon={button.icon} className="text-base" />
-
-                    {isSendingPrepMateRequest
-                      ? "Sending..."
-                      : isAcceptingPrepMate
-                        ? "Accepting..."
-                        : button.label}
-                  </button>
+                {exam?.name && (
+                  <span className="max-w-full break-words rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-600">
+                    {exam.name}
+                  </span>
                 )}
               </div>
             </div>
-
-            {/* Bio */}
-            {bio ? (
-              <p className="mt-6 max-w-4xl text-sm leading-7 text-text-secondary sm:text-base">
-                {bio}
-              </p>
-            ) : (
-              <p className="mt-6 text-sm italic text-text-secondary">
-                No bio added yet.
-              </p>
-            )}
-
-            {/* Meta information */}
-            <div className="mt-7 flex flex-col gap-3 border-t border-border-light pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-3">
-              <div className="flex items-center gap-2.5 text-sm text-text-secondary">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-50 text-primary-500">
-                  <Icon icon={ICONS.calendar} className="text-base" />
-                </span>
-
-                <span>On Determino since {memberSince}</span>
-              </div>
-            </div>
           </div>
+
+          {/* Connection action */}
+          <div className="w-full sm:w-auto sm:shrink-0">
+            {isStatus ? (
+              <div
+                className={`inline-flex h-10 max-w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold ${
+                  connection.status === "ACCEPTED"
+                    ? "bg-success-50 text-success-600"
+                    : "bg-amber-50 text-amber-600"
+                }`}
+              >
+                <Icon icon={button.icon} className="shrink-0 text-base" />
+                <span>{button.label}</span>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={handleConnectionAction}
+                disabled={
+                  isLoading || isSendingPrepMateRequest || isAcceptingPrepMate
+                }
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              >
+                <Icon icon={button.icon} className="shrink-0 text-base" />
+                <span>
+                  {isSendingPrepMateRequest
+                    ? "Sending..."
+                    : isAcceptingPrepMate
+                      ? "Accepting..."
+                      : button.label}
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Bio */}
+        <div className="mt-5 sm:mt-6">
+          {bio ? (
+            <p className="whitespace-pre-wrap break-words text-sm leading-6 text-text-secondary sm:text-base sm:leading-7">
+              {bio}
+            </p>
+          ) : (
+            <p className="text-sm italic text-text-secondary sm:text-base">
+              No bio added yet.
+            </p>
+          )}
+        </div>
+
+        {/* Membership details */}
+        <div className="my-5 border-t border-border-light sm:my-6" />
+
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-500 sm:h-11 sm:w-11">
+            <Icon icon={ICONS.calendar} className="text-xl" />
+          </span>
+
+          <p className="min-w-0 break-words text-sm font-medium leading-6 text-text-primary sm:text-base">
+            <span className="sm:hidden">Joined {memberSince}</span>
+            <span className="hidden sm:inline">
+              On Determino since {memberSince}
+            </span>
+          </p>
         </div>
       </div>
 

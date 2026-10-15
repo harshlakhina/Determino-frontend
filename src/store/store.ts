@@ -13,20 +13,17 @@ import {
 
 import rootReducer from "./rootReducer";
 import rootSaga from "./rootSaga";
-import storage from "./reduxstorage"
+import storage from "./reduxstorage";
 
 const sagaMiddleware = createSagaMiddleware();
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["auth"],
+  blacklist: ["auth"],
 };
 
-const persistedReducer = persistReducer(
-  persistConfig,
-  rootReducer,
-);
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
   reducer: persistedReducer,
@@ -36,14 +33,7 @@ export const store = configureStore({
       thunk: false,
 
       serializableCheck: {
-        ignoredActions: [
-          FLUSH,
-          REHYDRATE,
-          PAUSE,
-          PERSIST,
-          PURGE,
-          REGISTER,
-        ],
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
     }).concat(sagaMiddleware),
 });

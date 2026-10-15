@@ -20,6 +20,7 @@ import {
 import Modal from "@/common/components/modal";
 import TimerSuccessModal from "./timerSuccessModal";
 import { ICONS } from "@/common/constants/icons";
+import { useNavigate } from "react-router-dom";
 
 const sessionStrings = STRINGS.home.focus.session;
 
@@ -80,17 +81,63 @@ function FocusSession() {
     setShowFinishModal(false);
   }
 
+  const navigate = useNavigate();
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
+  }, []);
+
+  async function handleFullscreenToggle() {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (error) {
+      console.error("Failed to toggle fullscreen:", error);
+    }
+  }
+
+  async function handleBack() {
+    navigate(-1);
+    await document.exitFullscreen();
+  }
+
   return (
     <>
       <div className="relative flex min-h-screen select-none flex-col justify-between bg-[#090713] p-4 font-sans text-white">
         {/* Header */}
         <header className="relative z-20 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Icon icon={ICONS.leafOutline} className="h-6 w-6 text-primary-400" />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleBack}
+              aria-label="Go back"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-colors hover:bg-white/10"
+            >
+              <Icon icon="lucide:arrow-left" className="h-5 w-5" />
+            </button>
 
-            <span className="text-lg tracking-tight">
-              {sessionStrings.title}
-            </span>
+            <div className="flex items-center gap-2.5">
+              <Icon
+                icon={ICONS.leafOutline}
+                className="h-6 w-6 text-primary-400"
+              />
+
+              <span className="text-lg tracking-tight">
+                {sessionStrings.title}
+              </span>
+            </div>
           </div>
 
           <CurrentTime />
@@ -192,9 +239,7 @@ function FocusSession() {
               className="w-full rounded-full border border-white/10 bg-white/5 px-8 py-3 sm:w-auto"
             >
               <div className="flex items-center justify-center gap-2">
-                <Icon
-                  icon={isRunning ? ICONS.pause : ICONS.playBold}
-                />
+                <Icon icon={isRunning ? ICONS.pause : ICONS.playBold} />
 
                 {isRunning
                   ? sessionStrings.pauseButton
@@ -215,6 +260,19 @@ function FocusSession() {
               {sessionStrings.finishButton}
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={handleFullscreenToggle}
+            className="mt-8 flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm text-white/70 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white"
+          >
+            <Icon
+              icon={isFullscreen ? "lucide:minimize" : "lucide:maximize"}
+              className="h-4 w-4"
+            />
+
+            {isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+          </button>
         </main>
       </div>
 
