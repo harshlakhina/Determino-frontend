@@ -302,6 +302,12 @@ export interface Challenge {
   todayQuiz: TodayQuiz | null;
 }
 
+export interface TrendingTopics {
+  id: string;
+  name: string;
+  postCount: number;
+}
+
 export type ConnectState = {
   loading: boolean;
   posts: Post[];
@@ -434,6 +440,10 @@ export type ConnectState = {
   getQuizResultLoading: boolean;
   getQuizResultData: QuizResult | null;
   getQuizResultError: string | null;
+
+  getTrendingTopicsLoading: boolean;
+  getTrendingTopics: TrendingTopics[];
+  getTrendingTopicsError: string | null;
 };
 
 export interface PostCardProps {

@@ -134,6 +134,9 @@ import {
   loadMoreGroupsRequest,
   loadMoreGroupsSuccess,
   loadMoreGroupsFailure,
+  getTrendingTopicsRequest,
+  getTrendingTopicsSuccess,
+  getTrendingTopicsFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -1072,6 +1075,18 @@ function* handleGetQuizResult(
   }
 }
 
+function* handleGetTrendingTopics(): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getTrendingTopics);
+
+    yield put(getTrendingTopicsSuccess(response.data.data.topics));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+
+    yield put(getTrendingTopicsFailure(errorMessage));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -1137,6 +1152,7 @@ export function* connectSaga() {
   yield takeLatest(getQuizQuestionsRequest.type, handleGetAllQuizQuestions);
   yield takeLatest(submitDailyGkQuizRequest.type, handleSubmitDailyGkQuiz);
   yield takeLatest(getQuizResultRequest.type, handleGetQuizResult);
+  yield takeLatest(getTrendingTopicsRequest.type, handleGetTrendingTopics);
 }
 
 export default connectSaga;

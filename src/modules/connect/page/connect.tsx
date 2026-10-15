@@ -6,6 +6,7 @@ import {
   getAllGroupsRequest,
   getAllPostsRequest,
   getAllQuestionsRequest,
+  getTrendingTopicsRequest,
   loadMoreGroupsRequest,
   loadMorePostsRequest,
   loadMoreQuestionsRequest,
@@ -127,13 +128,19 @@ function Connect() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    scrollContainer?.addEventListener("scroll", handleScroll, { passive: true });
+    scrollContainer?.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
       scrollContainer?.removeEventListener("scroll", handleScroll);
     };
   }, [dispatch, activeMainTab]);
+
+  useEffect(() => {
+    dispatch(getTrendingTopicsRequest());
+  }, []);
 
   return (
     <ConnectLayout

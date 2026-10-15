@@ -31,6 +31,7 @@ import type {
   SubmitDailyGkQuizPayload,
   SubmitDailyGkQuizResponse,
   TodayLeaderboard,
+  TrendingTopics,
   UpdateChatMessageStatusPayload,
   UpdateGroupPayload,
   UploadAttachmentError,
@@ -206,6 +207,10 @@ const initialState: ConnectState = {
   getQuizResultLoading: false,
   getQuizResultData: null,
   getQuizResultError: null,
+
+  getTrendingTopicsLoading: false,
+  getTrendingTopics: [],
+  getTrendingTopicsError: null,
 };
 
 const connectSlice = createSlice({
@@ -1650,6 +1655,22 @@ const connectSlice = createSlice({
       state.getQuizResultLoading = false;
       state.getQuizResultError = action.payload;
     },
+
+    getTrendingTopicsRequest: (state) => {
+      state.getTrendingTopicsLoading = true;
+      state.getTrendingTopicsError = null;
+    },
+    getTrendingTopicsSuccess: (
+      state,
+      action: PayloadAction<TrendingTopics[]>,
+    ) => {
+      state.getTrendingTopicsLoading = false;
+      state.getTrendingTopics = action.payload;
+    },
+    getTrendingTopicsFailure: (state, action: PayloadAction<string>) => {
+      state.getTrendingTopicsLoading = false;
+      state.getTrendingTopicsError = action.payload;
+    },
   },
 });
 
@@ -1851,5 +1872,9 @@ export const {
   getQuizResultRequest,
   getQuizResultSuccess,
   getQuizResultFailure,
+
+  getTrendingTopicsRequest,
+  getTrendingTopicsFailure,
+  getTrendingTopicsSuccess,
 } = connectSlice.actions;
 export default connectSlice.reducer;
