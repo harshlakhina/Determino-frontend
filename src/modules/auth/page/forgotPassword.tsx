@@ -33,6 +33,7 @@ function ForgotPassword() {
     forgotPasswordLoading,
     resetPasswordLoading,
     resetPasswordSuccess,
+    googleAuthLoading,
   } = useAppSelector((state) => state.auth);
 
   // ONLY forgot password form
@@ -74,8 +75,8 @@ function ForgotPassword() {
 
   return (
     <FormProvider {...methods}>
-      <main className="min-h-dvh bg-background-secondary lg:flex lg:items-center lg:justify-center lg:px-6 lg:py-10">
-        <section className="mx-auto w-full max-w-6xl overflow-hidden bg-background-card lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:rounded-[32px] lg:border lg:border-primary-100 lg:shadow-lg lg:shadow-primary-600/10">
+      <main className="flex min-h-[calc(100dvh-140px)] items-center justify-center bg-background-secondary px-3 py-5 sm:px-6 sm:py-8 lg:px-6 lg:py-10">
+        <section className="mx-auto w-full max-w-6xl overflow-hidden rounded-2xl border border-primary-100 bg-background-card shadow-lg shadow-primary-600/10 sm:rounded-[28px] lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:rounded-[32px]">
           <ForgotPasswordHeroSection />
 
           {forgotPasswordSuccess ? (
@@ -88,6 +89,7 @@ function ForgotPassword() {
             <ForgotPasswordFormFields
               onSubmit={handleSubmit(onSubmit)}
               loading={forgotPasswordLoading}
+              googleAuthLoading={googleAuthLoading}
             />
           )}
         </section>

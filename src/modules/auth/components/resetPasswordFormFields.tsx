@@ -41,7 +41,7 @@ function ResetPasswordFormFields({
   };
 
   return (
-    <div className="relative flex min-h-dvh items-start justify-center px-5 pb-10 pt-8 sm:px-8 lg:min-h-0 lg:items-center lg:px-10 lg:py-12 xl:px-14">
+    <div className="relative flex items-start justify-center px-5 pb-10 pt-8 sm:px-8 lg:min-h-0 lg:items-center lg:px-10 lg:py-12 xl:px-14">
       <form
         onSubmit={methods.handleSubmit(onSubmit)}
         className="relative z-10 w-full max-w-[460px]"
