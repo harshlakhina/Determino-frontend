@@ -308,6 +308,14 @@ export interface TrendingTopics {
   postCount: number;
 }
 
+export interface TrendingGroups {
+  id: string;
+  name: string;
+  description: string;
+  memberCount: number;
+  conversationId: string;
+}
+
 export type ConnectState = {
   loading: boolean;
   posts: Post[];
@@ -444,6 +452,13 @@ export type ConnectState = {
   getTrendingTopicsLoading: boolean;
   getTrendingTopics: TrendingTopics[];
   getTrendingTopicsError: string | null;
+
+  getTrendingGroupsLoading: boolean;
+  getTrendingGroups: TrendingGroups[];
+  getTrendingGroupsError: string | null;
+
+  joinTrendingGroupLoading: Record<string, boolean>;
+  joinedTrendingGroupIds: string[];
 };
 
 export interface PostCardProps {

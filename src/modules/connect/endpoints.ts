@@ -78,4 +78,5 @@ export const CONNECT_ENDPOINTS = {
   getQuizResult: (quizId: string) => `challenge/quiz/${quizId}/result`,
 
   getTrendingTopics: "post/hashtags/trending",
+  getTrendingGroups: "group/trending",
 } as const;

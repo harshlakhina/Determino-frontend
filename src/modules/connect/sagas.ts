@@ -1,4 +1,4 @@
-import { call, put, takeEvery, takeLatest } from "redux-saga/effects";
+import { call, delay, put, takeEvery, takeLatest } from "redux-saga/effects";
 
 import {
   getAllPostsRequest,
@@ -137,6 +137,12 @@ import {
   getTrendingTopicsRequest,
   getTrendingTopicsSuccess,
   getTrendingTopicsFailure,
+  getTrendingGroupsRequest,
+  getTrendingGroupsFailure,
+  getTrendingGroupsSuccess,
+  joinTrendingGroupRequest,
+  joinTrendingGroupSuccess,
+  joinTrendingGroupFailure,
 } from "./slice";
 
 import api from "@/services/api";
@@ -1087,6 +1093,29 @@ function* handleGetTrendingTopics(): SagaIterator {
   }
 }
 
+function* handleGetTrendingGroups(): SagaIterator {
+  try {
+    const response = yield call(api.get, CONNECT_ENDPOINTS.getTrendingGroups);
+    yield put(getTrendingGroupsSuccess(response.data.data.groups));
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(getTrendingGroupsFailure(errorMessage));
+  }
+}
+
+function* handleJoinTrendingGroup(
+  action: ReturnType<typeof joinTrendingGroupRequest>,
+): SagaIterator {
+  try {
+    yield call(api.post, CONNECT_ENDPOINTS.joinGroup(action.payload));
+    yield delay(1000);
+
+    yield put(joinTrendingGroupSuccess(action.payload));
+  } catch (error: unknown) {
+    yield put(joinTrendingGroupFailure(action.payload));
+  }
+}
+
 export function* connectSaga() {
   yield takeLatest(getAllPostsRequest.type, handleGetAllPosts);
   yield takeLatest(loadMorePostsRequest.type, handleLoadMorePosts);
@@ -1153,6 +1182,8 @@ export function* connectSaga() {
   yield takeLatest(submitDailyGkQuizRequest.type, handleSubmitDailyGkQuiz);
   yield takeLatest(getQuizResultRequest.type, handleGetQuizResult);
   yield takeLatest(getTrendingTopicsRequest.type, handleGetTrendingTopics);
+  yield takeLatest(getTrendingGroupsRequest.type, handleGetTrendingGroups);
+  yield takeEvery(joinTrendingGroupRequest.type, handleJoinTrendingGroup);
 }
 
 export default connectSaga;

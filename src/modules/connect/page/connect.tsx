@@ -6,6 +6,7 @@ import {
   getAllGroupsRequest,
   getAllPostsRequest,
   getAllQuestionsRequest,
+  getTrendingGroupsRequest,
   getTrendingTopicsRequest,
   loadMoreGroupsRequest,
   loadMorePostsRequest,
@@ -36,6 +37,13 @@ function Connect() {
       setSearchParams({ tab: STRINGS.connect.tabs.posts }, { replace: true });
     }
   }, [tabFromUrl, setSearchParams]);
+
+  // Sync active tab with URL
+  useEffect(() => {
+    if (tabFromUrl && tabFromUrl !== activeMainTab) {
+      setActiveMainTab(tabFromUrl);
+    }
+  }, [tabFromUrl, activeMainTab]);
 
   // Initial API call based on active tab
   useEffect(() => {
@@ -139,8 +147,11 @@ function Connect() {
   }, [dispatch, activeMainTab]);
 
   useEffect(() => {
-    dispatch(getTrendingTopicsRequest());
-  }, []);
+    if (activeMainTab === STRINGS.connect.tabs.posts) {
+      dispatch(getTrendingTopicsRequest());
+      dispatch(getTrendingGroupsRequest());
+    }
+  }, [activeMainTab]);
 
   return (
     <ConnectLayout
