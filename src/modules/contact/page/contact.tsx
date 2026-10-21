@@ -4,9 +4,13 @@ import { ICONS } from "@/common/constants/icons";
 import { STRINGS } from "@/common/constants/string";
 import ContactForm from "../components/contactForm";
 import SEO from "@/common/components/seo";
+import { useAppSelector } from "@/common/hooks/reduxHooks";
 
 export default function ContactUs() {
   const contact = STRINGS.contact;
+  const createContactLoading = useAppSelector(
+    (state) => state.contact.createContactLoading,
+  );
 
   return (
     <>
@@ -34,7 +38,7 @@ export default function ContactUs() {
 
           {/* Form and support information */}
           <div className="grid items-start gap-8 lg:grid-cols-[1.35fr_0.85fr] lg:gap-12">
-            <ContactForm />
+            <ContactForm isLoading={createContactLoading} />
 
             <aside className="flex flex-col gap-7">
               <section className="rounded-2xl border border-border-default bg-background-secondary p-5 sm:p-7">

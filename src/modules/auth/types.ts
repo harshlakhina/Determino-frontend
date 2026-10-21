@@ -218,6 +218,7 @@ export type ResendVerificationApiResponse = ApiResponse<null>;
 export type ForgotPasswordFormFieldsProps = {
   loading: boolean;
   onSubmit: FormEventHandler<HTMLFormElement>;
+  googleAuthLoading:boolean
 };
 
 export type ForgotPasswordFormValues = {

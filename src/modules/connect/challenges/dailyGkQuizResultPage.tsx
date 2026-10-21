@@ -32,7 +32,7 @@ function DailyGkQuizResultPage() {
 
   if (getQuizResultError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF] px-4">
         <p className="text-sm font-medium text-red-500">{getQuizResultError}</p>
       </div>
     );
@@ -40,7 +40,7 @@ function DailyGkQuizResultPage() {
 
   if (!getQuizResultData) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF] px-4">
         <p className="text-sm font-medium text-[#7C8399]">
           No quiz result found.
         </p>
@@ -53,7 +53,7 @@ function DailyGkQuizResultPage() {
 
   if (!answers.length) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FCFCFF] px-4">
         <p className="text-sm font-medium text-[#7C8399]">
           No answer details found.
         </p>
@@ -89,8 +89,8 @@ function DailyGkQuizResultPage() {
     <>
       <DailyGkQuizResultHeader />
 
-      <main className="min-h-screen bg-[#F8F8FC] px-4 py-8 sm:px-6 sm:py-10">
-        <div className="mx-auto max-w-6xl px-10 sm:px-12 lg:px-14">
+      <main className="min-h-screen bg-[#F8F8FC] px-4 py-5 pb-28 sm:px-6 sm:py-10 sm:pb-10">
+        <div className="mx-auto w-full max-w-6xl min-w-0 px-0 sm:px-2 lg:px-4">
           {/* Overview */}
           <DailyGkQuizResultOverview
             score={score}

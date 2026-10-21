@@ -13,6 +13,7 @@ import type {
   GetChatMessagesRequestPayload,
   Group,
   GroupMember,
+  GroupTab,
   HashtagSuggestion,
   JoinGroupFailurePayload,
   LoadMoreChatMessagesSuccessPayload,
@@ -31,6 +32,8 @@ import type {
   SubmitDailyGkQuizPayload,
   SubmitDailyGkQuizResponse,
   TodayLeaderboard,
+  TrendingGroups,
+  TrendingTopics,
   UpdateChatMessageStatusPayload,
   UpdateGroupPayload,
   UploadAttachmentError,
@@ -206,6 +209,17 @@ const initialState: ConnectState = {
   getQuizResultLoading: false,
   getQuizResultData: null,
   getQuizResultError: null,
+
+  getTrendingTopicsLoading: false,
+  getTrendingTopics: [],
+  getTrendingTopicsError: null,
+
+  getTrendingGroupsLoading: false,
+  getTrendingGroups: [],
+  getTrendingGroupsError: null,
+
+  joinTrendingGroupLoading: {},
+  joinedTrendingGroupIds: [],
 };
 
 const connectSlice = createSlice({
@@ -1073,7 +1087,7 @@ const connectSlice = createSlice({
       state.acceptAnswerLoading = false;
     },
 
-    getAllGroupsRequest: (state) => {
+    getAllGroupsRequest: (state, _action: PayloadAction<GroupTab>) => {
       state.groupsPagination.loading = true;
       state.getGroupsError = null;
     },
@@ -1097,7 +1111,7 @@ const connectSlice = createSlice({
 
     loadMoreGroupsRequest: (
       state,
-      _action: PayloadAction<{ page: number; limit: number }>,
+      _action: PayloadAction<{ page: number; limit: number ,groupsActiveTab:GroupTab}>,
     ) => {
       state.groupsPagination.loadMoreLoading = true;
       state.getGroupsError = null;
@@ -1650,6 +1664,67 @@ const connectSlice = createSlice({
       state.getQuizResultLoading = false;
       state.getQuizResultError = action.payload;
     },
+
+    getTrendingTopicsRequest: (state) => {
+      state.getTrendingTopicsLoading = true;
+      state.getTrendingTopicsError = null;
+    },
+    getTrendingTopicsSuccess: (
+      state,
+      action: PayloadAction<TrendingTopics[]>,
+    ) => {
+      state.getTrendingTopicsLoading = false;
+      state.getTrendingTopics = action.payload;
+    },
+    getTrendingTopicsFailure: (state, action: PayloadAction<string>) => {
+      state.getTrendingTopicsLoading = false;
+      state.getTrendingTopicsError = action.payload;
+    },
+
+    getTrendingGroupsRequest: (state) => {
+      state.getTrendingGroupsLoading = true;
+      state.getTrendingGroupsError = null;
+    },
+    getTrendingGroupsSuccess: (
+      state,
+      action: PayloadAction<TrendingGroups[]>,
+    ) => {
+      state.getTrendingGroupsLoading = false;
+      state.getTrendingGroups = action.payload;
+    },
+    getTrendingGroupsFailure: (state, action: PayloadAction<string>) => {
+      state.getTrendingGroupsLoading = false;
+      state.getTrendingGroupsError = action.payload;
+    },
+
+    joinTrendingGroupRequest: (state, action: PayloadAction<string>) => {
+      const groupId = action.payload;
+
+      state.joinTrendingGroupLoading[groupId] = true;
+
+      if (!state.joinedTrendingGroupIds.includes(groupId)) {
+        state.joinedTrendingGroupIds.push(groupId);
+      }
+    },
+    joinTrendingGroupSuccess: (state, action: PayloadAction<string>) => {
+      const groupId = action.payload;
+
+      state.joinTrendingGroupLoading[groupId] = false;
+
+      state.getTrendingGroups = state.getTrendingGroups.filter(
+        (group) => group.id !== groupId,
+      );
+    },
+
+    joinTrendingGroupFailure: (state, action: PayloadAction<string>) => {
+      const groupId = action.payload;
+
+      state.joinTrendingGroupLoading[groupId] = false;
+
+      state.joinedTrendingGroupIds = state.joinedTrendingGroupIds.filter(
+        (id) => id !== groupId,
+      );
+    },
   },
 });
 
@@ -1851,5 +1926,17 @@ export const {
   getQuizResultRequest,
   getQuizResultSuccess,
   getQuizResultFailure,
+
+  getTrendingTopicsRequest,
+  getTrendingTopicsFailure,
+  getTrendingTopicsSuccess,
+
+  getTrendingGroupsRequest,
+  getTrendingGroupsSuccess,
+  getTrendingGroupsFailure,
+
+  joinTrendingGroupRequest,
+  joinTrendingGroupSuccess,
+  joinTrendingGroupFailure,
 } = connectSlice.actions;
 export default connectSlice.reducer;

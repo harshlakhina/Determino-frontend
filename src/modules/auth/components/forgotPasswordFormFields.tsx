@@ -6,14 +6,20 @@ import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
 import type { ForgotPasswordFormFieldsProps } from "../types";
 import { STRINGS } from "@/common/constants/string";
+import { googleLoginRequest } from "../slice";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { GoogleLogin } from "@react-oauth/google";
 
 function ForgotPasswordFormFields({
   onSubmit,
   loading,
+  googleAuthLoading,
 }: ForgotPasswordFormFieldsProps) {
+  const dispatch = useAppDispatch();
+
   const content = STRINGS.auth.forgotPassword.form;
   return (
-    <div className="relative flex min-h-dvh items-start justify-center px-5 pb-10 pt-8 sm:px-8 lg:min-h-0 lg:items-center lg:px-10 lg:py-12 xl:px-14">
+    <div className="relative flex items-start justify-center px-5 pb-10 pt-8 sm:px-8 lg:min-h-0 lg:items-center lg:px-10 lg:py-12 xl:px-14">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-64 overflow-hidden lg:hidden">
         <div className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-primary-200/35 blur-3xl" />
         <div className="absolute -right-20 top-4 h-56 w-56 rounded-full bg-primary-100/70 blur-3xl" />
@@ -78,13 +84,31 @@ function ForgotPasswordFormFields({
           <div className="h-px flex-1 bg-border-default" />
         </div>
 
-        <button
-          type="button"
-          className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border-default bg-background-card text-sm font-medium text-text-primary shadow-sm transition hover:border-primary-200 hover:bg-primary-50/40 sm:text-base"
-        >
-          <Icon icon={ICONS.google} className="h-5 w-5" />
-          {content.googleButton}
-        </button>
+        <div className="relative flex h-12 w-full items-center justify-center overflow-hidden rounded-xl">
+          <GoogleLogin
+            onSuccess={(credentialResponse) => {
+              const idToken = credentialResponse.credential;
+
+              if (!idToken) {
+                return;
+              }
+
+              dispatch(googleLoginRequest(idToken));
+            }}
+            onError={() => {
+              console.log("Google Login Failed");
+            }}
+          />
+
+          {googleAuthLoading && (
+            <div className="absolute inset-0 z-10 flex h-12 items-center justify-center rounded-xl border border-[#e2e2eb] bg-white">
+              <div className="flex items-center gap-2 text-sm font-medium text-[#333653]">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#7254FF] border-t-transparent" />
+                <span>Signing in...</span>
+              </div>
+            </div>
+          )}
+        </div>
 
         <p className="mt-6 text-center text-sm text-text-secondary">
           {content.rememberPassword}{" "}

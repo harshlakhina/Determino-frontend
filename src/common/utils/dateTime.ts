@@ -1,10 +1,13 @@
 import { STRINGS } from "@/common/constants/string";
 
+// Temporary offset to compensate for backend timezone lag (+5:30 IST)
+const BACKEND_TIME_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
 /**
  * Formats a given timestamp/date string to human readable relative time (e.g. "5 minutes ago", "2 hours ago")
  */
 export const getRelativeTime = (date: string | number | Date): string => {
-  const createdAt = new Date(date).getTime();
+  const createdAt = new Date(date).getTime() + BACKEND_TIME_OFFSET_MS;
   const now = Date.now();
 
   const difference = Math.max(0, now - createdAt);
@@ -36,7 +39,7 @@ export const getRelativeTime = (date: string | number | Date): string => {
     return days === 1 ? relativeTime.dayAgo : `${days} ${relativeTime.daysAgo}`;
   }
 
-  return new Date(date).toLocaleDateString();
+  return new Date(createdAt).toLocaleDateString();
 };
 
 /**
@@ -48,7 +51,7 @@ export const formatCompactRelativeTime = (
   if (!createdAt) return "";
 
   const date = new Date(createdAt);
-  const diff = Math.max(0, Date.now() - date.getTime());
+  const diff = Math.max(0, Date.now() - (date.getTime() + BACKEND_TIME_OFFSET_MS));
 
   const seconds = Math.floor(diff / 1000);
   const minutes = Math.floor(seconds / 60);

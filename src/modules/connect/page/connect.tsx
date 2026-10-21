@@ -6,12 +6,15 @@ import {
   getAllGroupsRequest,
   getAllPostsRequest,
   getAllQuestionsRequest,
+  getTrendingGroupsRequest,
+  getTrendingTopicsRequest,
   loadMoreGroupsRequest,
   loadMorePostsRequest,
   loadMoreQuestionsRequest,
 } from "../slice";
 import { store } from "@/store/store";
 import ConnectLayout from "../components/connectLayout";
+import type { GroupTab } from "../types";
 
 function Connect() {
   const dispatch = useAppDispatch();
@@ -23,6 +26,7 @@ function Connect() {
   const [activeMainTab, setActiveMainTab] = useState<string>(
     tabFromUrl || STRINGS.connect.tabs.posts,
   );
+  const [groupsActiveTab, setGroupActiveTab] = useState<GroupTab>("my_groups");
 
   const handleMainTabChange = (tab: string) => {
     setActiveMainTab(tab);
@@ -30,11 +34,22 @@ function Connect() {
     setSearchParams({ tab }, { replace: true });
   };
 
+  const handleGroupTabChange = (tab: GroupTab) => {
+    setGroupActiveTab(tab);
+  };
+
   useEffect(() => {
     if (!tabFromUrl) {
       setSearchParams({ tab: STRINGS.connect.tabs.posts }, { replace: true });
     }
   }, [tabFromUrl, setSearchParams]);
+
+  // Sync active tab with URL
+  useEffect(() => {
+    if (tabFromUrl && tabFromUrl !== activeMainTab) {
+      setActiveMainTab(tabFromUrl);
+    }
+  }, [tabFromUrl, activeMainTab]);
 
   // Initial API call based on active tab
   useEffect(() => {
@@ -48,25 +63,33 @@ function Connect() {
     }
 
     if (activeMainTab === STRINGS.connect.tabs.groups) {
-      dispatch(getAllGroupsRequest());
+      dispatch(getAllGroupsRequest(groupsActiveTab));
     }
-  }, [dispatch, activeMainTab]);
+  }, [dispatch, activeMainTab, groupsActiveTab]);
 
   // Infinite scroll
   useEffect(() => {
     const scrollContainer = document.getElementById("connect-feed-scroll");
 
-    if (!scrollContainer) return;
-
     const handleScroll = () => {
       const state = store.getState().connect;
-
-      const { scrollTop, clientHeight, scrollHeight } = scrollContainer;
-
       const threshold = 250;
 
-      const reachedBottom =
-        scrollTop + clientHeight >= scrollHeight - threshold;
+      let reachedBottom = false;
+
+      // On mobile / tablet, scroll occurs on window
+      if (window.innerWidth < 1024) {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const clientHeight = window.innerHeight;
+        const scrollHeight = document.documentElement.scrollHeight;
+
+        reachedBottom = scrollTop + clientHeight >= scrollHeight - threshold;
+      } else if (scrollContainer) {
+        // On desktop, scroll occurs inside #connect-feed-scroll
+        const { scrollTop, clientHeight, scrollHeight } = scrollContainer;
+
+        reachedBottom = scrollTop + clientHeight >= scrollHeight - threshold;
+      }
 
       if (!reachedBottom) return;
 
@@ -113,22 +136,36 @@ function Connect() {
           loadMoreGroupsRequest({
             page: page + 1,
             limit,
+            groupsActiveTab,
           }),
         );
       }
     };
 
-    scrollContainer.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    scrollContainer?.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => {
-      scrollContainer.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", handleScroll);
+      scrollContainer?.removeEventListener("scroll", handleScroll);
     };
   }, [dispatch, activeMainTab]);
+
+  useEffect(() => {
+    if (activeMainTab === STRINGS.connect.tabs.posts) {
+      dispatch(getTrendingTopicsRequest());
+      dispatch(getTrendingGroupsRequest());
+    }
+  }, [activeMainTab]);
 
   return (
     <ConnectLayout
       activeMainTab={activeMainTab}
       setActiveMainTab={handleMainTabChange}
+      groupsActiveTab={groupsActiveTab}
+      setGroupActiveTab={handleGroupTabChange}
     />
   );
 }

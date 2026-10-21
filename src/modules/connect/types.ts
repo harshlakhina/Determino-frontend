@@ -302,6 +302,20 @@ export interface Challenge {
   todayQuiz: TodayQuiz | null;
 }
 
+export interface TrendingTopics {
+  id: string;
+  name: string;
+  postCount: number;
+}
+
+export interface TrendingGroups {
+  id: string;
+  name: string;
+  description: string;
+  memberCount: number;
+  conversationId: string;
+}
+
 export type ConnectState = {
   loading: boolean;
   posts: Post[];
@@ -434,6 +448,17 @@ export type ConnectState = {
   getQuizResultLoading: boolean;
   getQuizResultData: QuizResult | null;
   getQuizResultError: string | null;
+
+  getTrendingTopicsLoading: boolean;
+  getTrendingTopics: TrendingTopics[];
+  getTrendingTopicsError: string | null;
+
+  getTrendingGroupsLoading: boolean;
+  getTrendingGroups: TrendingGroups[];
+  getTrendingGroupsError: string | null;
+
+  joinTrendingGroupLoading: Record<string, boolean>;
+  joinedTrendingGroupIds: string[];
 };
 
 export interface PostCardProps {
@@ -626,6 +651,9 @@ export type CreateQuestionDialogFooterProps = {
 export type ConnectTabsProps = {
   activeMainTab: string;
   setActiveMainTab: (tab: string) => void;
+
+  setGroupActiveTab: (tab: GroupTab) => void;
+  groupsActiveTab: string;
 };
 
 export type QuestionCardProps = {
@@ -648,6 +676,9 @@ export interface CreateQuestionAnswerPayload {
 export interface ConnectLayoutProps {
   activeMainTab: string;
   setActiveMainTab: (tab: string) => void;
+
+  groupsActiveTab: string;
+  setGroupActiveTab: (tab: GroupTab) => void;
 }
 
 export type GroupsFormValues = {
@@ -661,12 +692,15 @@ export type GroupsHeaderProps = {
 export type GroupListProps = {
   isCreateGroupOpen: boolean;
   onCloseCreateGroups: () => void;
+
+  groupsActiveTab: string;
+  setGroupActiveTab: (tab: GroupTab) => void;
 };
 
-export type GroupTab = "my-groups" | "discover" | "trending";
+export type GroupTab = "my_groups" | "discover";
 
 export interface GroupsTabsProps {
-  activeTab: GroupTab;
+  activeTab: string;
   onTabChange: (tab: GroupTab) => void;
 }
 

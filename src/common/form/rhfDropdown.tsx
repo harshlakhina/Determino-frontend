@@ -137,7 +137,7 @@ export default function RHFDropdown({
             {isOpen && (
               <div
                 ref={dropdownRef}
-                className="fixed z-[100] overflow-hidden rounded-xl border border-border-light bg-background-card shadow-[0_8px_24px_rgba(30,27,75,0.10)]"
+                className="fixed z-[40] overflow-hidden rounded-xl border border-border-light bg-background-card shadow-[0_8px_24px_rgba(30,27,75,0.10)]"
                 style={{
                   top: position.top,
                   left: position.left,

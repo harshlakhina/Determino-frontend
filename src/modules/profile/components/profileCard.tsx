@@ -1,5 +1,6 @@
-import { ICONS } from "@/common/constants/icons";
 import { Icon } from "@iconify/react";
+
+import { ICONS } from "@/common/constants/icons";
 
 import type { ProfileHeaderProps } from "../types";
 import ProfileAvatarUploader from "./profileAvatarUploader";
@@ -7,7 +8,7 @@ import ProfileAvatarUploader from "./profileAvatarUploader";
 function ProfileCard({ onEditProfile, profile }: ProfileHeaderProps) {
   const { firstName, lastName, role, bio, avatar, exam } = profile.profile;
 
-  const fullName = `${firstName} ${lastName}`.trim();
+  const fullName = `${firstName ?? ""} ${lastName ?? ""}`.trim();
 
   const initials =
     `${firstName?.charAt(0) ?? ""}${lastName?.charAt(0) ?? ""}`.toUpperCase();
@@ -18,91 +19,95 @@ function ProfileCard({ onEditProfile, profile }: ProfileHeaderProps) {
   });
 
   return (
-    <div className="rounded-3xl border border-border-default bg-background-card px-4 py-5 shadow-sm sm:px-8 sm:py-8">
-      {/* Mobile: 2-col grid (avatar | details). sm and up: original flex layout */}
-      <div className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-2 sm:flex sm:flex-col sm:items-stretch sm:gap-7 lg:flex-row lg:items-start">
+    <section className="w-full rounded-[32px] border border-border-light bg-background-card px-5 py-6 shadow-[0_12px_35px_rgba(15,23,42,0.035)] sm:px-8 sm:py-8 lg:px-10">
+      {/* Profile header */}
+      <div className="flex items-start gap-4 sm:gap-6">
         {/* Avatar */}
-        <ProfileAvatarUploader
-          avatar={avatar}
-          fullName={fullName}
-          initials={initials}
-        />
+        <div className="shrink-0">
+          <ProfileAvatarUploader
+            avatar={avatar}
+            fullName={fullName}
+            initials={initials}
+          />
+        </div>
 
-        {/* `contents` on mobile so the children join the grid above */}
-        <div className="contents sm:block sm:min-w-0 sm:flex-1">
-          {/* Top section */}
-          <div className="col-start-2 flex min-w-0 items-start justify-between gap-2 sm:flex-col sm:items-stretch sm:gap-5 xl:flex-row xl:items-start xl:justify-between">
+        {/* Profile details */}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              {/* Name + exam badge: stacked on mobile, inline on sm+ */}
-              <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                <h1 className="text-xl font-bold tracking-tight text-text-primary sm:text-3xl">
-                  {fullName}
-                </h1>
+              <h1 className="break-words text-xl font-bold leading-tight tracking-tight text-text-primary sm:text-2xl lg:text-[34px]">
+                {fullName}
+              </h1>
+
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="text-sm font-medium text-text-secondary sm:text-base lg:text-lg">
+                  {role === "CLEARED_CANDIDATE" ? "Qualified" : "Aspirant"}
+                </span>
 
                 {exam?.name && (
-                  <span className="rounded-full border border-primary-100 bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-600 sm:px-3 sm:py-1.5">
-                    {exam.name}
-                  </span>
+                  <>
+                    <span className="hidden h-1 w-1 rounded-full bg-border-default sm:block" />
+
+                    <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-600 sm:text-sm">
+                      {exam.name}
+                    </span>
+                  </>
                 )}
               </div>
-
-              <p className="mt-2 text-sm font-medium text-text-secondary sm:text-base">
-                {role == "CLEARED_CANDIDATE" ? "Qualified" : "Aspirant"}
-              </p>
             </div>
 
+            {/* Edit button */}
             <button
               type="button"
               onClick={onEditProfile}
               aria-label="Edit profile"
-              className="w-fit shrink-0 p-1 text-sm font-semibold text-primary-600 sm:p-0"
+              className="shrink-0 rounded-lg p-2 text-text-secondary transition-colors hover:bg-primary-50 hover:text-primary-600"
             >
-              <Icon icon={ICONS.edit} className="text-base" />
+              <Icon icon={ICONS.edit} className="text-xl" />
             </button>
           </div>
 
           {/* Bio */}
-          {bio ? (
-            <p className="col-start-2 max-w-4xl text-sm leading-6 text-text-secondary sm:mt-2 sm:text-base sm:leading-7">
-              {bio}
-            </p>
-          ) : (
-            <p className="col-start-2 text-sm italic text-text-secondary sm:mt-2">
-              No bio added yet.
-            </p>
-          )}
-
-          {/* Meta information */}
-          <div className="col-span-2 mt-2 flex items-center gap-3 border-t border-border-light pt-4 sm:mt-7 sm:flex-wrap sm:gap-x-8 sm:gap-y-3 sm:pt-5">
-            {memberSince && (
-              <div className="flex shrink-0 items-center gap-2 text-xs text-text-secondary sm:gap-2.5 sm:text-sm">
-                <span className="flex h-6 w-6 items-center justify-center text-primary-500 sm:h-8 sm:w-8 sm:rounded-lg sm:bg-primary-50">
-                  <Icon icon={ICONS.calendar} className="text-base" />
-                </span>
-
-                <span className="lg:hidden">Joined {memberSince}</span>
-                <span className="hidden lg:inline">
-                  On Determino since {memberSince}
-                </span>
-              </div>
-            )}
-
-            {/* Vertical divider (mobile only) */}
-            <span className="h-6 w-px shrink-0 bg-border-light lg:hidden" />
-
-            <div className="flex min-w-0 items-center gap-2 text-xs text-text-secondary sm:gap-2.5 sm:text-sm">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center text-primary-500 sm:h-8 sm:w-8 sm:rounded-lg sm:bg-primary-50">
-                <Icon icon={ICONS.mail} className="text-base" />
-              </span>
-
-              <span className="truncate sm:overflow-visible sm:whitespace-normal sm:break-all">
-                {profile.email}
-              </span>
-            </div>
-          </div>
+          <p className="mt-3 break-words text-sm leading-6 text-text-secondary sm:text-base sm:leading-7">
+            {bio || "No bio added yet."}
+          </p>
         </div>
       </div>
-    </div>
+
+      {/* Divider */}
+      <div className="my-6 border-t border-border-light sm:my-8" />
+
+      {/* Profile metadata */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:gap-10">
+        {/* Member since */}
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-50 text-primary-500">
+            <Icon icon={ICONS.calendar} className="text-xl" />
+          </span>
+
+          <p className="min-w-0 text-sm font-medium leading-6 text-text-primary sm:text-base">
+            <span className="sm:hidden">Joined {memberSince}</span>
+            <span className="hidden sm:inline">
+              On Determino since {memberSince}
+            </span>
+          </p>
+        </div>
+
+        {/* Email */}
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-50 text-primary-500">
+            <Icon icon={ICONS.mail} className="text-xl" />
+          </span>
+
+          <p
+            title={profile.email}
+            className="min-w-0 break-all text-sm font-medium leading-6 text-text-primary sm:text-base"
+          >
+            {profile.email}
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
