@@ -10,7 +10,12 @@ import GroupsList from "../groups/groupsList";
 import GroupsHeader from "../groups/groupsHeader";
 import ChallengeList from "../challenges/challengeList";
 
-function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
+function ConnectTabs({
+  activeMainTab,
+  setActiveMainTab,
+  setGroupActiveTab,
+  groupsActiveTab,
+}: ConnectTabsProps) {
   const [activeFilterTab, setActiveFilterTab] = useState<string>(
     filterTabsData[0]?.label || STRINGS.connect.filters.forYou,
   );
@@ -44,6 +49,8 @@ function ConnectTabs({ activeMainTab, setActiveMainTab }: ConnectTabsProps) {
           <GroupsList
             isCreateGroupOpen={isCreateGroupOpen}
             onCloseCreateGroups={handleCloseCreateGroups}
+            groupsActiveTab={groupsActiveTab}
+            setGroupActiveTab={setGroupActiveTab}
           />
         );
 

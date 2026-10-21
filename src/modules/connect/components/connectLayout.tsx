@@ -8,6 +8,8 @@ import { StudyGroups, TrendingTopics } from "./sidebar";
 function ConnectLayout({
   activeMainTab,
   setActiveMainTab,
+  setGroupActiveTab,
+  groupsActiveTab,
 }: ConnectLayoutProps) {
   const isFullWidthTab =
     activeMainTab === STRINGS.connect.tabs.questions ||
@@ -36,6 +38,8 @@ function ConnectLayout({
             <ConnectTabs
               activeMainTab={activeMainTab}
               setActiveMainTab={setActiveMainTab}
+              setGroupActiveTab={setGroupActiveTab}
+              groupsActiveTab={groupsActiveTab}
             />
           </section>
 

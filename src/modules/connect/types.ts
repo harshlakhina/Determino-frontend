@@ -651,6 +651,9 @@ export type CreateQuestionDialogFooterProps = {
 export type ConnectTabsProps = {
   activeMainTab: string;
   setActiveMainTab: (tab: string) => void;
+
+  setGroupActiveTab: (tab: GroupTab) => void;
+  groupsActiveTab: string;
 };
 
 export type QuestionCardProps = {
@@ -673,6 +676,9 @@ export interface CreateQuestionAnswerPayload {
 export interface ConnectLayoutProps {
   activeMainTab: string;
   setActiveMainTab: (tab: string) => void;
+
+  groupsActiveTab: string;
+  setGroupActiveTab: (tab: GroupTab) => void;
 }
 
 export type GroupsFormValues = {
@@ -686,12 +692,15 @@ export type GroupsHeaderProps = {
 export type GroupListProps = {
   isCreateGroupOpen: boolean;
   onCloseCreateGroups: () => void;
+
+  groupsActiveTab: string;
+  setGroupActiveTab: (tab: GroupTab) => void;
 };
 
-export type GroupTab = "my-groups" | "discover" | "trending";
+export type GroupTab = "my_groups" | "discover";
 
 export interface GroupsTabsProps {
-  activeTab: GroupTab;
+  activeTab: string;
   onTabChange: (tab: GroupTab) => void;
 }
 

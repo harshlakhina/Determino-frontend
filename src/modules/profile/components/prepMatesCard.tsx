@@ -1,8 +1,11 @@
+import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router-dom";
 import type { PrepMatesCardProps } from "../types";
+import { ICONS } from "@/common/constants/icons";
 
 function PrepMatesCard({ prepMates, onViewAll }: PrepMatesCardProps) {
   const navigate = useNavigate();
+
   // Show only first 2 as detailed cards
   const visiblePrepMates = prepMates.slice(0, 2);
 
@@ -42,54 +45,32 @@ function PrepMatesCard({ prepMates, onViewAll }: PrepMatesCardProps) {
 
       {/* PrepMates */}
       <div className="mt-4">
-        {/* First 2 PrepMates */}
-        {visiblePrepMates.map((mate) => (
-          <div
-            key={mate.connectionId}
-            className="flex items-center gap-3 border-b border-border-light py-3 last:border-b-0"
-          >
-            {/* Avatar */}
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-50 text-xs font-bold text-primary-600">
-              {mate.user.avatar ? (
-                <img
-                  src={mate.user.avatar}
-                  alt={mate.user.name}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                getInitials(mate.user.name)
-              )}
+        {prepMates.length === 0 ? (
+          /* Empty State */
+          <div className="flex flex-col items-center rounded-xl bg-background-main px-4 py-7 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+              <Icon icon={ICONS.usersGroupDuotone} width={30} height={30} />
             </div>
 
-            {/* Info */}
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-text-primary">
-                {mate.user.name}
-              </p>
+            <h3 className="mt-4 text-sm font-bold text-text-primary">
+              Your PrepMate journey starts here!
+            </h3>
 
-              <p className="mt-0.5 text-xs text-text-secondary">PrepMate</p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => navigate(`/profile/${mate.user.id}`)}
-              className="shrink-0 text-[12px] font-semibold text-primary-600 transition hover:text-primary-700"
-            >
-              View profile
-            </button>
+            <p className="mt-2 max-w-[240px] text-xs leading-5 text-text-secondary">
+              You haven't connected with anyone yet. Find people with similar
+              goals and prepare together!
+            </p>
           </div>
-        ))}
-
-        {/* Remaining PrepMates */}
-        {(visibleAvatars.length > 0 || remainingCount > 0) && (
-          <div className="mt-4 flex items-center justify-between">
-            {/* Additional Users */}
-            <div className="flex items-center">
-              {visibleAvatars.map((mate) => (
-                <div
-                  key={mate.connectionId}
-                  className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-primary-50 text-[11px] font-bold text-primary-600 first:ml-0"
-                >
+        ) : (
+          <>
+            {/* First 2 PrepMates */}
+            {visiblePrepMates.map((mate) => (
+              <div
+                key={mate.connectionId}
+                className="flex items-center gap-3 border-b border-border-light py-3 last:border-b-0"
+              >
+                {/* Avatar */}
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-50 text-xs font-bold text-primary-600">
                   {mate.user.avatar ? (
                     <img
                       src={mate.user.avatar}
@@ -100,32 +81,74 @@ function PrepMatesCard({ prepMates, onViewAll }: PrepMatesCardProps) {
                     getInitials(mate.user.name)
                   )}
                 </div>
-              ))}
 
-              {/* Remaining Count */}
-              {remainingCount > 0 && (
+                {/* Info */}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-text-primary">
+                    {mate.user.name}
+                  </p>
+
+                  <p className="mt-0.5 text-xs text-text-secondary">PrepMate</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigate(`/profile/${mate.user.id}`)}
+                  className="shrink-0 text-[12px] font-semibold text-primary-600 transition hover:text-primary-700"
+                >
+                  View profile
+                </button>
+              </div>
+            ))}
+
+            {/* Remaining PrepMates */}
+            {(visibleAvatars.length > 0 || remainingCount > 0) && (
+              <div className="mt-4 flex items-center justify-between">
+                {/* Additional Users */}
+                <div className="flex items-center">
+                  {visibleAvatars.map((mate) => (
+                    <div
+                      key={mate.connectionId}
+                      className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-primary-50 text-[11px] font-bold text-primary-600 first:ml-0"
+                    >
+                      {mate.user.avatar ? (
+                        <img
+                          src={mate.user.avatar}
+                          alt={mate.user.name}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        getInitials(mate.user.name)
+                      )}
+                    </div>
+                  ))}
+
+                  {/* Remaining Count */}
+                  {remainingCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={onViewAll}
+                      aria-label={`View ${remainingCount} more PrepMate${
+                        remainingCount > 1 ? "s" : ""
+                      }`}
+                      className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-primary-50 text-[11px] font-bold text-primary-600 transition hover:bg-primary-100"
+                    >
+                      +{remainingCount}
+                    </button>
+                  )}
+                </div>
+
+                {/* View All */}
                 <button
                   type="button"
                   onClick={onViewAll}
-                  aria-label={`View ${remainingCount} more PrepMate${
-                    remainingCount > 1 ? "s" : ""
-                  }`}
-                  className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-primary-50 text-[11px] font-bold text-primary-600 transition hover:bg-primary-100"
+                  className="text-xs font-semibold text-primary-600 transition hover:text-primary-700"
                 >
-                  +{remainingCount}
+                  View all
                 </button>
-              )}
-            </div>
-
-            {/* View All */}
-            <button
-              type="button"
-              onClick={onViewAll}
-              className="text-xs font-semibold text-primary-600 transition hover:text-primary-700"
-            >
-              View all
-            </button>
-          </div>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

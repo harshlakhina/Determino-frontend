@@ -2,16 +2,12 @@ import type { GroupsTabsProps, GroupTabItem } from "../types";
 
 const TABS: GroupTabItem[] = [
   {
-    id: "my-groups",
+    id: "my_groups",
     label: "My Groups",
   },
   {
     id: "discover",
     label: "Discover",
-  },
-  {
-    id: "trending",
-    label: "Trending",
   },
 ];
 

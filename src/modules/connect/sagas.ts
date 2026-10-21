@@ -688,12 +688,15 @@ function* handleCreateGroup(
   }
 }
 
-function* handleGetAllGroups(): SagaIterator {
+function* handleGetAllGroups(
+  action: ReturnType<typeof getAllGroupsRequest>,
+): SagaIterator {
   try {
     const response = yield call(api.get, CONNECT_ENDPOINTS.getAllGroups, {
       params: {
         page: 1,
         limit: 10,
+        filter: action.payload,
       },
     });
 
@@ -723,6 +726,7 @@ function* handleloadMoreGroups(
       params: {
         page: action.payload.page,
         limit: action.payload.limit,
+        filter: action.payload.groupsActiveTab,
       },
     });
 

@@ -1,4 +1,5 @@
 import type { DailyGkQuizResultOverviewProps } from "../types";
+import { getRelativeTime } from "../utils";
 
 function DailyGkQuizResultOverview({
   score,
@@ -7,11 +8,6 @@ function DailyGkQuizResultOverview({
   submittedAt,
 }: DailyGkQuizResultOverviewProps) {
   const incorrectAnswers = totalQuestions - score;
-
-  const submittedTime = new Date(submittedAt).toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 
   return (
     <section className="space-y-6">
@@ -68,7 +64,9 @@ function DailyGkQuizResultOverview({
 
         {/* Submitted */}
         <div className="rounded-2xl border border-[#E3E6F0] bg-white px-5 py-5 shadow-sm">
-          <p className="text-xl font-bold text-[#171A2B]">{submittedTime}</p>
+          <p className="text-xl font-bold text-[#171A2B]">
+            {getRelativeTime(submittedAt)}
+          </p>
 
           <p className="mt-1 text-xs font-medium text-[#8A8F9F]">Submitted</p>
         </div>

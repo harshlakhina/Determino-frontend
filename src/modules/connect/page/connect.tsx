@@ -14,6 +14,7 @@ import {
 } from "../slice";
 import { store } from "@/store/store";
 import ConnectLayout from "../components/connectLayout";
+import type { GroupTab } from "../types";
 
 function Connect() {
   const dispatch = useAppDispatch();
@@ -25,11 +26,16 @@ function Connect() {
   const [activeMainTab, setActiveMainTab] = useState<string>(
     tabFromUrl || STRINGS.connect.tabs.posts,
   );
+  const [groupsActiveTab, setGroupActiveTab] = useState<GroupTab>("my_groups");
 
   const handleMainTabChange = (tab: string) => {
     setActiveMainTab(tab);
 
     setSearchParams({ tab }, { replace: true });
+  };
+
+  const handleGroupTabChange = (tab: GroupTab) => {
+    setGroupActiveTab(tab);
   };
 
   useEffect(() => {
@@ -57,9 +63,9 @@ function Connect() {
     }
 
     if (activeMainTab === STRINGS.connect.tabs.groups) {
-      dispatch(getAllGroupsRequest());
+      dispatch(getAllGroupsRequest(groupsActiveTab));
     }
-  }, [dispatch, activeMainTab]);
+  }, [dispatch, activeMainTab, groupsActiveTab]);
 
   // Infinite scroll
   useEffect(() => {
@@ -130,6 +136,7 @@ function Connect() {
           loadMoreGroupsRequest({
             page: page + 1,
             limit,
+            groupsActiveTab,
           }),
         );
       }
@@ -157,6 +164,8 @@ function Connect() {
     <ConnectLayout
       activeMainTab={activeMainTab}
       setActiveMainTab={handleMainTabChange}
+      groupsActiveTab={groupsActiveTab}
+      setGroupActiveTab={handleGroupTabChange}
     />
   );
 }

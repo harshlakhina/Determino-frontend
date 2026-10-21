@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import type { GroupListProps, GroupTab } from "../types";
+import type { GroupListProps } from "../types";
 
 import GroupsTabs from "./groupsTabs";
 import GroupsGrid from "./groupsGrid";
@@ -11,9 +11,9 @@ import GroupLeaveToast from "./groupLeaveToast";
 function GroupsList({
   isCreateGroupOpen,
   onCloseCreateGroups,
+  setGroupActiveTab,
+  groupsActiveTab,
 }: GroupListProps) {
-  const [activeTab, setActiveTab] = useState<GroupTab>("my-groups");
-
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -43,7 +43,10 @@ function GroupsList({
     <>
       <section className="w-full">
         <div className="flex flex-col gap-5">
-          <GroupsTabs activeTab={activeTab} onTabChange={setActiveTab} />
+          <GroupsTabs
+            activeTab={groupsActiveTab}
+            onTabChange={setGroupActiveTab}
+          />
 
           <GroupsGrid />
         </div>
