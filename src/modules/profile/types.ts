@@ -434,6 +434,10 @@ export interface ProfileState {
   publicPostsPagination: PaginationState;
   publicQuestions: Questions[];
   publicQuestionsPagination: PaginationState;
+
+  changePasswordLoading: boolean;
+  changePasswordData:boolean
+  changePasswordError: null | string;
 }
 
 export type SavedTab = "Posts" | "Questions";
@@ -442,4 +446,28 @@ export interface GetPublicUserContentPayload {
   userId: string;
   page: number;
   limit: number;
+}
+
+export interface ChangePasswordDialogProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export interface ChangePasswordFormValues {
+  oldPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+export interface SettingsPrivacyDialogProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export interface SettingItemProps {
+  icon: string;
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+  onClick?: () => void;
 }
