@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import { STRINGS } from "@/common/constants/string";
 import {
-  getAllGroupsRequest,
   getAllPostsRequest,
   getAllQuestionsRequest,
   getTrendingGroupsRequest,
