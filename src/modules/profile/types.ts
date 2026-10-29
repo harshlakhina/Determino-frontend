@@ -120,6 +120,7 @@ export type ProfileData = {
   id: string;
   email: string;
   createdAt: string;
+  isEmailVerified: boolean;
   profile: {
     firstName: string;
     lastName: string;
@@ -436,7 +437,7 @@ export interface ProfileState {
   publicQuestionsPagination: PaginationState;
 
   changePasswordLoading: boolean;
-  changePasswordData:boolean
+  changePasswordData: boolean;
   changePasswordError: null | string;
 }
 
@@ -462,6 +463,7 @@ export interface ChangePasswordFormValues {
 export interface SettingsPrivacyDialogProps {
   open: boolean;
   onClose: () => void;
+  isEmailVerified:boolean
 }
 
 export interface SettingItemProps {
@@ -470,4 +472,5 @@ export interface SettingItemProps {
   description: string;
   action?: React.ReactNode;
   onClick?: () => void;
+  isEmailVerified?:boolean
 }

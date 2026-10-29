@@ -138,7 +138,10 @@ function ConnectTabs({
 
       {activeMainTab === STRINGS.connect.tabs.groups && (
         <div className="mt-4 min-w-0">
-          <GroupsHeader onCreateGroup={() => setIsCreateGroupOpen(true)} />
+          <GroupsHeader
+            onCreateGroup={() => setIsCreateGroupOpen(true)}
+            groupsActiveTab={groupsActiveTab}
+          />
         </div>
       )}
 

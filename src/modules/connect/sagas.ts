@@ -153,6 +153,7 @@ import { errorToast, successToast } from "@/common/utils/toast";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type { CreatePostPayload, UploadAttachmentUrlPayload } from "./types";
 import { STRINGS } from "@/common/constants/string";
+import axios from "axios";
 
 function* handleGetAllPosts(): SagaIterator {
   try {
@@ -696,7 +697,8 @@ function* handleGetAllGroups(
       params: {
         page: 1,
         limit: 10,
-        filter: action.payload,
+        filter: action.payload.groupsActiveTab,
+        search: action.payload.search,
       },
     });
 
@@ -883,6 +885,10 @@ function* handleLeaveGroup(
   } catch (error: unknown) {
     const errorMessage = getApiErrorMessage(error, "Failed");
     yield put(leaveGroupFailure(errorMessage));
+
+    if (axios.isAxiosError(error) && error.response?.data.statusCode == 409) {
+      errorToast(errorMessage);
+    }
   }
 }
 

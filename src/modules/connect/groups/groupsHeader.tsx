@@ -1,11 +1,15 @@
 import RHFTextField from "@/common/form/rhfTextField";
 import { Icon } from "@iconify/react";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import type { GroupsFormValues, GroupsHeaderProps } from "../types";
 import { STRINGS } from "@/common/constants/string";
 import { ICONS } from "@/common/constants/icons";
+import { useEffect } from "react";
+import { useAppDispatch } from "@/common/hooks/reduxHooks";
+import { getAllGroupsRequest } from "../slice";
 
-function GroupsHeader({ onCreateGroup }: GroupsHeaderProps) {
+function GroupsHeader({ onCreateGroup, groupsActiveTab }: GroupsHeaderProps) {
+  const dispatch = useAppDispatch();
   const methods = useForm<GroupsFormValues>({
     defaultValues: {
       search: "",
@@ -13,6 +17,20 @@ function GroupsHeader({ onCreateGroup }: GroupsHeaderProps) {
   });
 
   const { createGroups } = STRINGS.connect;
+
+  const search = useWatch({
+    control: methods.control,
+    name: "search",
+  });
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      const searchValue = search.trim();
+      dispatch(getAllGroupsRequest({ search: searchValue, groupsActiveTab }));
+    }, 500);
+
+    return () => clearTimeout(timeoutId);
+  }, [search, groupsActiveTab]);
 
   return (
     <FormProvider {...methods}>

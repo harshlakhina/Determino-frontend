@@ -4,8 +4,13 @@ import Dialog from "@/common/components/dialog";
 import type { SettingItemProps, SettingsPrivacyDialogProps } from "../types";
 import { useState } from "react";
 import ChangePasswordDialog from "./changePasswordDialog";
+import { ICONS } from "@/common/constants/icons";
 
-function SettingsPrivacyDialog({ open, onClose }: SettingsPrivacyDialogProps) {
+function SettingsPrivacyDialog({
+  open,
+  onClose,
+  isEmailVerified,
+}: SettingsPrivacyDialogProps) {
   const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
 
   const handleChangePasswordClick = () => {
@@ -31,9 +36,9 @@ function SettingsPrivacyDialog({ open, onClose }: SettingsPrivacyDialogProps) {
             <button
               type="button"
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-text-tertiary transition hover:bg-background-secondary hover:text-text-primary"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition-colors duration-200 hover:bg-background-secondary hover:text-text-primary"
             >
-              <Icon icon="solar:close-circle-linear" className="text-xl" />
+              <Icon icon={ICONS.cross} width={18} height={18} />
             </button>
           </div>
 
@@ -47,12 +52,6 @@ function SettingsPrivacyDialog({ open, onClose }: SettingsPrivacyDialogProps) {
 
               <div className="overflow-hidden rounded-xl border border-border-default">
                 <SettingItem
-                  icon="solar:user-linear"
-                  title="Personal information"
-                  description="Update your name, username and profile details."
-                />
-
-                <SettingItem
                   icon="solar:lock-keyhole-linear"
                   title="Change password"
                   description="Update your account password."
@@ -63,6 +62,18 @@ function SettingsPrivacyDialog({ open, onClose }: SettingsPrivacyDialogProps) {
                   icon="solar:letter-linear"
                   title="Email & verification"
                   description="Manage your email address and verification."
+                  action={
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        isEmailVerified
+                          ? "bg-success-50 text-success-600"
+                          : "bg-warning-50 text-warning-600"
+                      }`}
+                    >
+                      {isEmailVerified ? "Verified" : "Not verified"}
+                    </span>
+                  }
+                  isEmailVerified={isEmailVerified}
                 />
               </div>
             </section>
@@ -109,12 +120,17 @@ function SettingItem({
   description,
   action,
   onClick,
+  isEmailVerified,
 }: SettingItemProps) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-3 border-b border-border-light px-4 py-3 text-left last:border-b-0 hover:bg-background-secondary"
+      className={`flex w-full items-center gap-3 border-b border-border-light px-4 py-3 text-left last:border-b-0 hover:bg-background-secondary ${
+        title === "Email & verification" && isEmailVerified
+          ? "cursor-default"
+          : "cursor-pointer"
+      }`}
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
         <Icon icon={icon} className="text-lg" />

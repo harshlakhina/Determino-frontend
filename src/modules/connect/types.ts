@@ -653,7 +653,7 @@ export type ConnectTabsProps = {
   setActiveMainTab: (tab: string) => void;
 
   setGroupActiveTab: (tab: GroupTab) => void;
-  groupsActiveTab: string;
+  groupsActiveTab: GroupTab;
 };
 
 export type QuestionCardProps = {
@@ -677,7 +677,7 @@ export interface ConnectLayoutProps {
   activeMainTab: string;
   setActiveMainTab: (tab: string) => void;
 
-  groupsActiveTab: string;
+  groupsActiveTab: GroupTab;
   setGroupActiveTab: (tab: GroupTab) => void;
 }
 
@@ -687,6 +687,7 @@ export type GroupsFormValues = {
 
 export type GroupsHeaderProps = {
   onCreateGroup: () => void;
+  groupsActiveTab: GroupTab;
 };
 
 export type GroupListProps = {

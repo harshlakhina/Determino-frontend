@@ -62,9 +62,9 @@ function Connect() {
       dispatch(getAllQuestionsRequest());
     }
 
-    if (activeMainTab === STRINGS.connect.tabs.groups) {
-      dispatch(getAllGroupsRequest(groupsActiveTab));
-    }
+    // if (activeMainTab === STRINGS.connect.tabs.groups) {
+    //   dispatch(getAllGroupsRequest({ groupsActiveTab }));
+    // }
   }, [dispatch, activeMainTab, groupsActiveTab]);
 
   // Infinite scroll
