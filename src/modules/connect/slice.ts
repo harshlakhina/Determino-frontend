@@ -342,6 +342,7 @@ const connectSlice = createSlice({
           id: "temp-user",
           name: "You",
           exam: "",
+          avatar: "",
         },
 
         helpfulCount: 0,
@@ -672,6 +673,7 @@ const connectSlice = createSlice({
           id: "temp-user",
           name: "You",
           exam: "",
+          avatar: "",
         },
 
         upvoteCount: 0,
