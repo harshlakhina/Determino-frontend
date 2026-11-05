@@ -26,4 +26,5 @@ export const PROFILE_ENDPOINTS = {
   postComment: (postId: string) => `post/${postId}/comment`,
   commentLike: (commentId: string) => `post/comment/${commentId}/like`,
   deleteCommentLike: (commentId: string) => `post/comment/${commentId}/like`,
+  changePassword: "auth/change-password",
 };

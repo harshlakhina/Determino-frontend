@@ -220,10 +220,18 @@ function QuestionDetailPage() {
               <div className="p-4 sm:p-5 lg:p-6">
                 {/* User */}
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-400 to-primary-600 sm:h-10 sm:w-10">
-                    <span className="text-[10px] font-bold text-white sm:text-[11px]">
-                      {initials}
-                    </span>
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary-400 to-primary-600 sm:h-10 sm:w-10">
+                    {question.author.avatar ? (
+                      <img
+                        src={question.author.avatar}
+                        alt={question.author.name}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-[10px] font-bold text-white sm:text-[11px]">
+                        {initials}
+                      </span>
+                    )}
                   </div>
 
                   <div className="min-w-0 flex-1">

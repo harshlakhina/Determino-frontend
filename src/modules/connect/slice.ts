@@ -1087,7 +1087,10 @@ const connectSlice = createSlice({
       state.acceptAnswerLoading = false;
     },
 
-    getAllGroupsRequest: (state, _action: PayloadAction<GroupTab>) => {
+    getAllGroupsRequest: (
+      state,
+      _action: PayloadAction<{ groupsActiveTab: GroupTab; search?: string }>,
+    ) => {
       state.groupsPagination.loading = true;
       state.getGroupsError = null;
     },
@@ -1111,7 +1114,11 @@ const connectSlice = createSlice({
 
     loadMoreGroupsRequest: (
       state,
-      _action: PayloadAction<{ page: number; limit: number ,groupsActiveTab:GroupTab}>,
+      _action: PayloadAction<{
+        page: number;
+        limit: number;
+        groupsActiveTab: GroupTab;
+      }>,
     ) => {
       state.groupsPagination.loadMoreLoading = true;
       state.getGroupsError = null;

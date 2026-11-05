@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { useAppDispatch } from "@/common/hooks/reduxHooks";
 import { STRINGS } from "@/common/constants/string";
 import {
-  getAllGroupsRequest,
   getAllPostsRequest,
   getAllQuestionsRequest,
   getTrendingGroupsRequest,
@@ -62,9 +61,9 @@ function Connect() {
       dispatch(getAllQuestionsRequest());
     }
 
-    if (activeMainTab === STRINGS.connect.tabs.groups) {
-      dispatch(getAllGroupsRequest(groupsActiveTab));
-    }
+    // if (activeMainTab === STRINGS.connect.tabs.groups) {
+    //   dispatch(getAllGroupsRequest({ groupsActiveTab }));
+    // }
   }, [dispatch, activeMainTab, groupsActiveTab]);
 
   // Infinite scroll

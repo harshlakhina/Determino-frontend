@@ -120,6 +120,7 @@ export type ProfileData = {
   id: string;
   email: string;
   createdAt: string;
+  isEmailVerified: boolean;
   profile: {
     firstName: string;
     lastName: string;
@@ -434,6 +435,10 @@ export interface ProfileState {
   publicPostsPagination: PaginationState;
   publicQuestions: Questions[];
   publicQuestionsPagination: PaginationState;
+
+  changePasswordLoading: boolean;
+  changePasswordData: boolean;
+  changePasswordError: null | string;
 }
 
 export type SavedTab = "Posts" | "Questions";
@@ -442,4 +447,35 @@ export interface GetPublicUserContentPayload {
   userId: string;
   page: number;
   limit: number;
+}
+
+export interface ChangePasswordDialogProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export interface ChangePasswordFormValues {
+  oldPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+export interface SettingsPrivacyDialogProps {
+  open: boolean;
+  onClose: () => void;
+  isEmailVerified: boolean;
+}
+
+export interface SettingItemProps {
+  icon: string;
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+  onClick?: () => void;
+  isEmailVerified?: boolean;
+}
+
+export interface DeleteAccountDialogProps {
+  open: boolean;
+  onClose: () => void;
 }

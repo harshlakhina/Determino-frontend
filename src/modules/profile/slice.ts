@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
+  ChangePasswordFormValues,
   CreatePostCommentPayload,
   EditProfileFormValues,
   FriendsData,
@@ -143,6 +144,10 @@ const initialState: ProfileState = {
     loading: false,
     loadMoreLoading: false,
   },
+
+  changePasswordLoading: false,
+  changePasswordData: false,
+  changePasswordError: null,
 };
 
 const profileSlice = createSlice({
@@ -1240,6 +1245,26 @@ const profileSlice = createSlice({
       state.publicQuestionsPagination.loadMoreLoading = false;
       state.getAllQuestionsError = action.payload;
     },
+
+    changePasswordRequest: (
+      state,
+      _action: PayloadAction<ChangePasswordFormValues>,
+    ) => {
+      state.changePasswordLoading = true;
+      state.changePasswordError = null;
+    },
+    changePasswordSuccess: (state) => {
+      state.changePasswordLoading = false;
+      state.changePasswordData = true;
+    },
+    changePasswordFailure: (state, action: PayloadAction<string>) => {
+      state.changePasswordLoading = false;
+      state.changePasswordError = action.payload;
+    },
+    resetChangePasswordStatus: (state) => {
+      state.changePasswordData = false;
+      state.changePasswordError = null;
+    },
   },
 });
 
@@ -1352,5 +1377,9 @@ export const {
   loadMorePublicQuestionsRequest,
   loadMorePublicQuestionsSuccess,
   loadMorePublicQuestionsFailure,
+  changePasswordRequest,
+  changePasswordFailure,
+  changePasswordSuccess,
+  resetChangePasswordStatus,
 } = profileSlice.actions;
 export default profileSlice.reducer;

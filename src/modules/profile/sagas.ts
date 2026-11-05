@@ -105,12 +105,15 @@ import {
   loadMorePendingRequests,
   loadMorePendingRequestsSuccess,
   loadMorePendingRequestsFailure,
+  changePasswordRequest,
+  changePasswordFailure,
+  changePasswordSuccess,
 } from "./slice";
 import type { SagaIterator } from "redux-saga";
 import { getApiErrorMessage } from "@/common/utils/apiError";
 import api from "@/services/api";
 import { PROFILE_ENDPOINTS } from "./endpoints";
-import { errorToast } from "@/common/utils/toast";
+import { errorToast, successToast } from "@/common/utils/toast";
 import { STRINGS } from "@/common/constants/string";
 
 function* handleGetProfile(): SagaIterator {
@@ -791,6 +794,30 @@ function* handleLoadMorePublicQuestions(
   }
 }
 
+function* handleChangePassword(
+  action: ReturnType<typeof changePasswordRequest>,
+): SagaIterator {
+  try {
+    const { oldPassword, newPassword } = action.payload;
+    const response = yield call(api.post, PROFILE_ENDPOINTS.changePassword, {
+      oldPassword,
+      newPassword,
+    });
+    const { status, message } = response.data.data;
+
+    if (status) {
+      yield put(changePasswordSuccess());
+      successToast(message);
+    } else {
+      yield put(changePasswordFailure(message));
+    }
+  } catch (error: unknown) {
+    const errorMessage = getApiErrorMessage(error, "Something Went Wrong");
+    yield put(changePasswordFailure(errorMessage));
+    errorToast(errorMessage);
+  }
+}
+
 export function* profileSaga() {
   yield takeLatest(getProfileRequest.type, handleGetProfile);
   yield takeLatest(getPublicProfileRequest.type, handleGetPublicProfile);
@@ -840,6 +867,7 @@ export function* profileSaga() {
     loadMorePublicQuestionsRequest.type,
     handleLoadMorePublicQuestions,
   );
+  yield takeLatest(changePasswordRequest.type, handleChangePassword);
 }
 
 export default profileSaga;

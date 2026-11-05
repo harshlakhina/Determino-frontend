@@ -260,6 +260,7 @@ function Profile() {
         <SettingsPrivacyDialog
           open={isSettingsDialogOpen}
           onClose={() => setIsSettingsDialogOpen(false)}
+          isEmailVerified={profile.isEmailVerified}
         />
       </main>
     </FormProvider>
