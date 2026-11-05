@@ -5,6 +5,7 @@ import type { SettingItemProps, SettingsPrivacyDialogProps } from "../types";
 import { useState } from "react";
 import ChangePasswordDialog from "./changePasswordDialog";
 import { ICONS } from "@/common/constants/icons";
+import DeleteAccountDialog from "./deleteAccountDialog";
 
 function SettingsPrivacyDialog({
   open,
@@ -12,10 +13,16 @@ function SettingsPrivacyDialog({
   isEmailVerified,
 }: SettingsPrivacyDialogProps) {
   const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
+  const [isDeleteAccountOpen, setIsDeleteAccountOpen] = useState(false);
 
   const handleChangePasswordClick = () => {
     onClose();
     setIsChangePasswordOpen(true);
+  };
+
+  const handleDeleteAccountClick = () => {
+    onClose();
+    setIsDeleteAccountOpen(true);
   };
 
   return (
@@ -86,6 +93,7 @@ function SettingsPrivacyDialog({
 
               <button
                 type="button"
+                onClick={handleDeleteAccountClick}
                 className="flex w-full items-center gap-3 rounded-xl border border-error-100 bg-error-50 px-4 py-3 text-left transition hover:bg-error-100"
               >
                 <Icon
@@ -109,6 +117,10 @@ function SettingsPrivacyDialog({
       <ChangePasswordDialog
         open={isChangePasswordOpen}
         onClose={() => setIsChangePasswordOpen(false)}
+      />
+      <DeleteAccountDialog
+        open={isDeleteAccountOpen}
+        onClose={() => setIsDeleteAccountOpen(false)}
       />
     </>
   );

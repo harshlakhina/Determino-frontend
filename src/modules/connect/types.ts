@@ -95,6 +95,7 @@ export type PostAuthor = {
   id: string;
   name: string;
   exam: string;
+  avatar: string;
 };
 
 export type HashtagSuggestion = {
@@ -221,6 +222,7 @@ export interface QuestionAuthor {
   id: string;
   name: string;
   exam: string;
+  avatar: string;
 }
 
 export interface QuestionHashtag {

@@ -33,15 +33,23 @@ function QuestionCard({ question }: QuestionCardProps) {
       {/* User */}
       <div className="flex min-w-0 items-center gap-3">
         {/* Avatar */}
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7c6df2] to-[#5c4de4]">
-          <span className="text-xs font-semibold text-white">
-            {question.author.name
-              .split(" ")
-              .map((name) => name[0])
-              .join("")
-              .slice(0, 2)
-              .toUpperCase()}
-          </span>
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#7c6df2] to-[#5c4de4]">
+          {question.author.avatar ? (
+            <img
+              src={question.author.avatar}
+              alt={question.author.name}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <span className="text-xs font-semibold text-white">
+              {question.author.name
+                .split(" ")
+                .map((name) => name[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()}
+            </span>
+          )}
         </div>
 
         {/* User info */}

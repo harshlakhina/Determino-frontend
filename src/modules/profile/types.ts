@@ -463,7 +463,7 @@ export interface ChangePasswordFormValues {
 export interface SettingsPrivacyDialogProps {
   open: boolean;
   onClose: () => void;
-  isEmailVerified:boolean
+  isEmailVerified: boolean;
 }
 
 export interface SettingItemProps {
@@ -472,5 +472,10 @@ export interface SettingItemProps {
   description: string;
   action?: React.ReactNode;
   onClick?: () => void;
-  isEmailVerified?:boolean
+  isEmailVerified?: boolean;
+}
+
+export interface DeleteAccountDialogProps {
+  open: boolean;
+  onClose: () => void;
 }
